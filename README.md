@@ -142,10 +142,9 @@ cargo test
 The binary is `target/release/db_viewer`; `packaging/install.sh` installs it
 with its desktop entry and icon, as described above.
 
-The release builds for Linux and Windows are made with podman, each in its
-own labelled folder under `target/builds/` (`linux-x86_64`,
-`windows-x86_64`); see "Release builds with podman" in
-[docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md).
+To build the release files for Linux and Windows, run
+`packaging/make_release.sh` (it needs only podman); see
+[docs/Building_Releases.md](docs/Building_Releases.md) for the steps.
 
 ## Usage
 
@@ -267,6 +266,7 @@ writes a complete file.
 | File | Contents |
 |---|---|
 | [CHANGELOG.md](CHANGELOG.md) | What each release contains |
+| [docs/Building_Releases.md](docs/Building_Releases.md) | Building and publishing the Linux and Windows releases, step by step |
 | [docs/Development_plan.txt](docs/Development_plan.txt) | Goal, current status and next steps |
 | [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) | Architecture, design decisions, security, testing |
 | [docs/Implemented_Features.txt](docs/Implemented_Features.txt) | What DB Viewer already does |

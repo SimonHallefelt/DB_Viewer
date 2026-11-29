@@ -88,6 +88,9 @@ packaging/
 
 ## Making a release
 
+The short, step-by-step version is in Building_Releases.md; this section
+and the next one describe how it works.
+
 1. Set the new version in `Cargo.toml` and add its section to `CHANGELOG.md`.
 2. Run `cargo update`, check the locked crates against OSV (see Checking
    dependencies) and regenerate `THIRD_PARTY_LICENSES.md` when they

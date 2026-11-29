@@ -6,6 +6,7 @@ interface described in Feature_Specification.txt.
 
 Related documents: Feature_Specification.txt, Implemented_Features.txt,
 Roadmap.txt, Intentional_Exclusions.txt, Additional_Feature_Requests.txt,
+Building_Releases.md,
 IMPLEMENTATION.md.
 
 ## Current status (2026-11-29)
@@ -227,7 +228,8 @@ After 1.0.0 (2026-11-29):
 - The .exe files carry the DB Viewer icon and version information
   (build.rs with windres of MinGW-w64; no new dependency)
 - packaging/make_release.sh also builds the Windows zip
-  (db_viewer-<version>-windows-x86_64.zip, reproducible, with checksum)
+  (db_viewer-<version>-windows-x86_64.zip, reproducible, with checksum);
+  docs/Building_Releases.md explains building and publishing step by step
 - Not done yet: testing on a real Windows computer, macOS
 - Rust edition 2024 (migrated with cargo fix --edition; nested if
   statements collapsed into let chains)
