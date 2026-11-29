@@ -10,11 +10,10 @@ OpenGL, runs on Wayland and X11) and [rusqlite](https://github.com/rusqlite/rusq
 0.43 with a bundled, current SQLite. Development happens on Fedora (GNOME,
 Wayland).
 
-DB Viewer is still being developed. See
-[docs/Implemented_Features.txt](docs/Implemented_Features.txt) for what it
-does, [docs/Roadmap.txt](docs/Roadmap.txt) for what is planned and known
-problems, and [docs/Development_plan.txt](docs/Development_plan.txt) for what
-comes next.
+The current version is 1.0.0; see [CHANGELOG.md](CHANGELOG.md) for what each
+release contains. [docs/Implemented_Features.txt](docs/Implemented_Features.txt)
+describes everything DB Viewer does, and [docs/Roadmap.txt](docs/Roadmap.txt)
+lists what is planned and known problems.
 
 ## Features
 
@@ -89,6 +88,29 @@ comes next.
   follows the desktop language). See
   [translations/README.md](translations/README.md) to add a language.
 
+## Installing
+
+Download the release archive `db_viewer-<version>-linux-x86_64.tar.gz` from
+the [releases page](https://github.com/SimonHallefelt/DB_Viewer/releases),
+unpack it and run the install script:
+
+```bash
+tar xzf db_viewer-1.0.0-linux-x86_64.tar.gz
+cd db_viewer-1.0.0-linux-x86_64
+./install.sh                 # installs into ~/.local, no root needed
+./install.sh --uninstall     # removes it again
+```
+
+The program runs on 64-bit (x86_64) Linux with glibc 2.31 or newer, which
+includes every common distribution released since 2020 (Ubuntu 20.04,
+Debian 11, Fedora 32 and later), on Wayland and X11.
+
+The script installs the program to `~/.local/bin/db_viewer`, and a desktop
+entry and icon so that DB Viewer appears in the applications overview and
+can open SQLite files from the file manager. `PREFIX=/usr/local ./install.sh`
+(as root) installs it for all users. The program itself is a single file
+and can also be run directly without installing.
+
 ## Building
 
 Requirements: a Rust toolchain (1.95 or newer) and a C compiler (for the
@@ -99,7 +121,8 @@ cargo build --release
 cargo test
 ```
 
-The binary is `target/release/db_viewer`.
+The binary is `target/release/db_viewer`; `packaging/install.sh` installs it
+with its desktop entry and icon, as described above.
 
 ## Usage
 
@@ -218,6 +241,7 @@ writes a complete file.
 
 | File | Contents |
 |---|---|
+| [CHANGELOG.md](CHANGELOG.md) | What each release contains |
 | [docs/Development_plan.txt](docs/Development_plan.txt) | Goal, current status and next steps |
 | [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) | Architecture, design decisions, security, testing |
 | [docs/Implemented_Features.txt](docs/Implemented_Features.txt) | What DB Viewer already does |

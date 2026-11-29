@@ -347,10 +347,8 @@ impl DataQuery {
     /// sort order), with the filter values written as literals. Used to
     /// save the view as an SQL view.
     pub fn view_select(&self, column_names: &[String]) -> String {
-        if let DataSource::Query { sql } = &self.source {
-            if self.filters.iter().all(String::is_empty) && self.global_filter.is_empty() && self.sort.is_empty() {
-                return sql.clone();
-            }
+        if let DataSource::Query { sql } = &self.source && self.filters.iter().all(String::is_empty) && self.global_filter.is_empty() && self.sort.is_empty() {
+            return sql.clone();
         }
         let (list, clause, order) = self.build_with(column_names, false, &mut sql::filter_condition_literal);
         let clause = format!("{clause}{order}");
@@ -442,10 +440,8 @@ impl DataQuery {
         // show a row twice and leave another out, or select the wrong row
         // after an edit.
         // Saved views (not `decode`) do not need it.
-        if let DataSource::Table { key_columns: Some(keys), .. } = &self.source {
-            if decode && !order.is_empty() {
-                order.extend(keys.iter().map(|k| format!("{from}.{} ASC", quote_ident(k))));
-            }
+        if let DataSource::Table { key_columns: Some(keys), .. } = &self.source && decode && !order.is_empty() {
+            order.extend(keys.iter().map(|k| format!("{from}.{} ASC", quote_ident(k))));
         }
         let order = if order.is_empty() { String::new() } else { format!(" ORDER BY {}", order.join(", ")) };
         (select_list, clause, order)
@@ -643,10 +639,8 @@ pub fn answer_collation(name: &str, yes: bool, dont_ask_again: bool) {
             p.ask = false;
         }
         p.pending.retain(|n| n.to_lowercase() != key);
-        if let Some((q, answer)) = &mut p.question {
-            if q.to_lowercase() == key {
-                *answer = Some(yes);
-            }
+        if let Some((q, answer)) = &mut p.question && q.to_lowercase() == key {
+            *answer = Some(yes);
         }
     }
     COLLATION_ANSWERED.notify_all();
@@ -699,12 +693,12 @@ fn register_collations(conn: &Connection) -> DbResult<()> {
             return Ok(());
         }
         conn.create_collation(name, |a: &str, b: &str| a.cmp(b))?;
-        if !asking {
-            if let Ok(mut needed) = NEEDED_COLLATIONS.lock() {
-                if !needed.iter().any(|n| n == name) && needed.len() < 100 {
-                    needed.push(name.to_owned());
-                }
-            }
+        if !asking
+            && let Ok(mut needed) = NEEDED_COLLATIONS.lock()
+            && !needed.iter().any(|n| n == name)
+            && needed.len() < 100
+        {
+            needed.push(name.to_owned());
         }
         Ok(())
     })?;
@@ -2263,15 +2257,11 @@ pub fn typed_input(decl_type: &str, value: Value) -> Value {
     if !has_blob_affinity(decl_type) {
         return value;
     }
-    if let Ok(i) = text.parse::<i64>() {
-        if i.to_string() == *text {
-            return Value::Integer(i);
-        }
+    if let Ok(i) = text.parse::<i64>() && i.to_string() == *text {
+        return Value::Integer(i);
     }
-    if let Ok(f) = text.parse::<f64>() {
-        if f.is_finite() && (sql::real_text(f) == *text || format!("{f:?}") == *text || f.to_string() == *text) && text.contains(['.', 'e', 'E']) {
-            return Value::Real(f);
-        }
+    if let Ok(f) = text.parse::<f64>() && f.is_finite() && (sql::real_text(f) == *text || format!("{f:?}") == *text || f.to_string() == *text) && text.contains(['.', 'e', 'E']) {
+        return Value::Real(f);
     }
     value
 }

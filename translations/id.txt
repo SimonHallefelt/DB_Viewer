@@ -3423,3 +3423,11 @@ id: Ini adalah salah satu tabel milik SQLite sendiri, yang dikelola SQLite dan t
 
 en: Clear the search
 id: Hapus pencarian
+
+# --- Execute SQL sections ---
+
+en: Results
+id: Hasil
+
+en: Messages
+id: Pesan

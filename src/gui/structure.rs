@@ -521,24 +521,18 @@ pub(super) fn tree(app: &mut App, ui: &mut egui::Ui, id: &str, compact: bool) ->
                 // Drag the item into the SQL editor (or copy it).
                 let in_multi = app.structure.multi.len() > 1 && app.structure.multi.contains(&r.target);
                 let drop = if in_multi { drop_text_many(&app.schema, &app.structure.multi, &app.structure) } else { drop_text(&app.schema, &r.target, &app.structure) };
-                if let Some(text) = schema_drag.as_ref().or(drop.as_ref()) {
-                    if resp.drag_started() {
-                        resp.dnd_set_drag_payload(SqlDrop(text.clone()));
-                    }
+                if let Some(text) = schema_drag.as_ref().or(drop.as_ref()) && resp.drag_started() {
+                    resp.dnd_set_drag_payload(SqlDrop(text.clone()));
                 }
-                if resp.double_clicked() {
-                    if let TreeTarget::Object(k, n) = &r.target {
-                        activate = Some((*k, n.clone()));
-                    }
+                if resp.double_clicked() && let TreeTarget::Object(k, n) = &r.target {
+                    activate = Some((*k, n.clone()));
                 }
-                if let TreeTarget::Database(db) = &r.target {
-                    if db != "temp" {
-                        resp.context_menu(|ui| {
-                            if ui.button(tr("Detach Database")).on_hover_text(tr("Detach this database (DETACH DATABASE)")).clicked() {
-                                action = Some(ContextAction::Detach(db.clone()));
-                            }
-                        });
-                    }
+                if let TreeTarget::Database(db) = &r.target && db != "temp" {
+                    resp.context_menu(|ui| {
+                        if ui.button(tr("Detach Database")).on_hover_text(tr("Detach this database (DETACH DATABASE)")).clicked() {
+                            action = Some(ContextAction::Detach(db.clone()));
+                        }
+                    });
                 }
                 if let TreeTarget::Column(..) = &r.target {
                     resp.context_menu(|ui| {
@@ -606,15 +600,11 @@ pub(super) fn tree(app: &mut App, ui: &mut egui::Ui, id: &str, compact: bool) ->
             multi.push(target);
         }
     }
-    if let Some(k) = toggle_group {
-        if !app.structure.collapsed_groups.remove(&k) {
-            app.structure.collapsed_groups.insert(k);
-        }
+    if let Some(k) = toggle_group && !app.structure.collapsed_groups.remove(&k) {
+        app.structure.collapsed_groups.insert(k);
     }
-    if let Some(key) = toggle_object {
-        if !app.structure.expanded.remove(&key) {
-            app.structure.expanded.insert(key);
-        }
+    if let Some(key) = toggle_object && !app.structure.expanded.remove(&key) {
+        app.structure.expanded.insert(key);
     }
     if let Some(s) = select {
         app.structure.selected = Some(s);
@@ -720,11 +710,9 @@ pub(super) fn modify_object(app: &mut App, kind: ObjectKind, name: &str) {
         return;
     }
     let Some(obj) = app.schema.find(name) else { return };
-    if kind == ObjectKind::Index {
-        if let Some(editor) = dialogs::IndexEditor::modify(&app.schema, obj) {
-            app.dialog = Some(dialogs::Dialog::CreateIndex(editor));
-            return;
-        }
+    if kind == ObjectKind::Index && let Some(editor) = dialogs::IndexEditor::modify(&app.schema, obj) {
+        app.dialog = Some(dialogs::Dialog::CreateIndex(editor));
+        return;
     }
     let target = if obj.schema == "main" { crate::sql::quote_ident(&obj.name) } else { crate::db::qualified(&obj.schema, &obj.name) };
     let (drop, title) = match kind {
@@ -788,10 +776,9 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             .add_enabled(writable && selected.is_some() && modifiable, icons::button(ui.ctx(), crate::config::ToolbarArea::Structure, Icon::ModifyTable, modify_label))
             .internal_note_unless(modifiable)
             .clicked()
+            && let Some((k, n)) = selected.clone()
         {
-            if let Some((k, n)) = selected.clone() {
-                modify_object(app, k, &n);
-            }
+            modify_object(app, k, &n);
         }
         let delete_label = match &selected {
             Some((k, _)) => super::delete_title(*k).to_owned(),
@@ -801,10 +788,9 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             .add_enabled(writable && selected.is_some() && deletable, icons::button(ui.ctx(), crate::config::ToolbarArea::Structure, Icon::Delete, delete_label))
             .internal_note_unless(deletable)
             .clicked()
+            && let Some((k, n)) = selected.clone()
         {
-            if let Some((k, n)) = selected.clone() {
-                app.confirm = Some(Confirm::DeleteObject(k, n));
-            }
+            app.confirm = Some(Confirm::DeleteObject(k, n));
         }
         ui.separator();
         if ui.add_enabled(app.db.is_some(), icons::icon_button(ui.ctx(), Icon::Print)).on_hover_text(tr("Print the structure of the database (Ctrl+P)")).clicked() {

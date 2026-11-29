@@ -17,13 +17,13 @@ crates ship; regenerate it when the dependencies change.
 |---|---|---|
 | accesskit | 0.25.2 | MIT OR Apache-2.0 |
 | adler2 | 2.0.1 | 0BSD OR MIT OR Apache-2.0 |
-| ahash | 0.8.12 | MIT OR Apache-2.0 |
+| ahash | 0.8.15 | MIT OR Apache-2.0 |
 | anstream | 1.0.0 | MIT OR Apache-2.0 |
 | anstyle-parse | 1.0.0 | MIT OR Apache-2.0 |
 | anstyle-query | 1.1.5 | MIT OR Apache-2.0 |
 | anstyle | 1.0.14 | MIT OR Apache-2.0 |
 | arboard | 3.7.0 | MIT OR Apache-2.0 |
-| arrayvec | 0.7.8 | MIT OR Apache-2.0 |
+| arrayvec | 0.7.9 | MIT OR Apache-2.0 |
 | as-raw-xcb-connection | 1.0.1 | MIT OR Apache-2.0 |
 | bitflags | 2.13.2 | MIT OR Apache-2.0 |
 | bytemuck_derive | 1.12.1 | Zlib OR Apache-2.0 OR MIT |
@@ -34,15 +34,15 @@ crates ship; regenerate it when the dependencies change.
 | calloop-wayland-source | 0.3.0 | MIT |
 | calloop-wayland-source | 0.4.1 | MIT |
 | cfg-if | 1.0.5 | MIT OR Apache-2.0 |
-| clap_builder | 4.6.7 | MIT OR Apache-2.0 |
+| clap_builder | 4.6.10 | MIT OR Apache-2.0 |
 | clap_derive | 4.6.9 | MIT OR Apache-2.0 |
 | clap_lex | 1.1.2 | MIT OR Apache-2.0 |
-| clap | 4.6.9 | MIT OR Apache-2.0 |
+| clap | 4.6.10 | MIT OR Apache-2.0 |
 | colorchoice | 1.0.5 | MIT OR Apache-2.0 |
 | color_quant | 1.1.0 | MIT |
 | color | 0.3.3 | Apache-2.0 OR MIT |
 | core_detect | 1.0.0 | MIT/Apache-2.0 |
-| crc32fast | 1.5.5 | MIT OR Apache-2.0 |
+| crc32fast | 1.5.6 | MIT OR Apache-2.0 |
 | csv-core | 0.1.13 | Unlicense/MIT |
 | csv | 1.4.0 | Unlicense/MIT |
 | cursor-icon | 1.2.0 | MIT OR Apache-2.0 OR Zlib |
@@ -76,7 +76,7 @@ crates ship; regenerate it when the dependencies change.
 | foldhash | 0.2.0 | Zlib |
 | font-types | 0.12.7 | MIT OR Apache-2.0 |
 | gethostname | 1.1.0 | Apache-2.0 |
-| getrandom | 0.3.4 | MIT OR Apache-2.0 |
+| getrandom | 0.4.3 | MIT OR Apache-2.0 |
 | gif | 0.14.2 | MIT OR Apache-2.0 |
 | glow | 0.17.0 | MIT OR Apache-2.0 OR Zlib |
 | glutin_egl_sys | 0.7.1 | Apache-2.0 |
@@ -86,7 +86,7 @@ crates ship; regenerate it when the dependencies change.
 | guillotiere | 0.7.0 | MIT/Apache-2.0 |
 | harfrust | 0.12.0 | MIT |
 | hashbrown | 0.15.5 | MIT OR Apache-2.0 |
-| hashbrown | 0.17.1 | MIT OR Apache-2.0 |
+| hashbrown | 0.17.2 | MIT OR Apache-2.0 |
 | hashlink | 0.12.2 | MIT OR Apache-2.0 |
 | heck | 0.5.0 | MIT OR Apache-2.0 |
 | image | 0.25.10 | MIT OR Apache-2.0 |
@@ -101,7 +101,7 @@ crates ship; regenerate it when the dependencies change.
 | linebender_resource_handle | 0.1.1 | Apache-2.0 OR MIT |
 | linux-raw-sys | 0.12.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
 | linux-raw-sys | 0.4.15 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
-| litrs | 1.0.1 | MIT OR Apache-2.0 |
+| litrs | 1.1.0 | MIT OR Apache-2.0 |
 | lock_api | 0.4.14 | MIT OR Apache-2.0 |
 | log | 0.4.35 | MIT OR Apache-2.0 |
 | memchr | 2.8.3 | Unlicense OR MIT |
@@ -193,13 +193,13 @@ crates ship; regenerate it when the dependencies change.
 | xcursor | 0.3.11 | MIT |
 | xkbcommon-dl | 0.4.2 | MIT |
 | xkeysym | 0.2.1 | MIT OR Apache-2.0 OR Zlib |
-| zerocopy | 0.8.63 | BSD-2-Clause OR Apache-2.0 OR MIT |
-| zune-core | 0.5.3 | MIT OR Apache-2.0 OR Zlib |
+| zerocopy | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT |
+| zune-core | 0.5.4 | MIT OR Apache-2.0 OR Zlib |
 | zune-jpeg | 0.5.15 | MIT OR Apache-2.0 OR Zlib |
 
 ## Licence texts
 
-### Used by: ahash 0.8.12 (LICENSE-APACHE), arrayvec 0.7.8 (LICENSE-APACHE), bitflags 2.13.2 (LICENSE-APACHE), cfg-if 1.0.5 (LICENSE-APACHE), core_detect 1.0.0 (LICENSE-APACHE), either 1.19.0 (LICENSE-APACHE), equivalent 1.0.3 (LICENSE-APACHE), euclid 0.22.14 (LICENSE-APACHE), fixedbitset 0.5.9 (LICENSE-APACHE), flate2 1.1.11 (LICENSE-APACHE), gethostname 1.1.0 (LICENSE), gif 0.14.2 (LICENSE-APACHE), glow 0.17.0 (LICENSE-APACHE), hashbrown 0.15.5 (LICENSE-APACHE), hashbrown 0.17.1 (LICENSE-APACHE), heck 0.5.0 (LICENSE-APACHE), indexmap 2.14.2 (LICENSE-APACHE), itertools 0.15.0 (LICENSE-APACHE), linux-raw-sys 0.12.1 (LICENSE-APACHE), linux-raw-sys 0.4.15 (LICENSE-APACHE), lock_api 0.4.14 (LICENSE-APACHE), log 0.4.35 (LICENSE-APACHE), num-traits 0.2.19 (LICENSE-APACHE), once_cell 1.21.4 (LICENSE-APACHE), parking_lot_core 0.9.12 (LICENSE-APACHE), parking_lot 0.12.5 (LICENSE-APACHE), percent-encoding 2.3.2 (LICENSE-APACHE), petgraph 0.8.3 (LICENSE-APACHE), png 0.18.1 (LICENSE-APACHE), polling 3.11.0 (LICENSE-APACHE), pollster 1.0.3 (LICENSE-APACHE), regex-automata 0.4.19 (LICENSE-APACHE), regex-syntax 0.8.12 (LICENSE-APACHE), regex 1.13.2 (LICENSE-APACHE), rustix 0.38.44 (LICENSE-APACHE), rustix 1.1.6 (LICENSE-APACHE), scoped-tls 1.0.1 (LICENSE-APACHE), scopeguard 1.2.0 (LICENSE-APACHE), smallvec 1.16.6 (LICENSE-APACHE), smol_str 0.2.2 (LICENSE-APACHE), unicode-properties 0.1.5 (LICENSE-APACHE), unicode-segmentation 1.13.3 (LICENSE-APACHE), uuid 1.29.3 (LICENSE-APACHE), weezl 0.1.12 (LICENSE-APACHE), wl-clipboard-rs 0.9.5 (LICENSE-APACHE)
+### Used by: ahash 0.8.15 (LICENSE-APACHE), arrayvec 0.7.9 (LICENSE-APACHE), bitflags 2.13.2 (LICENSE-APACHE), cfg-if 1.0.5 (LICENSE-APACHE), core_detect 1.0.0 (LICENSE-APACHE), either 1.19.0 (LICENSE-APACHE), equivalent 1.0.3 (LICENSE-APACHE), euclid 0.22.14 (LICENSE-APACHE), fixedbitset 0.5.9 (LICENSE-APACHE), flate2 1.1.11 (LICENSE-APACHE), gethostname 1.1.0 (LICENSE), gif 0.14.2 (LICENSE-APACHE), glow 0.17.0 (LICENSE-APACHE), hashbrown 0.15.5 (LICENSE-APACHE), hashbrown 0.17.2 (LICENSE-APACHE), heck 0.5.0 (LICENSE-APACHE), indexmap 2.14.2 (LICENSE-APACHE), itertools 0.15.0 (LICENSE-APACHE), linux-raw-sys 0.12.1 (LICENSE-APACHE), linux-raw-sys 0.4.15 (LICENSE-APACHE), lock_api 0.4.14 (LICENSE-APACHE), log 0.4.35 (LICENSE-APACHE), num-traits 0.2.19 (LICENSE-APACHE), once_cell 1.21.4 (LICENSE-APACHE), parking_lot_core 0.9.12 (LICENSE-APACHE), parking_lot 0.12.5 (LICENSE-APACHE), percent-encoding 2.3.2 (LICENSE-APACHE), petgraph 0.8.3 (LICENSE-APACHE), png 0.18.1 (LICENSE-APACHE), polling 3.11.0 (LICENSE-APACHE), pollster 1.0.3 (LICENSE-APACHE), regex-automata 0.4.19 (LICENSE-APACHE), regex-syntax 0.8.12 (LICENSE-APACHE), regex 1.13.2 (LICENSE-APACHE), rustix 0.38.44 (LICENSE-APACHE), rustix 1.1.6 (LICENSE-APACHE), scoped-tls 1.0.1 (LICENSE-APACHE), scopeguard 1.2.0 (LICENSE-APACHE), smallvec 1.16.6 (LICENSE-APACHE), smol_str 0.2.2 (LICENSE-APACHE), unicode-properties 0.1.5 (LICENSE-APACHE), unicode-segmentation 1.13.3 (LICENSE-APACHE), uuid 1.29.3 (LICENSE-APACHE), weezl 0.1.12 (LICENSE-APACHE), wl-clipboard-rs 0.9.5 (LICENSE-APACHE)
 
 ```
 Apache License
@@ -433,7 +433,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Used by: itoa 1.0.19 (LICENSE-APACHE), libc 0.2.191 (LICENSE-APACHE), litrs 1.0.1 (LICENSE-APACHE), proc-macro2 1.0.107 (LICENSE-APACHE), quote 1.0.47 (LICENSE-APACHE), ryu 1.0.23 (LICENSE-APACHE), serde_core 1.0.229 (LICENSE-APACHE), syn 2.0.119 (LICENSE-APACHE), syn 3.0.10 (LICENSE-APACHE), thiserror-impl 1.0.69 (LICENSE-APACHE), thiserror-impl 2.0.21 (LICENSE-APACHE), thiserror 1.0.69 (LICENSE-APACHE), thiserror 2.0.21 (LICENSE-APACHE), unicode-ident 1.0.27 (LICENSE-APACHE), utf8parse 0.2.2 (LICENSE-APACHE)
+### Used by: itoa 1.0.19 (LICENSE-APACHE), libc 0.2.191 (LICENSE-APACHE), litrs 1.1.0 (LICENSE-APACHE), proc-macro2 1.0.107 (LICENSE-APACHE), quote 1.0.47 (LICENSE-APACHE), ryu 1.0.23 (LICENSE-APACHE), serde_core 1.0.229 (LICENSE-APACHE), syn 2.0.119 (LICENSE-APACHE), syn 3.0.10 (LICENSE-APACHE), thiserror-impl 1.0.69 (LICENSE-APACHE), thiserror-impl 2.0.21 (LICENSE-APACHE), thiserror 1.0.69 (LICENSE-APACHE), thiserror 2.0.21 (LICENSE-APACHE), unicode-ident 1.0.27 (LICENSE-APACHE), utf8parse 0.2.2 (LICENSE-APACHE)
 
 ```
 Apache License
@@ -795,7 +795,7 @@ Apache License
    END OF TERMS AND CONDITIONS
 ```
 
-### Used by: as-raw-xcb-connection 1.0.1 (LICENSE-APACHE), encoding_rs 0.8.44 (LICENSE-APACHE), kurbo 0.13.1 (LICENSE-APACHE), multiversion_no_op 1.0.0 (LICENSE-APACHE), nohash-hasher 0.2.0 (LICENSE-APACHE), peniko 0.6.1 (LICENSE-APACHE), polycool 0.4.0 (LICENSE-APACHE), self_cell 1.3.0 (LICENSE-APACHE), static_assertions 1.1.0 (LICENSE-APACHE), x11rb-protocol 0.13.2 (LICENSE-APACHE), x11rb 0.13.2 (LICENSE-APACHE), zune-core 0.5.3 (LICENSE-APACHE), zune-jpeg 0.5.15 (LICENSE-APACHE)
+### Used by: as-raw-xcb-connection 1.0.1 (LICENSE-APACHE), encoding_rs 0.8.44 (LICENSE-APACHE), kurbo 0.13.1 (LICENSE-APACHE), multiversion_no_op 1.0.0 (LICENSE-APACHE), nohash-hasher 0.2.0 (LICENSE-APACHE), peniko 0.6.1 (LICENSE-APACHE), polycool 0.4.0 (LICENSE-APACHE), self_cell 1.3.0 (LICENSE-APACHE), static_assertions 1.1.0 (LICENSE-APACHE), x11rb-protocol 0.13.2 (LICENSE-APACHE), x11rb 0.13.2 (LICENSE-APACHE), zune-core 0.5.4 (LICENSE-APACHE), zune-jpeg 0.5.15 (LICENSE-APACHE)
 
 ```
 Apache License
@@ -1001,7 +1001,7 @@ Apache License
    limitations under the License.
 ```
 
-### Used by: anstream 1.0.0 (LICENSE-APACHE), anstyle-parse 1.0.0 (LICENSE-APACHE), anstyle-query 1.1.5 (LICENSE-APACHE), anstyle 1.0.14 (LICENSE-APACHE), colorchoice 1.0.5 (LICENSE-APACHE), crc32fast 1.5.5 (LICENSE-APACHE), dpi 0.1.2 (LICENSE), fallible-iterator 0.3.0 (LICENSE-APACHE), fallible-streaming-iterator 0.1.9 (LICENSE-APACHE), is_terminal_polyfill 1.70.2 (LICENSE-APACHE), unicode-general-category 1.1.0 (LICENSE), winit 0.30.13 (LICENSE)
+### Used by: anstream 1.0.0 (LICENSE-APACHE), anstyle-parse 1.0.0 (LICENSE-APACHE), anstyle-query 1.1.5 (LICENSE-APACHE), anstyle 1.0.14 (LICENSE-APACHE), colorchoice 1.0.5 (LICENSE-APACHE), crc32fast 1.5.6 (LICENSE-APACHE), dpi 0.1.2 (LICENSE), fallible-iterator 0.3.0 (LICENSE-APACHE), fallible-streaming-iterator 0.1.9 (LICENSE-APACHE), is_terminal_polyfill 1.70.2 (LICENSE-APACHE), unicode-general-category 1.1.0 (LICENSE), winit 0.30.13 (LICENSE)
 
 ```
 Apache License
@@ -1207,7 +1207,7 @@ Apache License
    limitations under the License.
 ```
 
-### Used by: anstream 1.0.0 (LICENSE-MIT), anstyle-parse 1.0.0 (LICENSE-MIT), anstyle-query 1.1.5 (LICENSE-MIT), anstyle 1.0.14 (LICENSE-MIT), clap_builder 4.6.7 (LICENSE-MIT), clap_derive 4.6.9 (LICENSE-MIT), clap_lex 1.1.2 (LICENSE-MIT), clap 4.6.9 (LICENSE-MIT), colorchoice 1.0.5 (LICENSE-MIT), is_terminal_polyfill 1.70.2 (LICENSE-MIT)
+### Used by: anstream 1.0.0 (LICENSE-MIT), anstyle-parse 1.0.0 (LICENSE-MIT), anstyle-query 1.1.5 (LICENSE-MIT), anstyle 1.0.14 (LICENSE-MIT), clap_builder 4.6.10 (LICENSE-MIT), clap_derive 4.6.9 (LICENSE-MIT), clap_lex 1.1.2 (LICENSE-MIT), clap 4.6.10 (LICENSE-MIT), colorchoice 1.0.5 (LICENSE-MIT), is_terminal_polyfill 1.70.2 (LICENSE-MIT)
 
 ```
 Copyright (c) Individual contributors
@@ -1394,7 +1394,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### Used by: clap_builder 4.6.7 (LICENSE-APACHE), clap_derive 4.6.9 (LICENSE-APACHE), clap_lex 1.1.2 (LICENSE-APACHE), clap 4.6.9 (LICENSE-APACHE)
+### Used by: clap_builder 4.6.10 (LICENSE-APACHE), clap_derive 4.6.9 (LICENSE-APACHE), clap_lex 1.1.2 (LICENSE-APACHE), clap 4.6.10 (LICENSE-APACHE)
 
 ```
 Apache License
@@ -2965,7 +2965,7 @@ the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-### Used by: hashbrown 0.15.5 (LICENSE-MIT), hashbrown 0.17.1 (LICENSE-MIT)
+### Used by: hashbrown 0.15.5 (LICENSE-MIT), hashbrown 0.17.2 (LICENSE-MIT)
 
 ```
 Copyright (c) 2016 Amanieu d'Antras
@@ -3504,7 +3504,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Used by: zune-core 0.5.3 (LICENSE-MIT), zune-jpeg 0.5.15 (LICENSE-MIT)
+### Used by: zune-core 0.5.4 (LICENSE-MIT), zune-jpeg 0.5.15 (LICENSE-MIT)
 
 ```
 MIT License
@@ -3530,7 +3530,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Used by: zune-core 0.5.3 (LICENSE-ZLIB), zune-jpeg 0.5.15 (LICENSE-ZLIB)
+### Used by: zune-core 0.5.4 (LICENSE-ZLIB), zune-jpeg 0.5.15 (LICENSE-ZLIB)
 
 ```
 zlib License
@@ -3777,7 +3777,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### Used by: ahash 0.8.12 (LICENSE-MIT)
+### Used by: ahash 0.8.15 (LICENSE-MIT)
 
 ```
 Copyright (c) 2018 Tom Kaitchuck
@@ -3833,7 +3833,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Used by: arrayvec 0.7.8 (LICENSE-MIT)
+### Used by: arrayvec 0.7.9 (LICENSE-MIT)
 
 ```
 Copyright (c) Ulrik Sverdrup "bluss" 2015-2023
@@ -3949,7 +3949,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Used by: crc32fast 1.5.5 (LICENSE-MIT)
+### Used by: crc32fast 1.5.6 (LICENSE-MIT)
 
 ```
 MIT License
@@ -4838,7 +4838,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Used by: getrandom 0.3.4 (LICENSE-APACHE)
+### Used by: getrandom 0.4.3 (LICENSE-APACHE)
 
 ```
 Apache License
@@ -5044,10 +5044,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### Used by: getrandom 0.3.4 (LICENSE-MIT)
+### Used by: getrandom 0.4.3 (LICENSE-MIT)
 
 ```
-Copyright (c) 2018-2025 The rust-random Project Developers
+Copyright (c) 2018-2026 The rust-random Project Developers
 Copyright (c) 2014 The Rust Project Developers
 
 Permission is hereby granted, free of charge, to any
@@ -5336,7 +5336,7 @@ Google LLC
 Chad Brokaw
 ```
 
-### Used by: litrs 1.0.1 (LICENSE-MIT)
+### Used by: litrs 1.1.0 (LICENSE-MIT)
 
 ```
 Copyright (c) 2020 Project Developers
@@ -7234,7 +7234,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-### Used by: zerocopy 0.8.63 (LICENSE-APACHE)
+### Used by: zerocopy 0.8.66 (LICENSE-APACHE)
 
 ```
 Apache License
@@ -7440,7 +7440,7 @@ Apache License
    limitations under the License.
 ```
 
-### Used by: zerocopy 0.8.63 (LICENSE-BSD)
+### Used by: zerocopy 0.8.66 (LICENSE-BSD)
 
 ```
 Copyright 2019 The Fuchsia Authors.
@@ -7469,7 +7469,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### Used by: zerocopy 0.8.63 (LICENSE-MIT)
+### Used by: zerocopy 0.8.66 (LICENSE-MIT)
 
 ```
 Copyright 2023 The Fuchsia Authors

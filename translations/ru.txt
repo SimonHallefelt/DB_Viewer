@@ -3423,3 +3423,11 @@ ru: Это одна из собственных таблиц SQLite, котор�
 
 en: Clear the search
 ru: Очистить поиск
+
+# --- Execute SQL sections ---
+
+en: Results
+ru: Результаты
+
+en: Messages
+ru: Сообщения

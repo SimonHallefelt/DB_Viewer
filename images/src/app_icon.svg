@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Background tile -->
+  <rect x="6" y="6" width="116" height="116" rx="24" fill="#24467d"/>
+  <rect x="6" y="6" width="116" height="58" rx="24" fill="#2c548f"/>
+  <rect x="6" y="40" width="116" height="24" fill="#2c548f"/>
+  <!-- Database cylinder -->
+  <path d="M26 34v52c0 8 13.4 14 30 14s30-6 30-14V34" fill="#6d9de0" stroke="#13284a" stroke-width="3"/>
+  <path d="M26 52c0 8 13.4 14 30 14s30-6 30-14M26 69c0 8 13.4 14 30 14s30-6 30-14" fill="none" stroke="#13284a" stroke-width="3"/>
+  <ellipse cx="56" cy="34" rx="30" ry="13" fill="#b3cff5" stroke="#13284a" stroke-width="3"/>
+  <!-- Data grid in front -->
+  <rect x="62" y="62" width="50" height="44" rx="5" fill="#ffffff" stroke="#13284a" stroke-width="3"/>
+  <path d="M63.5 63.5h47v10h-47z" fill="#f0c04a" stroke="none"/>
+  <path d="M62 74h50M62 85h50M62 96h50M79 74v32M95 74v32" fill="none" stroke="#13284a" stroke-width="2.2"/>
+  <rect x="62" y="62" width="50" height="44" rx="5" fill="none" stroke="#13284a" stroke-width="3"/>
+</svg>

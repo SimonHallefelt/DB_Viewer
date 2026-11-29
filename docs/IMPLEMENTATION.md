@@ -19,7 +19,7 @@ in Rust. This document describes the architecture and the important design decis
 
 Default features of eframe and egui are switched off and only the needed
 ones are enabled (see the comments in `Cargo.toml`). `Cargo.lock` contains
-341 packages in total (340 from crates.io, none with advisories in
+337 packages in total (336 from crates.io, none with advisories in
 OSV on 2026-11-29). The release profile uses thin LTO, one codegen
 unit and strips the binary.
 
@@ -75,8 +75,32 @@ translations/
   <code>.txt        The 19 translations, built into the binary (see translations/README.md)
 images/
   *.png             Icons rendered at 32×32 pixels and embedded in the binary
+  app_icon.png      The application (window) icon, 256×256
   src/*.svg         Sources of the icons, drawn for DB Viewer (see images/README.md)
+packaging/
+  db_viewer.desktop Desktop entry (its name matches the Wayland app id "db_viewer")
+  install.sh        Installs the program, desktop entry and icon (also --uninstall)
+  make_release.sh   Tests, builds and packs the release archive (target/dist/)
 ```
+
+## Making a release
+
+1. Set the new version in `Cargo.toml` and add its section to `CHANGELOG.md`.
+2. Run `cargo update`, check the locked crates against OSV (see Checking
+   dependencies) and regenerate `THIRD_PARTY_LICENSES.md` when they
+   changed.
+3. Commit, then run `packaging/make_release.sh`. It refuses uncommitted
+   changes, runs the tests and builds the program with podman in the
+   official Rust image for Debian 11 (pinned by digest; Rust 1.95, glibc
+   2.31). A binary built on a newer system would need that system's glibc
+   (2.44 on Fedora 45), so the script also refuses a binary that needs a
+   glibc newer than 2.31. It writes
+   `target/dist/db_viewer-<version>-linux-x86_64.tar.gz` (program, install
+   script, desktop entry, icon, README, CHANGELOG and licences) and its
+   SHA-256 checksum. The archive is reproducible: the same commit gives the
+   same archive.
+4. Tag the commit (`v<version>`), push the tag and create a GitHub release
+   from it with the archive, the checksum file and the CHANGELOG section.
 
 ## GUI structure
 
@@ -383,13 +407,13 @@ changes the placeholders of a message. Tests always run in English.
 `cargo audit` can be used if installed. Without it, all locked crates can be
 checked against the OSV database (which includes RustSec) by sending the
 names and versions from `Cargo.lock` to `https://api.osv.dev/v1/querybatch`.
-At the last check (2026-11-29, 340 locked crates) no advisories affected
-the locked versions.
+At the last check (2026-11-29, 336 locked crates, before the 1.0.0
+release) no advisories affected the locked versions.
 Check again whenever `Cargo.lock` changes.
 
 ## Testing
 
-`cargo test` runs 232 tests (211 in the library, 21 in
+`cargo test` runs 234 tests (213 in the library, 21 in
 `tests/regressions.rs`; the list below names the main areas);
 `cargo test --release -- --ignored` also runs the performance tests and
 the checks against the fonts and applications installed on the computer:
@@ -428,7 +452,9 @@ the checks against the fonts and applications installed on the computer:
   browsers, rows to print, dock places, attached databases
   (browse, edit, modify, create, detach), selecting a new record (sorted,
   filtered, WITHOUT ROWID), auto-completion by typing (keyboard and mouse),
-  and every glyph used in button texts exists in the bundled fonts
+  every glyph used in button texts exists in the bundled fonts, and the
+  Execute SQL editor fills its panel without growing (stacked and side by
+  side)
 * `project.rs`: round trip, reading a complete project file
 * `text_encoding.rs`: decoding and encoding round trips, unmappable
   characters
@@ -437,7 +463,8 @@ the checks against the fonts and applications installed on the computer:
   columns, steps, axis decimals, date grid marks
 * `gui/format.rs`: every display format is valid SQL with the expected
   result; custom formats must apply a function to the column
-* `gui/icons.rs`: every embedded icon decodes to a non-empty 32×32 image
+* `gui/icons.rs`: every embedded icon decodes to a non-empty 32×32 image;
+  `gui/mod.rs`: the application icon decodes to 256×256
 * `gui/menu_keys.rs`: choosing the letters, a letter chooses its item, a
   submenu's letter opens it and then its items get the letters
 * `gui/regression_tests.rs` and `tests/regressions.rs`: behaviour that

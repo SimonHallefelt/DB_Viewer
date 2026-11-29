@@ -187,10 +187,8 @@ impl BrowseState {
     fn source(&self, db: &Database, schema: &Schema, name: &str) -> Option<crate::db::DataSource> {
         let mut source = db.browse_source(schema, name)?;
         let is_view = schema.find(name).is_some_and(|o| o.kind == ObjectKind::View);
-        if let (true, false, Some(key), crate::db::DataSource::Table { key_columns, columns, .. }) = (is_view, db.is_read_only(), self.unlocked.get(name), &mut source) {
-            if columns.contains(key) {
-                *key_columns = Some(vec![key.clone()]);
-            }
+        if let (true, false, Some(key), crate::db::DataSource::Table { key_columns, columns, .. }) = (is_view, db.is_read_only(), self.unlocked.get(name), &mut source) && columns.contains(key) {
+            *key_columns = Some(vec![key.clone()]);
         }
         Some(source)
     }
@@ -361,11 +359,9 @@ impl BrowseState {
         } else if let (Some(db), Some(grid)) = (db, &mut self.grid) {
             grid.reload(db);
         }
-        if let Some(grid) = &mut self.grid {
-            if cursor.is_some_and(|(r, c)| r < grid.total_rows && c < grid.columns.len()) {
-                grid.cursor = cursor;
-                grid.anchor = anchor;
-            }
+        if let Some(grid) = &mut self.grid && cursor.is_some_and(|(r, c)| r < grid.total_rows && c < grid.columns.len()) {
+            grid.cursor = cursor;
+            grid.anchor = anchor;
         }
     }
 }
@@ -449,10 +445,8 @@ pub(super) fn replace_current(app: &mut App) {
         }
     };
     let mut change = None;
-    if let Some((r, c)) = grid.cursor {
-        if let Some(text) = grid.value_at(db, r, c).as_ref().and_then(searchable_text).filter(|t| matcher.matches(t)) {
-            change = Some((r, c, matcher.replace(&text, &find.replacement)));
-        }
+    if let Some((r, c)) = grid.cursor && let Some(text) = grid.value_at(db, r, c).as_ref().and_then(searchable_text).filter(|t| matcher.matches(t)) {
+        change = Some((r, c, matcher.replace(&text, &find.replacement)));
     }
     drop(matcher);
     if let Some((r, c, new)) = change {
@@ -1231,17 +1225,13 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui) -> Option<String> {
         if ui.add(icons::icon_button(ui.ctx(), Icon::Refresh)).on_hover_text(tr("Refresh the data in the selected table (F5, Ctrl+R)")).clicked() {
             refresh(app);
         }
-        if ui.add_enabled(has_filters, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::ClearFilters, tr("Clear Filters"))).on_hover_text(tr("Clear all filters")).clicked() {
-            if let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) {
-                grid.clear_filters();
-                grid.reload(db);
-            }
+        if ui.add_enabled(has_filters, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::ClearFilters, tr("Clear Filters"))).on_hover_text(tr("Clear all filters")).clicked() && let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) {
+            grid.clear_filters();
+            grid.reload(db);
         }
-        if ui.add_enabled(has_sort, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::ClearSorting, tr("Clear Sorting"))).on_hover_text(tr("Show the rows in their stored order again")).clicked() {
-            if let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) {
-                grid.query.sort.clear();
-                grid.reload(db);
-            }
+        if ui.add_enabled(has_sort, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::ClearSorting, tr("Clear Sorting"))).on_hover_text(tr("Show the rows in their stored order again")).clicked() && let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) {
+            grid.query.sort.clear();
+            grid.reload(db);
         }
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             if let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) {
@@ -1264,10 +1254,8 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui) -> Option<String> {
                 if ui.button(tr("Export to JSON")).on_hover_text(tr("Save the rows that pass the filters as JSON")).clicked() {
                     export_shown(app, dialogs::ExportKind::Json);
                 }
-                if ui.button(tr("Save as view")).on_hover_text(tr("Create a view with the filters, sorting and display formats shown here")).clicked() {
-                    if let Some(grid) = &app.browse.grid {
-                        app.dialog = Some(dialogs::Dialog::SaveView(dialogs::SaveView::new(grid.query.view_select(&grid.columns))));
-                    }
+                if ui.button(tr("Save as view")).on_hover_text(tr("Create a view with the filters, sorting and display formats shown here")).clicked() && let Some(grid) = &app.browse.grid {
+                    app.dialog = Some(dialogs::Dialog::SaveView(dialogs::SaveView::new(grid.query.view_select(&grid.columns))));
                 }
             })
             .response
@@ -1285,10 +1273,8 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui) -> Option<String> {
                 if ui.button(tr("New Record")).on_hover_text(tr("Add a row with the default values to the table shown")).clicked() {
                     new_record(app);
                 }
-                if ui.button(tr("Insert Values…")).on_hover_text(tr("Type the values of a new row in a dialog")).clicked() {
-                    if let Some(t) = app.browse.table.as_deref().and_then(|t| app.schema.table(t)) {
-                        app.dialog = Some(dialogs::Dialog::InsertValues(dialogs::InsertValues::new(t, app.db.as_ref())));
-                    }
+                if ui.button(tr("Insert Values…")).on_hover_text(tr("Type the values of a new row in a dialog")).clicked() && let Some(t) = app.browse.table.as_deref().and_then(|t| app.schema.table(t)) {
+                    app.dialog = Some(dialogs::Dialog::InsertValues(dialogs::InsertValues::new(t, app.db.as_ref())));
                 }
             });
         });
@@ -1374,19 +1360,15 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 let resp = ui.add(egui::TextEdit::singleline(&mut app.browse.goto_text).hint_text("1").desired_width(80.0))
                     .on_hover_text(tr("Row number to go to"));
                 go |= resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
-                if go {
-                    if let Ok(n) = app.browse.goto_text.trim().parse::<usize>() {
-                        goto = Some(n.saturating_sub(1));
-                    }
+                if go && let Ok(n) = app.browse.goto_text.trim().parse::<usize>() {
+                    goto = Some(n.saturating_sub(1));
                 }
             }
         });
     });
     if let (Some(row), Some(grid)) = (goto, app.browse.grid.as_mut()) {
-        if row + 1 >= grid.total_rows {
-            if let Some(db) = app.db.as_ref() {
-                grid.complete_count(db);
-            }
+        if row + 1 >= grid.total_rows && let Some(db) = app.db.as_ref() {
+            grid.complete_count(db);
         }
         if grid.total_rows > 0 {
             let col = grid.cursor.map(|(_, c)| c).unwrap_or(0);

@@ -3423,3 +3423,11 @@ pt: Esta é uma das tabelas próprias do SQLite, que o SQLite gerencia e não pe
 
 en: Clear the search
 pt: Limpar a pesquisa
+
+# --- Execute SQL sections ---
+
+en: Results
+pt: Resultados
+
+en: Messages
+pt: Mensagens

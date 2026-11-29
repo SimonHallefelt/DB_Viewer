@@ -1397,11 +1397,9 @@ impl DataGrid {
             ui.ctx().copy_text(text);
             events.push(GridEvent::Cut);
         }
-        if let Some((c, filter)) = set_filter {
-            if let Some(f) = self.query.filters.get_mut(c) {
-                *f = filter;
-                events.push(GridEvent::QueryChanged);
-            }
+        if let Some((c, filter)) = set_filter && let Some(f) = self.query.filters.get_mut(c) {
+            *f = filter;
+            events.push(GridEvent::QueryChanged);
         }
         if let Some(action) = context_action {
             events.push(action);
@@ -1613,7 +1611,9 @@ impl DrawCtx<'_> {
         let formatted = self.formats.get(i).is_some_and(|f| f.display.is_some());
         let mut filters_changed = false;
         let (mut use_for_format, mut edit_formats, mut clear_formats) = (None, false, false);
-        let filter = self.query.filters.get_mut(i);
+        // Only grids with a filter row (Browse Data) get a filter box; the
+        // header of other grids (query results) has room for the title only.
+        let filter = if self.has_filters { self.query.filters.get_mut(i) } else { None };
         let (rect, resp) = header.col(|ui| {
             ui.vertical(|ui| {
                 let arrow = match sort.iter().position(|(c, _)| *c == i) {
@@ -2128,11 +2128,9 @@ pub(super) fn clearable(ui: &mut egui::Ui, text: &mut String, clear_tip: &str, c
 #[allow(clippy::too_many_arguments)]
 fn draw_value(ui: &mut egui::Ui, value: &Value, null_text: &str, style: Option<&CellStyle>, selected: bool, pref_fg: Option<Color32>, sel_fg: Color32, limit: usize, multi_line: bool, wrap: bool) {
     let mut text = visible_controls(&value_display(value, null_text));
-    if !multi_line {
-        if let Some(pos) = text.find('\n') {
-            text.truncate(pos);
-            text.push_str(" …");
-        }
+    if !multi_line && let Some(pos) = text.find('\n') {
+        text.truncate(pos);
+        text.push_str(" …");
     }
     if text.chars().count() > limit {
         text = text.chars().take(limit).collect::<String>() + "…";

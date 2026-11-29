@@ -512,12 +512,10 @@ impl ExecuteState {
         self.find.open = !replace;
         self.find.focus_query = true;
         // Search for the selected text, like most editors.
-        if let Some(tab) = self.tabs.get(self.current) {
-            if let Some((a, b)) = tab.pending_selection().filter(|(a, b)| a != b) {
-                let selected = &tab.text[a..b];
-                if !selected.contains('\n') {
-                    self.find.query = selected.to_owned();
-                }
+        if let Some(tab) = self.tabs.get(self.current) && let Some((a, b)) = tab.pending_selection().filter(|(a, b)| a != b) {
+            let selected = &tab.text[a..b];
+            if !selected.contains('\n') {
+                self.find.query = selected.to_owned();
             }
         }
     }
@@ -1473,12 +1471,10 @@ fn highlight(text: &str, font: &FontId, h: &Highlighting, bold_overlay: Option<O
             }
             bold = style.bold;
         }
-        if let Some((at, partner)) = h.brace {
-            if tok.range.start == at || Some(tok.range.start) == partner {
-                match partner {
-                    Some(_) => format.background = colors.highlight,
-                    None => format.color = unmatched,
-                }
+        if let Some((at, partner)) = h.brace && (tok.range.start == at || Some(tok.range.start) == partner) {
+            match partner {
+                Some(_) => format.background = colors.highlight,
+                None => format.color = unmatched,
             }
         }
         if h.error.is_some_and(|(a, b)| tok.range.start < b && tok.range.end > a) {
@@ -1891,15 +1887,11 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
         super::keep_on_one_line(ui, tr("Save these results"), 0.0);
         ui.add_enabled_ui(has_results, |ui| {
             ui.menu_image_text_button(icons::image(ui.ctx(), Icon::SaveTable), tr("Save these results"), |ui| {
-                if ui.button(tr("Export to CSV or JSON…")).clicked() {
-                    if let Some(grid) = results {
-                        app.dialog = Some(dialogs::Dialog::Export(dialogs::Export::for_query(grid.query.clone())));
-                    }
+                if ui.button(tr("Export to CSV or JSON…")).clicked() && let Some(grid) = results {
+                    app.dialog = Some(dialogs::Dialog::Export(dialogs::Export::for_query(grid.query.clone())));
                 }
-                if ui.add_enabled(is_query, egui::Button::new(tr("Save as view…"))).on_hover_text(tr("Only SELECT results can be saved as a view")).clicked() {
-                    if let Some(grid) = results {
-                        app.dialog = Some(dialogs::Dialog::SaveView(dialogs::SaveView::new(grid.query.view_select(&grid.columns))));
-                    }
+                if ui.add_enabled(is_query, egui::Button::new(tr("Save as view…"))).on_hover_text(tr("Only SELECT results can be saved as a view")).clicked() && let Some(grid) = results {
+                    app.dialog = Some(dialogs::Dialog::SaveView(dialogs::SaveView::new(grid.query.view_select(&grid.columns))));
                 }
             });
         });
@@ -1935,20 +1927,20 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     // Message pane at the bottom
     egui::Panel::bottom(("sql_message", tab.id))
         .resizable(true)
-        .default_size(110.0)
-        .size_range(40.0..=600.0)
+        .default_size(130.0)
+        .size_range(70.0..=600.0)
         .show(ui, |ui| {
-            egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
-                let mut text = RichText::new(&tab.message).monospace();
-                if tab.message_is_error {
-                    text = text.color(Color32::from_rgb(0xd0, 0x30, 0x30));
-                }
-                if let (true, Some(url)) = (tab.message_is_error, &tab.help_url) {
-                    if ui.button(tr("Help")).on_hover_text(url.as_str()).clicked() {
+            section(ui, tr("Messages"), |ui| {
+                egui::ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
+                    let mut text = RichText::new(&tab.message).monospace();
+                    if tab.message_is_error {
+                        text = text.color(Color32::from_rgb(0xd0, 0x30, 0x30));
+                    }
+                    if let (true, Some(url)) = (tab.message_is_error, &tab.help_url) && ui.button(tr("Help")).on_hover_text(url.as_str()).clicked() {
                         let _ = super::open_url(url);
                     }
-                }
-                ui.add(egui::Label::new(text).selectable(true));
+                    ui.add(egui::Label::new(text).selectable(true));
+                });
             });
         });
 
@@ -2019,6 +2011,10 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 .filter(|r| r.primary == r.secondary)
                 .map(|r| char_to_byte(&tab.text, r.primary.index.0));
             let brace = cursor_before.and_then(|c| matching_brace(&tab.text, c));
+            // The editor fills its panel, so its background ends at the
+            // panel's edge (rounded down, so the panel never grows).
+            let row_height = ui.ctx().fonts_mut(|f| f.row_height(&font)).max(1.0);
+            let fill_rows = (((ui.available_height() - 8.0) / row_height).floor() as usize).max(1);
             scroll.id_salt(("sql_scroll", tab.id)).auto_shrink(false).show(ui, |ui| {
                 ui.horizontal_top(|ui| {
                     // Line numbers
@@ -2047,7 +2043,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                         .background_color(Color32::TRANSPARENT)
                         .lock_focus(true)
                         .desired_width(f32::INFINITY)
-                        .desired_rows(12)
+                        .desired_rows(fill_rows)
                         .hint_text(tr("Type SQL here, then press F5 or Ctrl+Return to execute it."))
                         .layouter(&mut layouter)
                         .show(ui);
@@ -2109,17 +2105,15 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                         c.pos = Some(output.galley_pos + output.galley.pos_from_cursor(ccursor).left_bottom().to_vec2());
                     }
                     // Call tip: the arguments of the function being typed.
-                    if let (Some((cur, ccursor)), true) = (cursor_byte, completion.is_none()) {
-                        if let Some(tip) = call_tip(&tab.text, cur) {
-                            let pos = output.galley_pos + output.galley.pos_from_cursor(ccursor).left_bottom().to_vec2();
-                            egui::Area::new(egui::Id::unique(("sql_call_tip", tab.id)))
-                                .order(egui::Order::Tooltip)
-                                .fixed_pos(pos)
-                                .interactable(false)
-                                .show(ui.ctx(), |ui| {
-                                    egui::Frame::popup(ui.style()).show(ui, |ui| ui.label(RichText::new(tip).font(font.clone())));
-                                });
-                        }
+                    if let (Some((cur, ccursor)), true) = (cursor_byte, completion.is_none()) && let Some(tip) = call_tip(&tab.text, cur) {
+                        let pos = output.galley_pos + output.galley.pos_from_cursor(ccursor).left_bottom().to_vec2();
+                        egui::Area::new(egui::Id::unique(("sql_call_tip", tab.id)))
+                            .order(egui::Order::Tooltip)
+                            .fixed_pos(pos)
+                            .interactable(false)
+                            .show(ui.ctx(), |ui| {
+                                egui::Frame::popup(ui.style()).show(ui, |ui| ui.label(RichText::new(tip).font(font.clone())));
+                            });
                     }
                     // Draw the popup below the cursor.
                     if let Some((c, pos)) = completion.as_mut().and_then(|c| c.pos.map(|p| (c, p))) {
@@ -2160,17 +2154,19 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
 
     // Results
     egui::CentralPanel::default().show(ui, |ui| {
-        if let (Some(db), Some(grid)) = (app.db.as_ref(), tab.grid.as_mut()) {
-            let events = grid.show(ui, db, &grid_options);
-            for e in events {
-                match e {
-                    GridEvent::QueryChanged => grid.reload(db),
-                    GridEvent::SelectionChanged => app.docks.cell.load_from_grid(db, grid),
-                    // Query results are read-only.
-                    _ => {}
+        section(ui, tr("Results"), |ui| {
+            if let (Some(db), Some(grid)) = (app.db.as_ref(), tab.grid.as_mut()) {
+                let events = grid.show(ui, db, &grid_options);
+                for e in events {
+                    match e {
+                        GridEvent::QueryChanged => grid.reload(db),
+                        GridEvent::SelectionChanged => app.docks.cell.load_from_grid(db, grid),
+                        // Query results are read-only.
+                        _ => {}
+                    }
                 }
             }
-        }
+        });
     });
 
     match editor_action {
@@ -2186,6 +2182,34 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     if let Some(mode) = run {
         app.execute_sql(mode);
     }
+}
+
+/// A framed part of the Execute SQL tab with a title strip, so that the
+/// results and the messages stand apart from the editor. It fills the
+/// space it is given.
+fn section(ui: &mut egui::Ui, title: &str, add: impl FnOnce(&mut egui::Ui)) {
+    let visuals = ui.visuals().clone();
+    egui::Frame::new()
+        .stroke(visuals.widgets.noninteractive.bg_stroke)
+        .corner_radius(4.0)
+        .show(ui, |ui| {
+            ui.set_min_size(ui.available_size());
+            ui.spacing_mut().item_spacing.y = 0.0;
+            egui::Frame::new()
+                .fill(visuals.faint_bg_color)
+                .corner_radius(egui::CornerRadius { nw: 4, ne: 4, sw: 0, se: 0 })
+                .inner_margin(egui::Margin::symmetric(6, 3))
+                .show(ui, |ui| {
+                    ui.set_width(ui.available_width());
+                    ui.label(RichText::new(title).strong());
+                });
+            let (line, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 1.0), egui::Sense::hover());
+            ui.painter().rect_filled(line, 0.0, visuals.widgets.noninteractive.bg_stroke.color);
+            egui::Frame::new().inner_margin(egui::Margin::same(4)).show(ui, |ui| {
+                ui.set_min_size(ui.available_size());
+                add(ui);
+            });
+        });
 }
 
 #[cfg(test)]

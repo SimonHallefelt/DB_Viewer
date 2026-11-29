@@ -3423,3 +3423,11 @@ pa: ਇਹ SQLite ਦੇ ਆਪਣੇ ਟੇਬਲਾਂ ਵਿੱਚੋਂ ਇ�
 
 en: Clear the search
 pa: ਖੋਜ ਸਾਫ਼ ਕਰੋ
+
+# --- Execute SQL sections ---
+
+en: Results
+pa: ਨਤੀਜੇ
+
+en: Messages
+pa: ਸੁਨੇਹੇ

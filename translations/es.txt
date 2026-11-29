@@ -3423,3 +3423,11 @@ es: Esta es una de las tablas propias de SQLite, que SQLite gestiona y no permit
 
 en: Clear the search
 es: Borrar la búsqueda
+
+# --- Execute SQL sections ---
+
+en: Results
+es: Resultados
+
+en: Messages
+es: Mensajes

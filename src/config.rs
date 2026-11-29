@@ -853,10 +853,8 @@ fn ini_settings_lines(text: &str) -> Option<String> {
         }
         let (Some(group), Some((name, value))) = (group.as_deref(), line.split_once('=')) else { continue };
         let Some(value) = ini_value(value.trim()) else { continue };
-        if let Some((key, value)) = ini_setting_any(group, name.trim(), &value) {
-            if !value.contains('\n') {
-                out.push_str(&format!("{key}={value}\n"));
-            }
+        if let Some((key, value)) = ini_setting_any(group, name.trim(), &value) && !value.contains('\n') {
+            out.push_str(&format!("{key}={value}\n"));
         }
     }
     group.map(|_| out)
@@ -927,10 +925,8 @@ pub fn apply_command_line_options(temporary: &[String], permanent: &[String]) ->
         let (setting, value) = option.split_once('=').ok_or_else(|| format!("The option '{option}' must have the form group/setting=value"))?;
         // INI names are translated; other settings are named as in DB
         // Viewer's settings file.
-        if let Some((group, name)) = setting.trim().split_once('/') {
-            if let Some((key, value)) = ini_setting_any(group, name, value.trim()) {
-                return Ok((key, value));
-            }
+        if let Some((group, name)) = setting.trim().split_once('/') && let Some((key, value)) = ini_setting_any(group, name, value.trim()) {
+            return Ok((key, value));
         }
         let key = setting.rsplit('/').next().unwrap_or(setting).trim().to_owned();
         if !settable_key(&key) {

@@ -3423,3 +3423,11 @@ cs: Toto je jedna z vlastních tabulek SQLite, kterou SQLite spravuje a nedovol�
 
 en: Clear the search
 cs: Vymazat hledání
+
+# --- Execute SQL sections ---
+
+en: Results
+cs: Výsledky
+
+en: Messages
+cs: Zprávy

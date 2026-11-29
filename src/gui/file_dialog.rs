@@ -57,10 +57,8 @@ pub fn configure(settings: &Settings) {
     state.fixed = settings.default_location_path.clone();
     if settings.default_location == DefaultLocation::RememberLast {
         for (key, dir) in &settings.last_dirs {
-            if let Some(kind) = Kind::ALL.into_iter().find(|k| k.key() == key) {
-                if !state.last.iter().any(|(k, _)| *k == kind) {
-                    state.last.push((kind, dir.clone()));
-                }
+            if let Some(kind) = Kind::ALL.into_iter().find(|k| k.key() == key) && !state.last.iter().any(|(k, _)| *k == kind) {
+                state.last.push((kind, dir.clone()));
             }
         }
     }

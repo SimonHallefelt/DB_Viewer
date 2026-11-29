@@ -3423,3 +3423,11 @@ it: Questa è una delle tabelle proprie di SQLite, che SQLite gestisce e non per
 
 en: Clear the search
 it: Cancella la ricerca
+
+# --- Execute SQL sections ---
+
+en: Results
+it: Risultati
+
+en: Messages
+it: Messaggi

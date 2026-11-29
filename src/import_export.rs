@@ -674,15 +674,13 @@ fn write_sql_dump(db: &Database, schema: &Schema, tables: &[String], out: &mut B
             // SQLite's internal tables cannot be created.
             continue;
         }
-        if with_schema {
-            if let Some(sql) = &obj.sql {
-                if opts.drop_tables {
-                    writeln!(out, "DROP TABLE IF EXISTS {};", quote_ident(name))?;
-                }
-                let sql = opts.create_statement(name, sql);
-                let sql = if opts.if_not_exists { add_if_not_exists(sql, ObjectKind::Table) } else { sql.to_owned() };
-                writeln!(out, "{}", terminated(&sql))?;
+        if with_schema && let Some(sql) = &obj.sql {
+            if opts.drop_tables {
+                writeln!(out, "DROP TABLE IF EXISTS {};", quote_ident(name))?;
             }
+            let sql = opts.create_statement(name, sql);
+            let sql = if opts.if_not_exists { add_if_not_exists(sql, ObjectKind::Table) } else { sql.to_owned() };
+            writeln!(out, "{}", terminated(&sql))?;
         }
         if with_data && name != "sqlite_sequence" && !name.starts_with("sqlite_stat") {
             let columns: Vec<String> = obj.columns.iter().filter(|c| c.hidden == 0).map(|c| c.name.clone()).collect();

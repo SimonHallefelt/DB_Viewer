@@ -3423,3 +3423,11 @@ pl: To jedna z własnych tabel SQLite, którą SQLite zarządza i nie pozwala je
 
 en: Clear the search
 pl: Wyczyść wyszukiwanie
+
+# --- Execute SQL sections ---
+
+en: Results
+pl: Wyniki
+
+en: Messages
+pl: Komunikaty

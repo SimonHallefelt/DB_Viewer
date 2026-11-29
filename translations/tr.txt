@@ -3423,3 +3423,11 @@ tr: Bu, SQLite'ın kendi tablolarından biridir; SQLite tarafından yönetilir v
 
 en: Clear the search
 tr: Aramayı temizle
+
+# --- Execute SQL sections ---
+
+en: Results
+tr: Sonuçlar
+
+en: Messages
+tr: İletiler

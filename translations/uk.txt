@@ -3423,3 +3423,11 @@ uk: Це одна з власних таблиць SQLite, якою керує S
 
 en: Clear the search
 uk: Очистити пошук
+
+# --- Execute SQL sections ---
+
+en: Results
+uk: Результати
+
+en: Messages
+uk: Повідомлення

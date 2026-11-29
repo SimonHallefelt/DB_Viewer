@@ -1,7 +1,7 @@
 [package]
 name = "db_viewer"
-version = "0.2.0"
-edition = "2021"
+version = "1.0.0"
+edition = "2024"
 rust-version = "1.95"
 description = "DB Viewer - a graphical program for viewing and editing SQLite databases"
 license = "MIT"

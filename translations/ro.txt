@@ -3423,3 +3423,11 @@ ro: Acesta este unul dintre tabelele proprii ale SQLite, pe care SQLite îl gest
 
 en: Clear the search
 ro: Șterge căutarea
+
+# --- Execute SQL sections ---
+
+en: Results
+ro: Rezultate
+
+en: Messages
+ro: Mesaje

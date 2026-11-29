@@ -32,6 +32,9 @@ Last checked against the code: 2026-11-29.
   database (UTF-8, UTF-16le, UTF-16be)
 - Read-only databases can be refreshed automatically when another program
   changes the file (setting "refresh_read_only_on_change", off by default)
+- Application icon (window, dock and applications overview) and a desktop
+  entry (packaging/db_viewer.desktop) that offers DB Viewer for SQLite
+  files; packaging/install.sh installs both with the program
 - Window title: "DB Viewer - <full path>" (or "In-Memory Database"),
   followed by "[read only]" and "*" when there are unsaved changes
 - Drag and drop: .sql files are loaded into Execute SQL tabs. Without an
@@ -474,8 +477,12 @@ Request | About, Check for Updates.
   closes, a click inserts.
 - Statements are split correctly, including strings, comments and
   CREATE TRIGGER … BEGIN … END bodies
+- Layout: the editor fills its panel; below it (or beside it with
+  horizontal tiling) the framed "Results" section, and at the bottom the
+  framed "Messages" section; the dividers between them can be dragged
 - Result grid for the last statement; SELECT/WITH/VALUES results are loaded
-  lazily, other results (e.g. PRAGMA) are collected up to 100,000 rows
+  lazily, other results (e.g. PRAGMA) are collected up to 100,000 rows; it
+  has no filter row (use WHERE in the SQL)
 - Message pane: "Execution finished without errors." with rows returned or
   affected, the time taken and the line of the statement; errors show the
   error and the failing statement. Execution stops at the first error.

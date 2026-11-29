@@ -293,10 +293,8 @@ impl CellEditor {
         if self.locked.is_some() || !matches!(self.mode, CellMode::Json | CellMode::Xml | CellMode::Binary) || self.current.as_ref().is_none_or(|v| *v == Value::Null) && self.text.is_empty() {
             return None;
         }
-        if let Some((text, problem)) = &self.checked {
-            if *text == self.text {
-                return problem.clone();
-            }
+        if let Some((text, problem)) = &self.checked && *text == self.text {
+            return problem.clone();
         }
         let problem = self.edited_value().err();
         self.checked = Some((self.text.clone(), problem.clone()));
@@ -464,17 +462,14 @@ fn edit_cell_dock(app: &mut App, ui: &mut egui::Ui) {
                 }
             }
         }
-        if ui.add(super::icons::button(ui.ctx(), crate::config::ToolbarArea::EditCell, super::icons::Icon::Export, tr("Export…"))).on_hover_text(tr("Export the contents of this cell to a file")).clicked() {
-            if let Some(path) = super::file_dialog::save_file(super::file_dialog::Kind::Cell, super::file_dialog::new(super::file_dialog::Kind::Cell).set_file_name(cell.export_name())) {
-                if let Err(e) = std::fs::write(&path, cell.bytes()) {
-                    error = Some(e.to_string());
-                }
-            }
+        if ui.add(super::icons::button(ui.ctx(), crate::config::ToolbarArea::EditCell, super::icons::Icon::Export, tr("Export…"))).on_hover_text(tr("Export the contents of this cell to a file")).clicked()
+            && let Some(path) = super::file_dialog::save_file(super::file_dialog::Kind::Cell, super::file_dialog::new(super::file_dialog::Kind::Cell).set_file_name(cell.export_name()))
+            && let Err(e) = std::fs::write(&path, cell.bytes())
+        {
+            error = Some(e.to_string());
         }
-        if ui.add_enabled(editable, egui::Button::new(tr("Save file reference…"))).on_hover_text(tr("Store the name of a file in this cell instead of its contents")).clicked() {
-            if let Some(path) = super::file_dialog::pick_file(super::file_dialog::Kind::Cell, super::file_dialog::new(super::file_dialog::Kind::Cell)) {
-                apply = Some(Value::Text(path.display().to_string()));
-            }
+        if ui.add_enabled(editable, egui::Button::new(tr("Save file reference…"))).on_hover_text(tr("Store the name of a file in this cell instead of its contents")).clicked() && let Some(path) = super::file_dialog::pick_file(super::file_dialog::Kind::Cell, super::file_dialog::new(super::file_dialog::Kind::Cell)) {
+            apply = Some(Value::Text(path.display().to_string()));
         }
         let ext = cell.export_name().rsplit('.').next().unwrap_or("bin").to_owned();
         if ui.add(super::icons::button(ui.ctx(), crate::config::ToolbarArea::EditCell, super::icons::Icon::OpenExternal, tr("Open in default application"))).on_hover_text(tr("Open the contents of this cell in the default application; changes saved there can be applied to the cell")).clicked() {
@@ -530,10 +525,8 @@ fn edit_cell_dock(app: &mut App, ui: &mut egui::Ui) {
         // Open in application: the text of the cell is a link or the
         // name of a file.
         let link = cell_link(&cell.text).filter(|_| matches!(cell.current, Some(Value::Text(_))));
-        if ui.add_enabled(link.is_some(), egui::Button::new(tr("Open in application"))).on_hover_text(tr("Open the link (http, https, ftp, mailto) or the file named in this cell")).clicked() {
-            if let Err(e) = link.map_or(Ok(()), |l| open_link(&l)) {
-                error = Some(e);
-            }
+        if ui.add_enabled(link.is_some(), egui::Button::new(tr("Open in application"))).on_hover_text(tr("Open the link (http, https, ftp, mailto) or the file named in this cell")).clicked() && let Err(e) = link.map_or(Ok(()), |l| open_link(&l)) {
+            error = Some(e);
         }
         if cell.mode == CellMode::Binary && ui.button(tr("Copy Hex and Characters")).on_hover_text("Ctrl+Shift+C").clicked() {
             ui.ctx().copy_text(hex_and_ascii(&cell.bytes()));
@@ -987,10 +980,8 @@ fn sql_log_dock(app: &mut App, ui: &mut egui::Ui) {
                 ui.selectable_value(&mut app.docks.log_source, Some(LogSource::User), tr("User"));
                 ui.selectable_value(&mut app.docks.log_source, Some(LogSource::Application), tr("Application"));
             });
-        if ui.button(tr("Clear")).clicked() {
-            if let Some(db) = &mut app.db {
-                db.log.clear();
-            }
+        if ui.button(tr("Clear")).clicked() && let Some(db) = &mut app.db {
+            db.log.clear();
         }
     });
     let Some(db) = &app.db else { return };
@@ -1022,12 +1013,11 @@ fn draw_dock(app: &mut App, ui: &mut egui::Ui, id: DockId) {
             super::plot::plot_dock(&mut app.docks.plot, ui, app.db.as_ref(), grid, &source);
         }
         DockId::Schema => {
-            if app.db.is_some() {
-                if let Some((kind, name)) = structure::tree(app, ui, &format!("schema_dock_tree_{:?}", app.settings.dock_places[DockId::Schema.index()]), true) {
-                    if matches!(kind, crate::db::ObjectKind::Table | crate::db::ObjectKind::View) {
-                        app.browse_table(&name);
-                    }
-                }
+            if app.db.is_some()
+                && let Some((kind, name)) = structure::tree(app, ui, &format!("schema_dock_tree_{:?}", app.settings.dock_places[DockId::Schema.index()]), true)
+                && matches!(kind, crate::db::ObjectKind::Table | crate::db::ObjectKind::View)
+            {
+                app.browse_table(&name);
             }
         }
     }

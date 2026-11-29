@@ -170,10 +170,8 @@ impl Language {
         let locale = var("LC_ALL").or_else(|| var("LC_MESSAGES")).or_else(|| var("LANG")).unwrap_or_default();
         // LANGUAGE is a list of preferences, but is ignored for the C locale.
         let mut candidates: Vec<String> = Vec::new();
-        if !matches!(locale.as_str(), "" | "C" | "POSIX") && !locale.starts_with("C.") {
-            if let Some(list) = var("LANGUAGE") {
-                candidates.extend(list.split(':').map(str::to_owned));
-            }
+        if !matches!(locale.as_str(), "" | "C" | "POSIX") && !locale.starts_with("C.") && let Some(list) = var("LANGUAGE") {
+            candidates.extend(list.split(':').map(str::to_owned));
         }
         candidates.push(locale);
         candidates

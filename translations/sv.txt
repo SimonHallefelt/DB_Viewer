@@ -3423,3 +3423,11 @@ sv: Detta är en av SQLites egna tabeller, som SQLite hanterar och inte låter d
 
 en: Clear the search
 sv: Rensa sökningen
+
+# --- Execute SQL sections ---
+
+en: Results
+sv: Resultat
+
+en: Messages
+sv: Meddelanden

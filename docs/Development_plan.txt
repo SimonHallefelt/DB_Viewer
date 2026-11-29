@@ -10,6 +10,8 @@ IMPLEMENTATION.md.
 
 ## Current status (2026-11-29)
 
+Version 1.0.0 is the first stable release (see CHANGELOG.md).
+
 All features of Feature_Specification.txt are implemented, apart from
 those left out on purpose (Intentional_Exclusions.txt). The bug review of
 Phase 5 is done: the problems it found are fixed and covered by
@@ -206,6 +208,14 @@ Added on 2026-11-29 (preparing the first public release):
 - Help links point to the new project page
 - Dependencies checked again against OSV (340 crates, no advisories)
 - Documentation brought up to date with the code
+- Version 1.0.0: dependencies updated (cargo update; all direct
+  dependencies are on their latest release), application icon, desktop
+  entry and install script, CHANGELOG.md, release archive (built in a
+  Debian 11 container, so it runs with glibc 2.31 and newer)
+- Execute SQL: framed Results and Messages sections, the editor fills its
+  panel; query results no longer show a squeezed filter box
+- Rust edition 2024 (migrated with cargo fix --edition; nested if
+  statements collapsed into let chains)
 
 Additional feature requests (see Additional_Feature_Requests.txt): all
 fifteen are done (requests 6 to 15 on 2026-11-29: protected SQLite

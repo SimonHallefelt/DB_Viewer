@@ -187,17 +187,30 @@ pub struct App {
     db_watch: Option<(Option<std::time::SystemTime>, std::time::Instant)>,
 }
 
+/// The application icon (images/src/app_icon.svg rendered at 256×256).
+const APP_ICON_PNG: &[u8] = include_bytes!("../../images/app_icon.png");
+
+/// The application icon as window icon data; `None` if it cannot be
+/// decoded (the window then gets the desktop's default icon).
+fn app_icon() -> Option<egui::IconData> {
+    let image = image::load_from_memory_with_format(APP_ICON_PNG, image::ImageFormat::Png).ok()?.into_rgba8();
+    let (width, height) = image.dimensions();
+    Some(egui::IconData { rgba: image.into_raw(), width, height })
+}
+
 /// Start the GUI. Blocks until the window is closed.
 pub fn run(options: StartOptions) -> Result<(), String> {
-    let native_options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default()
-            .with_title(APP_NAME)
-            .with_app_id("db_viewer")
-            .with_inner_size([1200.0, 800.0])
-            .with_min_inner_size([640.0, 400.0])
-            .with_drag_and_drop(true),
-        ..Default::default()
-    };
+    let mut viewport = egui::ViewportBuilder::default()
+        .with_title(APP_NAME)
+        // Matches the desktop entry db_viewer.desktop (see packaging/).
+        .with_app_id("db_viewer")
+        .with_inner_size([1200.0, 800.0])
+        .with_min_inner_size([640.0, 400.0])
+        .with_drag_and_drop(true);
+    if let Some(icon) = app_icon() {
+        viewport = viewport.with_icon(icon);
+    }
+    let native_options = eframe::NativeOptions { viewport, ..Default::default() };
     eframe::run_native(
         APP_NAME,
         native_options,
@@ -637,12 +650,10 @@ impl App {
                 }
                 tables.sort_by_key(crate::project::TableSettings::qualified_name);
                 // The Plot dock belongs to the shown table.
-                if let (Some(name), Some(grid)) = (&self.browse.table, &self.browse.grid) {
-                    if let (Some(t), Some((x, y))) = (tables.iter_mut().find(|t| &t.qualified_name() == name), self.docks.plot.project_settings(&grid.columns)) {
-                        t.plot_x = x;
-                        t.plot_y = y;
-                        t.plot_style = self.docks.plot.project_style();
-                    }
+                if let (Some(name), Some(grid)) = (&self.browse.table, &self.browse.grid) && let (Some(t), Some((x, y))) = (tables.iter_mut().find(|t| &t.qualified_name() == name), self.docks.plot.project_settings(&grid.columns)) {
+                    t.plot_x = x;
+                    t.plot_y = y;
+                    t.plot_style = self.docks.plot.project_style();
                 }
                 tables
             },
@@ -834,10 +845,8 @@ impl App {
     /// shown tab shows the next open one.
     pub fn set_tab_open(&mut self, tab: MainTab, open: bool) {
         self.settings.open_tabs[tab.index()] = open;
-        if !open && self.tab == tab {
-            if let Some(next) = MainTab::ALL.into_iter().find(|t| self.settings.open_tabs[t.index()]) {
-                self.show_tab(next);
-            }
+        if !open && self.tab == tab && let Some(next) = MainTab::ALL.into_iter().find(|t| self.settings.open_tabs[t.index()]) {
+            self.show_tab(next);
         }
         self.save_settings();
     }
@@ -1223,10 +1232,8 @@ impl App {
         }
         // Alt+letter opens a menu.
         for (i, (label, index)) in menu_mnemonics().iter().enumerate() {
-            if let (Some(key), Some(id)) = (mnemonic_key(label, *index), self.menu_ids[i]) {
-                if pressed(sc(Modifiers::ALT, key)) {
-                    egui::Popup::open_id(ctx, id);
-                }
+            if let (Some(key), Some(id)) = (mnemonic_key(label, *index), self.menu_ids[i]) && pressed(sc(Modifiers::ALT, key)) {
+                egui::Popup::open_id(ctx, id);
             }
         }
         if pressed(sc(Modifiers::SHIFT, Key::F1)) {
@@ -1275,16 +1282,12 @@ impl App {
         let digits = [Key::Num1, Key::Num2, Key::Num3, Key::Num4, Key::Num5, Key::Num6, Key::Num7, Key::Num8, Key::Num9];
         for (i, key) in digits.into_iter().enumerate() {
             let read_only = self.settings.recent_read_only_shortcuts && pressed(sc(ctrl_shift, key));
-            if read_only || pressed(sc(Modifiers::COMMAND, key)) {
-                if let Some(path) = self.recent_files().get(i).cloned() {
-                    self.request(PendingAction::OpenRecent { path, read_only });
-                }
+            if (read_only || pressed(sc(Modifiers::COMMAND, key))) && let Some(path) = self.recent_files().get(i).cloned() {
+                self.request(PendingAction::OpenRecent { path, read_only });
             }
         }
-        if pressed(sc(Modifiers::NONE, Key::F1)) {
-            if let Err(e) = open_url(HELP_LINKS[0].1) {
-                self.show_error(tr("Open Link"), e);
-            }
+        if pressed(sc(Modifiers::NONE, Key::F1)) && let Err(e) = open_url(HELP_LINKS[0].1) {
+            self.show_error(tr("Open Link"), e);
         }
         if pressed(sc(Modifiers::COMMAND, Key::Num0)) {
             self.reset_window_layout();
@@ -1567,15 +1570,11 @@ impl App {
                 let selected_table = browsed.or_else(|| self.structure.selected_table(&self.schema));
                 let modifiable = selected_table.as_deref().is_none_or(|t| structure::can_modify(&self.schema, t));
                 let deletable = selected_table.as_deref().is_none_or(|t| structure::can_delete(&self.schema, t));
-                if m.hit(&ui.add_enabled(writable && selected_table.is_some() && modifiable, egui::Button::image_and_text(icons::image(ui.ctx(), Icon::ModifyTable), m.text(tr("Modify Table…")))).internal_note_unless(modifiable)) {
-                    if let Some(t) = selected_table.clone() {
-                        structure::modify_object(self, ObjectKind::Table, &t);
-                    }
+                if m.hit(&ui.add_enabled(writable && selected_table.is_some() && modifiable, egui::Button::image_and_text(icons::image(ui.ctx(), Icon::ModifyTable), m.text(tr("Modify Table…")))).internal_note_unless(modifiable)) && let Some(t) = selected_table.clone() {
+                    structure::modify_object(self, ObjectKind::Table, &t);
                 }
-                if m.hit(&ui.add_enabled(writable && selected_table.is_some() && deletable, egui::Button::image_and_text(icons::image(ui.ctx(), Icon::Delete), m.text(tr("Delete Table…")))).internal_note_unless(deletable)) {
-                    if let Some(t) = selected_table.clone() {
-                        self.confirm = Some(Confirm::DeleteObject(ObjectKind::Table, t));
-                    }
+                if m.hit(&ui.add_enabled(writable && selected_table.is_some() && deletable, egui::Button::image_and_text(icons::image(ui.ctx(), Icon::Delete), m.text(tr("Delete Table…")))).internal_note_unless(deletable)) && let Some(t) = selected_table.clone() {
+                    self.confirm = Some(Confirm::DeleteObject(ObjectKind::Table, t));
                 }
                 ui.separator();
                 if m.hit(&ui.add_enabled(writable, egui::Button::image_and_text(icons::image(ui.ctx(), Icon::CreateIndex), m.text(tr("Create Index…"))))) {
@@ -1727,22 +1726,16 @@ impl App {
                 for (i, (label, url)) in HELP_LINKS.iter().enumerate() {
                     let text = m.text(tr(label));
                     let button = if i == 0 { egui::Button::new(text).shortcut_text("F1") } else { egui::Button::new(text) };
-                    if m.hit(&ui.add(button).on_hover_text(*url)) {
-                        if let Err(e) = open_url(url) {
-                            self.show_error(tr("Open Link"), e);
-                        }
+                    if m.hit(&ui.add(button).on_hover_text(*url)) && let Err(e) = open_url(url) {
+                        self.show_error(tr("Open Link"), e);
                     }
                 }
                 ui.separator();
-                if m.hit(&ui.button(m.text(tr("Bug Report…"))).on_hover_text(tr("Report a problem on the project page (opens the web browser)"))) {
-                    if let Err(e) = open_url(&issue_url("bug")) {
-                        self.show_error(tr("Bug Report"), e);
-                    }
+                if m.hit(&ui.button(m.text(tr("Bug Report…"))).on_hover_text(tr("Report a problem on the project page (opens the web browser)"))) && let Err(e) = open_url(&issue_url("bug")) {
+                    self.show_error(tr("Bug Report"), e);
                 }
-                if m.hit(&ui.button(m.text(tr("Feature Request…"))).on_hover_text(tr("Suggest a feature on the project page (opens the web browser)"))) {
-                    if let Err(e) = open_url(&issue_url("enhancement")) {
-                        self.show_error(tr("Feature Request"), e);
-                    }
+                if m.hit(&ui.button(m.text(tr("Feature Request…"))).on_hover_text(tr("Suggest a feature on the project page (opens the web browser)"))) && let Err(e) = open_url(&issue_url("enhancement")) {
+                    self.show_error(tr("Feature Request"), e);
                 }
                 ui.separator();
                 if m.hit(&ui.button(m.text(tr("About…")))) {
@@ -2506,10 +2499,8 @@ impl eframe::App for App {
         // Unknown collations: ask before creating them (also while SQL
         // runs: the statement waits for the answer).
         crate::db::set_ask_for_collations(self.settings.ask_collations);
-        if self.confirm.is_none() {
-            if let Some((name, waiting)) = crate::db::collation_question() {
-                self.confirm = Some(Confirm::Collation(name, waiting));
-            }
+        if self.confirm.is_none() && let Some((name, waiting)) = crate::db::collation_question() {
+            self.confirm = Some(Confirm::Collation(name, waiting));
         }
         if busy {
             ctx.request_repaint_after(std::time::Duration::from_millis(100));
@@ -3349,6 +3340,14 @@ mod tests {
         assert!(!url.chars().any(char::is_whitespace));
     }
 
+    /// The application icon decodes to a square 256×256 image.
+    #[test]
+    fn app_icon_decodes() {
+        let icon = app_icon().expect("the embedded icon decodes");
+        assert_eq!((icon.width, icon.height), (256, 256));
+        assert_eq!(icon.rgba.len(), 256 * 256 * 4);
+    }
+
     /// Plot dock: dates on the X axis, numbers (also numeric text) on Y1 and
     /// Y2, non-numeric values left out, points sorted by X; the dock draws.
     #[test]
@@ -3658,6 +3657,38 @@ mod tests {
             frame(&mut app, vec![]);
         }
         assert!(frame(&mut app, paste()).is_empty(), "the request expires");
+    }
+
+    /// Execute SQL: the editor fills its panel, the framed Results and
+    /// Messages sections are drawn, and no part keeps growing from frame
+    /// to frame (stacked and side by side).
+    #[test]
+    fn sql_tab_has_stable_layout() {
+        let ctx = egui::Context::default();
+        let mut app = test_app(&ctx, "CREATE TABLE t (a INTEGER, b TEXT); INSERT INTO t VALUES (1, 'x'), (2, 'y');");
+        app.tab = MainTab::Execute;
+        app.execute.new_tab_with("Query", "SELECT a, b FROM t;");
+        let mut db = app.db.take().unwrap();
+        let plan = app.execute.plan(execute::ExecMode::All).unwrap();
+        let result = execute::run_plan(&mut db, &plan);
+        app.db = Some(db);
+        app.execute.apply(result, 100);
+        let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1200.0, 800.0));
+        let editor = execute::ExecuteState::editor_id(app.execute.current_tab_id());
+        for tiling in [false, true] {
+            app.settings.horizontal_tiling = tiling;
+            let mut rects = Vec::new();
+            for _ in 0..60 {
+                ctx.run_ui(egui::RawInput { screen_rect: Some(screen), ..Default::default() }, |ui| execute::show(&mut app, ui)).textures_delta.clear();
+                rects.push(ctx.read_response(editor).expect("the editor is drawn").rect);
+            }
+            let last = *rects.last().unwrap();
+            let settled = &rects[rects.len() - 20..];
+            assert!(settled.iter().all(|r| (r.height() - last.height()).abs() < 0.5 && (r.width() - last.width()).abs() < 0.5), "the editor keeps changing size (tiling {tiling}): {settled:?}");
+            assert!(last.height() > 180.0, "the editor fills its panel (tiling {tiling}): {last:?}");
+            assert!(last.bottom() < screen.bottom(), "the editor stays on screen (tiling {tiling}): {last:?}");
+        }
+        assert_eq!(app.execute.current_grid().map(|g| g.total_rows), Some(2), "the results are shown");
     }
 
     /// Ctrl+H shows the Find and Replace dialog; Escape closes it.

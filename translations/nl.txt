@@ -3423,3 +3423,11 @@ nl: Dit is een van de eigen tabellen van SQLite, die SQLite beheert en die u nie
 
 en: Clear the search
 nl: Zoekopdracht wissen
+
+# --- Execute SQL sections ---
+
+en: Results
+nl: Resultaten
+
+en: Messages
+nl: Meldingen

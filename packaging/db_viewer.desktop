@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=DB Viewer
+GenericName=Database Editor
+Comment=Create, view and edit SQLite databases
+Exec=db_viewer %f
+TryExec=db_viewer
+Icon=db_viewer
+Terminal=false
+Categories=Development;Database;
+Keywords=SQLite;SQL;database;table;CSV;
+MimeType=application/vnd.sqlite3;application/x-sqlite3;
+StartupNotify=true
+StartupWMClass=db_viewer

@@ -126,10 +126,8 @@ fn save(app: &mut App) {
             Err(e) => errors.push(format!("{}: {e}", tr(def.label))),
         }
     }
-    if vacuum && errors.is_empty() {
-        if let Err(e) = db.vacuum() {
-            errors.push(format!("VACUUM: {e}"));
-        }
+    if vacuum && errors.is_empty() && let Err(e) = db.vacuum() {
+        errors.push(format!("VACUUM: {e}"));
     }
     let wanted = app.pragmas.edited.clone();
     app.pragmas.load(app.db.as_ref());

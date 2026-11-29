@@ -3423,3 +3423,11 @@ de: Dies ist eine der eigenen Tabellen von SQLite, die SQLite verwaltet und die 
 
 en: Clear the search
 de: Suche leeren
+
+# --- Execute SQL sections ---
+
+en: Results
+de: Ergebnisse
+
+en: Messages
+de: Meldungen

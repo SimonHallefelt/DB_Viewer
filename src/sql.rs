@@ -397,10 +397,8 @@ pub fn split_statements(sql: &str) -> Vec<Range<usize>> {
                 depth -= 1;
             }
         }
-        if tok.kind == TokenKind::Semicolon && (!is_trigger || (begun && depth <= 0)) {
-            if let Some(s) = stmt_start.take() {
-                result.push(s..tok.range.start);
-            }
+        if tok.kind == TokenKind::Semicolon && (!is_trigger || (begun && depth <= 0)) && let Some(s) = stmt_start.take() {
+            result.push(s..tok.range.start);
         }
     }
     if let Some(s) = stmt_start {
@@ -547,10 +545,8 @@ fn filter_condition_with(column_expr: &str, filter: &str, unicode: bool, bind: &
     }
     // The "Not containing" filter: /^((?!text).)*$/ (the regex crate
     // has no look-ahead, so it becomes a plain text search).
-    if let Some(text) = f.strip_prefix("/^((?!").and_then(|t| t.strip_suffix(").)*$/")) {
-        if !text.is_empty() {
-            return Some(format!("instr({column_expr}, {}) = 0", bind(Value::Text(text.to_owned()))));
-        }
+    if let Some(text) = f.strip_prefix("/^((?!").and_then(|t| t.strip_suffix(").)*$/")) && !text.is_empty() {
+        return Some(format!("instr({column_expr}, {}) = 0", bind(Value::Text(text.to_owned()))));
     }
     // /pattern/ matches a regular expression (REGEXP).
     if f.len() >= 2 && f.starts_with('/') && f.ends_with('/') {
@@ -569,12 +565,10 @@ fn filter_condition_with(column_expr: &str, filter: &str, unicode: bool, bind: &
             return Some(format!("{column_expr} {sql_op} {}", bind(value)));
         }
     }
-    if let Some((a, b)) = f.split_once('~') {
-        if !a.trim().is_empty() && !b.trim().is_empty() {
-            let low = bind(parse_literal(a.trim()));
-            let high = bind(parse_literal(b.trim()));
-            return Some(format!("{column_expr} BETWEEN {low} AND {high}"));
-        }
+    if let Some((a, b)) = f.split_once('~') && !a.trim().is_empty() && !b.trim().is_empty() {
+        let low = bind(parse_literal(a.trim()));
+        let high = bind(parse_literal(b.trim()));
+        return Some(format!("{column_expr} BETWEEN {low} AND {high}"));
     }
     // Default: substring match. Escape LIKE wildcards in the user's text.
     // The escape character before an operator character searches for that

@@ -1034,15 +1034,13 @@ impl TableEditor {
                     self.add_field();
                 }
                 let sel = self.selected.filter(|&s| s < self.fields.len());
-                if ui.add_enabled(sel.is_some(), egui::Button::new(tr("➖ Remove"))).clicked() {
-                    if let Some(s) = sel {
-                        let f = self.fields.remove(s);
-                        self.remove_from_constraints(&f.name);
-                        if let Some(o) = f.original {
-                            self.removed.push(o);
-                        }
-                        self.selected = None;
+                if ui.add_enabled(sel.is_some(), egui::Button::new(tr("➖ Remove"))).clicked() && let Some(s) = sel {
+                    let f = self.fields.remove(s);
+                    self.remove_from_constraints(&f.name);
+                    if let Some(o) = f.original {
+                        self.removed.push(o);
                     }
+                    self.selected = None;
                 }
                 {
                     let (up, down) = (sel.is_some_and(|s| s > 0), sel.is_some_and(|s| s + 1 < self.fields.len()));
@@ -1524,11 +1522,9 @@ impl DisplayFormatDialog {
         if ok {
             if let Some(DisplayFormat::Custom(expr)) = &chosen {
                 let source = app.browse.grid.as_ref().and_then(|g| Some(crate::db::qualified(g.query.schema_name()?, g.query.table_name()?)));
-                if let (Some(db), Some(source)) = (app.db.as_ref(), source) {
-                    if let Err(e) = check_custom_format_in_db(db, expr, &source) {
-                        self.error = Some(e);
-                        return true;
-                    }
+                if let (Some(db), Some(source)) = (app.db.as_ref(), source) && let Err(e) = check_custom_format_in_db(db, expr, &source) {
+                    self.error = Some(e);
+                    return true;
                 }
             }
             let col = self.col;
@@ -1580,23 +1576,17 @@ impl ConditionalFormatsDialog {
                 self.selected = Some(self.rules.len() - 1);
             }
             let sel = self.selected.filter(|&s| s < self.rules.len());
-            if ui.add_enabled(sel.is_some(), egui::Button::new(tr("➖ Remove"))).clicked() {
-                if let Some(s) = sel {
-                    self.rules.remove(s);
-                    self.selected = None;
-                }
+            if ui.add_enabled(sel.is_some(), egui::Button::new(tr("➖ Remove"))).clicked() && let Some(s) = sel {
+                self.rules.remove(s);
+                self.selected = None;
             }
-            if ui.add_enabled(sel.is_some_and(|s| s > 0), egui::Button::new(tr("⏶ Move up"))).clicked() {
-                if let Some(s) = sel {
-                    self.rules.swap(s, s - 1);
-                    self.selected = Some(s - 1);
-                }
+            if ui.add_enabled(sel.is_some_and(|s| s > 0), egui::Button::new(tr("⏶ Move up"))).clicked() && let Some(s) = sel {
+                self.rules.swap(s, s - 1);
+                self.selected = Some(s - 1);
             }
-            if ui.add_enabled(sel.is_some_and(|s| s + 1 < self.rules.len()), egui::Button::new(tr("⏷ Move down"))).clicked() {
-                if let Some(s) = sel {
-                    self.rules.swap(s, s + 1);
-                    self.selected = Some(s + 1);
-                }
+            if ui.add_enabled(sel.is_some_and(|s| s + 1 < self.rules.len()), egui::Button::new(tr("⏷ Move down"))).clicked() && let Some(s) = sel {
+                self.rules.swap(s, s + 1);
+                self.selected = Some(s + 1);
             }
         });
         egui::ScrollArea::vertical().id_salt("cond_formats").max_height(300.0).auto_shrink([false, true]).show(ui, |ui| {
@@ -2015,11 +2005,9 @@ fn separator_choice(ui: &mut egui::Ui, id: &str, separator: &mut char, with_code
             }
             changed = true;
         }
-        if kind == OtherKind::Printable {
-            if let Some(c) = other_char(ui, id, *separator) {
-                *separator = c;
-                changed = true;
-            }
+        if kind == OtherKind::Printable && let Some(c) = other_char(ui, id, *separator) {
+            *separator = c;
+            changed = true;
         }
         if with_code {
             if ui.radio(kind == OtherKind::Code, tr("Other (code)")).clicked() && kind != OtherKind::Code {
@@ -2029,11 +2017,9 @@ fn separator_choice(ui: &mut egui::Ui, id: &str, separator: &mut char, with_code
                 }
                 changed = true;
             }
-            if kind == OtherKind::Code {
-                if let Some(c) = code_char(ui, *separator) {
-                    *separator = c;
-                    changed = true;
-                }
+            if kind == OtherKind::Code && let Some(c) = code_char(ui, *separator) {
+                *separator = c;
+                changed = true;
             }
         }
     });
@@ -2058,11 +2044,9 @@ fn quote_choice(ui: &mut egui::Ui, id: &str, quote: &mut Option<char>, with_code
             }
             changed = true;
         }
-        if let (OtherKind::Printable, Some(q)) = (kind, *quote) {
-            if let Some(c) = other_char(ui, id, q) {
-                *quote = Some(c);
-                changed = true;
-            }
+        if let (OtherKind::Printable, Some(q)) = (kind, *quote) && let Some(c) = other_char(ui, id, q) {
+            *quote = Some(c);
+            changed = true;
         }
         if with_code {
             if ui.radio(kind == OtherKind::Code, tr("Other (code)")).clicked() && kind != OtherKind::Code {
@@ -2072,11 +2056,9 @@ fn quote_choice(ui: &mut egui::Ui, id: &str, quote: &mut Option<char>, with_code
                 }
                 changed = true;
             }
-            if let (OtherKind::Code, Some(q)) = (kind, *quote) {
-                if let Some(c) = code_char(ui, q) {
-                    *quote = Some(c);
-                    changed = true;
-                }
+            if let (OtherKind::Code, Some(q)) = (kind, *quote) && let Some(c) = code_char(ui, q) {
+                *quote = Some(c);
+                changed = true;
             }
         }
     });
@@ -2694,10 +2676,8 @@ fn insert_value(text: &str, ty: &str) -> rusqlite::types::Value {
         if let Ok(i) = text.trim().parse::<i64>() {
             return rusqlite::types::Value::Integer(i);
         }
-        if let Ok(f) = text.trim().parse::<f64>() {
-            if f.is_finite() {
-                return rusqlite::types::Value::Real(f);
-            }
+        if let Ok(f) = text.trim().parse::<f64>() && f.is_finite() {
+            return rusqlite::types::Value::Real(f);
         }
     }
     rusqlite::types::Value::Text(text.to_owned())
@@ -3099,10 +3079,8 @@ fn preferences(app: &mut App, ui: &mut egui::Ui, d: &mut PreferencesDialog) -> b
                         if ui.add(egui::TextEdit::singleline(&mut text).desired_width(260.0)).changed() {
                             s.default_location_path = PathBuf::from(text);
                         }
-                        if ui.button("…").on_hover_text(tr("Choose a folder")).clicked() {
-                            if let Some(dir) = rfd::FileDialog::new().pick_folder() {
-                                s.default_location_path = dir;
-                            }
+                        if ui.button("…").on_hover_text(tr("Choose a folder")).clicked() && let Some(dir) = rfd::FileDialog::new().pick_folder() {
+                            s.default_location_path = dir;
                         }
                     });
                 }
@@ -3366,10 +3344,8 @@ fn preferences(app: &mut App, ui: &mut egui::Ui, d: &mut PreferencesDialog) -> b
         app.docks.set_no_wrap(!app.settings.editor_word_wrap);
         app.save_settings();
         // Re-create grids so the new prefetch size is used.
-        if prefetch_changed {
-            if let Some(name) = app.browse.table.clone() {
-                app.browse.set_table(app.db.as_ref(), &app.schema, &name, app.settings.prefetch_size);
-            }
+        if prefetch_changed && let Some(name) = app.browse.table.clone() {
+            app.browse.set_table(app.db.as_ref(), &app.schema, &name, app.settings.prefetch_size);
         }
         return false;
     }

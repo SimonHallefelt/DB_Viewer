@@ -3423,3 +3423,11 @@ zh: 这是 SQLite 自己的表，由 SQLite 管理，不允许修改或删除。
 
 en: Clear the search
 zh: 清除搜索
+
+# --- Execute SQL sections ---
+
+en: Results
+zh: 结果
+
+en: Messages
+zh: 消息

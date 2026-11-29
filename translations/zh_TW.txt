@@ -3423,3 +3423,11 @@ zh_TW: 這是 SQLite 自己的資料表，由 SQLite 管理，不允許修改或
 
 en: Clear the search
 zh_TW: 清除搜尋
+
+# --- Execute SQL sections ---
+
+en: Results
+zh_TW: 結果
+
+en: Messages
+zh_TW: 訊息

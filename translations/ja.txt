@@ -3423,3 +3423,11 @@ ja: これは SQLite 自身のテーブルで、SQLite が管理しており変�
 
 en: Clear the search
 ja: 検索を消去
+
+# --- Execute SQL sections ---
+
+en: Results
+ja: 結果
+
+en: Messages
+ja: メッセージ

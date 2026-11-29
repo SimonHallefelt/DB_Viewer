@@ -3423,3 +3423,11 @@ ko: SQLite가 직접 관리하는 SQLite 자체 테이블로, 변경하거나 �
 
 en: Clear the search
 ko: 검색 지우기
+
+# --- Execute SQL sections ---
+
+en: Results
+ko: 결과
+
+en: Messages
+ko: 메시지

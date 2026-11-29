@@ -1,0 +1,51 @@
+# Changelog
+
+All notable changes to DB Viewer are listed here. The version numbers follow
+[Semantic Versioning](https://semver.org/).
+
+## 1.0.0 – 2026-11-29
+
+The first stable release of DB Viewer, a graphical program for creating,
+viewing and editing SQLite databases on Linux.
+
+### Highlights
+
+- **Four main tabs**: Database Structure (schema tree with filter, drag and
+  drop of names into the SQL editor), Browse Data (lazy-loading grid for
+  tables with millions of rows, filters, multi-column sorting, display and
+  conditional formats, frozen columns, find and replace), Edit Pragmas and
+  Execute SQL (several tabs, syntax highlighting, auto-completion, call tips,
+  background execution with Stop).
+- **Safe editing**: every change is collected and only written with Write
+  Changes; Revert Changes and step-by-step Undo; multi-cell changes succeed
+  or fail as one unit, and values are checked before they are stored.
+- **Edit Table Definition**: create and modify tables, including changes
+  that need a table rebuild, keeping data, indices, triggers, views and all
+  constraints.
+- **Docks**: Edit Database Cell (text, binary, image, JSON, XML and
+  evaluation modes), SQL Log, DB Schema and Plot (line, point and bar
+  charts, saved as PNG, JPEG, BMP or PDF).
+- **Import and export**: CSV (36 encodings, several files at once), JSON,
+  SQL dumps; attached databases; project files.
+- **21 languages**, light and dark styles, configurable toolbars, fonts and
+  colours.
+- **Command line**: open databases, projects and CSV files, run SQL files
+  without a window (`-q`), and the `info`, `tables`, `schema`, `view` and
+  `query` tools.
+- **Desktop integration**: an application icon and a desktop entry, with
+  `packaging/install.sh` to install them for the current user.
+- **Runs on most Linux systems**: the release binary needs glibc 2.31 or
+  newer (Ubuntu 20.04, Debian 11, Fedora 32 and later), on Wayland and X11.
+
+### Security
+
+- No `unsafe` code; all identifiers are quoted and all values bound as
+  parameters.
+- Databases are opened in SQLite's defensive mode with untrusted schemas;
+  extension loading is not available.
+- No network connections; the Help menu only opens fixed `https://` links.
+- All 336 locked crates were checked against the OSV advisory database on
+  2026-11-29 with no advisories.
+
+See [docs/Implemented_Features.txt](docs/Implemented_Features.txt) for the
+complete list of features.

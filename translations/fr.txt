@@ -3423,3 +3423,11 @@ fr: Ceci est l'une des tables propres à SQLite, que SQLite gère et ne permet n
 
 en: Clear the search
 fr: Effacer la recherche
+
+# --- Execute SQL sections ---
+
+en: Results
+fr: Résultats
+
+en: Messages
+fr: Messages
