@@ -1840,8 +1840,8 @@ nl: SQL-syntaxis van SQLite
 en: Refusing to open '{path}'.
 nl: Openen van '{path}' geweigerd.
 
-en: Could not start the web browser (xdg-open): {e}
-nl: Kon de webbrowser niet starten (xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+nl: Kon de webbrowser niet starten ({program}): {e}
 
 en: Refusing to open the link '{url}'.
 nl: Openen van de koppeling '{url}' geweigerd.
@@ -3147,6 +3147,9 @@ nl: De inhoud van deze cel in de standaardtoepassing openen; daar opgeslagen wij
 
 en: Open with
 nl: Openen met
+
+en: Open with…
+nl: Openen met…
 
 en: Open the contents of this cell in an application you choose
 nl: De inhoud van deze cel openen in een toepassing naar keuze

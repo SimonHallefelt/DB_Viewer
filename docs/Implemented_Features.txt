@@ -646,6 +646,21 @@ Tabs; OK applies the changes, Cancel discards them.
   the settings DB Viewer has, including colours,
   are read; the others keep their values)
 
+## Windows
+- DB Viewer runs on 64-bit Windows 10 and 11 with the same features. The
+  release is a folder with db_viewer.exe (the application, no console
+  window) and db_viewer-cli.exe (the same program for the terminal, for
+  the subcommands below)
+- Settings: %APPDATA%\db_viewer\settings.conf; file dialogs start in
+  the user's folder (%USERPROFILE%) when no other folder is known
+- Links, the print page and "Open in default application" open with
+  the default program of Windows; Edit Database Cell > Open with… shows
+  the Windows "Open with" dialog
+- Fonts installed in Windows (also those installed for the current user
+  only) can be chosen and fill in missing characters
+- Not on Windows: refreshing when another program replaced the open
+  database file (Windows does not allow replacing an open file)
+
 ## Command line
 - db_viewer [DATABASE | PROJECT | CSV-FILE]: a database, a project file
   (*.sqbpro), or a CSV file that is imported into an in-memory database

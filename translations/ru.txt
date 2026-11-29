@@ -1840,8 +1840,8 @@ ru: Синтаксис SQL в SQLite
 en: Refusing to open '{path}'.
 ru: Отказано в открытии '{path}'.
 
-en: Could not start the web browser (xdg-open): {e}
-ru: Не удалось запустить веб-браузер (xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+ru: Не удалось запустить веб-браузер ({program}): {e}
 
 en: Refusing to open the link '{url}'.
 ru: Отказано в открытии ссылки '{url}'.
@@ -3147,6 +3147,9 @@ ru: Открыть содержимое этой ячейки в приложе�
 
 en: Open with
 ru: Открыть с помощью
+
+en: Open with…
+ru: Открыть с помощью…
 
 en: Open the contents of this cell in an application you choose
 ru: Открыть содержимое этой ячейки в выбранном вами приложении

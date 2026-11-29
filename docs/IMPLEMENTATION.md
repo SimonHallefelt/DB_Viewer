@@ -37,6 +37,7 @@ with a much smaller dependency tree.
 src/
   main.rs           Command line (GUI by default, plus info/tables/schema/view/query)
   lib.rs            Crate root (`#![forbid(unsafe_code)]`)
+  platform.rs       Linux and Windows differences: folders, opening files and links
   text_encoding.rs  Text encodings for Set Encoding and Import CSV (built-in ones and encoding_rs)
   project.rs        Project files (.sqbpro)
   cell_format.rs    JSON/XML checks and formatting, image detection and decoding, hex
@@ -80,7 +81,8 @@ images/
 packaging/
   db_viewer.desktop Desktop entry (its name matches the Wayland app id "db_viewer")
   install.sh        Installs the program, desktop entry and icon (also --uninstall)
-  make_release.sh   Tests, builds and packs the release archive (target/dist/)
+  make_release.sh   Tests, builds and packs the Linux release archive (target/dist/)
+  windows/Containerfile  Build image for Windows: MinGW-w64 and Wine (for the tests)
 ```
 
 ## Making a release
@@ -99,8 +101,94 @@ packaging/
    script, desktop entry, icon, README, CHANGELOG and licences) and its
    SHA-256 checksum. The archive is reproducible: the same commit gives the
    same archive.
-4. Tag the commit (`v<version>`), push the tag and create a GitHub release
-   from it with the archive, the checksum file and the CHANGELOG section.
+4. Build the Windows version and pack it as described in the next section.
+5. Tag the commit (`v<version>`), push the tag and create a GitHub release
+   from it with the archives, the checksum files and the CHANGELOG section.
+
+## Release builds with podman
+
+Each system is built in a container, into a folder named after it:
+
+```
+target/builds/linux-x86_64/release/db_viewer
+target/builds/windows-x86_64/x86_64-pc-windows-gnu/release/db_viewer.exe
+```
+
+The crates downloaded for the builds are kept in `target/container/cargo`.
+`--security-opt label=disable` lets the container read the project folder
+without SELinux relabelling it.
+
+### Linux
+
+In the official Rust image for Debian 11 (glibc 2.31), so that the program
+runs on older distributions too (`packaging/make_release.sh` does the same
+and packs the archive):
+
+```bash
+podman run --rm --security-opt label=disable -v "$PWD":/src -w /src \
+    -e CARGO_HOME=/src/target/container/cargo \
+    -e CARGO_TARGET_DIR=/src/target/builds/linux-x86_64 \
+    docker.io/library/rust:1.95-bullseye cargo build --release --locked
+```
+
+### Windows
+
+Build the image once (and again when `packaging/windows/Containerfile`
+changes). It adds the MinGW-w64 compiler, the Windows target of Rust,
+clippy and Wine to the official Rust 1.95 image (Debian 13):
+
+```bash
+podman build -t db_viewer-windows-build packaging/windows
+```
+
+Then test and build. `cargo test` runs the Windows test programs with Wine.
+The second build, with the feature `console`, is the terminal program:
+
+```bash
+win() {
+    podman run --rm --security-opt label=disable -v "$PWD":/src -w /src \
+        -e CARGO_HOME=/src/target/container/cargo \
+        -e CARGO_TARGET_DIR=/src/target/builds/windows-x86_64 \
+        db_viewer-windows-build "$@"
+}
+OUT=target/builds/windows-x86_64/x86_64-pc-windows-gnu/release
+win cargo test --release --locked
+win cargo build --release --locked --features console
+cp $OUT/db_viewer.exe $OUT/db_viewer-cli.exe
+win cargo build --release --locked
+```
+
+`db_viewer.exe` is a Windows GUI program (no console window) and
+`db_viewer-cli.exe` a console program; `objdump -p <file> | grep Subsystem`
+shows which. Both need only the DLLs of Windows itself. To pack them:
+
+```bash
+V=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml); D=target/dist/db_viewer-$V-windows-x86_64
+mkdir -p $D && cp $OUT/db_viewer.exe $OUT/db_viewer-cli.exe README.md CHANGELOG.md LICENSE THIRD_PARTY_LICENSES.md $D/
+(cd target/dist && python3 -m zipfile -c db_viewer-$V-windows-x86_64.zip db_viewer-$V-windows-x86_64 \
+    && sha256sum db_viewer-$V-windows-x86_64.zip > db_viewer-$V-windows-x86_64.zip.sha256)
+```
+
+The window can be checked without Windows by running `db_viewer.exe` with
+Wine in the container on the XWayland display (mount `/tmp/.X11-unix` and
+`$XAUTHORITY`, set `DISPLAY`, install `libgl1-mesa-dri` in the container,
+set `LIBGL_ALWAYS_SOFTWARE=1` and the Wine registry value
+`HKCU\Software\Wine\X11 Driver` `UseXVidMode=N`). This is not part of
+the tests.
+
+### What differs on Windows
+
+`platform.rs` holds the differences, so the rest of the code is the same:
+settings in `%APPDATA%\db_viewer`, the home folder from `%USERPROFILE%`,
+installed fonts from the Windows and the per-user font folder, and files
+and links opened with `explorer.exe`, started by its full path in the
+Windows folder and never through a shell. "Open with" in the Edit
+Database Cell dock shows the system's own dialog
+(`rundll32.exe shell32.dll,OpenAs_RunDLL`) instead of the list read from
+Linux desktop entries. Unix file modes do not exist on Windows: the
+settings and temporary files are in the user's own folders. Windows does
+not let another program replace an open database file, so the check for a
+replaced file (and its test) applies to Linux only.
 
 ## GUI structure
 
@@ -370,8 +458,9 @@ changes the placeholders of a message. Tests always run in English.
   catastrophic backtracking); compiled patterns are limited to 10 MiB. The
   function is registered as deterministic and innocuous.
 * Print pages are HTML-escaped, created with `create_new` and mode 0600
-  in `$XDG_RUNTIME_DIR`, and only files DB Viewer wrote are passed to
-  `xdg-open`.
+  in `$XDG_RUNTIME_DIR` (on Windows in the user's temporary folder), and
+  only files DB Viewer wrote are passed to `xdg-open` (`explorer` on
+  Windows).
 * Images in cells are decoded with limits (at most 16384 × 16384 pixels and
   512 MiB of memory), and the JSON and XML checks refuse nesting deeper
   than 512 levels, so hostile values cannot exhaust memory or the stack.
@@ -384,14 +473,16 @@ changes the placeholders of a message. Tests always run in English.
   dialogs must not contain `;`, and types and collations are restricted to
   safe characters.
 * The settings file (`$XDG_CONFIG_HOME/db_viewer/settings.conf`, usually
-  `~/.config/db_viewer/settings.conf`) is written with mode 0600. Only
+  `~/.config/db_viewer/settings.conf`; `%APPDATA%\db_viewer` on Windows) is
+  written with mode 0600 on Linux. Only
   absolute paths are accepted as recent files, and values read from it are
   range-checked.
-* File dialogs use the XDG desktop portal, so DB Viewer only sees files the
-  user picked.
+* File dialogs use the XDG desktop portal on Linux and the system dialogs on
+  Windows, so DB Viewer only sees files the user picked.
 * eframe's link support (the `webbrowser` crate) is not enabled. The Help
   menu and the About dialog open fixed `https://` links by starting
-  `xdg-open` with the URL as a single argument (no shell); `gui::open_url`
+  `xdg-open` (`explorer` on Windows) with the URL as a single argument (no
+  shell); `gui::open_url`
   refuses anything else.
 * Filter values saved into a view are written as quoted SQL literals
   (`sql::filter_condition_literal`); everywhere else they are bound as
@@ -413,7 +504,7 @@ Check again whenever `Cargo.lock` changes.
 
 ## Testing
 
-`cargo test` runs 234 tests (213 in the library, 21 in
+`cargo test` runs 235 tests (214 in the library, 21 in
 `tests/regressions.rs`; the list below names the main areas);
 `cargo test --release -- --ignored` also runs the performance tests and
 the checks against the fonts and applications installed on the computer:

@@ -1840,8 +1840,8 @@ pt: Sintaxe SQL do SQLite
 en: Refusing to open '{path}'.
 pt: Recusada a abertura de '{path}'.
 
-en: Could not start the web browser (xdg-open): {e}
-pt: Não foi possível iniciar o navegador web (xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+pt: Não foi possível iniciar o navegador web ({program}): {e}
 
 en: Refusing to open the link '{url}'.
 pt: Recusada a abertura do link '{url}'.
@@ -3147,6 +3147,9 @@ pt: Abrir o conteúdo desta célula no aplicativo padrão; as alterações salva
 
 en: Open with
 pt: Abrir com
+
+en: Open with…
+pt: Abrir com…
 
 en: Open the contents of this cell in an application you choose
 pt: Abrir o conteúdo desta célula em um aplicativo de sua escolha

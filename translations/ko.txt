@@ -1840,8 +1840,8 @@ ko: SQLite SQL 구문
 en: Refusing to open '{path}'.
 ko: '{path}' 열기를 거부했습니다.
 
-en: Could not start the web browser (xdg-open): {e}
-ko: 웹 브라우저를 시작할 수 없습니다(xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+ko: 웹 브라우저를 시작할 수 없습니다({program}): {e}
 
 en: Refusing to open the link '{url}'.
 ko: 링크 '{url}' 열기를 거부했습니다.
@@ -3147,6 +3147,9 @@ ko: 이 셀의 내용을 기본 응용 프로그램에서 열기. 거기서 저�
 
 en: Open with
 ko: 연결 프로그램
+
+en: Open with…
+ko: 연결 프로그램…
 
 en: Open the contents of this cell in an application you choose
 ko: 이 셀의 내용을 선택한 응용 프로그램에서 열기

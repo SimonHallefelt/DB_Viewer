@@ -3,6 +3,11 @@
 //! Without a subcommand the graphical application is started, optionally
 //! opening a database file (`db_viewer [FILE]`). The subcommands
 //! offer quick read-only inspection from the terminal.
+//!
+//! On Windows, `db_viewer.exe` is a desktop application that opens no
+//! console window; built with the feature `console` it is the terminal
+//! program `db_viewer-cli.exe`, whose subcommands print their output.
+#![cfg_attr(all(windows, not(feature = "console")), windows_subsystem = "windows")]
 
 use clap::{Parser, Subcommand};
 use db_viewer::db::{DataQuery, Database, ObjectKind, StatementOutcome};

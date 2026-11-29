@@ -1840,8 +1840,8 @@ zh_TW: SQLite SQL 語法
 en: Refusing to open '{path}'.
 zh_TW: 拒絕開啟 '{path}'。
 
-en: Could not start the web browser (xdg-open): {e}
-zh_TW: 無法啟動網頁瀏覽器 (xdg-open)：{e}
+en: Could not start the web browser ({program}): {e}
+zh_TW: 無法啟動網頁瀏覽器 ({program})：{e}
 
 en: Refusing to open the link '{url}'.
 zh_TW: 拒絕開啟連結 '{url}'。
@@ -3147,6 +3147,9 @@ zh_TW: 在預設應用程式中開啟此儲存格的內容；在那裡儲存的�
 
 en: Open with
 zh_TW: 開啟方式
+
+en: Open with…
+zh_TW: 開啟方式…
 
 en: Open the contents of this cell in an application you choose
 zh_TW: 在您選擇的應用程式中開啟此儲存格的內容

@@ -1840,8 +1840,8 @@ sv: SQL-syntax för SQLite
 en: Refusing to open '{path}'.
 sv: Vägrar att öppna '{path}'.
 
-en: Could not start the web browser (xdg-open): {e}
-sv: Kunde inte starta webbläsaren (xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+sv: Kunde inte starta webbläsaren ({program}): {e}
 
 en: Refusing to open the link '{url}'.
 sv: Vägrar att öppna länken '{url}'.
@@ -3147,6 +3147,9 @@ sv: Öppna innehållet i denna cell i standardprogrammet; ändringar som sparas 
 
 en: Open with
 sv: Öppna med
+
+en: Open with…
+sv: Öppna med…
 
 en: Open the contents of this cell in an application you choose
 sv: Öppna innehållet i denna cell i ett program du väljer

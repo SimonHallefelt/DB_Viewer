@@ -1840,8 +1840,8 @@ ro: Sintaxa SQL SQLite
 en: Refusing to open '{path}'.
 ro: Deschiderea '{path}' a fost refuzată.
 
-en: Could not start the web browser (xdg-open): {e}
-ro: Nu s-a putut porni browserul web (xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+ro: Nu s-a putut porni browserul web ({program}): {e}
 
 en: Refusing to open the link '{url}'.
 ro: Deschiderea legăturii '{url}' a fost refuzată.
@@ -3147,6 +3147,9 @@ ro: Deschide conținutul acestei celule în aplicația implicită; modificările
 
 en: Open with
 ro: Deschide cu
+
+en: Open with…
+ro: Deschide cu…
 
 en: Open the contents of this cell in an application you choose
 ro: Deschide conținutul acestei celule într-o aplicație aleasă de dvs.

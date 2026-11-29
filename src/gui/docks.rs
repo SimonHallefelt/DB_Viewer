@@ -481,35 +481,51 @@ fn edit_cell_dock(app: &mut App, ui: &mut egui::Ui) {
                 Err(e) => error = Some(e),
             }
         }
-        // Open with: the installed applications for this kind of data.
+        // Open with: the installed applications for this kind of data. On
+        // Windows the system's own "Open with" dialog lists them.
         let mut chosen: Option<super::open_with::Application> = None;
-        ui.menu_button(tr("Open with"), |ui| {
-            let apps = app.docks.applications.get_or_insert_with(super::open_with::applications);
-            let mime = super::open_with::mime_type(&ext);
-            let (fitting, others): (Vec<_>, Vec<_>) = apps.iter().partition(|a| a.opens(mime));
-            egui::ScrollArea::vertical().id_salt("open_with_list").max_height(360.0).show(ui, |ui| {
-                if fitting.is_empty() {
-                    ui.label(RichText::new(tr("No application for this kind of data")).weak());
-                }
-                for a in fitting {
-                    if ui.button(&a.name).clicked() {
-                        chosen = Some(a.clone());
+        if cfg!(windows) {
+            if ui.button(tr("Open with…")).on_hover_text(tr("Open the contents of this cell in an application you choose")).clicked() {
+                match super::print::write_private_file("cell", &ext, &cell.bytes(), app.docks.open_file.as_deref()).and_then(|path| {
+                    crate::platform::choose_application(path.as_os_str()).map_err(|e| trf!("Could not start '{name}': {e}", name = "rundll32", e))?;
+                    Ok(path)
+                }) {
+                    Ok(path) => {
+                        app.docks.open_file = Some(path);
+                        app.docks.external_cell = cell.position;
                     }
+                    Err(e) => error = Some(e),
                 }
-            });
-            ui.separator();
-            ui.menu_button(tr("Other Application"), |ui| {
-                egui::ScrollArea::vertical().id_salt("open_with_others").max_height(360.0).show(ui, |ui| {
-                    for a in others {
+            }
+        } else {
+            ui.menu_button(tr("Open with"), |ui| {
+                let apps = app.docks.applications.get_or_insert_with(super::open_with::applications);
+                let mime = super::open_with::mime_type(&ext);
+                let (fitting, others): (Vec<_>, Vec<_>) = apps.iter().partition(|a| a.opens(mime));
+                egui::ScrollArea::vertical().id_salt("open_with_list").max_height(360.0).show(ui, |ui| {
+                    if fitting.is_empty() {
+                        ui.label(RichText::new(tr("No application for this kind of data")).weak());
+                    }
+                    for a in fitting {
                         if ui.button(&a.name).clicked() {
                             chosen = Some(a.clone());
                         }
                     }
                 });
-            });
-        })
-        .response
-        .on_hover_text(tr("Open the contents of this cell in an application you choose"));
+                ui.separator();
+                ui.menu_button(tr("Other Application"), |ui| {
+                    egui::ScrollArea::vertical().id_salt("open_with_others").max_height(360.0).show(ui, |ui| {
+                        for a in others {
+                            if ui.button(&a.name).clicked() {
+                                chosen = Some(a.clone());
+                            }
+                        }
+                    });
+                });
+            })
+            .response
+            .on_hover_text(tr("Open the contents of this cell in an application you choose"));
+        }
         if let Some(application) = chosen {
             match super::print::write_private_file("cell", &ext, &cell.bytes(), app.docks.open_file.as_deref()).and_then(|path| {
                 application.launch(&path)?;
@@ -1160,16 +1176,7 @@ fn open_link(link: &str) -> Result<(), String> {
     if cell_link(link).as_deref() != Some(link) {
         return Err(trf!("Refusing to open the link '{url}'.", url = link));
     }
-    std::process::Command::new("xdg-open")
-        .arg(link)
-        .stdin(std::process::Stdio::null())
-        .stdout(std::process::Stdio::null())
-        .stderr(std::process::Stdio::null())
-        .spawn()
-        .map(|mut child| {
-            std::thread::spawn(move || child.wait());
-        })
-        .map_err(|e| trf!("Could not start the web browser (xdg-open): {e}", e))
+    crate::platform::open_with_default(std::ffi::OsStr::new(link)).map_err(|e| trf!("Could not start the web browser ({program}): {e}", program = crate::platform::OPENER, e))
 }
 
 #[cfg(test)]

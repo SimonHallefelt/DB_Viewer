@@ -1840,8 +1840,8 @@ es: Sintaxis SQL de SQLite
 en: Refusing to open '{path}'.
 es: Se rechaza abrir '{path}'.
 
-en: Could not start the web browser (xdg-open): {e}
-es: No se pudo iniciar el navegador web (xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+es: No se pudo iniciar el navegador web ({program}): {e}
 
 en: Refusing to open the link '{url}'.
 es: Se rechaza abrir el enlace '{url}'.
@@ -3147,6 +3147,9 @@ es: Abrir el contenido de esta celda en la aplicación predeterminada; los cambi
 
 en: Open with
 es: Abrir con
+
+en: Open with…
+es: Abrir con…
 
 en: Open the contents of this cell in an application you choose
 es: Abrir el contenido de esta celda en una aplicación que usted elija

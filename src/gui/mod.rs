@@ -1340,10 +1340,8 @@ impl App {
                 }
 
             }
-            MainTab::Structure => {
-                if pressed(sc(Modifiers::NONE, Key::F5)) && self.db.is_some() {
-                    self.reload_schema();
-                }
+            MainTab::Structure if pressed(sc(Modifiers::NONE, Key::F5)) && self.db.is_some() => {
+                self.reload_schema();
             }
             MainTab::Browse => {
                 if pressed(sc(Modifiers::NONE, Key::F5)) || pressed(sc(Modifiers::COMMAND, Key::R)) || pressed(sc(Modifiers::COMMAND, Key::Enter)) {
@@ -2381,16 +2379,7 @@ pub fn open_file_in_browser(path: &Path) -> Result<(), String> {
     if !path.is_absolute() || !path.is_file() {
         return Err(trf!("Refusing to open '{path}'.", path = path.display()));
     }
-    std::process::Command::new("xdg-open")
-        .arg(path)
-        .stdin(std::process::Stdio::null())
-        .stdout(std::process::Stdio::null())
-        .stderr(std::process::Stdio::null())
-        .spawn()
-        .map(|mut child| {
-            std::thread::spawn(move || child.wait());
-        })
-        .map_err(|e| trf!("Could not start the web browser (xdg-open): {e}", e))
+    crate::platform::open_with_default(path.as_os_str()).map_err(|e| trf!("Could not start the web browser ({program}): {e}", program = crate::platform::OPENER, e))
 }
 
 /// Open one of the fixed `https://` links of this application in the
@@ -2400,17 +2389,7 @@ pub fn open_url(url: &str) -> Result<(), String> {
     if !url.starts_with("https://") || url.chars().any(|c| c.is_whitespace() || c.is_control()) {
         return Err(trf!("Refusing to open the link '{url}'.", url));
     }
-    std::process::Command::new("xdg-open")
-        .arg(url)
-        .stdin(std::process::Stdio::null())
-        .stdout(std::process::Stdio::null())
-        .stderr(std::process::Stdio::null())
-        .spawn()
-        .map(|mut child| {
-            // Reap the process when it exits so it does not linger.
-            std::thread::spawn(move || child.wait());
-        })
-        .map_err(|e| trf!("Could not start the web browser (xdg-open): {e}", e))
+    crate::platform::open_with_default(std::ffi::OsStr::new(url)).map_err(|e| trf!("Could not start the web browser ({program}): {e}", program = crate::platform::OPENER, e))
 }
 
 /// File dialog for project files.
@@ -3291,6 +3270,8 @@ mod tests {
         let sync = crate::db::PRAGMAS.iter().find(|p| p.name == "synchronous").unwrap();
         app.db.as_mut().unwrap().write_pragma(sync, "1").unwrap();
         assert!(app.save_project(false));
+        // Close the first window's database before the project is opened again.
+        drop(app);
 
         let mut fresh = None;
         ctx.run_ui(egui::RawInput::default(), |ui| fresh = Some(App::new(ui.ctx(), StartOptions { database: Some(project.clone()), ..Default::default() }))).textures_delta.clear();

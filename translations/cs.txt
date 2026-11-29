@@ -1840,8 +1840,8 @@ cs: Syntaxe SQL v SQLite
 en: Refusing to open '{path}'.
 cs: Otevření '{path}' odmítnuto.
 
-en: Could not start the web browser (xdg-open): {e}
-cs: Nelze spustit webový prohlížeč (xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+cs: Nelze spustit webový prohlížeč ({program}): {e}
 
 en: Refusing to open the link '{url}'.
 cs: Otevření odkazu '{url}' odmítnuto.
@@ -3147,6 +3147,9 @@ cs: Otevřít obsah této buňky ve výchozí aplikaci; změny tam uložené lze
 
 en: Open with
 cs: Otevřít pomocí
+
+en: Open with…
+cs: Otevřít pomocí…
 
 en: Open the contents of this cell in an application you choose
 cs: Otevřít obsah této buňky v aplikaci, kterou zvolíte

@@ -24,15 +24,16 @@ fi
 # The official Rust image (Rust 1.95, the minimum version of Cargo.toml),
 # pinned by its digest so every release is built with the same image.
 IMAGE="docker.io/library/rust:1.95-bullseye@sha256:646e8ceea789b00c5cfa339816a3ed44940dbf1651dc167b78f3c0aefcae0025"
-# The crate cache and build output stay in target/container. SELinux
+# The crate cache stays in target/container, the build in
+# target/builds/linux-x86_64. SELinux
 # relabelling is switched off for this container instead of relabelling the
 # project folder.
 podman run --rm --security-opt label=disable \
     -v "$ROOT":/src -w /src \
     -e CARGO_HOME=/src/target/container/cargo \
-    -e CARGO_TARGET_DIR=/src/target/container/build \
+    -e CARGO_TARGET_DIR=/src/target/builds/linux-x86_64 \
     "$IMAGE" sh -c 'cargo test --release --locked && cargo build --release --locked'
-BIN="$ROOT/target/container/build/release/db_viewer"
+BIN="$ROOT/target/builds/linux-x86_64/release/db_viewer"
 
 # Refuse a binary that needs a newer C library than the container has.
 NEWEST=$(objdump -T "$BIN" | grep -o 'GLIBC_[0-9.]*' | sed 's/GLIBC_//' | sort -uV | tail -n 1)

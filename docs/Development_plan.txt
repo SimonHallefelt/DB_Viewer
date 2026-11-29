@@ -214,6 +214,19 @@ Added on 2026-11-29 (preparing the first public release):
   Debian 11 container, so it runs with glibc 2.31 and newer)
 - Execute SQL: framed Results and Messages sections, the editor fills its
   panel; query results no longer show a squeezed filter box
+
+After 1.0.0 (2026-11-29):
+- Windows version: src/platform.rs for the differences (folders,
+  opening files and links, fonts, Open with); db_viewer.exe and
+  db_viewer-cli.exe (feature console); built with podman
+  (packaging/windows/Containerfile: MinGW-w64, Wine for the tests); all
+  tests pass as Windows programs under Wine; the window was checked with
+  Wine on the desktop
+- Release builds in labelled folders: target/builds/linux-x86_64 and
+  target/builds/windows-x86_64
+- Not done yet: an icon inside the .exe files (Explorer shows a
+  generic icon; the window has the DB Viewer icon), testing on a real
+  Windows computer, macOS
 - Rust edition 2024 (migrated with cargo fix --edition; nested if
   statements collapsed into let chains)
 

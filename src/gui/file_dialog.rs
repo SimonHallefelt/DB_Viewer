@@ -88,7 +88,7 @@ fn start_dir(kind: Kind) -> Option<PathBuf> {
         _ => state.last.iter().find(|(k, _)| *k == kind).map(|(_, p)| p.clone()),
     };
     // Without a known folder, start in the home folder.
-    dir.filter(|d| d.is_dir()).or_else(|| std::env::var_os("HOME").map(PathBuf::from).filter(|h| h.is_dir()))
+    dir.filter(|d| d.is_dir()).or_else(|| crate::platform::home_dir().filter(|h| h.is_dir()))
 }
 
 /// Remember the folder of a chosen file (or the chosen folder).

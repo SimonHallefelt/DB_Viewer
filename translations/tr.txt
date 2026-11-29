@@ -1840,8 +1840,8 @@ tr: SQLite SQL sözdizimi
 en: Refusing to open '{path}'.
 tr: '{path}' açılması reddedildi.
 
-en: Could not start the web browser (xdg-open): {e}
-tr: Web tarayıcısı başlatılamadı (xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+tr: Web tarayıcısı başlatılamadı ({program}): {e}
 
 en: Refusing to open the link '{url}'.
 tr: '{url}' bağlantısının açılması reddedildi.
@@ -3147,6 +3147,9 @@ tr: Bu hücrenin içeriğini varsayılan uygulamada aç; orada kaydedilen deği�
 
 en: Open with
 tr: Birlikte aç
+
+en: Open with…
+tr: Birlikte aç…
 
 en: Open the contents of this cell in an application you choose
 tr: Bu hücrenin içeriğini seçtiğiniz bir uygulamada aç

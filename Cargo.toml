@@ -8,6 +8,11 @@ license = "MIT"
 repository = "https://github.com/SimonHallefelt/DB_Viewer"
 readme = "README.md"
 
+[features]
+# Windows: build the terminal program (db_viewer-cli.exe) instead of the
+# desktop application without a console window. No effect on Linux.
+console = []
+
 [dependencies]
 # Command line parsing.
 clap = { version = "4.5", features = ["derive"] }

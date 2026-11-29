@@ -1840,8 +1840,8 @@ zh: SQLite SQL 语法
 en: Refusing to open '{path}'.
 zh: 拒绝打开 '{path}'。
 
-en: Could not start the web browser (xdg-open): {e}
-zh: 无法启动网页浏览器 (xdg-open)：{e}
+en: Could not start the web browser ({program}): {e}
+zh: 无法启动网页浏览器 ({program})：{e}
 
 en: Refusing to open the link '{url}'.
 zh: 拒绝打开链接 '{url}'。
@@ -3147,6 +3147,9 @@ zh: 在默认应用程序中打开此单元格的内容；在那里保存的更�
 
 en: Open with
 zh: 打开方式
+
+en: Open with…
+zh: 打开方式…
 
 en: Open the contents of this cell in an application you choose
 zh: 在您选择的应用程序中打开此单元格的内容

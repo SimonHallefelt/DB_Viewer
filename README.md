@@ -7,8 +7,8 @@ Pragmas** and **Execute SQL**, dock panels for **Edit Database Cell**, **SQL Log
 
 It is built with [egui/eframe](https://github.com/emilk/egui) 0.37 (native,
 OpenGL, runs on Wayland and X11) and [rusqlite](https://github.com/rusqlite/rusqlite)
-0.43 with a bundled, current SQLite. Development happens on Fedora (GNOME,
-Wayland).
+0.43 with a bundled, current SQLite. It runs on Linux and Windows (64-bit);
+development happens on Fedora (GNOME, Wayland).
 
 The current version is 1.0.0; see [CHANGELOG.md](CHANGELOG.md) for what each
 release contains. [docs/Implemented_Features.txt](docs/Implemented_Features.txt)
@@ -90,6 +90,8 @@ lists what is planned and known problems.
 
 ## Installing
 
+### Linux
+
 Download the release archive `db_viewer-<version>-linux-x86_64.tar.gz` from
 the [releases page](https://github.com/SimonHallefelt/DB_Viewer/releases),
 unpack it and run the install script:
@@ -111,6 +113,22 @@ can open SQLite files from the file manager. `PREFIX=/usr/local ./install.sh`
 (as root) installs it for all users. The program itself is a single file
 and can also be run directly without installing.
 
+### Windows
+
+Download `db_viewer-<version>-windows-x86_64.zip` from the releases page and
+unpack it into a folder of your choice. It needs no installation and runs on
+64-bit Windows 10 and 11. The folder holds two programs:
+
+* `db_viewer.exe`: the application. Start it by double-clicking; you can pin
+  it to the Start menu or the taskbar.
+* `db_viewer-cli.exe`: the same program for the terminal (Command Prompt or
+  PowerShell), where the subcommands under Usage print their output, e.g.
+  `db_viewer-cli.exe tables shop.db`.
+
+Windows may warn that the program comes from an unknown publisher, because
+it is not signed with a code signing certificate; choose "More info" and
+"Run anyway".
+
 ## Building
 
 Requirements: a Rust toolchain (1.95 or newer) and a C compiler (for the
@@ -123,6 +141,11 @@ cargo test
 
 The binary is `target/release/db_viewer`; `packaging/install.sh` installs it
 with its desktop entry and icon, as described above.
+
+The release builds for Linux and Windows are made with podman, each in its
+own labelled folder under `target/builds/` (`linux-x86_64`,
+`windows-x86_64`); see "Release builds with podman" in
+[docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md).
 
 ## Usage
 
@@ -204,8 +227,9 @@ db_viewer query  my_database.db --write "UPDATE t SET x = 1"    # commits the ch
 
 Settings and the recent files list are stored in
 `$XDG_CONFIG_HOME/db_viewer/settings.conf` (usually
-`~/.config/db_viewer/settings.conf`). The file is created with owner-only
-permissions (0600). Another file can be used with `-S FILE` or the
+`~/.config/db_viewer/settings.conf`; on Windows
+`%APPDATA%\db_viewer\settings.conf`). On Linux the file is created with
+owner-only permissions (0600). Another file can be used with `-S FILE` or the
 environment variable `DB_VIEWER_SETTINGS_FILE` (an absolute path).
 
 The file is a list of `setting=value` lines. These names are also used
@@ -230,7 +254,8 @@ writes a complete file.
   functions with side effects. Loading SQLite extensions is not offered, and
   URI file names are not enabled. DB Viewer makes no network connections;
   the Help menu only opens fixed `https://` links (the project's issue page
-  with the version numbers filled in) with `xdg-open`.
+  with the version numbers filled in) with `xdg-open` (on Windows with
+  `explorer`).
 * Size limits protect against huge files: SQL files in the editor (64 MiB),
   cell imports (256 MiB), the hex view (64 KiB) and rows collected from
   statements that cannot be paged (100,000).

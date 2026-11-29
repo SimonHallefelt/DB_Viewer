@@ -1840,8 +1840,8 @@ pl: Składnia SQL w SQLite
 en: Refusing to open '{path}'.
 pl: Odmowa otwarcia '{path}'.
 
-en: Could not start the web browser (xdg-open): {e}
-pl: Nie udało się uruchomić przeglądarki (xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+pl: Nie udało się uruchomić przeglądarki ({program}): {e}
 
 en: Refusing to open the link '{url}'.
 pl: Odmowa otwarcia łącza '{url}'.
@@ -3147,6 +3147,9 @@ pl: Otwórz zawartość tej komórki w domyślnej aplikacji; zapisane tam zmiany
 
 en: Open with
 pl: Otwórz za pomocą
+
+en: Open with…
+pl: Otwórz za pomocą…
 
 en: Open the contents of this cell in an application you choose
 pl: Otwórz zawartość tej komórki w wybranej aplikacji

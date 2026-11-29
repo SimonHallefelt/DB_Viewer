@@ -1,0 +1,24 @@
+# Build environment for the Windows version of DB Viewer (x86_64):
+# the official Rust image, the MinGW-w64 compiler for Windows programs, and
+# Wine, which runs the Windows test programs inside the container.
+#
+#   podman build -t db_viewer-windows-build packaging/windows
+#
+# See "Windows" in docs/IMPLEMENTATION.md for the build commands.
+#
+# Rust 1.95 (the minimum version of Cargo.toml) on Debian 13, pinned by its
+# digest. The C library of the image does not matter for Windows programs.
+FROM docker.io/library/rust:1.95-trixie@sha256:443dd9a3260cf23c22fc05051dd5661dd7b4028d3d25dbaffab6563b63c3539c
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends gcc-mingw-w64-x86-64 wine64 \
+    && rm -rf /var/lib/apt/lists/* \
+    && rustup target add x86_64-pc-windows-gnu \
+    && rustup component add clippy
+
+# Link with MinGW-w64 and run test programs with Wine (cargo test).
+ENV CARGO_BUILD_TARGET=x86_64-pc-windows-gnu \
+    CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=x86_64-w64-mingw32-gcc \
+    CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUNNER=/usr/lib/wine/wine64 \
+    WINEPREFIX=/tmp/wine \
+    WINEDEBUG=-all

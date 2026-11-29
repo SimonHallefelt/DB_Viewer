@@ -1840,8 +1840,8 @@ de: SQLite-SQL-Syntax
 en: Refusing to open '{path}'.
 de: '{path}' wird nicht geöffnet.
 
-en: Could not start the web browser (xdg-open): {e}
-de: Der Webbrowser konnte nicht gestartet werden (xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+de: Der Webbrowser konnte nicht gestartet werden ({program}): {e}
 
 en: Refusing to open the link '{url}'.
 de: Der Link '{url}' wird nicht geöffnet.
@@ -3147,6 +3147,9 @@ de: Den Inhalt dieser Zelle in der Standardanwendung öffnen; dort gespeicherte 
 
 en: Open with
 de: Öffnen mit
+
+en: Open with…
+de: Öffnen mit…
 
 en: Open the contents of this cell in an application you choose
 de: Den Inhalt dieser Zelle in einer Anwendung Ihrer Wahl öffnen

@@ -1840,8 +1840,8 @@ ja: SQLite の SQL 構文
 en: Refusing to open '{path}'.
 ja: '{path}' を開くことを拒否しました。
 
-en: Could not start the web browser (xdg-open): {e}
-ja: Web ブラウザーを起動できませんでした (xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+ja: Web ブラウザーを起動できませんでした ({program}): {e}
 
 en: Refusing to open the link '{url}'.
 ja: リンク '{url}' を開くことを拒否しました。
@@ -3147,6 +3147,9 @@ ja: このセルの内容を既定のアプリケーションで開く。そこ�
 
 en: Open with
 ja: プログラムから開く
+
+en: Open with…
+ja: プログラムから開く…
 
 en: Open the contents of this cell in an application you choose
 ja: このセルの内容を選んだアプリケーションで開く

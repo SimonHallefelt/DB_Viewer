@@ -1840,8 +1840,8 @@ uk: Синтаксис SQL у SQLite
 en: Refusing to open '{path}'.
 uk: Відмовлено у відкритті '{path}'.
 
-en: Could not start the web browser (xdg-open): {e}
-uk: Не вдалося запустити веббраузер (xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+uk: Не вдалося запустити веббраузер ({program}): {e}
 
 en: Refusing to open the link '{url}'.
 uk: Відмовлено у відкритті посилання '{url}'.
@@ -3147,6 +3147,9 @@ uk: Відкрити вміст цієї комірки в програмі за
 
 en: Open with
 uk: Відкрити за допомогою
+
+en: Open with…
+uk: Відкрити за допомогою…
 
 en: Open the contents of this cell in an application you choose
 uk: Відкрити вміст цієї комірки у вибраній вами програмі

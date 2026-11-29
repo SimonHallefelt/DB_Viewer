@@ -3,6 +3,19 @@
 All notable changes to DB Viewer are listed here. The version numbers follow
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Added
+
+- **Windows**: DB Viewer runs on 64-bit Windows 10 and 11, as
+  `db_viewer.exe` (the application) and `db_viewer-cli.exe` (for the
+  terminal). Settings are kept in `%APPDATA%\db_viewer`; links and files
+  open with the default programs of Windows, and "Open with…" in the Edit
+  Database Cell dock shows the Windows dialog.
+- The release builds for Linux and Windows are made with podman, each in
+  its own labelled folder (`target/builds/linux-x86_64`,
+  `target/builds/windows-x86_64`).
+
 ## 1.0.0 – 2026-11-29
 
 The first stable release of DB Viewer, a graphical program for creating,

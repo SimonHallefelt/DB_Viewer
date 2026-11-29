@@ -1840,8 +1840,8 @@ pa: SQLite SQL ਸਿੰਟੈਕਸ
 en: Refusing to open '{path}'.
 pa: '{path}' ਨੂੰ ਖੋਲ੍ਹਣ ਤੋਂ ਇਨਕਾਰ ਕੀਤਾ।
 
-en: Could not start the web browser (xdg-open): {e}
-pa: ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ (xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+pa: ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ ({program}): {e}
 
 en: Refusing to open the link '{url}'.
 pa: ਲਿੰਕ '{url}' ਨੂੰ ਖੋਲ੍ਹਣ ਤੋਂ ਇਨਕਾਰ ਕੀਤਾ।
@@ -3147,6 +3147,9 @@ pa: ਇਸ ਸੈੱਲ ਦੀ ਸਮੱਗਰੀ ਡਿਫਾਲਟ ਐਪਲ�
 
 en: Open with
 pa: ਇਸ ਨਾਲ ਖੋਲ੍ਹੋ
+
+en: Open with…
+pa: ਇਸ ਨਾਲ ਖੋਲ੍ਹੋ…
 
 en: Open the contents of this cell in an application you choose
 pa: ਇਸ ਸੈੱਲ ਦੀ ਸਮੱਗਰੀ ਤੁਹਾਡੀ ਚੁਣੀ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਖੋਲ੍ਹੋ

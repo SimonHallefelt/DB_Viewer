@@ -47,16 +47,7 @@ impl Application {
     pub fn launch(&self, file: &Path) -> Result<(), String> {
         let args = command_line(&self.exec, &self.name, file)?;
         let (program, rest) = args.split_first().ok_or_else(|| crate::trf!("'{name}' has no program to start.", name = self.name))?;
-        std::process::Command::new(program)
-            .args(rest)
-            .stdin(std::process::Stdio::null())
-            .stdout(std::process::Stdio::null())
-            .stderr(std::process::Stdio::null())
-            .spawn()
-            .map(|mut child| {
-                // Reap the process when it exits so it does not linger.
-                std::thread::spawn(move || child.wait());
-            })
+        crate::platform::start(std::process::Command::new(program).args(rest))
             .map_err(|e| crate::trf!("Could not start '{name}': {e}", name = self.name, e))
     }
 }

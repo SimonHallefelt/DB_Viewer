@@ -292,14 +292,9 @@ fn read_limited(path: &Path) -> std::io::Result<Vec<u8>> {
     Ok(bytes)
 }
 
-/// The folders fontconfig reads by default on Linux.
+/// The folders with installed fonts (see [`crate::platform::font_dirs`]).
 fn font_dirs() -> Vec<PathBuf> {
-    let mut dirs = vec![PathBuf::from("/usr/share/fonts"), PathBuf::from("/usr/local/share/fonts")];
-    let home = std::env::var_os("HOME").map(PathBuf::from);
-    let data_home = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).filter(|p| p.is_absolute()).or_else(|| home.as_ref().map(|h| h.join(".local/share")));
-    dirs.extend(data_home.map(|d| d.join("fonts")));
-    dirs.extend(home.map(|h| h.join(".fonts")));
-    dirs
+    crate::platform::font_dirs()
 }
 
 /// Find the font families in `dirs` (and their subfolders): the regular

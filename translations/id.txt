@@ -1840,8 +1840,8 @@ id: Sintaks SQL SQLite
 en: Refusing to open '{path}'.
 id: Menolak membuka '{path}'.
 
-en: Could not start the web browser (xdg-open): {e}
-id: Tidak dapat menjalankan peramban web (xdg-open): {e}
+en: Could not start the web browser ({program}): {e}
+id: Tidak dapat menjalankan peramban web ({program}): {e}
 
 en: Refusing to open the link '{url}'.
 id: Menolak membuka tautan '{url}'.
@@ -3147,6 +3147,9 @@ id: Buka isi sel ini di aplikasi bawaan; perubahan yang disimpan di sana dapat d
 
 en: Open with
 id: Buka dengan
+
+en: Open with…
+id: Buka dengan…
 
 en: Open the contents of this cell in an application you choose
 id: Buka isi sel ini di aplikasi pilihan Anda

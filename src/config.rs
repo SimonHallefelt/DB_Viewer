@@ -961,11 +961,7 @@ fn config_path() -> Option<PathBuf> {
     if let Some(path) = std::env::var_os("DB_VIEWER_SETTINGS_FILE").map(PathBuf::from).filter(|p| p.is_absolute()) {
         return Some(path);
     }
-    let base = std::env::var_os("XDG_CONFIG_HOME")
-        .map(PathBuf::from)
-        .filter(|p| p.is_absolute())
-        .or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))?;
-    Some(base.join("db_viewer").join("settings.conf"))
+    Some(crate::platform::config_dir()?.join("db_viewer").join("settings.conf"))
 }
 
 /// The docks of the main window.
@@ -1416,6 +1412,10 @@ pub fn replace_file_with<E: From<std::io::Error>>(
         use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
         options.mode(mode.or(old_permissions.as_ref().map(|p| p.mode() & 0o7777)).unwrap_or(0o666));
     }
+    // Windows has no Unix modes: files get the access rights of their
+    // folder, and the settings and temporary folders are the user's own.
+    #[cfg(not(unix))]
+    let _ = (mode, &old_permissions);
     let (tmp, file) = (0..100)
         .find_map(|n| {
             let tmp = dir.join(format!(".{}.{}-{n}.tmp", name.to_string_lossy(), std::process::id()));

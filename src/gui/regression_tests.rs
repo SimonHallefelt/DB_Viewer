@@ -147,7 +147,9 @@ fn cell_editor_word_wrap_setting() {
 }
 
 /// Refresh after another program replaced the database file (a
-/// new file renamed over it) shows the new file's data.
+/// new file renamed over it) shows the new file's data. Windows does not
+/// let another program replace a file that is open, so this is Unix only.
+#[cfg(unix)]
 #[test]
 fn refresh_after_the_file_was_replaced() {
     let dir = crate::test_dir("replaced");

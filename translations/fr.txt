@@ -1840,8 +1840,8 @@ fr: Syntaxe SQL de SQLite
 en: Refusing to open '{path}'.
 fr: Refus d'ouvrir '{path}'.
 
-en: Could not start the web browser (xdg-open): {e}
-fr: Impossible de lancer le navigateur web (xdg-open) : {e}
+en: Could not start the web browser ({program}): {e}
+fr: Impossible de lancer le navigateur web ({program}) : {e}
 
 en: Refusing to open the link '{url}'.
 fr: Refus d'ouvrir le lien '{url}'.
@@ -3147,6 +3147,9 @@ fr: Ouvrir le contenu de cette cellule dans l'application par défaut ; les modi
 
 en: Open with
 fr: Ouvrir avec
+
+en: Open with…
+fr: Ouvrir avec…
 
 en: Open the contents of this cell in an application you choose
 fr: Ouvrir le contenu de cette cellule dans une application de votre choix
