@@ -224,9 +224,9 @@ After 1.0.0 (2026-11-29):
   Wine on the desktop
 - Release builds in labelled folders: target/builds/linux-x86_64 and
   target/builds/windows-x86_64
-- Not done yet: an icon inside the .exe files (Explorer shows a
-  generic icon; the window has the DB Viewer icon), testing on a real
-  Windows computer, macOS
+- The .exe files carry the DB Viewer icon and version information
+  (build.rs with windres of MinGW-w64; no new dependency)
+- Not done yet: testing on a real Windows computer, macOS
 - Rust edition 2024 (migrated with cargo fix --edition; nested if
   statements collapsed into let chains)
 

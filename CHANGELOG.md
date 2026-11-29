@@ -11,7 +11,8 @@ All notable changes to DB Viewer are listed here. The version numbers follow
   `db_viewer.exe` (the application) and `db_viewer-cli.exe` (for the
   terminal). Settings are kept in `%APPDATA%\db_viewer`; links and files
   open with the default programs of Windows, and "Open with…" in the Edit
-  Database Cell dock shows the Windows dialog.
+  Database Cell dock shows the Windows dialog. Both programs carry the DB
+  Viewer icon and version information.
 - The release builds for Linux and Windows are made with podman, each in
   its own labelled folder (`target/builds/linux-x86_64`,
   `target/builds/windows-x86_64`).

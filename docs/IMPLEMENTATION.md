@@ -34,6 +34,7 @@ with a much smaller dependency tree.
 ## Source layout
 
 ```
+build.rs            Windows only: embeds the icon and version information in the .exe files
 src/
   main.rs           Command line (GUI by default, plus info/tables/schema/view/query)
   lib.rs            Crate root (`#![forbid(unsafe_code)]`)
@@ -160,7 +161,13 @@ win cargo build --release --locked
 
 `db_viewer.exe` is a Windows GUI program (no console window) and
 `db_viewer-cli.exe` a console program; `objdump -p <file> | grep Subsystem`
-shows which. Both need only the DLLs of Windows itself. To pack them:
+shows which. Both need only the DLLs of Windows itself.
+
+`build.rs` embeds the icon (`images/app_icon.ico`) and the version
+information (name, version from `Cargo.toml`, licence) in both programs:
+it writes a resource script and compiles it with `windres` of MinGW-w64,
+using only the standard library. For other systems it does nothing.
+`7z l <file>.exe` lists the embedded resources. To pack them:
 
 ```bash
 V=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml); D=target/dist/db_viewer-$V-windows-x86_64
