@@ -1,12 +1,14 @@
 #!/bin/sh
-# Build the release archive of DB Viewer for Linux (x86_64):
+# Build the release archives of DB Viewer for Linux and Windows (x86_64):
 #   packaging/make_release.sh
-# Runs the tests and builds the release binary in a container with an older
-# Linux (Debian 11, glibc 2.31), so that the program runs on practically all
-# current distributions, and writes
-#   target/dist/db_viewer-<version>-linux-x86_64.tar.gz  and its .sha256 file.
-# Needs podman. Run it from a clean working tree on the commit that is
-# released.
+# Runs the tests and builds the programs with podman: Linux in a container
+# with an older Linux (Debian 11, glibc 2.31), so that the program runs on
+# practically all current distributions; Windows with MinGW-w64, its tests
+# run with Wine (image from packaging/windows/Containerfile). It writes
+#   target/dist/db_viewer-<version>-linux-x86_64.tar.gz
+#   target/dist/db_viewer-<version>-windows-x86_64.zip
+# and a .sha256 file for each. Run it from a clean working tree on the
+# commit that is released.
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
@@ -14,6 +16,7 @@ cd "$ROOT"
 
 VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
 NAME="db_viewer-$VERSION-linux-x86_64"
+WIN_NAME="db_viewer-$VERSION-windows-x86_64"
 DIST="$ROOT/target/dist"
 
 if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
@@ -59,5 +62,57 @@ tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="@$STAMP" \
     -C "$DIST" -czf "$DIST/$NAME.tar.gz" "$NAME"
 (cd "$DIST" && sha256sum "$NAME.tar.gz" > "$NAME.tar.gz.sha256")
 
-echo "Release archive: $DIST/$NAME.tar.gz (needs glibc $NEWEST or newer)"
-cat "$DIST/$NAME.tar.gz.sha256"
+# --- Windows ---------------------------------------------------------------
+
+# The build image (podman reuses its cached layers when nothing changed).
+podman build -q -t db_viewer-windows-build packaging/windows >/dev/null
+win() {
+    podman run --rm --security-opt label=disable \
+        -v "$ROOT":/src -w /src \
+        -e CARGO_HOME=/src/target/container/cargo \
+        -e CARGO_TARGET_DIR=/src/target/builds/windows-x86_64 \
+        db_viewer-windows-build "$@"
+}
+OUT="$ROOT/target/builds/windows-x86_64/x86_64-pc-windows-gnu/release"
+win cargo test --release --locked
+# The terminal program first, then the application (same file name).
+win cargo build --release --locked --features console
+cp "$OUT/db_viewer.exe" "$OUT/db_viewer-cli.exe"
+win cargo build --release --locked
+
+# The application must not open a console window, the terminal program must.
+subsystem() { objdump -p "$1" | sed -n 's/^Subsystem.*(\(.*\))$/\1/p'; }
+[ "$(subsystem "$OUT/db_viewer.exe")" = "Windows GUI" ] || { echo "db_viewer.exe is not a Windows GUI program." >&2; exit 1; }
+[ "$(subsystem "$OUT/db_viewer-cli.exe")" = "Windows CUI" ] || { echo "db_viewer-cli.exe is not a console program." >&2; exit 1; }
+
+rm -rf "${DIST:?}/$WIN_NAME" "$DIST/$WIN_NAME.zip" "$DIST/$WIN_NAME.zip.sha256"
+mkdir -p "$DIST/$WIN_NAME"
+for f in db_viewer.exe db_viewer-cli.exe; do
+    install -m755 "$OUT/$f" "$DIST/$WIN_NAME/$f"
+done
+for f in README.md CHANGELOG.md LICENSE THIRD_PARTY_LICENSES.md; do
+    install -m644 "$f" "$DIST/$WIN_NAME/$f"
+done
+
+# Reproducible zip: fixed order and the time of the released commit.
+python3 -I - "$DIST" "$WIN_NAME" "$STAMP" <<'PYTHON'
+import os, sys, time, zipfile
+dist, name, stamp = sys.argv[1], sys.argv[2], int(sys.argv[3])
+date = time.gmtime(stamp)[:6]
+with zipfile.ZipFile(os.path.join(dist, name + ".zip"), "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    folder = zipfile.ZipInfo(name + "/", date)
+    folder.external_attr = (0o40755 << 16) | 0x10
+    z.writestr(folder, b"")
+    for f in sorted(os.listdir(os.path.join(dist, name))):
+        info = zipfile.ZipInfo(name + "/" + f, date)
+        info.external_attr = (0o100755 if f.endswith(".exe") else 0o100644) << 16
+        info.compress_type = zipfile.ZIP_DEFLATED
+        with open(os.path.join(dist, name, f), "rb") as src:
+            z.writestr(info, src.read(), compresslevel=9)
+PYTHON
+(cd "$DIST" && sha256sum "$WIN_NAME.zip" > "$WIN_NAME.zip.sha256")
+
+echo "Release archives in $DIST:"
+echo "  $NAME.tar.gz (Linux, needs glibc $NEWEST or newer)"
+echo "  $WIN_NAME.zip (Windows 10 and 11)"
+cat "$DIST/$NAME.tar.gz.sha256" "$DIST/$WIN_NAME.zip.sha256"

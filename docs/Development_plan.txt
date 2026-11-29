@@ -226,6 +226,8 @@ After 1.0.0 (2026-11-29):
   target/builds/windows-x86_64
 - The .exe files carry the DB Viewer icon and version information
   (build.rs with windres of MinGW-w64; no new dependency)
+- packaging/make_release.sh also builds the Windows zip
+  (db_viewer-<version>-windows-x86_64.zip, reproducible, with checksum)
 - Not done yet: testing on a real Windows computer, macOS
 - Rust edition 2024 (migrated with cargo fix --edition; nested if
   statements collapsed into let chains)

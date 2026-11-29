@@ -93,21 +93,30 @@ packaging/
    dependencies) and regenerate `THIRD_PARTY_LICENSES.md` when they
    changed.
 3. Commit, then run `packaging/make_release.sh`. It refuses uncommitted
-   changes, runs the tests and builds the program with podman in the
-   official Rust image for Debian 11 (pinned by digest; Rust 1.95, glibc
-   2.31). A binary built on a newer system would need that system's glibc
-   (2.44 on Fedora 45), so the script also refuses a binary that needs a
-   glibc newer than 2.31. It writes
-   `target/dist/db_viewer-<version>-linux-x86_64.tar.gz` (program, install
-   script, desktop entry, icon, README, CHANGELOG and licences) and its
-   SHA-256 checksum. The archive is reproducible: the same commit gives the
-   same archive.
-4. Build the Windows version and pack it as described in the next section.
-5. Tag the commit (`v<version>`), push the tag and create a GitHub release
-   from it with the archives, the checksum files and the CHANGELOG section.
+   changes and builds both systems with podman (see the next section),
+   running the tests of each first:
+   * Linux in the official Rust image for Debian 11 (pinned by digest; Rust
+     1.95, glibc 2.31). A binary built on a newer system would need that
+     system's glibc (2.44 on Fedora 45), so the script refuses a binary that
+     needs a glibc newer than 2.31. It writes
+     `target/dist/db_viewer-<version>-linux-x86_64.tar.gz` (program, install
+     script, desktop entry, icon, README, CHANGELOG and licences).
+   * Windows in the image of `packaging/windows/Containerfile` (built or
+     updated by the script), with the tests run by Wine. It checks that
+     `db_viewer.exe` is a GUI and `db_viewer-cli.exe` a console program and
+     writes `target/dist/db_viewer-<version>-windows-x86_64.zip` (both
+     programs, README, CHANGELOG and licences).
+
+   Each archive gets a `.sha256` checksum file. Both archives are
+   reproducible: the same commit gives the same files.
+4. Tag the commit (`v<version>`), push the tag and create a GitHub release
+   from it with the two archives, their checksum files and the CHANGELOG
+   section.
 
 ## Release builds with podman
 
+`packaging/make_release.sh` runs all of the following and packs both
+archives; the commands are for building or testing one system by hand.
 Each system is built in a container, into a folder named after it:
 
 ```
