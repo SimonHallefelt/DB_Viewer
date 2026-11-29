@@ -1,0 +1,3425 @@
+# Traditional Chinese translation of DB Viewer.
+#
+# Format: pairs of lines, "en: <English text>" followed by "zh_TW: <Traditional Chinese
+# text>". In the texts, \n is a line break and \\ a backslash. Names in
+# braces, such as {path}, are filled in by the program and must be kept.
+# See README.md in this folder.
+
+# --- JSON and XML checks (cell_format.rs) ---
+
+en: {message} (line {line}, column {column})
+zh_TW: {message}（第 {line} 列，第 {column} 欄）
+
+en: Expected '{c}'
+zh_TW: 應為 '{c}'
+
+en: Too deeply nested
+zh_TW: 巢狀層級過深
+
+en: Expected a string as object key
+zh_TW: 物件鍵應為字串
+
+en: Expected ',' or '}'
+zh_TW: 應為 ',' 或 '}'
+
+en: Expected ',' or ']'
+zh_TW: 應為 ',' 或 ']'
+
+en: Expected a JSON value
+zh_TW: 應為 JSON 值
+
+en: Unexpected end of the text
+zh_TW: 文字意外結束
+
+en: Unterminated string
+zh_TW: 字串未結束
+
+en: Invalid \\u escape
+zh_TW: 無效的 \\u 跳脫
+
+en: Invalid escape sequence
+zh_TW: 無效的跳脫序列
+
+en: Control character in string
+zh_TW: 字串中有控制字元
+
+en: Invalid number
+zh_TW: 無效的數字
+
+en: '&' must start a reference such as &amp;
+zh_TW: '&' 必須開始一個參照，例如 &amp;
+
+en: Unknown reference '&{name};'
+zh_TW: 未知的參照 '&{name};'
+
+en: Attributes must be separated by white space
+zh_TW: 屬性之間必須以空白分隔
+
+en: Invalid attribute name
+zh_TW: 無效的屬性名稱
+
+en: Duplicate attribute '{name}'
+zh_TW: 重複的屬性 '{name}'
+
+en: Attribute '{name}' needs a value
+zh_TW: 屬性 '{name}' 需要一個值
+
+en: Attribute values must be quoted
+zh_TW: 屬性值必須加上引號
+
+en: '<' is not allowed in attribute values
+zh_TW: 屬性值中不允許 '<'
+
+en: Unterminated attribute value
+zh_TW: 屬性值未結束
+
+en: ']]>' is not allowed in text
+zh_TW: 文字中不允許 ']]>'
+
+en: '<' inside a tag
+zh_TW: 標籤內出現 '<'
+
+en: Unterminated markup
+zh_TW: 標記未結束
+
+en: Invalid end tag
+zh_TW: 無效的結束標籤
+
+en: Invalid element name
+zh_TW: 無效的元素名稱
+
+en: '--' is not allowed inside a comment
+zh_TW: 註解中不允許 '--'
+
+en: There must be exactly one root element
+zh_TW: 必須有且只有一個根元素
+
+en: Expected </{open}>
+zh_TW: 應為 </{open}>
+
+en: Text outside the root element
+zh_TW: 根元素之外有文字
+
+en: CDATA outside the root element
+zh_TW: 根元素之外有 CDATA
+
+en: There is no root element
+zh_TW: 沒有根元素
+
+en: The data is not a supported image (PNG, JPEG, GIF, BMP or ICO).
+zh_TW: 資料不是支援的圖片（PNG、JPEG、GIF、BMP 或 ICO）。
+
+en: The image could not be read: {e}
+zh_TW: 無法讀取圖片：{e}
+
+en: Each byte needs two hex digits
+zh_TW: 每個位元組需要兩個十六進位數字
+
+# --- Settings (config.rs) ---
+
+en: Follow desktop style
+zh_TW: 跟隨桌面風格
+
+en: Light style
+zh_TW: 淺色風格
+
+en: Dark style
+zh_TW: 深色風格
+
+en: Edit Database Cell
+zh_TW: 編輯資料庫儲存格
+
+en: SQL Log
+zh_TW: SQL 記錄
+
+en: DB Schema
+zh_TW: 資料庫結構描述
+
+en: Plot
+zh_TW: 繪圖
+
+en: Right
+zh_TW: 右側
+
+en: Left
+zh_TW: 左側
+
+en: Bottom
+zh_TW: 底部
+
+en: Floating window
+zh_TW: 浮動視窗
+
+# --- Database (db.rs) ---
+
+en: Table
+zh_TW: 資料表
+
+en: View
+zh_TW: 檢視表
+
+en: Index
+zh_TW: 索引
+
+en: Trigger
+zh_TW: 觸發程序
+
+en: Analysis Limit
+zh_TW: 分析上限
+
+en: Auto Vacuum
+zh_TW: 自動清理 (Auto Vacuum)
+
+en: Automatic Index
+zh_TW: 自動索引
+
+en: Case Sensitive Like
+zh_TW: Like 區分大小寫
+
+en: Checkpoint Full FSYNC
+zh_TW: 檢查點完全同步 (Checkpoint Full FSYNC)
+
+en: Foreign Keys
+zh_TW: 外部索引鍵
+
+en: Full FSYNC
+zh_TW: 完全同步 (Full FSYNC)
+
+en: Ignore Check Constraints
+zh_TW: 忽略 CHECK 條件約束
+
+en: Journal Mode
+zh_TW: 日誌模式
+
+en: Journal Size Limit
+zh_TW: 日誌大小上限
+
+en: Locking Mode
+zh_TW: 鎖定模式
+
+en: Max Page Count
+zh_TW: 最大頁數
+
+en: Page Size
+zh_TW: 頁面大小
+
+en: Query Only
+zh_TW: 僅查詢 (Query Only)
+
+en: Recursive Triggers
+zh_TW: 遞迴觸發程序
+
+en: Secure Delete
+zh_TW: 安全刪除
+
+en: Synchronous
+zh_TW: 同步
+
+en: Temp Store
+zh_TW: 暫存
+
+en: User Version
+zh_TW: 使用者版本
+
+en: WAL Auto Checkpoint
+zh_TW: WAL 自動檢查點
+
+en: The file '{path}' does not exist.
+zh_TW: 檔案 '{path}' 不存在。
+
+en: Could not open '{path}': {e}
+zh_TW: 無法開啟 '{path}'：{e}
+
+en: The database is opened read-only.
+zh_TW: 資料庫以唯讀方式開啟。
+
+en: There is nothing to undo.
+zh_TW: 沒有可復原的動作。
+
+en: The change can no longer be undone: {e}
+zh_TW: 此變更已無法復原：{e}
+
+en: The change was not made: afterwards, {n} row(s) would break foreign keys (e.g. a row of '{table}' that refers to '{parent}').
+zh_TW: 未進行變更：變更後將有 {n} 列違反外部索引鍵（例如 '{table}' 中參照 '{parent}' 的一列）。
+
+en: Please enter a schema name for the attached database.
+zh_TW: 請輸入附加資料庫的結構描述名稱。
+
+en: Please write or revert the pending changes first: SQLite cannot attach a database inside a transaction.
+zh_TW: 請先寫入或還原待處理的變更：SQLite 無法在交易中附加資料庫。
+
+en: The file name is not valid UTF-8.
+zh_TW: 檔名不是有效的 UTF-8。
+
+en: Please write or revert the pending changes first: SQLite cannot detach a database inside a transaction.
+zh_TW: 請先寫入或還原待處理的變更：SQLite 無法在交易中卸離資料庫。
+
+en: The row could not be found. It may have been changed or deleted.
+zh_TW: 找不到該列。它可能已被變更或刪除。
+
+en: Invalid value '{value}' for {pragma}
+zh_TW: {pragma} 的值 '{value}' 無效
+
+en: Pragmas cannot be changed while there are pending changes. Please write or revert your changes first.
+zh_TW: 有待處理的變更時無法修改 pragma。請先寫入或還原您的變更。
+
+en: Please write or revert pending changes first.
+zh_TW: 請先寫入或還原待處理的變更。
+
+en: Please choose a different file than the current database.
+zh_TW: 請選擇與目前資料庫不同的檔案。
+
+en: Please write or revert pending changes before compacting the database.
+zh_TW: 壓縮資料庫前請先寫入或還原待處理的變更。
+
+# --- Browse Data (gui/browse.rs) ---
+
+en: Not found in the next {limit} cells
+zh_TW: 在接下來的 {limit} 個儲存格中找不到
+
+en: Not found
+zh_TW: 找不到
+
+en: Replace
+zh_TW: 取代
+
+en: Replace All
+zh_TW: 全部取代
+
+en: {n} replaced (stopped after {max} cells)
+zh_TW: 已取代 {n} 處（在 {max} 個儲存格後停止）
+
+en: {n} replaced
+zh_TW: 已取代 {n} 處
+
+en: Close
+zh_TW: 關閉
+
+en: Edit Cell
+zh_TW: 編輯儲存格
+
+en: Set as NULL
+zh_TW: 設為 NULL
+
+en: Text encoding for all tables: {encoding}
+zh_TW: 所有資料表的文字編碼：{encoding}
+
+en: Paste
+zh_TW: 貼上
+
+en: {n} cell(s) pasted.
+zh_TW: 已貼上 {n} 個儲存格。
+
+en: No cells were changed: an empty value is not valid in the number columns {columns}. Leave these columns out of the selection, or use Set as NULL (Alt+Delete) if they allow NULL.
+zh_TW: 未變更任何儲存格：空值在數字欄 {columns} 中無效。請將這些欄排除在選取範圍之外，或在允許 NULL 時使用「設為 NULL」(Alt+Delete)。
+
+en: The foreign key is NULL; there is no referenced record.
+zh_TW: 外部索引鍵為 NULL；沒有被參照的記錄。
+
+en: Jump to referenced record
+zh_TW: 跳至被參照的記錄
+
+en: The table '{target}' has no primary key to look up.
+zh_TW: 資料表 '{target}' 沒有可供查詢的主索引鍵。
+
+en: The referenced table '{target}' does not exist.
+zh_TW: 被參照的資料表 '{target}' 不存在。
+
+en: Showing the record of '{target}' referenced by '{column}'.
+zh_TW: 正在顯示 '{column}' 參照的 '{target}' 記錄。
+
+en: Duplicate Record
+zh_TW: 複製記錄
+
+en: Record duplicated.
+zh_TW: 已複製記錄。
+
+en: Delete Record
+zh_TW: 刪除記錄
+
+en: {n} record(s) deleted.
+zh_TW: 已刪除 {n} 筆記錄。
+
+en: New Record
+zh_TW: 新增記錄
+
+en: New record inserted.
+zh_TW: 已插入新記錄。
+
+en: New record inserted. The filters were cleared to show it.
+zh_TW: 已插入新記錄。已清除篩選以顯示它。
+
+en: Could not insert a new record:\n{e}\n\nA CHECK, UNIQUE or foreign key constraint may require values that cannot be chosen automatically. Use Execute SQL to insert the record.
+zh_TW: 無法插入新記錄：\n{e}\n\nCHECK、UNIQUE 或外部索引鍵條件約束可能需要無法自動選擇的值。請使用「執行 SQL」插入該記錄。
+
+en: No database opened.
+zh_TW: 未開啟資料庫。
+
+en: Table:
+zh_TW: 資料表：
+
+en: Clear Filters
+zh_TW: 清除篩選
+
+en: Clear all filters
+zh_TW: 清除所有篩選
+
+en: Clear Sorting
+zh_TW: 清除排序
+
+en: Filter on every column
+zh_TW: 在所有欄中篩選
+
+en: Show only rows where any column matches:
+zh_TW: 僅顯示任一欄相符的列：
+
+en: Add a row to the table shown
+zh_TW: 向顯示的資料表新增一列
+
+en: Insert Values…
+zh_TW: 插入值…
+
+en: Delete the selected record(s)
+zh_TW: 刪除選取的記錄
+
+en: Export…
+zh_TW: 匯出…
+
+en: Format
+zh_TW: 格式
+
+en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
+zh_TW: 顯示格式工具列：選取欄的字型、色彩與對齊方式，以及顯示格式與條件式格式
+
+en: (read only)
+zh_TW: （唯讀）
+
+en: Scroll to the beginning
+zh_TW: 捲動到開頭
+
+en: Go up one page
+zh_TW: 向上一頁
+
+en: 0 – 0 of 0
+zh_TW: 0 – 0 / 0
+
+en: {first} – {last} of {total}
+zh_TW: {first} – {last} / {total}
+
+en: Go down one page
+zh_TW: 向下一頁
+
+en: Go to the last row
+zh_TW: 移至最後一列
+
+en: Go to:
+zh_TW: 跳至：
+
+en: The database does not contain any tables or views.
+zh_TW: 資料庫中沒有資料表或檢視表。
+
+en: B
+zh_TW: B
+
+en: Bold
+zh_TW: 粗體
+
+en: I
+zh_TW: I
+
+en: Italic
+zh_TW: 斜體
+
+en: U
+zh_TW: U
+
+en: Underline
+zh_TW: 底線
+
+en: Text colour:
+zh_TW: 文字色彩：
+
+en: Background:
+zh_TW: 背景：
+
+en: Clear Format
+zh_TW: 清除格式
+
+en: Remove the style, display format and conditional formats of the selected columns
+zh_TW: 移除選取欄的樣式、顯示格式與條件式格式
+
+en: Display Format…
+zh_TW: 顯示格式…
+
+en: Conditional Formats…
+zh_TW: 條件式格式…
+
+en: Select cells to format their columns.
+zh_TW: 選取儲存格以設定其所在欄的格式。
+
+en: The character '{c}' cannot be stored in the encoding {encoding}.
+zh_TW: 字元 '{c}' 無法以 {encoding} 編碼儲存。
+
+en: Close this data browser
+zh_TW: 關閉此資料瀏覽器
+
+# --- Dialogs (gui/dialogs.rs) ---
+
+en: Cancel
+zh_TW: 取消
+
+en: Other type:
+zh_TW: 其他型別：
+
+en: e.g. VARCHAR(255)
+zh_TW: 例如 VARCHAR(255)
+
+en: (none)
+zh_TW: （無）
+
+en: Choose the columns
+zh_TW: 選擇欄
+
+en: must not contain ';'
+zh_TW: 不可包含 ';'
+
+en: is empty
+zh_TW: 為空
+
+en: has no columns
+zh_TW: 沒有欄
+
+en: has no referenced table
+zh_TW: 沒有被參照的資料表
+
+en: has no condition
+zh_TW: 沒有條件
+
+en: Index Constraints
+zh_TW: 索引條件約束
+
+en: Check Constraints
+zh_TW: CHECK 條件約束
+
+en: {tab}: constraint {n} {problem}.
+zh_TW: {tab}：條件約束 {n} {problem}。
+
+en: Unknown conflict algorithm.
+zh_TW: 未知的衝突演算法。
+
+en: Please enter a name for the table.
+zh_TW: 請輸入資料表名稱。
+
+en: Table names starting with 'sqlite_' are reserved for internal use.
+zh_TW: 以 'sqlite_' 開頭的資料表名稱保留供內部使用。
+
+en: The table needs at least one field.
+zh_TW: 資料表至少需要一個欄位。
+
+en: Field {n} has no name.
+zh_TW: 欄位 {n} 沒有名稱。
+
+en: There is more than one field named '{name}'.
+zh_TW: 有多個名為 '{name}' 的欄位。
+
+en: The type of field '{name}' contains invalid characters.
+zh_TW: 欄位 '{name}' 的型別包含無效字元。
+
+en: The collation of field '{name}' is not a valid name.
+zh_TW: 欄位 '{name}' 的定序不是有效名稱。
+
+en: Default value, check constraint and foreign key of field '{name}' must not contain ';'.
+zh_TW: 欄位 '{name}' 的預設值、CHECK 條件約束與外部索引鍵不可包含 ';'。
+
+en: A table can have only one primary key: use either the PK column of the fields or one primary key constraint.
+zh_TW: 一個資料表只能有一個主索引鍵：請使用欄位的 PK 欄或一個主索引鍵條件約束。
+
+en: On Conflict needs a primary key field.
+zh_TW: On Conflict 需要一個主索引鍵欄位。
+
+en: AUTOINCREMENT is only allowed for a single INTEGER primary key field.
+zh_TW: AUTOINCREMENT 只能用於單一 INTEGER 主索引鍵欄位。
+
+en: AUTOINCREMENT cannot be used in WITHOUT ROWID tables.
+zh_TW: AUTOINCREMENT 不能用於 WITHOUT ROWID 資料表。
+
+en: WITHOUT ROWID tables need a primary key.
+zh_TW: WITHOUT ROWID 資料表需要主索引鍵。
+
+en: The definition of this table could not be read, so only renaming the table and renaming, adding and removing fields are possible.
+zh_TW: 無法讀取此資料表的定義，因此只能重新命名資料表，以及重新命名、新增與移除欄位。
+
+en: -- No changes
+zh_TW: -- 沒有變更
+
+en: The table could not be found.
+zh_TW: 找不到該資料表。
+
+en: The table definition could not be read.
+zh_TW: 無法讀取資料表定義。
+
+en: Modify Table
+zh_TW: 修改資料表
+
+en: Create Table
+zh_TW: 建立資料表
+
+en: Table '{name}' saved.
+zh_TW: 資料表 '{name}' 已儲存。
+
+en: Table '{name}' saved. Indices on removed fields were deleted: {indices}
+zh_TW: 資料表 '{name}' 已儲存。已刪除被移除欄位上的索引：{indices}
+
+en: ➕ Add
+zh_TW: ➕ 新增
+
+en: ➖ Remove
+zh_TW: ➖ 移除
+
+en: ⏫ Move to top
+zh_TW: ⏫ 移到最上
+
+en: ⏶ Move up
+zh_TW: ⏶ 上移
+
+en: ⏷ Move down
+zh_TW: ⏷ 下移
+
+en: ⏬ Move to bottom
+zh_TW: ⏬ 移到最下
+
+en: Name
+zh_TW: 名稱
+
+en: Field name
+zh_TW: 欄位名稱
+
+en: Type
+zh_TW: 型別
+
+en: Field type
+zh_TW: 欄位型別
+
+en: Not null
+zh_TW: 非 NULL
+
+en: Primary key
+zh_TW: 主索引鍵
+
+en: Autoincrement
+zh_TW: 自動遞增
+
+en: Unique
+zh_TW: 唯一
+
+en: Default
+zh_TW: 預設
+
+en: Default value
+zh_TW: 預設值
+
+en: Check
+zh_TW: Check
+
+en: Check constraint
+zh_TW: CHECK 條件約束
+
+en: Collation
+zh_TW: 定序
+
+en: Foreign Key
+zh_TW: 外部索引鍵
+
+en: Referenced table and column, e.g. customers(id), optionally with actions such as ON DELETE CASCADE
+zh_TW: 被參照的資料表與欄，例如 customers(id)，可附加 ON DELETE CASCADE 等動作
+
+en: table(column)
+zh_TW: 資料表(欄)
+
+en: Remove this constraint
+zh_TW: 移除此條件約束
+
+en: Primary keys and unique constraints over one or more fields. A primary key of whole fields can also be set with the PK column of the Fields tab.
+zh_TW: 一個或多個欄位上的主索引鍵與唯一條件約束。由完整欄位組成的主索引鍵也可以用「欄位」分頁的 PK 欄設定。
+
+en: Add Primary Key
+zh_TW: 新增主索引鍵
+
+en: Add Unique
+zh_TW: 新增 Unique
+
+en: Columns
+zh_TW: 欄
+
+en: The fields of the constraint, e.g. a, b DESC
+zh_TW: 條件約束的欄位，例如 a, b DESC
+
+en: Optional constraint name
+zh_TW: 選用的條件約束名稱
+
+en: On Conflict
+zh_TW: On Conflict
+
+en: Conflict algorithm
+zh_TW: 衝突演算法
+
+en: Primary Key
+zh_TW: 主索引鍵
+
+en: Foreign keys over one or more fields. A foreign key of a single field can also be set in the Foreign Key column of the Fields tab.
+zh_TW: 一個或多個欄位上的外部索引鍵。單一欄位的外部索引鍵也可以在「欄位」分頁的外部索引鍵欄設定。
+
+en: Add Foreign Key
+zh_TW: 新增外部索引鍵
+
+en: The fields of this table
+zh_TW: 此資料表的欄位
+
+en: Referenced Table
+zh_TW: 被參照的資料表
+
+en: Referenced Columns
+zh_TW: 被參照的欄
+
+en: Empty: the primary key of the referenced table
+zh_TW: 空白：被參照資料表的主索引鍵
+
+en: Clause
+zh_TW: 子句
+
+en: e.g. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+zh_TW: 例如 ON DELETE CASCADE、ON UPDATE SET NULL、DEFERRABLE INITIALLY DEFERRED
+
+en: Conditions that every row must meet, e.g. a < b.
+zh_TW: 每一列都必須符合的條件，例如 a < b。
+
+en: Add Check
+zh_TW: 新增 CHECK
+
+en: The condition
+zh_TW: 條件
+
+en: This constraint is edited as SQL text
+zh_TW: 此條件約束以 SQL 文字編輯
+
+en: Edit table definition
+zh_TW: 編輯資料表定義
+
+en: Table name
+zh_TW: 資料表名稱
+
+en: Schema:
+zh_TW: 結構描述：
+
+en: Fields ({n})
+zh_TW: 欄位 ({n})
+
+en: Index Constraints ({n})
+zh_TW: 索引條件約束 ({n})
+
+en: Foreign Keys ({n})
+zh_TW: 外部索引鍵 ({n})
+
+en: Check Constraints ({n})
+zh_TW: CHECK 條件約束 ({n})
+
+en: Without Rowid
+zh_TW: 無 rowid
+
+en: Make this a 'WITHOUT ROWID' table
+zh_TW: 將此資料表設為 'WITHOUT ROWID' 資料表
+
+en: Strict
+zh_TW: Strict
+
+en: Make this a 'STRICT' table: values must match the column types (INT, INTEGER, REAL, TEXT, BLOB or ANY)
+zh_TW: 將此資料表設為 'STRICT' 資料表：值必須符合欄的型別（INT、INTEGER、REAL、TEXT、BLOB 或 ANY）
+
+en: On Conflict:
+zh_TW: On Conflict：
+
+en: What happens when an insert or update would give two rows the same primary key
+zh_TW: 當插入或更新會使兩列具有相同主索引鍵時的處理方式
+
+en: SQL statement:
+zh_TW: SQL 陳述式：
+
+en: OK
+zh_TW: 確定
+
+en: Attach Database
+zh_TW: 附加資料庫
+
+en: Please specify the database name under which you want to access the attached database:
+zh_TW: 請指定存取附加資料庫時使用的名稱：
+
+en: Database '{path}' attached as '{name}'.
+zh_TW: 資料庫 '{path}' 已附加為 '{name}'。
+
+en: Display format
+zh_TW: 顯示格式
+
+en: Choose a display format for the column '{column}'. It is applied to each value before it is shown; the stored data does not change.
+zh_TW: 為欄 '{column}' 選擇顯示格式。它會在顯示前套用到每個值；儲存的資料不會改變。
+
+en: Custom
+zh_TW: 自訂
+
+en: SQL expression (refer to the column by its name):
+zh_TW: SQL 運算式（以欄名參照該欄）：
+
+en: Cells of a column with a display format cannot be edited in the grid.
+zh_TW: 具有顯示格式之欄的儲存格無法在網格中編輯。
+
+en: Conditional formats
+zh_TW: 條件式格式
+
+en: Formats for the cells of the column '{column}' whose value meets a condition. The first matching condition applies. Conditions use the filter syntax, e.g. >100, =0, /^A/ or a text that must be contained.
+zh_TW: 欄 '{column}' 中值符合條件之儲存格的格式。套用第一個符合的條件。條件使用篩選語法，例如 >100、=0、/^A/ 或必須包含的文字。
+
+en: Condition
+zh_TW: 條件
+
+en: Text colour
+zh_TW: 文字色彩
+
+en: Background
+zh_TW: 背景
+
+en: Alignment
+zh_TW: 對齊
+
+en: e.g. >100
+zh_TW: 例如 >100
+
+en: Condition {n} is empty.
+zh_TW: 條件 {n} 為空。
+
+en: Center
+zh_TW: 置中
+
+en: Justify
+zh_TW: 左右對齊
+
+en: Please enter a name for the index.
+zh_TW: 請輸入索引名稱。
+
+en: Please select at least one column.
+zh_TW: 請至少選取一欄。
+
+en: The partial index condition must not contain ';'.
+zh_TW: 部分索引條件不可包含 ';'。
+
+en: Create New Index
+zh_TW: 建立新索引
+
+en: Index name:
+zh_TW: 索引名稱：
+
+en: Unique:
+zh_TW: 唯一：
+
+en: Index columns
+zh_TW: 索引欄
+
+en: Partial index clause (WHERE):
+zh_TW: 部分索引子句 (WHERE)：
+
+en: optional
+zh_TW: 選用
+
+en: Create Index
+zh_TW: 建立索引
+
+en: Index '{name}' created.
+zh_TW: 索引 '{name}' 已建立。
+
+en: Tab
+zh_TW: 定位字元
+
+en: Import CSV file
+zh_TW: 匯入 CSV 檔案
+
+en: Import CSV data from the clipboard
+zh_TW: 從剪貼簿匯入 CSV 資料
+
+en: Paste the CSV data here (Ctrl+V):
+zh_TW: 在此貼上 CSV 資料 (Ctrl+V)：
+
+en: The pasted data is too large and was cut off; import it from a file instead.
+zh_TW: 貼上的資料過大，已被截斷；請改從檔案匯入。
+
+en: Table name:
+zh_TW: 資料表名稱：
+
+en: Column names in first line:
+zh_TW: 第一列為欄名：
+
+en: Field separator:
+zh_TW: 欄位分隔符號：
+
+en: Quote character:
+zh_TW: 引號字元：
+
+en: Trim fields:
+zh_TW: 修剪欄位：
+
+en: A table named '{name}' already exists. The data will be appended to it.
+zh_TW: 名為 '{name}' 的資料表已存在。資料將附加到該資料表。
+
+en: Import CSV
+zh_TW: 匯入 CSV
+
+en: Imported {n} rows into '{table}'.
+zh_TW: 已匯入 {n} 列到 '{table}'。
+
+en: {format} files
+zh_TW: {format} 檔案
+
+en: All files
+zh_TW: 所有檔案
+
+en: Exported {n} rows to {path}.
+zh_TW: 已匯出 {n} 列到 {path}。
+
+en: Database exported to {path}.
+zh_TW: 資料庫已匯出到 {path}。
+
+en: Exported {n} tables to {dir}.
+zh_TW: 已匯出 {n} 個資料表到 {dir}。
+
+en: Export results
+zh_TW: 匯出結果
+
+en: Save the data in a CSV file
+zh_TW: 將資料儲存至 CSV 檔案
+
+en: Save the data in a JSON file
+zh_TW: 將資料儲存至 JSON 檔案
+
+en: Export SQL
+zh_TW: 匯出 SQL
+
+en: Format:
+zh_TW: 格式：
+
+en: Tables
+zh_TW: 資料表
+
+en: Select All
+zh_TW: 全選
+
+en: Deselect All
+zh_TW: 全部取消選取
+
+en: New line characters:
+zh_TW: 換行字元：
+
+en: Pretty print
+zh_TW: 美化輸出
+
+en: Name the columns in each INSERT
+zh_TW: 在每個 INSERT 中寫出欄名
+
+en: Export
+zh_TW: 匯出
+
+en: Everything
+zh_TW: 全部
+
+en: Schema only
+zh_TW: 僅結構描述
+
+en: Data only
+zh_TW: 僅資料
+
+en: Leave existing tables in place (CREATE TABLE IF NOT EXISTS)
+zh_TW: 保留現有的資料表 (CREATE TABLE IF NOT EXISTS)
+
+en: Replace existing tables (DROP TABLE before CREATE TABLE)
+zh_TW: 取代現有的資料表 (在 CREATE TABLE 之前 DROP TABLE)
+
+en: Save
+zh_TW: 儲存
+
+en: Value
+zh_TW: 值
+
+en: Insert Values
+zh_TW: 插入值
+
+en: Record inserted.
+zh_TW: 已插入記錄。
+
+en: Save as View
+zh_TW: 另存為檢視表
+
+en: View name:
+zh_TW: 檢視表名稱：
+
+en: Please enter a name for the view.
+zh_TW: 請輸入檢視表名稱。
+
+en: An object named '{name}' already exists.
+zh_TW: 名為 '{name}' 的物件已存在。
+
+en: View '{name}' created.
+zh_TW: 檢視表 '{name}' 已建立。
+
+en: Preferences
+zh_TW: 偏好設定
+
+en: Application style:
+zh_TW: 應用程式風格：
+
+en: Language:
+zh_TW: 語言：
+
+en: System
+zh_TW: 系統
+
+en: Zoom:
+zh_TW: 縮放：
+
+en: Text for NULL values:
+zh_TW: NULL 值顯示文字：
+
+en: Prefetch block size:
+zh_TW: 預先擷取區塊大小：
+
+en: SQL editor font size:
+zh_TW: SQL 編輯器字型大小：
+
+en: Restore Defaults
+zh_TW: 還原預設值
+
+en: Clear recent files list
+zh_TW: 清除最近使用的檔案清單
+
+en: Version {version}
+zh_TW: 版本 {version}
+
+en: View, create and edit SQLite databases.
+zh_TW: 檢視、建立與編輯 SQLite 資料庫。
+
+en: Written in Rust.
+zh_TW: 以 Rust 撰寫。
+
+en: SQLite version {version}
+zh_TW: SQLite 版本 {version}
+
+en: Built with egui/eframe and rusqlite.
+zh_TW: 使用 egui/eframe 與 rusqlite 建置。
+
+en: Licensed under the MIT license.
+zh_TW: 依 MIT 授權條款發布。
+
+# --- Docks (gui/docks.rs) ---
+
+en: Text
+zh_TW: 文字
+
+en: Binary
+zh_TW: 二進位
+
+en: Image
+zh_TW: 圖片
+
+en: Binary data cannot be shown as text. Use the Binary or Image mode.
+zh_TW: 二進位資料無法以文字顯示。請使用二進位或圖片模式。
+
+en: … ({n} more bytes)
+zh_TW: …（還有 {n} 位元組）
+
+en: Values larger than {n} MiB cannot be edited as hex. Use Import and Export.
+zh_TW: 大於 {n} MiB 的值無法以十六進位編輯。請使用匯入與匯出。
+
+en: Invalid JSON: {e}
+zh_TW: 無效的 JSON：{e}
+
+en: Invalid XML: {e}
+zh_TW: 無效的 XML：{e}
+
+en: Invalid hex data: {e}
+zh_TW: 無效的十六進位資料：{e}
+
+en: Image: {w} × {h} pixels
+zh_TW: 圖片：{w} × {h} 像素
+
+en: Type of data currently in cell: NULL
+zh_TW: 儲存格目前的資料型別：NULL
+
+en: Type of data currently in cell: Numeric\n{n} characters
+zh_TW: 儲存格目前的資料型別：數值\n{n} 個字元
+
+en: Type of data currently in cell: Text / Numeric\n{n} characters
+zh_TW: 儲存格目前的資料型別：文字 / 數值\n{n} 個字元
+
+en: Type of data currently in cell: Binary\n{n} bytes
+zh_TW: 儲存格目前的資料型別：二進位\n{n} 位元組
+
+en: Select a cell in Browse Data or in the results of Execute SQL.
+zh_TW: 請在「瀏覽資料」或「執行 SQL」的結果中選取一個儲存格。
+
+en: Mode:
+zh_TW: 模式：
+
+en: Correct it or undo the edit before switching the mode.
+zh_TW: 切換模式前請先修正或復原編輯。
+
+en: Auto-switch
+zh_TW: 自動切換
+
+en: Choose the mode that fits the data of each cell (text, binary, image, JSON or XML)
+zh_TW: 選擇適合每個儲存格資料的模式（文字、二進位、圖片、JSON 或 XML）
+
+en: Auto-format
+zh_TW: 自動格式化
+
+en: Indent the data when it is loaded and remove the indentation when it is saved
+zh_TW: 載入資料時縮排，儲存時移除縮排
+
+en: Import…
+zh_TW: 匯入…
+
+en: Import a file into this cell
+zh_TW: 將檔案匯入此儲存格
+
+en: Images
+zh_TW: 圖片
+
+en: The file is too large to be imported into a cell.
+zh_TW: 檔案太大，無法匯入到儲存格中。
+
+en: Export the contents of this cell to a file
+zh_TW: 將此儲存格的內容匯出到檔案
+
+en: Word wrap
+zh_TW: 自動換行
+
+en: The cell does not contain an image.
+zh_TW: 該儲存格不包含圖片。
+
+en: Apply
+zh_TW: 套用
+
+en: Apply the changes to the cell (Ctrl+Return)
+zh_TW: 將變更套用到儲存格 (Ctrl+Enter)
+
+en: Submitted by:
+zh_TW: 提交者：
+
+en: All
+zh_TW: 全部
+
+en: User
+zh_TW: 使用者
+
+en: Application
+zh_TW: 應用程式
+
+en: Clear
+zh_TW: 清除
+
+en: -- User
+zh_TW: -- 使用者
+
+en: -- Application
+zh_TW: -- 應用程式
+
+en: Move to: {place}
+zh_TW: 移至：{place}
+
+en: Hide
+zh_TW: 隱藏
+
+en: Move or hide these docks
+zh_TW: 移動或隱藏這些停駐窗格
+
+en: Floating dock
+zh_TW: 浮動停駐窗格
+
+# --- Execute SQL (gui/execute.rs) ---
+
+en: Could not save '{file}': {e}
+zh_TW: 無法儲存 '{file}'：{e}
+
+en: SQL files
+zh_TW: SQL 檔案
+
+en: Open SQL File
+zh_TW: 開啟 SQL 檔案
+
+en: The file is too large to be opened in the editor ({n} MiB).
+zh_TW: 檔案太大，無法在編輯器中開啟（{n} MiB）。
+
+en: Could not read '{path}':\n{e}
+zh_TW: 無法讀取 '{path}'：\n{e}
+
+en: Could not write '{path}':\n{e}
+zh_TW: 無法寫入 '{path}'：\n{e}
+
+en: No SQL statement to execute.
+zh_TW: 沒有要執行的 SQL 陳述式。
+
+en: Executing…
+zh_TW: 正在執行…
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms, {n} rows affected\nAt line {line}:\n{sql}
+zh_TW: 執行完成，沒有錯誤。\n結果：查詢執行成功。耗時 {ms} 毫秒，影響 {n} 列\n第 {line} 行：\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned (truncated) in {ms}ms\nAt line {line}:\n{sql}
+zh_TW: 執行完成，沒有錯誤。\n結果：{ms} 毫秒內傳回 {n} 列（已截斷）\n第 {line} 行：\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned in {ms}ms\nAt line {line}:\n{sql}
+zh_TW: 執行完成，沒有錯誤。\n結果：{ms} 毫秒內傳回 {n} 列\n第 {line} 行：\n{sql}
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms\nAt line {line}:\n{sql}
+zh_TW: 執行完成，沒有錯誤。\n結果：查詢執行成功。耗時 {ms} 毫秒\n第 {line} 行：\n{sql}
+
+en: (line {line}, column {col})
+zh_TW: （第 {line} 行，第 {col} 欄）
+
+en: Execution aborted by errors.\nResult: {e}{position}\nAt line {line}:\n{sql}
+zh_TW: 執行因錯誤而中止。\n結果：{e}{position}\n第 {line} 行：\n{sql}
+
+en: {count} statements executed in {ms}ms.
+zh_TW: {ms} 毫秒內執行了 {count} 個陳述式。
+
+en: Open tab (Ctrl+T)
+zh_TW: 開啟分頁 (Ctrl+T)
+
+en: Open SQL file(s)
+zh_TW: 開啟 SQL 檔案
+
+en: Open one or more SQL files in new tabs (Ctrl+Shift+T)
+zh_TW: 在新分頁中開啟一個或多個 SQL 檔案 (Ctrl+Shift+T)
+
+en: Save SQL file
+zh_TW: 儲存 SQL 檔案
+
+en: Save SQL file as…
+zh_TW: 另存 SQL 檔案…
+
+en: Execute all
+zh_TW: 全部執行
+
+en: Execute all/selected SQL (F5, Ctrl+Return)
+zh_TW: 執行全部/選取的 SQL (F5, Ctrl+Enter)
+
+en: Execute current line
+zh_TW: 執行目前這一行
+
+en: Execute the statement under the cursor (Shift+F5)
+zh_TW: 執行游標所在的陳述式 (Shift+F5)
+
+en: Un/comment
+zh_TW: 註解/取消註解
+
+en: Comment or uncomment the selected lines (Ctrl+/)
+zh_TW: 註解或取消註解選取的行 (Ctrl+/)
+
+en: Find
+zh_TW: 尋找
+
+en: Find text in the SQL editor (Ctrl+F)
+zh_TW: 在 SQL 編輯器中尋找文字 (Ctrl+F)
+
+en: Find or replace text in the SQL editor (Ctrl+H)
+zh_TW: 在 SQL 編輯器中尋找或取代文字 (Ctrl+H)
+
+en: Save these results
+zh_TW: 儲存這些結果
+
+en: Export to CSV or JSON…
+zh_TW: 匯出為 CSV 或 JSON…
+
+en: Save as view…
+zh_TW: 另存為檢視表…
+
+en: Only SELECT results can be saved as a view
+zh_TW: 只有 SELECT 的結果可以另存為檢視表
+
+en: Close tab
+zh_TW: 關閉分頁
+
+en: Type SQL here, then press F5 or Ctrl+Return to execute it.
+zh_TW: 在此輸入 SQL，然後按 F5 或 Ctrl+Enter 執行。
+
+en: Save SQL File
+zh_TW: 儲存 SQL 檔案
+
+# --- Display formats (gui/format.rs) ---
+
+en: Decimal number
+zh_TW: 十進位數
+
+en: Exponent notation
+zh_TW: 科學記號
+
+en: Hex blob
+zh_TW: 十六進位 blob
+
+en: Hex number
+zh_TW: 十六進位數
+
+en: Octal number
+zh_TW: 八進位數
+
+en: Round number
+zh_TW: 四捨五入
+
+en: Seconds since 2001 to date
+zh_TW: 自 2001 年起的秒數轉日期
+
+en: Milliseconds since 1970 to date
+zh_TW: 自 1970 年起的毫秒數轉日期
+
+en: Ticks (100 ns) since year 1 to date
+zh_TW: 自西元 1 年起的刻度數（100 ns）轉日期
+
+en: Julian day number to date
+zh_TW: 儒略日數轉日期
+
+en: Seconds since 1970 to date
+zh_TW: 自 1970 年起的秒數轉日期
+
+en: Seconds since 1970 to local time
+zh_TW: 自 1970 年起的秒數轉本地時間
+
+en: Days since 1899-12-30 to date
+zh_TW: 自 1899-12-30 起的天數轉日期
+
+en: Date as dd/mm/yyyy
+zh_TW: 日期格式 dd/mm/yyyy
+
+en: Lower case
+zh_TW: 小寫
+
+en: Upper case
+zh_TW: 大寫
+
+en: Please enter an SQL expression.
+zh_TW: 請輸入 SQL 運算式。
+
+en: The expression must not contain ';'.
+zh_TW: 運算式不可包含 ';'。
+
+# --- Data grid (gui/grid.rs) ---
+
+en: text: contains the text\n=value, <>value, >value, >=value, <value, <=value: compare\nlow~high: between two values\n/pattern/: matches the regular expression\n=NULL, <>NULL: is (not) NULL; =: is empty
+zh_TW: 文字：包含該文字\n=值, <>值, >值, >=值, <值, <=值：比較\n低~高：介於兩個值之間\n/模式/：符合規則運算式\n=NULL, <>NULL：是（不是）NULL；=：為空
+
+en: Error: {err}
+zh_TW: 錯誤：{err}
+
+en: The rowid of each record (read-only)
+zh_TW: 每筆記錄的 rowid（唯讀）
+
+en: Filter
+zh_TW: 篩選
+
+en: Click to sort by this column, Ctrl+click to add it to the sort order
+zh_TW: 按一下依此欄排序，Ctrl+按一下將其加入排序順序
+
+en: Display format: {format} (cells cannot be edited in the grid)
+zh_TW: 顯示格式：{format}（儲存格無法在網格中編輯）
+
+en: Hide Column
+zh_TW: 隱藏欄
+
+en: Show All Columns
+zh_TW: 顯示所有欄
+
+en: Show rowid column
+zh_TW: 顯示 rowid 欄
+
+en: Freeze columns
+zh_TW: 凍結欄
+
+en: Keep the columns up to this one in place when scrolling sideways
+zh_TW: 水平捲動時固定到此欄為止的欄
+
+en: Unfreeze columns
+zh_TW: 取消凍結欄
+
+en: Set Encoding
+zh_TW: 設定編碼
+
+en: Encoding of the text stored in this table
+zh_TW: 此資料表中儲存文字的編碼
+
+en: Use for all tables
+zh_TW: 用於所有資料表
+
+en: Use this encoding for every table shown from now on
+zh_TW: 從現在起對顯示的所有資料表使用此編碼
+
+en: Edit Display Format…
+zh_TW: 編輯顯示格式…
+
+en: Edit Conditional Formats…
+zh_TW: 編輯條件式格式…
+
+en: Copy
+zh_TW: 複製
+
+en: Copy with Headers
+zh_TW: 連同標題複製
+
+en: Copy as SQL
+zh_TW: 複製為 SQL
+
+en: Delete Record(s)
+zh_TW: 刪除記錄
+
+# --- Main window (gui/mod.rs) ---
+
+en: Database Structure
+zh_TW: 資料庫結構
+
+en: Browse Data
+zh_TW: 瀏覽資料
+
+en: Edit Pragmas
+zh_TW: 編輯 Pragma
+
+en: Execute SQL
+zh_TW: 執行 SQL
+
+en: Created new database {path}
+zh_TW: 已建立新資料庫 {path}
+
+en: Create Database
+zh_TW: 建立資料庫
+
+en: Could not create the database file:\n{e}
+zh_TW: 無法建立資料庫檔案：\n{e}
+
+en: Created a new in-memory database. Use File > Save Database As to keep it.
+zh_TW: 已建立新的記憶體資料庫。使用「檔案 > 另存資料庫」保留它。
+
+en: New In-Memory Database
+zh_TW: 新增記憶體資料庫
+
+en: Opened {path} (read only)
+zh_TW: 已開啟 {path}（唯讀）
+
+en: Opened {path}
+zh_TW: 已開啟 {path}
+
+en: Open Database
+zh_TW: 開啟資料庫
+
+en: Open Project
+zh_TW: 開啟專案
+
+en: The database of the project could not be opened:\n{e}
+zh_TW: 無法開啟專案的資料庫：\n{e}
+
+en: Could not attach '{file}' as '{schema}': {e}
+zh_TW: 無法將 '{file}' 附加為 '{schema}'：{e}
+
+en: Opened project {path}
+zh_TW: 已開啟專案 {path}
+
+en: Save Project
+zh_TW: 儲存專案
+
+en: A project needs a database file. Save the in-memory database with Save Database As first.
+zh_TW: 專案需要一個資料庫檔案。請先用「另存資料庫」儲存記憶體資料庫。
+
+en: Project saved to {path}
+zh_TW: 專案已儲存到 {path}
+
+en: Save All
+zh_TW: 全部儲存
+
+en: All changes saved.
+zh_TW: 所有變更已儲存。
+
+en: Database saved as {path}
+zh_TW: 資料庫已另存為 {path}
+
+en: Save Database As
+zh_TW: 另存資料庫
+
+en: Changes written to disk.
+zh_TW: 變更已寫入磁碟。
+
+en: Write Changes
+zh_TW: 寫入變更
+
+en: Undone: {label}
+zh_TW: 已復原：{label}
+
+en: Undo
+zh_TW: 復原
+
+en: All changes reverted.
+zh_TW: 所有變更已還原。
+
+en: Revert Changes
+zh_TW: 還原變更
+
+en: Schema
+zh_TW: 結構描述
+
+en: Could not read the database schema:\n{e}
+zh_TW: 無法讀取資料庫結構描述：\n{e}
+
+en: The first {shown} of {total} rows.
+zh_TW: 共 {total} 列中的前 {shown} 列。
+
+en: Data
+zh_TW: 資料
+
+en: Print
+zh_TW: 列印
+
+en: The page to print was opened in the web browser.
+zh_TW: 要列印的頁面已在網頁瀏覽器中開啟。
+
+en: (no table)
+zh_TW: （無資料表）
+
+en: Could not save settings: {e}
+zh_TW: 無法儲存設定：{e}
+
+en: Please open a database first.
+zh_TW: 請先開啟資料庫。
+
+en: Execution aborted: internal error.
+zh_TW: 執行中止：內部錯誤。
+
+en: Executing SQL…
+zh_TW: 正在執行 SQL…
+
+en: Execution stopped.
+zh_TW: 執行已停止。
+
+en: Execution finished in {secs} s.
+zh_TW: 執行完成，耗時 {secs} 秒。
+
+en: The SQL execution failed unexpectedly and the database was closed. Unsaved changes were lost.
+zh_TW: SQL 執行意外失敗，資料庫已關閉。未儲存的變更已遺失。
+
+en: Stopping SQL execution…
+zh_TW: 正在停止 SQL 執行…
+
+en: Stop SQL execution
+zh_TW: 停止 SQL 執行
+
+en: The database cannot be used until the execution has finished or was stopped.
+zh_TW: 在執行完成或停止之前無法使用資料庫。
+
+en: This is DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer does not connect to the internet by itself. The releases page, which lists the newest version, is opened in the web browser:\n{url}
+zh_TW: 這是 DB Viewer {version}（SQLite {sqlite}）。\n\nDB Viewer 不會自行連線網際網路。列出最新版本的發行頁面將在網頁瀏覽器中開啟：\n{url}
+
+en: Check for Updates
+zh_TW: 檢查更新
+
+en: Choose a database file to attach
+zh_TW: 選擇要附加的資料庫檔案
+
+en: Database '{name}' detached.
+zh_TW: 資料庫 '{name}' 已卸離。
+
+en: Detach Database
+zh_TW: 卸離資料庫
+
+en: {kind} '{name}' deleted.
+zh_TW: {kind} '{name}' 已刪除。
+
+en: Delete
+zh_TW: 刪除
+
+en: File
+zh_TW: 檔案
+
+en: New Database…
+zh_TW: 新增資料庫…
+
+en: Open Database…
+zh_TW: 開啟資料庫…
+
+en: Open Database Read Only…
+zh_TW: 以唯讀方式開啟資料庫…
+
+en: Attach Database…
+zh_TW: 附加資料庫…
+
+en: Open another database file in addition, under a schema name
+zh_TW: 以結構描述名稱額外開啟另一個資料庫檔案
+
+en: Recent Files
+zh_TW: 最近使用的檔案
+
+en: No recent files
+zh_TW: 沒有最近使用的檔案
+
+en: Save Database As…
+zh_TW: 另存資料庫…
+
+en: Write a copy of the database to a new file and continue with it
+zh_TW: 將資料庫副本寫入新檔案並繼續使用它
+
+en: Close Database
+zh_TW: 關閉資料庫
+
+en: Open Project…
+zh_TW: 開啟專案…
+
+en: Open a project file (.sqbpro): database, settings and SQL tabs
+zh_TW: 開啟專案檔 (.sqbpro)：資料庫、設定與 SQL 分頁
+
+en: Save the database file name, Browse Data settings and SQL tabs as a project
+zh_TW: 將資料庫檔名、瀏覽資料設定與 SQL 分頁儲存為專案
+
+en: Save Project As…
+zh_TW: 另存專案…
+
+en: Print…
+zh_TW: 列印…
+
+en: Write changes, save changed SQL files and the project
+zh_TW: 寫入變更，儲存已變更的 SQL 檔案與專案
+
+en: Close Project
+zh_TW: 關閉專案
+
+en: Close the project and its database
+zh_TW: 關閉專案及其資料庫
+
+en: Import
+zh_TW: 匯入
+
+en: Database from SQL file…
+zh_TW: 從 SQL 檔案匯入資料庫…
+
+en: Table from CSV file…
+zh_TW: 從 CSV 檔案匯入資料表…
+
+en: Text files
+zh_TW: 文字檔
+
+en: Table from CSV data in Clipboard…
+zh_TW: 從剪貼簿中的 CSV 資料匯入資料表…
+
+en: Database to SQL file…
+zh_TW: 將資料庫匯出為 SQL 檔案…
+
+en: Table(s) as CSV file…
+zh_TW: 將資料表匯出為 CSV 檔案…
+
+en: Table(s) to JSON…
+zh_TW: 將資料表匯出為 JSON…
+
+en: Exit
+zh_TW: 結束
+
+en: Edit
+zh_TW: 編輯
+
+en: Undo {l}
+zh_TW: 復原 {l}
+
+en: Create Table…
+zh_TW: 建立資料表…
+
+en: Modify Table…
+zh_TW: 修改資料表…
+
+en: Delete Table…
+zh_TW: 刪除資料表…
+
+en: Create Index…
+zh_TW: 建立索引…
+
+en: Preferences…
+zh_TW: 偏好設定…
+
+en: Dock Positions
+zh_TW: 停駐窗格位置
+
+en: Reset Dock Positions
+zh_TW: 重設停駐窗格位置
+
+en: All docks on the right, as at the start
+zh_TW: 所有停駐窗格位於右側，與初始狀態相同
+
+en: New Data Browser
+zh_TW: 新增資料瀏覽器
+
+en: Open another Browse Data tab
+zh_TW: 開啟另一個「瀏覽資料」分頁
+
+en: Toolbars
+zh_TW: 工具列
+
+en: DB Toolbar
+zh_TW: 資料庫工具列
+
+en: Extra DB Toolbar
+zh_TW: 額外資料庫工具列
+
+en: Project Toolbar
+zh_TW: 專案工具列
+
+en: Format Toolbar
+zh_TW: 格式工具列
+
+en: The Format toolbar of the Browse Data tab
+zh_TW: 「瀏覽資料」分頁的格式工具列
+
+en: Zoom In
+zh_TW: 放大
+
+en: Zoom Out
+zh_TW: 縮小
+
+en: Reset Zoom
+zh_TW: 重設縮放
+
+en: Tools
+zh_TW: 工具
+
+en: Compact Database…
+zh_TW: 壓縮資料庫…
+
+en: Integrity Check
+zh_TW: 完整性檢查
+
+en: Quick Integrity Check
+zh_TW: 快速完整性檢查
+
+en: Foreign-Key Check
+zh_TW: 外部索引鍵檢查
+
+en: Optimize
+zh_TW: 最佳化
+
+en: Show Row Counts
+zh_TW: 顯示列數
+
+en: Show the number of rows of each table and view in the schema tree
+zh_TW: 在結構描述樹狀結構中顯示每個資料表與檢視表的列數
+
+en: Help
+zh_TW: 說明
+
+en: Open Link
+zh_TW: 開啟連結
+
+en: What's This?
+zh_TW: 這是什麼？
+
+en: Show what the buttons and fields do when the mouse is over them
+zh_TW: 滑鼠停留時顯示按鈕與欄位的作用
+
+en: Bug Report…
+zh_TW: 回報錯誤…
+
+en: Report a problem on the project page (opens the web browser)
+zh_TW: 在專案頁面回報問題（開啟網頁瀏覽器）
+
+en: Bug Report
+zh_TW: 錯誤回報
+
+en: Feature Request…
+zh_TW: 功能要求…
+
+en: Suggest a feature on the project page (opens the web browser)
+zh_TW: 在專案頁面建議功能（開啟網頁瀏覽器）
+
+en: Feature Request
+zh_TW: 功能要求
+
+en: Check for Updates…
+zh_TW: 檢查更新…
+
+en: About…
+zh_TW: 關於…
+
+en: Open another database file under a schema name
+zh_TW: 以結構描述名稱開啟另一個資料庫檔案
+
+en: Open a project file (.sqbpro)
+zh_TW: 開啟專案檔 (.sqbpro)
+
+en: Save the project
+zh_TW: 儲存專案
+
+en: New Database
+zh_TW: 新增資料庫
+
+en: Create a new database file (Ctrl+N)
+zh_TW: 建立新的資料庫檔案 (Ctrl+N)
+
+en: Open an existing database file (Ctrl+O)
+zh_TW: 開啟現有的資料庫檔案 (Ctrl+O)
+
+en: Write changes to the database file (Ctrl+S)
+zh_TW: 將變更寫入資料庫檔案 (Ctrl+S)
+
+en: Revert the database to the last saved state
+zh_TW: 將資料庫還原到上次儲存的狀態
+
+en: Undo the last change: {l} (Ctrl+Z)
+zh_TW: 復原上一個變更：{l} (Ctrl+Z)
+
+en: Nothing to undo
+zh_TW: 沒有可復原的動作
+
+en: Switch to the light style
+zh_TW: 切換到淺色風格
+
+en: Switch to the dark style
+zh_TW: 切換到深色風格
+
+en: Read only
+zh_TW: 唯讀
+
+en: Unsaved changes
+zh_TW: 未儲存的變更
+
+en: In-Memory Database
+zh_TW: 記憶體資料庫
+
+en:  [read only]
+zh_TW:  [唯讀]
+
+en: Do you want to save the changes made to the database file?
+zh_TW: 是否要儲存對資料庫檔案所做的變更？
+
+en: Discard
+zh_TW: 捨棄
+
+en: The in-memory database will be lost. Do you want to save it to a file first?
+zh_TW: 記憶體資料庫將會遺失。是否要先將其儲存到檔案？
+
+en: Save As…
+zh_TW: 另存新檔…
+
+en: Are you sure you want to delete the {kind} '{name}'?\nAll data associated with it will be lost.
+zh_TW: 確定要刪除{kind} '{name}' 嗎？\n所有相關資料都將遺失。
+
+en: Yes
+zh_TW: 是
+
+en: No
+zh_TW: 否
+
+en: Compact Database
+zh_TW: 壓縮資料庫
+
+en: Compacting the database rebuilds the file to reclaim unused space (VACUUM). This may take a while for large databases.
+zh_TW: 壓縮資料庫會重建檔案以回收未使用的空間 (VACUUM)。對於大型資料庫，這可能需要一些時間。
+
+en: Database compacted.
+zh_TW: 資料庫已壓縮。
+
+en: Delete Table
+zh_TW: 刪除資料表
+
+en: Delete View
+zh_TW: 刪除檢視表
+
+en: Delete Index
+zh_TW: 刪除索引
+
+en: Delete Trigger
+zh_TW: 刪除觸發程序
+
+en: SQLite Documentation
+zh_TW: SQLite 文件
+
+en: SQLite SQL Syntax
+zh_TW: SQLite SQL 語法
+
+en: Refusing to open '{path}'.
+zh_TW: 拒絕開啟 '{path}'。
+
+en: Could not start the web browser (xdg-open): {e}
+zh_TW: 無法啟動網頁瀏覽器 (xdg-open)：{e}
+
+en: Refusing to open the link '{url}'.
+zh_TW: 拒絕開啟連結 '{url}'。
+
+en: Project files
+zh_TW: 專案檔
+
+en: SQLite database files
+zh_TW: SQLite 資料庫檔案
+
+en: Move the mouse over a button or field to see what it does. Click or press Escape to leave.
+zh_TW: 將滑鼠移到按鈕或欄位上即可查看其作用。按一下或按 Esc 結束。
+
+# --- Plot dock (gui/plot.rs) ---
+
+en: None
+zh_TW: 無
+
+en: Line
+zh_TW: 直線
+
+en: Impulse
+zh_TW: 脈衝
+
+en: Plot saved to {path}
+zh_TW: 繪圖已儲存到 {path}
+
+en: The plot could not be saved: {e}
+zh_TW: 無法儲存繪圖：{e}
+
+en: Browse a table or run a query to plot its data.
+zh_TW: 瀏覽資料表或執行查詢以繪製其資料。
+
+en: Column
+zh_TW: 欄
+
+en: Colour
+zh_TW: 色彩
+
+en: (row number)
+zh_TW: （列號）
+
+en: Line type:
+zh_TW: 線條類型：
+
+en: Point shape:
+zh_TW: 點的形狀：
+
+en: Load all data
+zh_TW: 載入全部資料
+
+en: Plot up to {max} rows instead of the first {first}
+zh_TW: 繪製最多 {max} 列，而非前 {first} 列
+
+en: Save current plot…
+zh_TW: 儲存目前的繪圖…
+
+en: PNG image
+zh_TW: PNG 圖片
+
+en: Choose one or more Y columns.
+zh_TW: 請選擇一個或多個 Y 欄。
+
+en: Showing the first {shown} of {total} rows.
+zh_TW: 顯示共 {total} 列中的前 {shown} 列。
+
+en: row number
+zh_TW: 列號
+
+en: The plot could not be captured.
+zh_TW: 無法擷取繪圖。
+
+en: Circle
+zh_TW: 圓形
+
+en: Diamond
+zh_TW: 菱形
+
+en: Square
+zh_TW: 正方形
+
+en: Cross
+zh_TW: 叉號
+
+en: Plus
+zh_TW: 加號
+
+# --- Edit Pragmas (gui/pragmas.rs) ---
+
+en: not available
+zh_TW: 無法使用
+
+en: Discard the edited values
+zh_TW: 捨棄已編輯的值
+
+en: Pragmas saved.
+zh_TW: Pragma 已儲存。
+
+# --- Printing (gui/print.rs) ---
+
+en: Could not create the print file: {e}
+zh_TW: 無法建立列印檔案：{e}
+
+en: Could not write the print file: {e}
+zh_TW: 無法寫入列印檔案：{e}
+
+# --- Database Structure (gui/structure.rs) ---
+
+en: temporary
+zh_TW: 暫存
+
+en: attached
+zh_TW: 已附加
+
+en: {name} ({n} rows)
+zh_TW: {name}（{n} 列）
+
+en: on {table}
+zh_TW: 於 {table}
+
+en: Clear the filter
+zh_TW: 清除篩選
+
+en: Filter tables and columns
+zh_TW: 篩選資料表與欄
+
+en: Detach this database (DETACH DATABASE)
+zh_TW: 卸離此資料庫 (DETACH DATABASE)
+
+en: Browse Table
+zh_TW: 瀏覽資料表
+
+en: Export as CSV file…
+zh_TW: 匯出為 CSV 檔案…
+
+en: Copy Name
+zh_TW: 複製名稱
+
+en: Copy Create statement
+zh_TW: 複製 CREATE 陳述式
+
+en: No database opened.\nUse File > New Database or File > Open Database, or drop a file here.
+zh_TW: 未開啟資料庫。\n請使用「檔案 > 新增資料庫」或「檔案 > 開啟資料庫」，或將檔案拖放到此處。
+
+# --- Import and export (import_export.rs) ---
+
+en: The CSV file does not contain any data.
+zh_TW: CSV 檔案沒有任何資料。
+
+en: The table '{table}' has {n} columns but the CSV file has {width}.
+zh_TW: 資料表 '{table}' 有 {n} 欄，但 CSV 檔案有 {width} 欄。
+
+# --- Project files (project.rs) ---
+
+en: The project file is not valid XML: {e}
+zh_TW: 專案檔不是有效的 XML：{e}
+
+en: This is not a DB Viewer project file.
+zh_TW: 這不是 DB Viewer 的專案檔。
+
+en: The project names no database.
+zh_TW: 專案未指定資料庫。
+
+en: Could not save the project '{path}': {e}
+zh_TW: 無法儲存專案 '{path}'：{e}
+
+en: The project file is too large.
+zh_TW: 專案檔太大。
+
+en: Could not read '{path}': {e}
+zh_TW: 無法讀取 '{path}'：{e}
+
+# --- Added: texts in calls that span several lines ---
+
+en: menu|View
+zh_TW: 檢視
+
+en: Views
+zh_TW: 檢視表
+
+en: Indices
+zh_TW: 索引
+
+en: Triggers
+zh_TW: 觸發程序
+
+en: This change requires rebuilding the table, but the table is referenced by foreign keys of {tables} and Foreign Keys are enabled, so rows in those tables could be deleted.
+zh_TW: 此變更需要重建資料表，但該資料表被 {tables} 的外部索引鍵參照且外部索引鍵已啟用，因此這些資料表中的列可能會被刪除。
+
+en: {keyword} cannot be executed while there are pending changes. Please write or revert your changes first.
+zh_TW: 有待處理的變更時無法執行 {keyword}。請先寫入或還原您的變更。
+
+en: -- The table is rebuilt: a new table is created, the data is copied and\n-- indices, triggers and views are recreated.
+zh_TW: -- 重建資料表：建立新資料表，複製資料，並\n-- 重新建立索引、觸發程序與檢視表。
+
+en: Foreign keys of {tables} refer to this table. OK first writes all pending changes to the database file, then rebuilds the table with Foreign Keys switched off and writes the result. It cannot be undone.
+zh_TW: {tables} 的外部索引鍵參照此資料表。「確定」會先將所有待處理的變更寫入資料庫檔案，然後在關閉外部索引鍵的情況下重建資料表並寫入結果。此動作無法復原。
+
+en: These changes rebuild the table: a new table is created, the data is copied and indices, triggers and views are recreated. Indices on removed fields are deleted.
+zh_TW: 這些變更會重建資料表：建立新資料表，複製資料，並重新建立索引、觸發程序與檢視表。被移除欄位上的索引將被刪除。
+
+# --- Browse Data: toolbar, find bar, column search and cell menu ---
+
+en: Between this and…
+zh_TW: 介於此值與…之間
+
+en: Case Sensitive
+zh_TW: 區分大小寫
+
+en: Click here to jump to the specified record
+zh_TW: 按一下這裡跳至指定的記錄
+
+en: Close Find Bar
+zh_TW: 關閉尋找列
+
+en: Close column search
+zh_TW: 關閉欄搜尋
+
+en: Containing
+zh_TW: 包含
+
+en: Cut
+zh_TW: 剪下
+
+en: Duplicate record
+zh_TW: 複製記錄
+
+en: Enter column name
+zh_TW: 輸入欄名
+
+en: Row number to go to
+zh_TW: 要移至的列號
+
+en: Save the rows that pass the filters as CSV
+zh_TW: 將通過篩選的列儲存為 CSV
+
+en: Save the rows that pass the filters as JSON
+zh_TW: 將通過篩選的列儲存為 JSON
+
+en: Export to CSV
+zh_TW: 匯出為 CSV
+
+en: Export to JSON
+zh_TW: 匯出為 JSON
+
+en: Find Column
+zh_TW: 尋找欄
+
+en: Find a column by its name (Ctrl+Shift+F)
+zh_TW: 依名稱尋找欄 (Ctrl+Shift+F)
+
+en: Find in cells (Ctrl+F)
+zh_TW: 在儲存格中尋找 (Ctrl+F)
+
+en: Find in table
+zh_TW: 在資料表中尋找
+
+en: Find next column
+zh_TW: 下一欄
+
+en: Next match (Enter, F3)
+zh_TW: 下一個相符 (Enter, F3)
+
+en: Find previous column
+zh_TW: 上一欄
+
+en: Previous match (Shift+F3)
+zh_TW: 上一個相符 (Shift+F3)
+
+en: Greater or equal
+zh_TW: 大於或等於
+
+en: Greater than
+zh_TW: 大於
+
+en: Add a row with the default values to the table shown
+zh_TW: 向顯示的資料表新增一列預設值
+
+en: Interpret the search pattern as a regular expression
+zh_TW: 將搜尋模式解譯為規則運算式
+
+en: Invalid regular expression: {e}
+zh_TW: 無效的規則運算式：{e}
+
+en: Less or equal
+zh_TW: 小於或等於
+
+en: Less than
+zh_TW: 小於
+
+en: No column found
+zh_TW: 找不到欄
+
+en: Not containing
+zh_TW: 不包含
+
+en: Not equal to
+zh_TW: 不等於
+
+en: Type the values of a new row in a dialog
+zh_TW: 在對話方塊中輸入新列的值
+
+en: Open a new data browser for another table
+zh_TW: 為另一個資料表開啟新的資料瀏覽器
+
+en: Print currently browsed table data (Ctrl+P)
+zh_TW: 列印目前瀏覽的資料表資料 (Ctrl+P)
+
+en: Refresh the data in the selected table (F5, Ctrl+R)
+zh_TW: 重新整理選取資料表中的資料 (F5, Ctrl+R)
+
+en: Regular Expression
+zh_TW: 規則運算式
+
+en: Regular expression
+zh_TW: 規則運算式
+
+en: Replace all
+zh_TW: 全部取代
+
+en: Replace all matches
+zh_TW: 取代所有相符項目
+
+en: Replace next match
+zh_TW: 取代下一個相符項目
+
+en: Replace text in cells (Ctrl+H)
+zh_TW: 取代儲存格中的文字 (Ctrl+H)
+
+en: Replace with
+zh_TW: 取代為
+
+en: Show the rows in their stored order again
+zh_TW: 重新依儲存順序顯示各列
+
+en: Save Table As…
+zh_TW: 另存資料表…
+
+en: Save as view
+zh_TW: 另存為檢視表
+
+en: Create a view with the filters, sorting and display formats shown here
+zh_TW: 以此處顯示的篩選、排序和顯示格式建立檢視
+
+en: Save the table as it is shown now
+zh_TW: 依目前顯示的樣子儲存資料表
+
+en: Table or view whose data is shown
+zh_TW: 顯示其資料的資料表或檢視
+
+en: Text to search for, using the options next to it
+zh_TW: 要尋找的文字（使用旁邊的選項）
+
+en: Replacement text
+zh_TW: 取代為的文字
+
+en: Upper and lower case must match
+zh_TW: 大小寫必須一致
+
+en: The found pattern must match the whole cell
+zh_TW: 找到的模式必須與整個儲存格相符
+
+en: Filter by This Exact Value
+zh_TW: 依此確切值篩選
+
+en: Whole Cell
+zh_TW: 整個儲存格
+
+# --- Browse Data: selection in the status bar ---
+
+en: . Sum: {sum}; Average: {average}; Min: {min}; Max: {max}
+zh_TW: 。總和：{sum}；平均：{average}；最小值：{min}；最大值：{max}
+
+en: {rows} row(s), {columns} column(s)
+zh_TW: {rows} 列，{columns} 欄
+
+# --- Execute SQL: tabs, find bar, editor menu, collations ---
+
+en: -- EXECUTING ALL IN '{tab}'\n--
+zh_TW: -- 在 '{tab}' 中執行全部\n--
+
+en: -- EXECUTING LINE IN '{tab}'\n--
+zh_TW: -- 在 '{tab}' 中執行這一行\n--
+
+en: -- EXECUTING SELECTION IN '{tab}'\n--
+zh_TW: -- 在 '{tab}' 中執行選取範圍\n--
+
+en: Close Tab
+zh_TW: 關閉分頁
+
+en: Close the database file (Ctrl+F4)
+zh_TW: 關閉資料庫檔案 (Ctrl+F4)
+
+en: Do you want to save the changes made to the SQL file {file}?
+zh_TW: 是否要儲存對 SQL 檔案 {file} 所做的變更？
+
+en: This SQL tab has changes. Save them in a new project file?
+zh_TW: 此 SQL 分頁有變更。要儲存至新的專案檔嗎？
+
+en: Do you want to save the changes made to this SQL tab in the project file '{file}'?
+zh_TW: 是否要將此 SQL 分頁的變更儲存到專案檔 '{file}'？
+
+en: Duplicate Tab
+zh_TW: 複製分頁
+
+en: Find and Replace…
+zh_TW: 尋找與取代…
+
+en: Find…
+zh_TW: 尋找…
+
+en: Rename Tab
+zh_TW: 重新命名分頁
+
+en: Some SQL tabs have unsaved changes. Do you want to save them? SQL files are saved to their files, the other tabs in the project file.
+zh_TW: 部分 SQL 分頁有未儲存的變更。是否要儲存？SQL 檔案會儲存到各自的檔案，其他分頁則儲存到專案檔。
+
+en: The file "{file}" was modified by another program. Do you want to reload it?
+zh_TW: 檔案「{file}」已被其他程式修改。是否要重新載入？
+
+en: Matches must be whole words
+zh_TW: 相符項目必須是完整單字
+
+en: Whole Words
+zh_TW: 全字拼寫須相符
+
+en: Reloading discards your changes.
+zh_TW: 重新載入會捨棄您的變更。
+
+# --- Main window: tabs, window layout, recent files, status bar ---
+
+en: All tabs are closed. Show them again from the View menu.
+zh_TW: 所有分頁均已關閉。可從「檢視」選單重新顯示。
+
+en: Busy
+zh_TW: 忙碌中
+
+en: Clear List
+zh_TW: 清除清單
+
+en: Close Edit Pragmas and hide all docks
+zh_TW: 關閉「編輯 Pragma」並隱藏所有停駐窗格
+
+en: Ctrl+Shift+{n}: open read-only
+zh_TW: Ctrl+Shift+{n}：以唯讀方式開啟
+
+en: Docks at the Bottom
+zh_TW: 停駐面板在底部
+
+en: Docks on the Left
+zh_TW: 停駐面板在左側
+
+en: Docks on the Right
+zh_TW: 停駐面板在右側
+
+en: Docks at the Top
+zh_TW: 停駐面板在頂部
+
+en: Reset Window Layout
+zh_TW: 重設視窗配置
+
+en: SQL is being executed
+zh_TW: 正在執行 SQL
+
+en: Simplify Window Layout
+zh_TW: 簡化視窗配置
+
+en: The database file was changed by another program; the data was refreshed.
+zh_TW: 資料庫檔案已被其他程式修改；資料已重新整理。
+
+en: The text encoding of the database
+zh_TW: 資料庫的文字編碼
+
+en: Top
+zh_TW: 頂部
+
+en: Window Layout
+zh_TW: 視窗配置
+
+# --- Preferences ---
+
+en: "Double quotes" (standard SQL, recommended)
+zh_TW: "雙引號"（標準 SQL，建議）
+
+en: Always start in this folder
+zh_TW: 一律從此資料夾開始
+
+en: Ask whether to save changed SQL tabs that are not linked to a file in a project file when quitting
+zh_TW: 結束時詢問是否將未連結檔案的已修改 SQL 分頁儲存到專案檔
+
+en: At character boundaries
+zh_TW: 在字元邊界
+
+en: At whitespace boundaries
+zh_TW: 在空白邊界
+
+en: At word boundaries
+zh_TW: 在字詞邊界
+
+en: Open the most recent database when DB Viewer starts
+zh_TW: DB Viewer 啟動時開啟最近的資料庫
+
+en: Choose a folder
+zh_TW: 選擇資料夾
+
+en: Show a close button on each tab
+zh_TW: 在每個分頁上顯示關閉按鈕
+
+en: Code completion
+zh_TW: 程式碼完成
+
+en: DB file extensions:
+zh_TW: 資料庫副檔名：
+
+en: Data Browser
+zh_TW: 資料瀏覽器
+
+en: Database
+zh_TW: 資料庫
+
+en: Database encoding
+zh_TW: 資料庫編碼
+
+en: Font size of the Database Structure tab
+zh_TW: 「資料庫結構」分頁的字型大小
+
+en: Default field type
+zh_TW: 預設欄位型別
+
+en: Default location
+zh_TW: 預設位置
+
+en: Delay time (ms)
+zh_TW: 延遲（毫秒）
+
+en: Turn off the REGEXP function
+zh_TW: 關閉 REGEXP 函式
+
+en: Do not provide the REGEXP function (also used by /pattern/ filters). Takes effect when a database is opened.
+zh_TW: 不提供 REGEXP 函式（/模式/ 篩選也會使用）。於開啟資料庫時生效。
+
+en: Error indicators
+zh_TW: 錯誤指示器
+
+en: Escape character
+zh_TW: 跳脫字元
+
+en: Export Settings…
+zh_TW: 匯出設定…
+
+en: Extensions
+zh_TW: 擴充功能
+
+en: File name patterns of the Open Database dialog, separated by spaces, e.g. *.db *.sqlite
+zh_TW: 「開啟資料庫」對話方塊的檔名模式，以空格分隔，例如 *.db *.sqlite
+
+en: Font size
+zh_TW: 字型大小
+
+en: Foreign keys
+zh_TW: 外部索引鍵
+
+en: Formatted
+zh_TW: 已格式化
+
+en: General
+zh_TW: 一般
+
+en: Horizontal tiling
+zh_TW: 水平並排
+
+en: Import Settings…
+zh_TW: 匯入設定…
+
+en: Write SQL keywords in capitals
+zh_TW: 以大寫字母書寫 SQL 關鍵字
+
+en: Loading other extensions is not supported for security reasons.
+zh_TW: 基於安全考量，不支援載入其他擴充功能。
+
+en: Max Recent Files:
+zh_TW: 最近使用檔案的最大數量：
+
+en: Most characters shown in a cell of the grid
+zh_TW: 網格儲存格中顯示的最多字元數
+
+en: NULL
+zh_TW: NULL
+
+en: Never
+zh_TW: 永不
+
+en: Normal size
+zh_TW: 一般大小
+
+en: Show just the icon
+zh_TW: 只顯示圖示
+
+en: Show just the text
+zh_TW: 只顯示文字
+
+en: Ask whether to keep SQL tabs in a new project file
+zh_TW: 詢問是否在新專案檔中保留 SQL 分頁
+
+en: Quotes for identifiers
+zh_TW: 識別碼的引號
+
+en: Regular
+zh_TW: 一般值
+
+en: Remember last location
+zh_TW: 記住上次的位置
+
+en: Remember last location for current session only
+zh_TW: 僅在目前工作階段記住上次的位置
+
+en: Show schema statements on one line
+zh_TW: 在一行中顯示結構描述陳述式
+
+en: Results font size
+zh_TW: 結果字型大小
+
+en: SQL
+zh_TW: SQL
+
+en: SQL run each time a database is opened
+zh_TW: 每次開啟資料庫時執行的 SQL
+
+en: Save these settings to a file
+zh_TW: 將這些設定儲存到檔案
+
+en: Settings exported to {path}.
+zh_TW: 設定已匯出到 {path}。
+
+en: Settings files
+zh_TW: 設定檔
+
+en: Settings imported. Press OK to use them.
+zh_TW: 設定已匯入。按「確定」即可使用。
+
+en: Draw images inside cells
+zh_TW: 在儲存格內繪製影像
+
+en: Show the data again when another program changes a database that is opened read-only
+zh_TW: 其他程式修改以唯讀方式開啟的資料庫時重新顯示資料
+
+en: Show the editor and the results side by side
+zh_TW: 並排顯示編輯器與結果
+
+en: Most characters shown per cell
+zh_TW: 每個儲存格顯示的最多字元數
+
+en: Tab size
+zh_TW: 定位字元寬度
+
+en: The file is not a DB Viewer settings file.
+zh_TW: 該檔案不是 DB Viewer 設定檔。
+
+en: The file is too large to be a settings file.
+zh_TW: 檔案太大，不可能是設定檔。
+
+en: The image could not be read.
+zh_TW: 無法讀取圖片。
+
+en: The quotes that auto-completion writes around names that need them
+zh_TW: 自動完成在需要引號的名稱周圍寫入的引號
+
+en: Text to the right of the icon
+zh_TW: 文字在圖示右側
+
+en: Text below the icon
+zh_TW: 文字在圖示下方
+
+en: Row limit for auto-completion and selection totals
+zh_TW: 自動完成和選取範圍合計的列數上限
+
+en: Time after the last key press before a filter is applied
+zh_TW: 最後一次按鍵到套用篩選的時間
+
+en: Toolbar style:
+zh_TW: 工具列樣式：
+
+en: Turn on foreign key checks when a database is opened
+zh_TW: 開啟資料庫時啟用外部索引鍵檢查
+
+en: Underline the part of the SQL that caused an error
+zh_TW: 在造成錯誤的 SQL 部分加上底線
+
+en: Use Ctrl+Shift+1 … 9 to open recent files read-only
+zh_TW: 使用 Ctrl+Shift+1 … 9 以唯讀方式開啟最近使用的檔案
+
+en: Indent with tab characters
+zh_TW: 以定位字元縮排
+
+en: When off, the Tab key inserts spaces up to the next tab stop
+zh_TW: 停用時，Tab 鍵會插入空格直到下一個定位點
+
+en: When read-only, refresh on changed file
+zh_TW: 唯讀時，檔案變更後重新整理
+
+en: Wrap lines
+zh_TW: 自動換行
+
+en: Write it before an operator character to search for that character, e.g. \\=1
+zh_TW: 在運算子字元前加上它即可搜尋該字元，例如 \\=1
+
+en: [Square brackets]
+zh_TW: [方括號]
+
+en: `Grave accents`
+zh_TW: `反引號`
+
+en: {kind}: text / background colour
+zh_TW: {kind}：文字 / 背景色彩
+
+# --- Database Structure and DB Schema dock ---
+
+en: Browsables
+zh_TW: 可瀏覽的物件
+
+en: Clipboard/Drop Options
+zh_TW: 複製/拖放選項
+
+en: Copy as set in Clipboard/Drop Options
+zh_TW: 依複製/拖放選項複製
+
+en: Edit Index {name}
+zh_TW: 編輯索引 {name}
+
+en: Edit Trigger {name}
+zh_TW: 編輯觸發程序 {name}
+
+en: Edit View {name}
+zh_TW: 編輯檢視表 {name}
+
+en: Edit the statements and execute them to change the object.
+zh_TW: 編輯這些陳述式並執行以變更物件。
+
+en: Enquoted Names
+zh_TW: 加上引號的名稱
+
+en: INSERT Statement
+zh_TW: INSERT 陳述式
+
+en: Just Names
+zh_TW: 僅名稱
+
+en: Modify Index
+zh_TW: 修改索引
+
+en: Modify Trigger
+zh_TW: 修改觸發程序
+
+en: Modify View
+zh_TW: 修改檢視表
+
+en: Print the structure of the database (Ctrl+P)
+zh_TW: 列印資料庫結構 (Ctrl+P)
+
+en: Printing is available in the Database Structure, Browse Data and Execute SQL tabs.
+zh_TW: 可在「資料庫結構」、「瀏覽資料」與「執行 SQL」分頁中列印。
+
+en: Qualified Names
+zh_TW: 完整名稱
+
+en: Reload the database structure (F5)
+zh_TW: 重新載入資料庫結構 (F5)
+
+en: SELECT Statement
+zh_TW: SELECT 陳述式
+
+en: Write names in quotes
+zh_TW: 以引號括住名稱
+
+en: Write names with their table (and database)
+zh_TW: 連同資料表（與資料庫）寫出名稱
+
+# --- Dialogs: import, export, index, compact ---
+
+en: Abort import
+zh_TW: 中止匯入
+
+en: Add expression column
+zh_TW: 新增運算式欄
+
+en: Advanced
+zh_TW: 進階
+
+en: An expression column must not contain ';'.
+zh_TW: 運算式欄不可包含 ';'。
+
+en: File to import
+zh_TW: 要匯入的檔案
+
+en: Name of the file to write
+zh_TW: 要寫入的檔案名稱
+
+en: Conflict strategy:
+zh_TW: 衝突處理方式：
+
+en: Data type detection
+zh_TW: 資料型別偵測
+
+en: Import the SQL file into a new database file?\nChoose No to run it on the database that is open now.
+zh_TW: 要將 SQL 檔匯入新的資料庫檔案嗎？\n選擇「否」則在目前開啟的資料庫上執行。
+
+en: Encoding:
+zh_TW: 編碼：
+
+en: Stop when a value is missing
+zh_TW: 缺少值時停止
+
+en: File {file} already exists. Please choose a different name.
+zh_TW: 檔案 {file} 已存在。請選擇其他名稱。
+
+en: Ignore default values
+zh_TW: 忽略預設值
+
+en: Ignore row
+zh_TW: 略過該列
+
+en: Index an SQL expression instead of a column
+zh_TW: 索引 SQL 運算式而非欄
+
+en: Missing value for the NOT NULL column '{column}' in line {line}.
+zh_TW: 第 {line} 行缺少 NOT NULL 欄 '{column}' 的值。
+
+en: Several rows in each INSERT (VALUES lists)
+zh_TW: 每個 INSERT 中多列（VALUES 清單）
+
+en: Other
+zh_TW: 其他
+
+en: Please write or revert the changes of the open database first.
+zh_TW: 請先寫入或還原已開啟資料庫的變更。
+
+en: Read numbers with a decimal comma, like 1 234,5
+zh_TW: 讀取以逗號為小數點的數字，例如 1 234,5
+
+en: Remove this expression column
+zh_TW: 移除此運算式欄
+
+en: Replace existing row
+zh_TW: 取代現有的列
+
+en: Replace non-alphanumeric characters in column names
+zh_TW: 取代欄名中的非英數字元
+
+en: Select the databases to compact:
+zh_TW: 選取要壓縮的資料庫：
+
+en: Stop the import at an empty field of a NOT NULL column without default value
+zh_TW: 遇到沒有預設值之 NOT NULL 欄的空白欄位時停止匯入
+
+en: The file is too large to be converted from its encoding.
+zh_TW: 檔案太大，無法從其編碼轉換。
+
+en: Use INTEGER and REAL for columns with numbers; when off, all columns of a new table are TEXT
+zh_TW: 對含數字的欄使用 INTEGER 與 REAL；停用時，新資料表的所有欄均為 TEXT
+
+en: Read numbers in the local format
+zh_TW: 依本地格式讀取數字
+
+en: Compacting writes all pending changes to the database first.
+zh_TW: 壓縮會先將所有待處理的變更寫入資料庫。
+
+en: When importing into an existing table, empty fields stay empty instead of getting the default value of the column
+zh_TW: 匯入到現有資料表時，空白欄位保持空白，而不使用該欄的預設值
+
+en: expression, e.g. lower(name)
+zh_TW: 運算式，例如 lower(name)
+
+# --- Edit Database Cell additions ---
+
+en: Copy Hex and Characters
+zh_TW: 複製十六進位和字元
+
+en: Editing row={row}, column={column}
+zh_TW: 正在編輯 列={row}，欄={column}
+
+en: Evaluation
+zh_TW: 求值
+
+en: Fit to window
+zh_TW: 符合視窗
+
+en: Open in default application
+zh_TW: 在預設應用程式中開啟
+
+en: Original size
+zh_TW: 原始大小
+
+en: RTL Text
+zh_TW: 由右至左文字
+
+en: Save file reference…
+zh_TW: 儲存檔案參照…
+
+en: Store the name of a file in this cell instead of its contents
+zh_TW: 在此儲存格中儲存檔名而非其內容
+
+en: The cell editor contains data that has not been applied to the database yet.\nDo you want to apply the edited data to the cell it came from?
+zh_TW: 儲存格編輯器包含尚未套用到資料庫的資料。\n是否要將編輯後的資料套用到其來源儲存格？
+
+en: The data is not valid. Do you really want to apply it to the cell?
+zh_TW: 資料無效。確定要將其套用到儲存格嗎？
+
+en: The expression could not be evaluated: {e}
+zh_TW: 無法對運算式求值：{e}
+
+en: The cell editor has changes that are not applied
+zh_TW: 儲存格編輯器有未套用的變更
+
+en: Zoom
+zh_TW: 縮放
+
+# --- Plot dock additions ---
+
+en: Automatic
+zh_TW: 自動
+
+en: BMP image
+zh_TW: BMP 圖片
+
+en: Bars of a label X axis are stacked instead of side by side
+zh_TW: 標籤型 X 軸的長條堆疊顯示，而非並排
+
+en: Date/Time
+zh_TW: 日期/時間
+
+en: Fixed number format
+zh_TW: 固定數字格式
+
+en: JPEG image
+zh_TW: JPEG 圖片
+
+en: Label
+zh_TW: 標籤
+
+en: Logarithmic scale (X)
+zh_TW: 對數刻度 (X)
+
+en: Logarithmic scale (Y)
+zh_TW: 對數刻度 (Y)
+
+en: Numeric
+zh_TW: 數值
+
+en: Open the plot as an image to print it
+zh_TW: 將繪圖開啟為圖片以便列印
+
+en: Show legend
+zh_TW: 顯示圖例
+
+en: Stacked bars
+zh_TW: 堆疊長條
+
+en: Write the axis numbers without abbreviations
+zh_TW: 座標軸數字不使用縮寫
+
+en: X axis:
+zh_TW: X 軸：
+
+# --- Browse Data grid additions ---
+
+en: Align Left
+zh_TW: 靠左對齊
+
+en: Align Right
+zh_TW: 靠右對齊
+
+en: 16-byte GUID to text
+zh_TW: 16 位元組 GUID 轉文字
+
+en: Bold (Ctrl+B)
+zh_TW: 粗體 (Ctrl+B)
+
+en: Center Horizontally
+zh_TW: 水平置中
+
+en: Remove All Conditional Formats
+zh_TW: 移除所有條件式格式
+
+en: Copy column name
+zh_TW: 複製欄名
+
+en: Equal to
+zh_TW: 等於
+
+en: Hide Columns
+zh_TW: 隱藏欄
+
+en: In range
+zh_TW: 在範圍內
+
+en: Is NULL
+zh_TW: 為 NULL
+
+en: Is empty
+zh_TW: 為空
+
+en: Is not NULL
+zh_TW: 不為 NULL
+
+en: Is not empty
+zh_TW: 不為空
+
+en: Opening '{value}'…
+zh_TW: 正在開啟 '{value}'…
+
+en: Select column
+zh_TW: 選取欄
+
+en: Set Filter Expression
+zh_TW: 設定篩選運算式
+
+en: Underline (Ctrl+U)
+zh_TW: 底線 (Ctrl+U)
+
+en: Base a Conditional Format on This
+zh_TW: 以此為基礎建立條件式格式
+
+en: Value is not a valid URL or filename: {value}
+zh_TW: 該值不是有效的 URL 或檔名：{value}
+
+en: Microseconds since 1601 to date
+zh_TW: 自 1601 年起的微秒數轉日期
+
+en: Microseconds since 1601 to local time
+zh_TW: 自 1601 年起的微秒數轉本地時間
+
+# --- Foreign key values ---
+
+en: No matching value
+zh_TW: 沒有相符的值
+
+# --- Unlock view editing ---
+
+en: Edit this view, using this column to identify the rows. The view needs INSTEAD OF triggers.
+zh_TW: 使用此欄識別列來編輯此檢視表。該檢視表需要 INSTEAD OF 觸發程序。
+
+en: Lock view editing
+zh_TW: 鎖定檢視表編輯
+
+en: The view can be edited now; rows are identified by '{key}'. Editing needs INSTEAD OF triggers on the view.
+zh_TW: 現在可以編輯該檢視表；列以 '{key}' 識別。編輯需要檢視表上的 INSTEAD OF 觸發程序。
+
+en: Unlock view editing
+zh_TW: 解除鎖定檢視表編輯
+
+# --- Find All ---
+
+en: Find All
+zh_TW: 全部尋找
+
+en: Mark all matches
+zh_TW: 標記所有相符項目
+
+en: {n} found
+zh_TW: 找到 {n} 處
+
+# --- Font sizes, Sort Keys, reloading SQL files ---
+
+en: Font size:
+zh_TW: 字型大小：
+
+en: Ignore any external change of the file without asking
+zh_TW: 不詢問，忽略檔案的所有外部變更
+
+en: Asking resumes once the file is changed and saved.
+zh_TW: 檔案被修改並儲存後會再次詢問。
+
+en: No to All
+zh_TW: 全部否
+
+en: Reload the file on any external change without asking
+zh_TW: 不詢問，每次外部變更時重新載入檔案
+
+en: Sort Keys
+zh_TW: 排序索引鍵
+
+en: Sort the keys of JSON objects when the data is formatted
+zh_TW: 格式化資料時排序 JSON 物件的索引鍵
+
+en: Use an own font size
+zh_TW: 使用自己的字型大小
+
+en: Yes to All
+zh_TW: 全部是
+
+# --- Several CSV files ---
+
+en: Each file is imported into a table named after it
+zh_TW: 每個檔案都匯入到以其命名的資料表
+
+en: Import each file into a table named after it
+zh_TW: 將每個檔案匯入到以其命名的資料表
+
+en: Imported {n} rows from {files} files.
+zh_TW: 已從 {files} 個檔案匯入 {n} 列。
+
+en: Match Similar
+zh_TW: 選取相似項目
+
+en: Select the files with the same columns as the shown one
+zh_TW: 選取與顯示的檔案欄位相同的檔案
+
+en: Separate tables
+zh_TW: 個別資料表
+
+# --- Row heights ---
+
+en: Fit row heights to contents
+zh_TW: 使列高符合內容
+
+en: Make the rows tall enough for values with several lines
+zh_TW: 讓列足夠高以顯示多行值
+
+# --- Plot: Date, Time and PDF ---
+
+en: Date
+zh_TW: 日期
+
+en: PDF document
+zh_TW: PDF 文件
+
+en: Time
+zh_TW: 時間
+
+# --- Edit Index ---
+
+en: Edit Index Definition
+zh_TW: 編輯索引定義
+
+en: Index '{name}' changed.
+zh_TW: 索引 '{name}' 已變更。
+
+en: Move down
+zh_TW: 下移
+
+en: Move up
+zh_TW: 上移
+
+# --- Selection only ---
+
+en: Search and replace only in the text that was selected when this was checked
+zh_TW: 僅在勾選此選項時所選取的文字中尋找與取代
+
+en: Select the text to search in first.
+zh_TW: 請先選取要搜尋的文字。
+
+en: Selection only
+zh_TW: 僅限選取範圍
+
+# --- Printing cell images ---
+
+en: Text is printed from the web browser; images are opened in the image viewer to print them
+zh_TW: 文字從網頁瀏覽器列印；圖片在圖片檢視器中開啟以便列印
+
+# --- Word wrap in cells ---
+
+en: Wrap long text in cells
+zh_TW: 儲存格中的長文字自動換行
+
+en: Long text in a cell continues on the next line.
+zh_TW: 儲存格中的長文字會在下一行繼續。
+
+# --- Wrap around in the SQL find bar ---
+
+en: Wrap around
+zh_TW: 循環搜尋
+
+en: At the end of the text, continue searching from the other end
+zh_TW: 到達文字末端時從另一端繼續尋找
+
+# --- CSV export: other line ends ---
+
+en: The characters written at the end of each line
+zh_TW: 寫在每一行結尾的字元
+
+# --- Export SQL: Keep original CREATE statements ---
+
+en: Write CREATE statements as stored
+zh_TW: 依儲存的樣子寫出 CREATE 陳述式
+
+en: Write the statements as they were written when the objects were created (with comments) instead of in DB Viewer's layout
+zh_TW: 依建立物件時的寫法（包括註解）寫出陳述式，而非使用 DB Viewer 的配置
+
+# --- Plot: axis type per column ---
+
+en: Axis Type
+zh_TW: 座標軸類型
+
+en: Only columns with numbers can be plotted on a Y axis
+zh_TW: 只有數字欄才能繪製在 Y 軸上
+
+# --- Custom display format checks ---
+
+en: Custom display format must contain a function call applied to {column}
+zh_TW: 自訂顯示格式必須包含套用到 {column} 的函式呼叫
+
+en: Custom display format must return only one column but it returned {n}.
+zh_TW: 自訂顯示格式只能傳回一欄，但傳回了 {n} 欄。
+
+en: Error in custom display format. Message from database engine:\n\n{e}
+zh_TW: 自訂顯示格式發生錯誤。資料庫引擎訊息：\n\n{e}
+
+# --- Find and Replace dialog (Execute SQL) ---
+
+en: Find and Replace
+zh_TW: 尋找與取代
+
+en: Find text:
+zh_TW: 尋找文字：
+
+en: Replace with:
+zh_TW: 取代為：
+
+en: Match exact case
+zh_TW: 大小寫須相符
+
+en: Whole words only
+zh_TW: 僅完整單字
+
+en: Search backwards
+zh_TW: 向後搜尋
+
+en: Search towards the start of the text instead of towards the end
+zh_TW: 向文字開頭而非結尾尋找
+
+en: When checked, the pattern to find is searched only in the current selection.
+zh_TW: 勾選時僅在目前的選取範圍中搜尋。
+
+en: Use regular expressions
+zh_TW: 使用規則運算式
+
+en: Find Next
+zh_TW: 找下一個
+
+en: Go to the next match after the cursor (or before it, when searching backwards)
+zh_TW: 移至游標後的下一個相符（向後尋找時為游標前）
+
+en: Mark every match in the text
+zh_TW: 標記文字中的每個相符
+
+en: Replace every match in the text
+zh_TW: 取代文字中的每個相符
+
+# --- Collation needed ---
+
+en: Ask before creating unknown collations
+zh_TW: 建立未知定序前詢問
+
+en: A database can need a collation function that DB Viewer does not know; it can then be replaced by a simple text comparison
+zh_TW: 資料庫可能需要 DB Viewer 不認識的定序函式；此時可改用簡單的文字比較
+
+en: Collation needed! Proceed?
+zh_TW: 需要定序！是否繼續？
+
+en: A table in this database requires a special collation function '{name}' that this application can't provide without further knowledge.\nIf you choose to proceed, be aware bad things can happen to your database.\nCreate a backup!
+zh_TW: 此資料庫中的一個資料表需要特殊的定序函式 '{name}'，本應用程式在沒有更多資訊的情況下無法提供。\n若選擇繼續，請注意您的資料庫可能會出現問題。\n請先備份！
+
+en: Yes, and don't ask again
+zh_TW: 是，不再詢問
+
+en: Create unknown collations without asking (Preferences > Database)
+zh_TW: 不詢問，直接建立未知的定序（偏好設定 > 資料庫）
+
+# --- Edit Table: constraint columns ---
+
+en: Available
+zh_TW: 可用
+
+en: Selected
+zh_TW: 已選取
+
+en: Add this column
+zh_TW: 新增此欄
+
+en: Remove this column
+zh_TW: 移除此欄
+
+# --- Toolbar styles per area ---
+
+en: Main Window
+zh_TW: 主視窗
+
+# --- Row count ---
+
+en: determining row count…
+zh_TW: 正在計算列數…
+
+en: {first} – {last} of ≥ {total}
+zh_TW: {first} – {last} / ≥ {total}
+
+en: {first} – {last} of {total} (clipped at {limit} rows)
+zh_TW: {first} – {last} / {total}（限制為 {limit} 列）
+
+# --- Edit Database Cell: open with ---
+
+en: Open the contents of this cell in the default application; changes saved there can be applied to the cell
+zh_TW: 在預設應用程式中開啟此儲存格的內容；在那裡儲存的變更可以套用到儲存格
+
+en: Open with
+zh_TW: 開啟方式
+
+en: Open the contents of this cell in an application you choose
+zh_TW: 在您選擇的應用程式中開啟此儲存格的內容
+
+en: No application for this kind of data
+zh_TW: 沒有適用於此類資料的應用程式
+
+en: Other Application
+zh_TW: 其他應用程式
+
+en: Open in application
+zh_TW: 在應用程式中開啟
+
+en: Open the link (http, https, ftp, mailto) or the file named in this cell
+zh_TW: 開啟此儲存格中的連結（http、https、ftp、mailto）或檔案
+
+en: The data of this cell is open in another application. Save it there, then apply it to the cell.
+zh_TW: 此儲存格的資料已在另一個應用程式中開啟。在那裡儲存後，再套用到儲存格。
+
+en: Apply Saved Data
+zh_TW: 套用已儲存的資料
+
+en: Store the file saved in the other application in this cell
+zh_TW: 將在另一個應用程式中儲存的檔案存入此儲存格
+
+en: Keep the cell as it is
+zh_TW: 保持儲存格不變
+
+en: '{name}' has no program to start.
+zh_TW: '{name}' 沒有可啟動的程式。
+
+en: Could not start '{name}': {e}
+zh_TW: 無法啟動 '{name}'：{e}
+
+en: The command of '{name}' has an unclosed quote.
+zh_TW: '{name}' 的命令中有未閉合的引號。
+
+# --- Display format: geometry ---
+
+en: SpatiaLite geometry as an SVG picture
+zh_TW: SpatiaLite 幾何圖形作為 SVG 圖片
+
+# --- Font families ---
+
+en: Font
+zh_TW: 字型
+
+en: Font:
+zh_TW: 字型：
+
+en: SQL editor font
+zh_TW: SQL 編輯器字型
+
+en: Finding the installed fonts…
+zh_TW: 正在尋找已安裝的字型…
+
+en: Rename Data Browser
+zh_TW: 重新命名資料瀏覽器
+
+en: Close Data Browser
+zh_TW: 關閉資料瀏覽器
+
+en: Set a new name for the data browser. An empty name shows the table name again.
+zh_TW: 為資料瀏覽器設定新名稱。名稱留空時會再次顯示資料表名稱。
+
+en: The clipboard holds more cells than are selected.\nPaste all of them anyway?
+zh_TW: 剪貼簿中的儲存格比所選的多。\n仍要全部貼上嗎？
+
+en: Add to Filter
+zh_TW: 加入篩選
+
+en: Set to NULL
+zh_TW: 設為 NULL
+
+en: Copy the CREATE statement and, for a table, INSERT statements with its data
+zh_TW: 複製 CREATE 陳述式；若為資料表，也複製包含其資料的 INSERT 陳述式
+
+en: Add New Record
+zh_TW: 新增記錄
+
+en: Replace all the values you typed with the defaults?
+zh_TW: 要將您輸入的所有值取代為預設值嗎？
+
+en: Auto-increment
+zh_TW: 自動遞增
+
+en: Type the values of the new row. Bold fields must have a value.
+zh_TW: 輸入新列的值。粗體欄位必須有值。
+
+en: Error adding record. Message from database engine:\n\n{e}
+zh_TW: 新增記錄時發生錯誤。資料庫引擎的訊息：\n\n{e}
+
+en: Unique constraint
+zh_TW: 唯一條件約束
+
+en: The values of the new row. Default values that are left unchanged are filled in by the database.
+zh_TW: 新列的值。未變更的預設值由資料庫填入。
+
+en: Check constraint: {check}
+zh_TW: CHECK 條件約束： {check}
+
+en: Default value: {default}
+zh_TW: 預設值： {default}
+
+en: Foreign key: {fk}
+zh_TW: 外部索引鍵： {fk}
+
+en: A table with the name '{table}' already exists in schema '{schema}'.
+zh_TW: 結構描述「{schema}」中已有名為「{table}」的資料表。
+
+en: Choose another database to move the table there, with its indices and triggers
+zh_TW: 選擇另一個資料庫，將資料表連同其索引和觸發程序移到那裡
+
+en: The database the table is created in
+zh_TW: 建立資料表所在的資料庫
+
+en: Import CSV file(s)…
+zh_TW: 匯入 CSV 檔案…
+
+en: Open a Database or Project
+zh_TW: 開啟資料庫或專案
+
+en: Select the action to apply to the dropped file(s).\nNote: only 'Import' will process more than one file.
+zh_TW: 請選擇要對拖放的檔案執行的動作。\n注意：只有「匯入」會處理多個檔案。
+
+en: Opened '{name}' from recent file list
+zh_TW: 已從最近檔案清單開啟「{name}」
+
+en: Opened '{name}' in read-only mode from recent file list
+zh_TW: 已從最近檔案清單以唯讀模式開啟「{name}」
+
+en: StepLeft
+zh_TW: 左階梯
+
+en: StepRight
+zh_TW: 右階梯
+
+en: StepCenter
+zh_TW: 置中階梯
+
+en: Disc
+zh_TW: 實心圓
+
+en: Star
+zh_TW: 星形
+
+en: Triangle
+zh_TW: 三角形
+
+en: TriangleInverted
+zh_TW: 倒三角形
+
+en: CrossSquare
+zh_TW: 方框叉
+
+en: PlusSquare
+zh_TW: 方框加號
+
+en: CrossCircle
+zh_TW: 圓圈叉
+
+en: PlusCircle
+zh_TW: 圓圈加號
+
+en: Peace
+zh_TW: 和平符號
+
+en: Other (code)
+zh_TW: 其他（代碼）
+
+en: Other (printable)
+zh_TW: 其他（可列印）
+
+en: The Unicode code of the character, e.g. 9 for a tab
+zh_TW: 字元的 Unicode 碼，例如定位字元為 9
+
+en: The data contains too many control characters to read it with this separator or quote character.
+zh_TW: 資料包含的控制字元過多，無法以此分隔符號或引號字元讀取。
+
+# --- Syntax highlighting and INI settings files ---
+
+en: Syntax highlighting
+zh_TW: 語法突顯
+
+en: Context
+zh_TW: 上下文
+
+en: Keyword
+zh_TW: 關鍵字
+
+en: Function
+zh_TW: 函式
+
+en: Comment
+zh_TW: 註解
+
+en: Identifier
+zh_TW: 識別字
+
+en: String
+zh_TW: 字串
+
+en: Current line
+zh_TW: 目前行
+
+en: Foreground
+zh_TW: 前景
+
+en: Selection background
+zh_TW: 選取範圍背景
+
+en: Selection foreground
+zh_TW: 選取範圍前景
+
+en: Highlight
+zh_TW: 突顯
+
+en: Use the colour of the application style
+zh_TW: 使用應用程式樣式的色彩
+
+en: Initialization File (*.ini)
+zh_TW: 初始化檔案 (*.ini)
+
+en: Read settings from a file written by Export Settings or from an INI settings file
+zh_TW: 從「匯出設定」寫出的檔案或 INI 設定檔讀取設定
+
+en: Nothing was changed: the column(s) {columns} only take numbers (type INTEGER or REAL), but the new value is not a number.
+zh_TW: 未做任何變更：欄 {columns} 只接受數字（INTEGER 或 REAL 類型），但新值不是數字。
+
+en: Changing pragmas or compacting first writes all pending changes to the database.\nContinue?
+zh_TW: 變更 pragma 或壓縮會先將所有待處理的變更寫入資料庫。\n要繼續嗎？
+
+en: Execution stopped by the user
+zh_TW: 執行已被使用者停止
+
+en: The content of the clipboard is smaller than the range selected.\nDo you want to insert it anyway?
+zh_TW: 剪貼簿的內容小於所選範圍。\n仍要插入嗎？
+
+en: The field '{name}' cannot be removed while it is used by: {sql}\nChange or remove that constraint first.
+zh_TW: 欄位「{name}」正被以下內容使用，無法移除：{sql}\n請先修改或移除該約束。
+
+en: The field '{name}' is NOT NULL, but {n} row(s) have no value for it. Give it a default value, or fill in these rows first.
+zh_TW: 欄位「{name}」為 NOT NULL，但有 {n} 列沒有它的值。請為其設定預設值，或先填寫這些列。
+
+en: The database '{path}' of the project was not found. Where is it?
+zh_TW: 找不到專案的資料庫「{path}」。它在哪裡？
+
+en: The database '{path}' of the project was not found. Only the SQL tabs of the project were opened.
+zh_TW: 找不到專案的資料庫「{path}」。僅開啟了專案的 SQL 分頁。
+
+en: Page Size: SQLite kept the old value. The page size cannot be changed while the journal mode is WAL.
+zh_TW: 頁面大小：SQLite 保留了舊值。日誌模式為 WAL 時無法變更頁面大小。
+
+en: -- EXECUTING FILE '{file}'\n--
+zh_TW: -- 執行檔案 '{file}'\n--
+
+en: Line {line}: {e}
+zh_TW: 第 {line} 行：{e}
+
+en: The table '{table}' does not exist.
+zh_TW: 資料表 '{table}' 不存在。
+
+en: The database file was replaced by another program; it was opened again.
+zh_TW: 資料庫檔案已被其他程式取代，已重新開啟。
+
+en: Nothing was changed: the column(s) {columns} are NOT NULL and need a value; an empty value is not allowed there.
+zh_TW: 未做任何變更：欄 {columns} 為 NOT NULL，需要一個值；不允許空值。
+
+en: The field '{name}' is NOT NULL, so it needs a default value: rows added without a value for it would be refused. Enter a default value, e.g. {example}.
+zh_TW: 欄位 '{name}' 為 NOT NULL，因此需要預設值：未為其提供值而新增的列會被拒絕。請輸入預設值，例如 {example}。
+
+en: This is one of SQLite's own tables, which SQLite manages and does not let you change or delete. sqlite_sequence keeps the largest AUTOINCREMENT value of each table, so that values are never used twice; it is created when a table has AUTOINCREMENT. Its rows can be edited to reset a counter.
+zh_TW: 這是 SQLite 自己的資料表，由 SQLite 管理，不允許修改或刪除。sqlite_sequence 保存每個資料表最大的 AUTOINCREMENT 值，讓值不會被重複使用；當某個資料表使用 AUTOINCREMENT 時會建立它。可以編輯它的列來重設計數器。
+
+en: Clear the search
+zh_TW: 清除搜尋

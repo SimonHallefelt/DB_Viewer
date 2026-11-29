@@ -1,0 +1,244 @@
+# Development Plan
+
+Goal: a complete, secure program in Rust for creating, browsing, editing
+and designing SQLite databases, with the features, workflow and user
+interface described in Feature_Specification.txt.
+
+Related documents: Feature_Specification.txt, Implemented_Features.txt,
+Roadmap.txt, Intentional_Exclusions.txt, Additional_Feature_Requests.txt,
+IMPLEMENTATION.md.
+
+## Current status (2026-11-29)
+
+All features of Feature_Specification.txt are implemented, apart from
+those left out on purpose (Intentional_Exclusions.txt). The bug review of
+Phase 5 is done: the problems it found are fixed and covered by
+regression tests.
+
+The application was rewritten on top of egui/eframe and rusqlite on
+2026-11-11 (the earlier GPUI prototype could not be built and only showed
+placeholder text). All four main tabs, the Edit Database Cell, SQL Log and
+DB Schema docks, Write/Revert Changes and Undo, import and export, the Edit
+Table (with table rebuilds), Create Index and Save as View dialogs,
+preferences and the command line work and are covered by unit tests. See
+Implemented_Features.txt for details and Roadmap.txt for the gaps.
+
+Added on 2026-11-12:
+- Fixes: the Edit Table dialog no longer grows without bound; New Record
+  fills NOT NULL columns
+- Schema tree: click a row to expand it, filter box, Show Row Counts
+- Edit Table: one editable Type drop-down, Foreign Key column, Strict,
+  Modify Table with a table rebuild (types, constraints, order)
+- Undo of single changes
+- Browse Data: type to edit, clickable headers, sorting by several
+  columns, filter in any column, hide columns, Clear Sorting, Paste, Copy
+  as SQL, Duplicate Record, Save as View
+- Execute SQL: background execution with Stop, Find/Replace, Un/comment,
+  error position, open several files, save results as a view
+- File: New In-Memory Database, Save Database As; Case Sensitive Like
+  pragma; Help links; sun/moon style button; cell word wrap and Format JSON
+
+Later on 2026-11-12:
+- Fix: the dock panel no longer grows wider on every frame
+- Edit Table: table constraints can be edited
+- Browse Data: Insert Values, Jump to referenced record, Show rowid column,
+  Find and Replace in cells
+- Execute SQL: auto-completion; the editor stays visible while running
+- Import: Table from CSV data in Clipboard
+
+Added on 2026-11-13:
+- Icons on the toolbar buttons, in the schema tree and the table selector,
+  drawn for DB Viewer (images/, SVG sources in images/src/)
+- Browse Data: Paste in the cell context menu
+- Edit Table: Index Constraints, Foreign Keys and Check Constraints tabs;
+  On Conflict for the primary key
+- Fixes: column widths fit their contents when a table is first shown;
+  New Record selects the new row also when the data is sorted or filtered
+- Modify Table of tables that others reference while Foreign Keys are on
+- File > Attach Database…, attached databases in the schema tree, Browse
+  Data and Edit Table (schema selector)
+- Edit Database Cell: Text, Binary (hex editing), Image, JSON and XML modes
+  with Auto-switch, validation and Auto-format
+- Browse Data: regular expression filters (/pattern/) and REGEXP in SQL
+- Browse Data: display formats, conditional formats, Format toolbar,
+  frozen columns
+- Browse Data: Set Encoding (text in Latin-1, Windows-1252, UTF-16 …)
+- Project files (.sqbpro)
+- View > Toolbars: DB, Extra DB, Project and Format toolbars
+- Help: What's This?, Bug Report, Feature Request, Check for Updates
+- Plot dock (egui_plot)
+- New Data Browser (several Browse Data tabs)
+- Print (Browse Data and Execute SQL) through the web browser
+- Docks can be placed right, left, at the bottom or floating
+- Translations: Preferences > Language (System, English, Svenska), with a
+  complete Swedish translation (translations/sv.txt)
+- Format toolbar: Justify alignment
+- Dependencies: rusqlite 0.42, rfd 0.18
+
+Later on 2026-11-13 and on 2026-11-14:
+- Browse Data: complete toolbar (Save Table As… with CSV and
+  JSON export of the filtered data, Print, Replace, Find Column), find bar
+  below the table with Regular Expression and F3, Find Column bar,
+  selection Sum/Average/Min/Max in the status bar, Use as Filter in the
+  cell menu, keyboard shortcuts (Delete, Alt+Delete, Cut, Ctrl+Shift+C,
+  Ctrl+Alt+C, Ctrl+', Tab, Ctrl/Shift+Space, Ctrl+PageUp/Down, Ctrl+R)
+- Execute SQL: Rename/Duplicate/Close Tab, dragging tabs, Ctrl+Tab and
+  Ctrl+W, asking to save changed tabs, reloading changed SQL files, log
+  headers, Whole Words and Regular Expression in the find bar, editor
+  context menu, fallback for unknown collations; Close Database is now
+  Ctrl+F4 / Alt+Shift+W
+- Main window: closable main tabs, View > Window Layout, docks at the top,
+  dock shortcuts (Ctrl+E/L/D/I), Recent Files shortcuts and Clear List,
+  F1, Ctrl+Shift+S, Ctrl+Shift+W, Detach Database in the File menu, Extra
+  DB Toolbar, encoding and Busy in the status bar, refresh of
+  read-only databases changed on disk, Edit > Modify/Delete Table for the
+  table shown in Browse Data
+- Preferences: tabs General, Database, Data Browser, SQL and Extensions
+  with all planned settings (default location of file dialogs,
+  toolbar style, database encoding, foreign keys on opening, SQL after
+  opening, cell colours, symbol limit, images in cells, filter delay and
+  escape character, editor tab size, wrapping, identifier quotes, error
+  indicators, horizontal tiling, …), Export and Import Settings
+- Database Structure: Print and Refresh, Modify View/Index/Trigger in
+  Execute SQL, drag and drop of names into the SQL editor, Copy with
+  Clipboard/Drop Options, Browsables and All in the DB Schema dock
+- Command line: -q, --import-csv, CSV and project files as argument,
+  several -s, -S, -o, -O, -v
+- Dialogs: CSV import encoding, other separators/quotes and advanced
+  options, several CSV files, multi-row INSERT export, index expression
+  columns, Compact Database per database, mandatory fields in Insert
+  Values, Import Database from SQL file
+- Edit Database Cell: RTL Text and Evaluation modes, unsaved-edit prompt,
+  ASCII column and Copy Hex and Characters, open in default application, file
+  reference, print, image zoom
+- Plot: X axis type, bar charts (stacked or grouped), legend, fixed
+  number format, logarithmic scales, copy, print, JPEG and BMP, plot
+  settings in project files
+- Browse Data grid: Select column, Copy column name, hiding several
+  columns, filter box menu, Ctrl+Shift+click, more display formats,
+  alignment buttons, Ctrl+B and Ctrl+U
+- Foreign key value drop-down while editing; SQL call tips and Help
+  button for errors
+- Unlock view editing (also in project files)
+- JSON/XML highlighting in the cell editor; Find All in the SQL editor
+- One toolbar row with Attach Database; main tabs without close
+  buttons
+- Font size per column and rule, JSON Sort Keys, Yes/No to All for
+  changed SQL files, more CSV line ends
+- Import CSV of several files in one dialog (Separate tables, Match
+  Similar)
+- Browse Data: Fit row heights to contents
+- Menu bar mnemonics (Alt+F, Alt+E, Alt+V, Alt+L, Alt+H)
+- German translation (translations/de.txt)
+- Column widths remembered per table and in project files
+- Performance tests (tests/performance.rs and perf_ GUI tests) and faster
+  multi-cell updates and deletes
+- Plot: Date and Time X axis types, save as PDF
+- Expression columns anywhere in the Edit Index dialog
+- Preferences: Wrap long text in cells
+- Fit row heights to contents is a mode for the rows on screen
+- Wrap around in the SQL find bar
+- Export CSV: line ends of several characters
+- Export SQL: Write CREATE statements as stored
+- Plot: Axis Type column; only numeric columns on the Y axes
+- Custom display formats are checked before they are used
+- Mnemonics for the items inside the menus
+- Command line: INI setting names for -o/-O
+- Execute SQL: Find and Replace dialog (Ctrl+H)
+- "Collation needed! Proceed?" asks before creating unknown collations
+- Edit Table: Available / Selected lists for constraint columns
+- Toolbar styles per area, text under the icon
+- Row count in the background (">= n"), rows limit ("clipped at n rows")
+- Import CSV and Set Encoding: 36 encodings (encoding_rs)
+- Edit Database Cell: Open with, Apply Saved Data, Open in application
+- Display format: SpatiaLite geometry as an SVG picture (without the extension)
+- Font families: Format toolbar, conditional formats, data and editor fonts
+- 14 new icons (drawn for DB Viewer) on toolbar buttons and menu items
+- Translations: Brazilian Portuguese, Czech, Dutch, French, Indonesian, Italian, Japanese, Korean, Polish, Romanian, Russian, Simplified Chinese, Spanish, Traditional Chinese, Turkish, Ukrainian
+- Installed fonts as fallback for scripts the built-in fonts lack
+- Bold cells use the Bold face of installed font families
+- Projects: all data browsers; serialised table names are read
+- Projects: the pragmas stored with the database
+- Modify Index in the Edit Index dialog
+- Selection only in the SQL find bar
+- Several items selected in the schema tree (Ctrl+click) for copy and drag
+
+Added on 2026-11-15:
+- Preferences > SQL: syntax highlighting table (colours, bold,
+  italic and underline; current line, background, foreground, selection
+  and matching parentheses); functions and table names highlighted
+- Import Settings also reads INI settings files
+- Edit Database Cell: bold JSON and XML text
+- Punjabi translation (translations/pa.txt, Gurmukhi script); menu
+  mnemonics are only underlined when they can be typed
+
+Added on 2026-11-18:
+- Delete and Cut on cells no longer empty INTEGER or REAL columns
+  (additional feature request 5)
+- Review of known kinds of bugs in programs of this kind; the problems
+  found are listed in Roadmap.txt until they are fixed
+
+Added on 2026-11-19 (the review findings, tried one by one):
+- Sorting with equal values is stable across pages; REALs written like
+  SQLite ("3.0"); control characters visible in cells
+- Copy keeps empty texts; Refresh reads the schema and reopens a file
+  replaced on disk; Edit Pragmas re-reads its values
+- Editing virtual tables (FTS5) works again; the SQL Log shows values
+- Import CSV: clear rules for empty fields, line numbers in errors
+- Edit Table: unticking PK unticks AI; cell editor: binary detection,
+  remembered word wrap, data font; plot rescales; older project files
+
+Added on 2026-11-20 (a second review of filters, paste and exports):
+- Exact filters keep the written form of numbers (=007, =1.50)
+- Duplicate Record with UNIQUE columns; pasted cells keep their types
+  (BLOBs stay binary)
+- Failed exports keep the old file (temporary file first)
+- Dependencies: clap 4.6.9; rusqlite 0.43 (fixes of three use-after-free
+  bugs in rusqlite; empty or comment-only SQL is an error now, which DB
+  Viewer never prepares)
+
+Additional feature requests (see Additional_Feature_Requests.txt): all
+fifteen are done (requests 6 to 15 on 2026-11-19: protected SQLite
+tables, NOT NULL columns always get a valid value, whole-column search,
+one search bar at a time, data browser tabs with their close button,
+grid lines end at the last row, clearable filter and search boxes,
+distinct toolbar bands, one look for all tabs, toolbars and docks).
+
+## Next steps
+
+### Phase 1 - Remaining editing features
+- Done (2026-11-13)
+
+### Phase 2 - Browse Data enhancements
+- Done (2026-11-14)
+
+### Phase 3 - Remaining features
+- Done (2026-11-15): 21 languages (see translations/README.md)
+
+### Phase 4 - Completing the specification
+- Done (2026-11-15): a review of every menu, dialog and message (Punjabi and
+  British English, the global filter with several terms, syntax
+  highlighting colours, data browser renaming, paste details, the file
+  drop dialog, menu order and mnemonics, plot shapes, Insert Values
+  details and others); the Error Log is excluded on purpose
+
+### Phase 5 - Bug review
+- Done (2026-11-19): the bugs found by the review are fixed, and all
+  candidates were tried one by one; those DB Viewer had are fixed (see
+  Implemented_Features.txt and the regression tests)
+
+### Waiting for dependencies
+- Re-enable screen reader support (accesskit) once zvariant, zvariant_derive
+  and zbus_names are maintained again (RUSTSEC-2026-0370 to -0372 still
+  apply to all versions as of 2026-11-15)
+- Arabic and Persian translations once egui lays out bidirectional
+  (right-to-left) text
+
+## Rules (from AGENTS.md)
+- Security first; no new dependencies without checking them
+  (pin versions, check advisories, prefer crates with few dependencies)
+- Keep packages up to date and remove unused ones
+- Always build and test before committing; commit when the code builds
+  and several files were changed
+- Stay inside the project folder; do not change the rest of the system
+- Keep spelling and documentation accurate

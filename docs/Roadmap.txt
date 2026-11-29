@@ -1,0 +1,20 @@
+# Roadmap
+
+Features that DB Viewer does not have yet, or that are planned to change,
+and known problems. What already works is listed in
+Implemented_Features.txt. Features that are left out on purpose, such as
+encrypted databases, are listed in Intentional_Exclusions.txt instead.
+
+Last checked: 2026-11-29.
+
+## Languages
+
+DB Viewer has 21 languages. Planned:
+
+- Arabic (ar_SA) and Persian (fa): excluded for now, because egui has no
+  bidirectional (right-to-left) layout; see Intentional_Exclusions.txt.
+
+## Known problems
+
+None at the moment. Problems that were found and fixed are covered by the
+regression tests in src/gui/regression_tests.rs and tests/regressions.rs.

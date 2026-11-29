@@ -1,0 +1,3425 @@
+# Russian translation of DB Viewer.
+#
+# Format: pairs of lines, "en: <English text>" followed by "ru: <Russian
+# text>". In the texts, \n is a line break and \\ a backslash. Names in
+# braces, such as {path}, are filled in by the program and must be kept.
+# See README.md in this folder.
+
+# --- JSON and XML checks (cell_format.rs) ---
+
+en: {message} (line {line}, column {column})
+ru: {message} (строка {line}, столбец {column})
+
+en: Expected '{c}'
+ru: Ожидалось '{c}'
+
+en: Too deeply nested
+ru: Слишком глубокая вложенность
+
+en: Expected a string as object key
+ru: Ожидалась строка в качестве ключа объекта
+
+en: Expected ',' or '}'
+ru: Ожидалось ',' или '}'
+
+en: Expected ',' or ']'
+ru: Ожидалось ',' или ']'
+
+en: Expected a JSON value
+ru: Ожидалось значение JSON
+
+en: Unexpected end of the text
+ru: Неожиданный конец текста
+
+en: Unterminated string
+ru: Незавершённая строка
+
+en: Invalid \\u escape
+ru: Недопустимая escape-последовательность \\u
+
+en: Invalid escape sequence
+ru: Недопустимая escape-последовательность
+
+en: Control character in string
+ru: Управляющий символ в строке
+
+en: Invalid number
+ru: Недопустимое число
+
+en: '&' must start a reference such as &amp;
+ru: '&' должен начинать ссылку, например &amp;
+
+en: Unknown reference '&{name};'
+ru: Неизвестная ссылка '&{name};'
+
+en: Attributes must be separated by white space
+ru: Атрибуты должны разделяться пробелами
+
+en: Invalid attribute name
+ru: Недопустимое имя атрибута
+
+en: Duplicate attribute '{name}'
+ru: Повторяющийся атрибут '{name}'
+
+en: Attribute '{name}' needs a value
+ru: Атрибуту '{name}' нужно значение
+
+en: Attribute values must be quoted
+ru: Значения атрибутов должны быть в кавычках
+
+en: '<' is not allowed in attribute values
+ru: '<' не допускается в значениях атрибутов
+
+en: Unterminated attribute value
+ru: Незавершённое значение атрибута
+
+en: ']]>' is not allowed in text
+ru: ']]>' не допускается в тексте
+
+en: '<' inside a tag
+ru: '<' внутри тега
+
+en: Unterminated markup
+ru: Незавершённая разметка
+
+en: Invalid end tag
+ru: Недопустимый закрывающий тег
+
+en: Invalid element name
+ru: Недопустимое имя элемента
+
+en: '--' is not allowed inside a comment
+ru: '--' не допускается внутри комментария
+
+en: There must be exactly one root element
+ru: Должен быть ровно один корневой элемент
+
+en: Expected </{open}>
+ru: Ожидалось </{open}>
+
+en: Text outside the root element
+ru: Текст вне корневого элемента
+
+en: CDATA outside the root element
+ru: CDATA вне корневого элемента
+
+en: There is no root element
+ru: Нет корневого элемента
+
+en: The data is not a supported image (PNG, JPEG, GIF, BMP or ICO).
+ru: Данные не являются поддерживаемым изображением (PNG, JPEG, GIF, BMP или ICO).
+
+en: The image could not be read: {e}
+ru: Не удалось прочитать изображение: {e}
+
+en: Each byte needs two hex digits
+ru: Каждому байту нужны две шестнадцатеричные цифры
+
+# --- Settings (config.rs) ---
+
+en: Follow desktop style
+ru: Как в рабочем окружении
+
+en: Light style
+ru: Светлый стиль
+
+en: Dark style
+ru: Тёмный стиль
+
+en: Edit Database Cell
+ru: Редактирование ячейки
+
+en: SQL Log
+ru: Журнал SQL
+
+en: DB Schema
+ru: Схема БД
+
+en: Plot
+ru: График
+
+en: Right
+ru: Справа
+
+en: Left
+ru: Слева
+
+en: Bottom
+ru: Снизу
+
+en: Floating window
+ru: Плавающее окно
+
+# --- Database (db.rs) ---
+
+en: Table
+ru: Таблица
+
+en: View
+ru: Представление
+
+en: Index
+ru: Индекс
+
+en: Trigger
+ru: Триггер
+
+en: Analysis Limit
+ru: Предел анализа
+
+en: Auto Vacuum
+ru: Auto Vacuum
+
+en: Automatic Index
+ru: Автоматический индекс
+
+en: Case Sensitive Like
+ru: Like с учётом регистра
+
+en: Checkpoint Full FSYNC
+ru: Checkpoint Full FSYNC
+
+en: Foreign Keys
+ru: Внешние ключи
+
+en: Full FSYNC
+ru: Full FSYNC
+
+en: Ignore Check Constraints
+ru: Игнорировать ограничения CHECK
+
+en: Journal Mode
+ru: Режим журнала
+
+en: Journal Size Limit
+ru: Предельный размер журнала
+
+en: Locking Mode
+ru: Режим блокировки
+
+en: Max Page Count
+ru: Максимальное число страниц
+
+en: Page Size
+ru: Размер страницы
+
+en: Query Only
+ru: Только чтение запросов (Query Only)
+
+en: Recursive Triggers
+ru: Рекурсивные триггеры
+
+en: Secure Delete
+ru: Безопасное удаление
+
+en: Synchronous
+ru: Синхронизация
+
+en: Temp Store
+ru: Временное хранилище
+
+en: User Version
+ru: Пользовательская версия
+
+en: WAL Auto Checkpoint
+ru: Автоматическая контрольная точка WAL
+
+en: The file '{path}' does not exist.
+ru: Файл '{path}' не существует.
+
+en: Could not open '{path}': {e}
+ru: Не удалось открыть '{path}': {e}
+
+en: The database is opened read-only.
+ru: База данных открыта только для чтения.
+
+en: There is nothing to undo.
+ru: Нечего отменять.
+
+en: The change can no longer be undone: {e}
+ru: Изменение больше нельзя отменить: {e}
+
+en: The change was not made: afterwards, {n} row(s) would break foreign keys (e.g. a row of '{table}' that refers to '{parent}').
+ru: Изменение не выполнено: после него {n} строк(а) нарушили бы внешние ключи (например, строка '{table}', ссылающаяся на '{parent}').
+
+en: Please enter a schema name for the attached database.
+ru: Введите имя схемы для присоединённой базы данных.
+
+en: Please write or revert the pending changes first: SQLite cannot attach a database inside a transaction.
+ru: Сначала запишите или отмените ожидающие изменения: SQLite не может присоединить базу данных внутри транзакции.
+
+en: The file name is not valid UTF-8.
+ru: Имя файла не является корректным UTF-8.
+
+en: Please write or revert the pending changes first: SQLite cannot detach a database inside a transaction.
+ru: Сначала запишите или отмените ожидающие изменения: SQLite не может отсоединить базу данных внутри транзакции.
+
+en: The row could not be found. It may have been changed or deleted.
+ru: Строка не найдена. Возможно, она была изменена или удалена.
+
+en: Invalid value '{value}' for {pragma}
+ru: Недопустимое значение '{value}' для {pragma}
+
+en: Pragmas cannot be changed while there are pending changes. Please write or revert your changes first.
+ru: Прагмы нельзя изменять, пока есть ожидающие изменения. Сначала запишите или отмените изменения.
+
+en: Please write or revert pending changes first.
+ru: Сначала запишите или отмените ожидающие изменения.
+
+en: Please choose a different file than the current database.
+ru: Выберите файл, отличный от текущей базы данных.
+
+en: Please write or revert pending changes before compacting the database.
+ru: Запишите или отмените ожидающие изменения перед сжатием базы данных.
+
+# --- Browse Data (gui/browse.rs) ---
+
+en: Not found in the next {limit} cells
+ru: Не найдено в следующих {limit} ячейках
+
+en: Not found
+ru: Не найдено
+
+en: Replace
+ru: Заменить
+
+en: Replace All
+ru: Заменить все
+
+en: {n} replaced (stopped after {max} cells)
+ru: Заменено: {n} (остановлено после {max} ячеек)
+
+en: {n} replaced
+ru: Заменено: {n}
+
+en: Close
+ru: Закрыть
+
+en: Edit Cell
+ru: Редактировать ячейку
+
+en: Set as NULL
+ru: Установить NULL
+
+en: Text encoding for all tables: {encoding}
+ru: Кодировка текста для всех таблиц: {encoding}
+
+en: Paste
+ru: Вставить
+
+en: {n} cell(s) pasted.
+ru: Вставлено ячеек: {n}.
+
+en: No cells were changed: an empty value is not valid in the number columns {columns}. Leave these columns out of the selection, or use Set as NULL (Alt+Delete) if they allow NULL.
+ru: Ни одна ячейка не изменена: пустое значение недопустимо в числовых столбцах {columns}. Исключите эти столбцы из выделения или используйте «Установить NULL» (Alt+Delete), если они допускают NULL.
+
+en: The foreign key is NULL; there is no referenced record.
+ru: Внешний ключ равен NULL; связанной записи нет.
+
+en: Jump to referenced record
+ru: Перейти к связанной записи
+
+en: The table '{target}' has no primary key to look up.
+ru: У таблицы '{target}' нет первичного ключа для поиска.
+
+en: The referenced table '{target}' does not exist.
+ru: Связанная таблица '{target}' не существует.
+
+en: Showing the record of '{target}' referenced by '{column}'.
+ru: Показана запись '{target}', на которую ссылается '{column}'.
+
+en: Duplicate Record
+ru: Дублировать запись
+
+en: Record duplicated.
+ru: Запись продублирована.
+
+en: Delete Record
+ru: Удалить запись
+
+en: {n} record(s) deleted.
+ru: Удалено записей: {n}.
+
+en: New Record
+ru: Новая запись
+
+en: New record inserted.
+ru: Новая запись вставлена.
+
+en: New record inserted. The filters were cleared to show it.
+ru: Новая запись вставлена. Фильтры сброшены, чтобы показать её.
+
+en: Could not insert a new record:\n{e}\n\nA CHECK, UNIQUE or foreign key constraint may require values that cannot be chosen automatically. Use Execute SQL to insert the record.
+ru: Не удалось вставить новую запись:\n{e}\n\nОграничение CHECK, UNIQUE или внешнего ключа может требовать значений, которые нельзя выбрать автоматически. Используйте «Выполнить SQL», чтобы вставить запись.
+
+en: No database opened.
+ru: Нет открытой базы данных.
+
+en: Table:
+ru: Таблица:
+
+en: Clear Filters
+ru: Сбросить фильтры
+
+en: Clear all filters
+ru: Сбросить все фильтры
+
+en: Clear Sorting
+ru: Сбросить сортировку
+
+en: Filter on every column
+ru: Фильтр по всем столбцам
+
+en: Show only rows where any column matches:
+ru: Показывать только строки, в которых совпадает любой столбец:
+
+en: Add a row to the table shown
+ru: Добавить строку в показанную таблицу
+
+en: Insert Values…
+ru: Вставить значения…
+
+en: Delete the selected record(s)
+ru: Удалить выбранные записи
+
+en: Export…
+ru: Экспорт…
+
+en: Format
+ru: Формат
+
+en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
+ru: Показать панель форматирования: шрифт, цвета и выравнивание выбранных столбцов, форматы отображения и условные форматы
+
+en: (read only)
+ru: (только чтение)
+
+en: Scroll to the beginning
+ru: Прокрутить в начало
+
+en: Go up one page
+ru: На страницу вверх
+
+en: 0 – 0 of 0
+ru: 0 – 0 из 0
+
+en: {first} – {last} of {total}
+ru: {first} – {last} из {total}
+
+en: Go down one page
+ru: На страницу вниз
+
+en: Go to the last row
+ru: К последней строке
+
+en: Go to:
+ru: Перейти к:
+
+en: The database does not contain any tables or views.
+ru: База данных не содержит таблиц и представлений.
+
+en: B
+ru: Ж
+
+en: Bold
+ru: Жирный
+
+en: I
+ru: К
+
+en: Italic
+ru: Курсив
+
+en: U
+ru: Ч
+
+en: Underline
+ru: Подчёркнутый
+
+en: Text colour:
+ru: Цвет текста:
+
+en: Background:
+ru: Фон:
+
+en: Clear Format
+ru: Очистить формат
+
+en: Remove the style, display format and conditional formats of the selected columns
+ru: Убрать стиль, формат отображения и условные форматы выбранных столбцов
+
+en: Display Format…
+ru: Формат отображения…
+
+en: Conditional Formats…
+ru: Условные форматы…
+
+en: Select cells to format their columns.
+ru: Выделите ячейки, чтобы отформатировать их столбцы.
+
+en: The character '{c}' cannot be stored in the encoding {encoding}.
+ru: Символ '{c}' нельзя сохранить в кодировке {encoding}.
+
+en: Close this data browser
+ru: Закрыть этот обозреватель данных
+
+# --- Dialogs (gui/dialogs.rs) ---
+
+en: Cancel
+ru: Отмена
+
+en: Other type:
+ru: Другой тип:
+
+en: e.g. VARCHAR(255)
+ru: например, VARCHAR(255)
+
+en: (none)
+ru: (нет)
+
+en: Choose the columns
+ru: Выбрать столбцы
+
+en: must not contain ';'
+ru: не должно содержать ';'
+
+en: is empty
+ru: пусто
+
+en: has no columns
+ru: не имеет столбцов
+
+en: has no referenced table
+ru: не имеет связанной таблицы
+
+en: has no condition
+ru: не имеет условия
+
+en: Index Constraints
+ru: Ограничения индекса
+
+en: Check Constraints
+ru: Ограничения CHECK
+
+en: {tab}: constraint {n} {problem}.
+ru: {tab}: ограничение {n} {problem}.
+
+en: Unknown conflict algorithm.
+ru: Неизвестный алгоритм разрешения конфликтов.
+
+en: Please enter a name for the table.
+ru: Введите имя таблицы.
+
+en: Table names starting with 'sqlite_' are reserved for internal use.
+ru: Имена таблиц, начинающиеся с 'sqlite_', зарезервированы для внутреннего использования.
+
+en: The table needs at least one field.
+ru: В таблице должно быть хотя бы одно поле.
+
+en: Field {n} has no name.
+ru: У поля {n} нет имени.
+
+en: There is more than one field named '{name}'.
+ru: Есть несколько полей с именем '{name}'.
+
+en: The type of field '{name}' contains invalid characters.
+ru: Тип поля '{name}' содержит недопустимые символы.
+
+en: The collation of field '{name}' is not a valid name.
+ru: Сопоставление поля '{name}' не является допустимым именем.
+
+en: Default value, check constraint and foreign key of field '{name}' must not contain ';'.
+ru: Значение по умолчанию, ограничение CHECK и внешний ключ поля '{name}' не должны содержать ';'.
+
+en: A table can have only one primary key: use either the PK column of the fields or one primary key constraint.
+ru: У таблицы может быть только один первичный ключ: используйте либо столбец ПК полей, либо одно ограничение первичного ключа.
+
+en: On Conflict needs a primary key field.
+ru: Для On Conflict нужно поле первичного ключа.
+
+en: AUTOINCREMENT is only allowed for a single INTEGER primary key field.
+ru: AUTOINCREMENT допускается только для единственного поля первичного ключа INTEGER.
+
+en: AUTOINCREMENT cannot be used in WITHOUT ROWID tables.
+ru: AUTOINCREMENT нельзя использовать в таблицах WITHOUT ROWID.
+
+en: WITHOUT ROWID tables need a primary key.
+ru: Таблицам WITHOUT ROWID нужен первичный ключ.
+
+en: The definition of this table could not be read, so only renaming the table and renaming, adding and removing fields are possible.
+ru: Не удалось прочитать определение этой таблицы, поэтому возможны только переименование таблицы, а также переименование, добавление и удаление полей.
+
+en: -- No changes
+ru: -- Без изменений
+
+en: The table could not be found.
+ru: Таблица не найдена.
+
+en: The table definition could not be read.
+ru: Не удалось прочитать определение таблицы.
+
+en: Modify Table
+ru: Изменить таблицу
+
+en: Create Table
+ru: Создать таблицу
+
+en: Table '{name}' saved.
+ru: Таблица '{name}' сохранена.
+
+en: Table '{name}' saved. Indices on removed fields were deleted: {indices}
+ru: Таблица '{name}' сохранена. Индексы удалённых полей удалены: {indices}
+
+en: ➕ Add
+ru: ➕ Добавить
+
+en: ➖ Remove
+ru: ➖ Удалить
+
+en: ⏫ Move to top
+ru: ⏫ В начало
+
+en: ⏶ Move up
+ru: ⏶ Вверх
+
+en: ⏷ Move down
+ru: ⏷ Вниз
+
+en: ⏬ Move to bottom
+ru: ⏬ В конец
+
+en: Name
+ru: Имя
+
+en: Field name
+ru: Имя поля
+
+en: Type
+ru: Тип
+
+en: Field type
+ru: Тип поля
+
+en: Not null
+ru: Не NULL
+
+en: Primary key
+ru: Первичный ключ
+
+en: Autoincrement
+ru: Автоинкремент
+
+en: Unique
+ru: Уникальное
+
+en: Default
+ru: По умолчанию
+
+en: Default value
+ru: Значение по умолчанию
+
+en: Check
+ru: Check
+
+en: Check constraint
+ru: Ограничение CHECK
+
+en: Collation
+ru: Сопоставление
+
+en: Foreign Key
+ru: Внешний ключ
+
+en: Referenced table and column, e.g. customers(id), optionally with actions such as ON DELETE CASCADE
+ru: Связанная таблица и столбец, например customers(id), при необходимости с действиями вроде ON DELETE CASCADE
+
+en: table(column)
+ru: таблица(столбец)
+
+en: Remove this constraint
+ru: Удалить это ограничение
+
+en: Primary keys and unique constraints over one or more fields. A primary key of whole fields can also be set with the PK column of the Fields tab.
+ru: Первичные ключи и ограничения уникальности по одному или нескольким полям. Первичный ключ из целых полей можно также задать столбцом ПК на вкладке «Поля».
+
+en: Add Primary Key
+ru: Добавить первичный ключ
+
+en: Add Unique
+ru: Добавить Unique
+
+en: Columns
+ru: Столбцы
+
+en: The fields of the constraint, e.g. a, b DESC
+ru: Поля ограничения, например a, b DESC
+
+en: Optional constraint name
+ru: Необязательное имя ограничения
+
+en: On Conflict
+ru: On Conflict
+
+en: Conflict algorithm
+ru: Алгоритм разрешения конфликтов
+
+en: Primary Key
+ru: Первичный ключ
+
+en: Foreign keys over one or more fields. A foreign key of a single field can also be set in the Foreign Key column of the Fields tab.
+ru: Внешние ключи по одному или нескольким полям. Внешний ключ одного поля можно также задать в столбце «Внешний ключ» на вкладке «Поля».
+
+en: Add Foreign Key
+ru: Добавить внешний ключ
+
+en: The fields of this table
+ru: Поля этой таблицы
+
+en: Referenced Table
+ru: Связанная таблица
+
+en: Referenced Columns
+ru: Связанные столбцы
+
+en: Empty: the primary key of the referenced table
+ru: Пусто: первичный ключ связанной таблицы
+
+en: Clause
+ru: Условие связи
+
+en: e.g. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+ru: например, ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+
+en: Conditions that every row must meet, e.g. a < b.
+ru: Условия, которым должна удовлетворять каждая строка, например a < b.
+
+en: Add Check
+ru: Добавить CHECK
+
+en: The condition
+ru: Условие
+
+en: This constraint is edited as SQL text
+ru: Это ограничение редактируется как текст SQL
+
+en: Edit table definition
+ru: Редактировать определение таблицы
+
+en: Table name
+ru: Имя таблицы
+
+en: Schema:
+ru: Схема:
+
+en: Fields ({n})
+ru: Поля ({n})
+
+en: Index Constraints ({n})
+ru: Ограничения индекса ({n})
+
+en: Foreign Keys ({n})
+ru: Внешние ключи ({n})
+
+en: Check Constraints ({n})
+ru: Ограничения CHECK ({n})
+
+en: Without Rowid
+ru: Без rowid
+
+en: Make this a 'WITHOUT ROWID' table
+ru: Сделать таблицу таблицей 'WITHOUT ROWID'
+
+en: Strict
+ru: Strict
+
+en: Make this a 'STRICT' table: values must match the column types (INT, INTEGER, REAL, TEXT, BLOB or ANY)
+ru: Сделать таблицу таблицей 'STRICT': значения должны соответствовать типам столбцов (INT, INTEGER, REAL, TEXT, BLOB или ANY)
+
+en: On Conflict:
+ru: On Conflict:
+
+en: What happens when an insert or update would give two rows the same primary key
+ru: Что происходит, если вставка или обновление дали бы двум строкам одинаковый первичный ключ
+
+en: SQL statement:
+ru: Инструкция SQL:
+
+en: OK
+ru: OK
+
+en: Attach Database
+ru: Присоединить базу данных
+
+en: Please specify the database name under which you want to access the attached database:
+ru: Укажите имя, под которым вы хотите обращаться к присоединённой базе данных:
+
+en: Database '{path}' attached as '{name}'.
+ru: База данных '{path}' присоединена как '{name}'.
+
+en: Display format
+ru: Формат отображения
+
+en: Choose a display format for the column '{column}'. It is applied to each value before it is shown; the stored data does not change.
+ru: Выберите формат отображения для столбца '{column}'. Он применяется к каждому значению перед показом; сохранённые данные не меняются.
+
+en: Custom
+ru: Пользовательский
+
+en: SQL expression (refer to the column by its name):
+ru: Выражение SQL (обращайтесь к столбцу по имени):
+
+en: Cells of a column with a display format cannot be edited in the grid.
+ru: Ячейки столбца с форматом отображения нельзя редактировать в таблице.
+
+en: Conditional formats
+ru: Условные форматы
+
+en: Formats for the cells of the column '{column}' whose value meets a condition. The first matching condition applies. Conditions use the filter syntax, e.g. >100, =0, /^A/ or a text that must be contained.
+ru: Форматы для ячеек столбца '{column}', значение которых удовлетворяет условию. Применяется первое выполненное условие. Условия используют синтаксис фильтров, например >100, =0, /^A/ или текст, который должен содержаться.
+
+en: Condition
+ru: Условие
+
+en: Text colour
+ru: Цвет текста
+
+en: Background
+ru: Фон
+
+en: Alignment
+ru: Выравнивание
+
+en: e.g. >100
+ru: например, >100
+
+en: Condition {n} is empty.
+ru: Условие {n} пусто.
+
+en: Center
+ru: По центру
+
+en: Justify
+ru: По ширине
+
+en: Please enter a name for the index.
+ru: Введите имя индекса.
+
+en: Please select at least one column.
+ru: Выберите хотя бы один столбец.
+
+en: The partial index condition must not contain ';'.
+ru: Условие частичного индекса не должно содержать ';'.
+
+en: Create New Index
+ru: Создать новый индекс
+
+en: Index name:
+ru: Имя индекса:
+
+en: Unique:
+ru: Уникальный:
+
+en: Index columns
+ru: Столбцы индекса
+
+en: Partial index clause (WHERE):
+ru: Условие частичного индекса (WHERE):
+
+en: optional
+ru: необязательно
+
+en: Create Index
+ru: Создать индекс
+
+en: Index '{name}' created.
+ru: Индекс '{name}' создан.
+
+en: Tab
+ru: Табуляция
+
+en: Import CSV file
+ru: Импорт файла CSV
+
+en: Import CSV data from the clipboard
+ru: Импорт данных CSV из буфера обмена
+
+en: Paste the CSV data here (Ctrl+V):
+ru: Вставьте сюда данные CSV (Ctrl+V):
+
+en: The pasted data is too large and was cut off; import it from a file instead.
+ru: Вставленные данные слишком велики и были обрезаны; импортируйте их из файла.
+
+en: Table name:
+ru: Имя таблицы:
+
+en: Column names in first line:
+ru: Имена столбцов в первой строке:
+
+en: Field separator:
+ru: Разделитель полей:
+
+en: Quote character:
+ru: Символ кавычек:
+
+en: Trim fields:
+ru: Обрезать пробелы в полях:
+
+en: A table named '{name}' already exists. The data will be appended to it.
+ru: Таблица с именем '{name}' уже существует. Данные будут добавлены в неё.
+
+en: Import CSV
+ru: Импорт CSV
+
+en: Imported {n} rows into '{table}'.
+ru: Импортировано строк в '{table}': {n}.
+
+en: {format} files
+ru: Файлы {format}
+
+en: All files
+ru: Все файлы
+
+en: Exported {n} rows to {path}.
+ru: Экспортировано строк в {path}: {n}.
+
+en: Database exported to {path}.
+ru: База данных экспортирована в {path}.
+
+en: Exported {n} tables to {dir}.
+ru: Экспортировано таблиц в {dir}: {n}.
+
+en: Export results
+ru: Экспорт результатов
+
+en: Save the data in a CSV file
+ru: Сохранить данные в файл CSV
+
+en: Save the data in a JSON file
+ru: Сохранить данные в файл JSON
+
+en: Export SQL
+ru: Экспорт в SQL
+
+en: Format:
+ru: Формат:
+
+en: Tables
+ru: Таблицы
+
+en: Select All
+ru: Выбрать все
+
+en: Deselect All
+ru: Снять выбор
+
+en: New line characters:
+ru: Символы новой строки:
+
+en: Pretty print
+ru: Удобочитаемое форматирование
+
+en: Name the columns in each INSERT
+ru: Указывать имена столбцов в каждом INSERT
+
+en: Export
+ru: Экспорт
+
+en: Everything
+ru: Всё
+
+en: Schema only
+ru: Только схема
+
+en: Data only
+ru: Только данные
+
+en: Leave existing tables in place (CREATE TABLE IF NOT EXISTS)
+ru: Оставить существующие таблицы (CREATE TABLE IF NOT EXISTS)
+
+en: Replace existing tables (DROP TABLE before CREATE TABLE)
+ru: Заменить существующие таблицы (DROP TABLE перед CREATE TABLE)
+
+en: Save
+ru: Сохранить
+
+en: Value
+ru: Значение
+
+en: Insert Values
+ru: Вставить значения
+
+en: Record inserted.
+ru: Запись вставлена.
+
+en: Save as View
+ru: Сохранить как представление
+
+en: View name:
+ru: Имя представления:
+
+en: Please enter a name for the view.
+ru: Введите имя представления.
+
+en: An object named '{name}' already exists.
+ru: Объект с именем '{name}' уже существует.
+
+en: View '{name}' created.
+ru: Представление '{name}' создано.
+
+en: Preferences
+ru: Настройки
+
+en: Application style:
+ru: Стиль приложения:
+
+en: Language:
+ru: Язык:
+
+en: System
+ru: Системный
+
+en: Zoom:
+ru: Масштаб:
+
+en: Text for NULL values:
+ru: Текст для значений NULL:
+
+en: Prefetch block size:
+ru: Размер блока предварительной выборки:
+
+en: SQL editor font size:
+ru: Размер шрифта редактора SQL:
+
+en: Restore Defaults
+ru: Восстановить значения по умолчанию
+
+en: Clear recent files list
+ru: Очистить список недавних файлов
+
+en: Version {version}
+ru: Версия {version}
+
+en: View, create and edit SQLite databases.
+ru: Просмотр, создание и редактирование баз данных SQLite.
+
+en: Written in Rust.
+ru: Написано на Rust.
+
+en: SQLite version {version}
+ru: SQLite версии {version}
+
+en: Built with egui/eframe and rusqlite.
+ru: Создано с помощью egui/eframe и rusqlite.
+
+en: Licensed under the MIT license.
+ru: Распространяется по лицензии MIT.
+
+# --- Docks (gui/docks.rs) ---
+
+en: Text
+ru: Текст
+
+en: Binary
+ru: Двоичные
+
+en: Image
+ru: Изображение
+
+en: Binary data cannot be shown as text. Use the Binary or Image mode.
+ru: Двоичные данные нельзя показать как текст. Используйте режим «Двоичные» или «Изображение».
+
+en: … ({n} more bytes)
+ru: … (ещё {n} байт)
+
+en: Values larger than {n} MiB cannot be edited as hex. Use Import and Export.
+ru: Значения больше {n} МиБ нельзя редактировать в шестнадцатеричном виде. Используйте импорт и экспорт.
+
+en: Invalid JSON: {e}
+ru: Недопустимый JSON: {e}
+
+en: Invalid XML: {e}
+ru: Недопустимый XML: {e}
+
+en: Invalid hex data: {e}
+ru: Недопустимые шестнадцатеричные данные: {e}
+
+en: Image: {w} × {h} pixels
+ru: Изображение: {w} × {h} пикселей
+
+en: Type of data currently in cell: NULL
+ru: Тип данных в ячейке: NULL
+
+en: Type of data currently in cell: Numeric\n{n} characters
+ru: Тип данных в ячейке: число\nСимволов: {n}
+
+en: Type of data currently in cell: Text / Numeric\n{n} characters
+ru: Тип данных в ячейке: текст / число\nСимволов: {n}
+
+en: Type of data currently in cell: Binary\n{n} bytes
+ru: Тип данных в ячейке: двоичные\nБайт: {n}
+
+en: Select a cell in Browse Data or in the results of Execute SQL.
+ru: Выберите ячейку в «Просмотре данных» или в результатах «Выполнить SQL».
+
+en: Mode:
+ru: Режим:
+
+en: Correct it or undo the edit before switching the mode.
+ru: Исправьте это или отмените правку перед сменой режима.
+
+en: Auto-switch
+ru: Автопереключение
+
+en: Choose the mode that fits the data of each cell (text, binary, image, JSON or XML)
+ru: Выбирать режим, подходящий к данным каждой ячейки (текст, двоичные, изображение, JSON или XML)
+
+en: Auto-format
+ru: Автоформатирование
+
+en: Indent the data when it is loaded and remove the indentation when it is saved
+ru: Добавлять отступы при загрузке данных и убирать их при сохранении
+
+en: Import…
+ru: Импорт…
+
+en: Import a file into this cell
+ru: Импортировать файл в эту ячейку
+
+en: Images
+ru: Изображения
+
+en: The file is too large to be imported into a cell.
+ru: Файл слишком велик для импорта в ячейку.
+
+en: Export the contents of this cell to a file
+ru: Экспортировать содержимое этой ячейки в файл
+
+en: Word wrap
+ru: Перенос слов
+
+en: The cell does not contain an image.
+ru: Ячейка не содержит изображения.
+
+en: Apply
+ru: Применить
+
+en: Apply the changes to the cell (Ctrl+Return)
+ru: Применить изменения к ячейке (Ctrl+Enter)
+
+en: Submitted by:
+ru: Источник:
+
+en: All
+ru: Все
+
+en: User
+ru: Пользователь
+
+en: Application
+ru: Приложение
+
+en: Clear
+ru: Очистить
+
+en: -- User
+ru: -- Пользователь
+
+en: -- Application
+ru: -- Приложение
+
+en: Move to: {place}
+ru: Переместить: {place}
+
+en: Hide
+ru: Скрыть
+
+en: Move or hide these docks
+ru: Переместить или скрыть эти панели
+
+en: Floating dock
+ru: Плавающая панель
+
+# --- Execute SQL (gui/execute.rs) ---
+
+en: Could not save '{file}': {e}
+ru: Не удалось сохранить '{file}': {e}
+
+en: SQL files
+ru: Файлы SQL
+
+en: Open SQL File
+ru: Открыть файл SQL
+
+en: The file is too large to be opened in the editor ({n} MiB).
+ru: Файл слишком велик для открытия в редакторе ({n} МиБ).
+
+en: Could not read '{path}':\n{e}
+ru: Не удалось прочитать '{path}':\n{e}
+
+en: Could not write '{path}':\n{e}
+ru: Не удалось записать '{path}':\n{e}
+
+en: No SQL statement to execute.
+ru: Нет инструкций SQL для выполнения.
+
+en: Executing…
+ru: Выполнение…
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms, {n} rows affected\nAt line {line}:\n{sql}
+ru: Выполнение завершено без ошибок.\nРезультат: запрос успешно выполнен. Заняло {ms} мс, затронуто строк: {n}\nВ строке {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned (truncated) in {ms}ms\nAt line {line}:\n{sql}
+ru: Выполнение завершено без ошибок.\nРезультат: возвращено строк: {n} (обрезано) за {ms} мс\nВ строке {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned in {ms}ms\nAt line {line}:\n{sql}
+ru: Выполнение завершено без ошибок.\nРезультат: возвращено строк: {n} за {ms} мс\nВ строке {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms\nAt line {line}:\n{sql}
+ru: Выполнение завершено без ошибок.\nРезультат: запрос успешно выполнен. Заняло {ms} мс\nВ строке {line}:\n{sql}
+
+en: (line {line}, column {col})
+ru: (строка {line}, столбец {col})
+
+en: Execution aborted by errors.\nResult: {e}{position}\nAt line {line}:\n{sql}
+ru: Выполнение прервано из-за ошибок.\nРезультат: {e}{position}\nВ строке {line}:\n{sql}
+
+en: {count} statements executed in {ms}ms.
+ru: Выполнено инструкций: {count} за {ms} мс.
+
+en: Open tab (Ctrl+T)
+ru: Открыть вкладку (Ctrl+T)
+
+en: Open SQL file(s)
+ru: Открыть файлы SQL
+
+en: Open one or more SQL files in new tabs (Ctrl+Shift+T)
+ru: Открыть один или несколько файлов SQL в новых вкладках (Ctrl+Shift+T)
+
+en: Save SQL file
+ru: Сохранить файл SQL
+
+en: Save SQL file as…
+ru: Сохранить файл SQL как…
+
+en: Execute all
+ru: Выполнить всё
+
+en: Execute all/selected SQL (F5, Ctrl+Return)
+ru: Выполнить весь SQL или выделенное (F5, Ctrl+Enter)
+
+en: Execute current line
+ru: Выполнить текущую строку
+
+en: Execute the statement under the cursor (Shift+F5)
+ru: Выполнить инструкцию под курсором (Shift+F5)
+
+en: Un/comment
+ru: Закомментировать/раскомментировать
+
+en: Comment or uncomment the selected lines (Ctrl+/)
+ru: Закомментировать или раскомментировать выделенные строки (Ctrl+/)
+
+en: Find
+ru: Найти
+
+en: Find text in the SQL editor (Ctrl+F)
+ru: Найти текст в редакторе SQL (Ctrl+F)
+
+en: Find or replace text in the SQL editor (Ctrl+H)
+ru: Найти или заменить текст в редакторе SQL (Ctrl+H)
+
+en: Save these results
+ru: Сохранить эти результаты
+
+en: Export to CSV or JSON…
+ru: Экспорт в CSV или JSON…
+
+en: Save as view…
+ru: Сохранить как представление…
+
+en: Only SELECT results can be saved as a view
+ru: Как представление можно сохранить только результаты SELECT
+
+en: Close tab
+ru: Закрыть вкладку
+
+en: Type SQL here, then press F5 or Ctrl+Return to execute it.
+ru: Введите здесь SQL, затем нажмите F5 или Ctrl+Enter, чтобы выполнить его.
+
+en: Save SQL File
+ru: Сохранить файл SQL
+
+# --- Display formats (gui/format.rs) ---
+
+en: Decimal number
+ru: Десятичное число
+
+en: Exponent notation
+ru: Экспоненциальная запись
+
+en: Hex blob
+ru: Шестнадцатеричный blob
+
+en: Hex number
+ru: Шестнадцатеричное число
+
+en: Octal number
+ru: Восьмеричное число
+
+en: Round number
+ru: Округлённое число
+
+en: Seconds since 2001 to date
+ru: Секунды с 2001 года в дату
+
+en: Milliseconds since 1970 to date
+ru: Миллисекунды с 1970 года в дату
+
+en: Ticks (100 ns) since year 1 to date
+ru: Такты (100 нс) с 1 года в дату
+
+en: Julian day number to date
+ru: Номер юлианского дня в дату
+
+en: Seconds since 1970 to date
+ru: Секунды с 1970 года в дату
+
+en: Seconds since 1970 to local time
+ru: Секунды с 1970 года в местное время
+
+en: Days since 1899-12-30 to date
+ru: Дни с 30.12.1899 в дату
+
+en: Date as dd/mm/yyyy
+ru: Дата в формате дд/мм/гггг
+
+en: Lower case
+ru: Нижний регистр
+
+en: Upper case
+ru: Верхний регистр
+
+en: Please enter an SQL expression.
+ru: Введите выражение SQL.
+
+en: The expression must not contain ';'.
+ru: Выражение не должно содержать ';'.
+
+# --- Data grid (gui/grid.rs) ---
+
+en: text: contains the text\n=value, <>value, >value, >=value, <value, <=value: compare\nlow~high: between two values\n/pattern/: matches the regular expression\n=NULL, <>NULL: is (not) NULL; =: is empty
+ru: текст: содержит текст\n=значение, <>значение, >значение, >=значение, <значение, <=значение: сравнение\nот~до: между двумя значениями\n/шаблон/: соответствует регулярному выражению\n=NULL, <>NULL: является (не является) NULL; =: пусто
+
+en: Error: {err}
+ru: Ошибка: {err}
+
+en: The rowid of each record (read-only)
+ru: rowid каждой записи (только чтение)
+
+en: Filter
+ru: Фильтр
+
+en: Click to sort by this column, Ctrl+click to add it to the sort order
+ru: Щёлкните, чтобы сортировать по этому столбцу, Ctrl+щелчок — добавить его к порядку сортировки
+
+en: Display format: {format} (cells cannot be edited in the grid)
+ru: Формат отображения: {format} (ячейки нельзя редактировать в таблице)
+
+en: Hide Column
+ru: Скрыть столбец
+
+en: Show All Columns
+ru: Показать все столбцы
+
+en: Show rowid column
+ru: Показать столбец rowid
+
+en: Freeze columns
+ru: Закрепить столбцы
+
+en: Keep the columns up to this one in place when scrolling sideways
+ru: Не прокручивать столбцы до этого включительно при горизонтальной прокрутке
+
+en: Unfreeze columns
+ru: Открепить столбцы
+
+en: Set Encoding
+ru: Установить кодировку
+
+en: Encoding of the text stored in this table
+ru: Кодировка текста, хранящегося в этой таблице
+
+en: Use for all tables
+ru: Использовать для всех таблиц
+
+en: Use this encoding for every table shown from now on
+ru: Использовать эту кодировку для всех таблиц, показываемых с этого момента
+
+en: Edit Display Format…
+ru: Изменить формат отображения…
+
+en: Edit Conditional Formats…
+ru: Изменить условные форматы…
+
+en: Copy
+ru: Копировать
+
+en: Copy with Headers
+ru: Копировать с заголовками
+
+en: Copy as SQL
+ru: Копировать как SQL
+
+en: Delete Record(s)
+ru: Удалить записи
+
+# --- Main window (gui/mod.rs) ---
+
+en: Database Structure
+ru: Структура базы данных
+
+en: Browse Data
+ru: Просмотр данных
+
+en: Edit Pragmas
+ru: Редактирование прагм
+
+en: Execute SQL
+ru: Выполнить SQL
+
+en: Created new database {path}
+ru: Создана новая база данных {path}
+
+en: Create Database
+ru: Создать базу данных
+
+en: Could not create the database file:\n{e}
+ru: Не удалось создать файл базы данных:\n{e}
+
+en: Created a new in-memory database. Use File > Save Database As to keep it.
+ru: Создана новая база данных в памяти. Используйте «Файл > Сохранить базу данных как», чтобы сохранить её.
+
+en: New In-Memory Database
+ru: Новая база данных в памяти
+
+en: Opened {path} (read only)
+ru: Открыт {path} (только чтение)
+
+en: Opened {path}
+ru: Открыт {path}
+
+en: Open Database
+ru: Открыть базу данных
+
+en: Open Project
+ru: Открыть проект
+
+en: The database of the project could not be opened:\n{e}
+ru: Не удалось открыть базу данных проекта:\n{e}
+
+en: Could not attach '{file}' as '{schema}': {e}
+ru: Не удалось присоединить '{file}' как '{schema}': {e}
+
+en: Opened project {path}
+ru: Открыт проект {path}
+
+en: Save Project
+ru: Сохранить проект
+
+en: A project needs a database file. Save the in-memory database with Save Database As first.
+ru: Проекту нужен файл базы данных. Сначала сохраните базу данных в памяти с помощью «Сохранить базу данных как».
+
+en: Project saved to {path}
+ru: Проект сохранён в {path}
+
+en: Save All
+ru: Сохранить всё
+
+en: All changes saved.
+ru: Все изменения сохранены.
+
+en: Database saved as {path}
+ru: База данных сохранена как {path}
+
+en: Save Database As
+ru: Сохранить базу данных как
+
+en: Changes written to disk.
+ru: Изменения записаны на диск.
+
+en: Write Changes
+ru: Записать изменения
+
+en: Undone: {label}
+ru: Отменено: {label}
+
+en: Undo
+ru: Отменить
+
+en: All changes reverted.
+ru: Все изменения отменены.
+
+en: Revert Changes
+ru: Отменить изменения
+
+en: Schema
+ru: Схема
+
+en: Could not read the database schema:\n{e}
+ru: Не удалось прочитать схему базы данных:\n{e}
+
+en: The first {shown} of {total} rows.
+ru: Первые {shown} из {total} строк.
+
+en: Data
+ru: Данные
+
+en: Print
+ru: Печать
+
+en: The page to print was opened in the web browser.
+ru: Страница для печати открыта в веб-браузере.
+
+en: (no table)
+ru: (нет таблицы)
+
+en: Could not save settings: {e}
+ru: Не удалось сохранить настройки: {e}
+
+en: Please open a database first.
+ru: Сначала откройте базу данных.
+
+en: Execution aborted: internal error.
+ru: Выполнение прервано: внутренняя ошибка.
+
+en: Executing SQL…
+ru: Выполнение SQL…
+
+en: Execution stopped.
+ru: Выполнение остановлено.
+
+en: Execution finished in {secs} s.
+ru: Выполнение завершено за {secs} с.
+
+en: The SQL execution failed unexpectedly and the database was closed. Unsaved changes were lost.
+ru: Выполнение SQL неожиданно завершилось сбоем, и база данных была закрыта. Несохранённые изменения потеряны.
+
+en: Stopping SQL execution…
+ru: Остановка выполнения SQL…
+
+en: Stop SQL execution
+ru: Остановить выполнение SQL
+
+en: The database cannot be used until the execution has finished or was stopped.
+ru: Базой данных нельзя пользоваться, пока выполнение не завершится или не будет остановлено.
+
+en: This is DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer does not connect to the internet by itself. The releases page, which lists the newest version, is opened in the web browser:\n{url}
+ru: Это DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer сам не подключается к интернету. Страница выпусков с новейшей версией открывается в веб-браузере:\n{url}
+
+en: Check for Updates
+ru: Проверить обновления
+
+en: Choose a database file to attach
+ru: Выберите файл базы данных для присоединения
+
+en: Database '{name}' detached.
+ru: База данных '{name}' отсоединена.
+
+en: Detach Database
+ru: Отсоединить базу данных
+
+en: {kind} '{name}' deleted.
+ru: {kind} '{name}' удалено.
+
+en: Delete
+ru: Удалить
+
+en: File
+ru: Файл
+
+en: New Database…
+ru: Новая база данных…
+
+en: Open Database…
+ru: Открыть базу данных…
+
+en: Open Database Read Only…
+ru: Открыть базу данных только для чтения…
+
+en: Attach Database…
+ru: Присоединить базу данных…
+
+en: Open another database file in addition, under a schema name
+ru: Дополнительно открыть другой файл базы данных под именем схемы
+
+en: Recent Files
+ru: Недавние файлы
+
+en: No recent files
+ru: Нет недавних файлов
+
+en: Save Database As…
+ru: Сохранить базу данных как…
+
+en: Write a copy of the database to a new file and continue with it
+ru: Записать копию базы данных в новый файл и продолжить работу с ней
+
+en: Close Database
+ru: Закрыть базу данных
+
+en: Open Project…
+ru: Открыть проект…
+
+en: Open a project file (.sqbpro): database, settings and SQL tabs
+ru: Открыть файл проекта (.sqbpro): база данных, настройки и вкладки SQL
+
+en: Save the database file name, Browse Data settings and SQL tabs as a project
+ru: Сохранить имя файла базы данных, настройки «Просмотра данных» и вкладки SQL как проект
+
+en: Save Project As…
+ru: Сохранить проект как…
+
+en: Print…
+ru: Печать…
+
+en: Write changes, save changed SQL files and the project
+ru: Записать изменения, сохранить изменённые файлы SQL и проект
+
+en: Close Project
+ru: Закрыть проект
+
+en: Close the project and its database
+ru: Закрыть проект и его базу данных
+
+en: Import
+ru: Импорт
+
+en: Database from SQL file…
+ru: База данных из файла SQL…
+
+en: Table from CSV file…
+ru: Таблица из файла CSV…
+
+en: Text files
+ru: Текстовые файлы
+
+en: Table from CSV data in Clipboard…
+ru: Таблица из данных CSV в буфере обмена…
+
+en: Database to SQL file…
+ru: База данных в файл SQL…
+
+en: Table(s) as CSV file…
+ru: Таблицы в файл CSV…
+
+en: Table(s) to JSON…
+ru: Таблицы в JSON…
+
+en: Exit
+ru: Выход
+
+en: Edit
+ru: Правка
+
+en: Undo {l}
+ru: Отменить {l}
+
+en: Create Table…
+ru: Создать таблицу…
+
+en: Modify Table…
+ru: Изменить таблицу…
+
+en: Delete Table…
+ru: Удалить таблицу…
+
+en: Create Index…
+ru: Создать индекс…
+
+en: Preferences…
+ru: Настройки…
+
+en: Dock Positions
+ru: Расположение панелей
+
+en: Reset Dock Positions
+ru: Сбросить расположение панелей
+
+en: All docks on the right, as at the start
+ru: Все панели справа, как в начале
+
+en: New Data Browser
+ru: Новый обозреватель данных
+
+en: Open another Browse Data tab
+ru: Открыть ещё одну вкладку «Просмотр данных»
+
+en: Toolbars
+ru: Панели инструментов
+
+en: DB Toolbar
+ru: Панель БД
+
+en: Extra DB Toolbar
+ru: Дополнительная панель БД
+
+en: Project Toolbar
+ru: Панель проекта
+
+en: Format Toolbar
+ru: Панель форматирования
+
+en: The Format toolbar of the Browse Data tab
+ru: Панель форматирования вкладки «Просмотр данных»
+
+en: Zoom In
+ru: Увеличить
+
+en: Zoom Out
+ru: Уменьшить
+
+en: Reset Zoom
+ru: Сбросить масштаб
+
+en: Tools
+ru: Инструменты
+
+en: Compact Database…
+ru: Сжать базу данных…
+
+en: Integrity Check
+ru: Проверка целостности
+
+en: Quick Integrity Check
+ru: Быстрая проверка целостности
+
+en: Foreign-Key Check
+ru: Проверка внешних ключей
+
+en: Optimize
+ru: Оптимизировать
+
+en: Show Row Counts
+ru: Показывать число строк
+
+en: Show the number of rows of each table and view in the schema tree
+ru: Показывать число строк каждой таблицы и представления в дереве схемы
+
+en: Help
+ru: Справка
+
+en: Open Link
+ru: Открыть ссылку
+
+en: What's This?
+ru: Что это?
+
+en: Show what the buttons and fields do when the mouse is over them
+ru: Показывать, что делают кнопки и поля при наведении мыши
+
+en: Bug Report…
+ru: Сообщить об ошибке…
+
+en: Report a problem on the project page (opens the web browser)
+ru: Сообщить о проблеме на странице проекта (открывает веб-браузер)
+
+en: Bug Report
+ru: Сообщение об ошибке
+
+en: Feature Request…
+ru: Предложить функцию…
+
+en: Suggest a feature on the project page (opens the web browser)
+ru: Предложить функцию на странице проекта (открывает веб-браузер)
+
+en: Feature Request
+ru: Предложение функции
+
+en: Check for Updates…
+ru: Проверить обновления…
+
+en: About…
+ru: О программе…
+
+en: Open another database file under a schema name
+ru: Открыть другой файл базы данных под именем схемы
+
+en: Open a project file (.sqbpro)
+ru: Открыть файл проекта (.sqbpro)
+
+en: Save the project
+ru: Сохранить проект
+
+en: New Database
+ru: Новая база данных
+
+en: Create a new database file (Ctrl+N)
+ru: Создать новый файл базы данных (Ctrl+N)
+
+en: Open an existing database file (Ctrl+O)
+ru: Открыть существующий файл базы данных (Ctrl+O)
+
+en: Write changes to the database file (Ctrl+S)
+ru: Записать изменения в файл базы данных (Ctrl+S)
+
+en: Revert the database to the last saved state
+ru: Вернуть базу данных к последнему сохранённому состоянию
+
+en: Undo the last change: {l} (Ctrl+Z)
+ru: Отменить последнее изменение: {l} (Ctrl+Z)
+
+en: Nothing to undo
+ru: Нечего отменять
+
+en: Switch to the light style
+ru: Переключиться на светлый стиль
+
+en: Switch to the dark style
+ru: Переключиться на тёмный стиль
+
+en: Read only
+ru: Только чтение
+
+en: Unsaved changes
+ru: Несохранённые изменения
+
+en: In-Memory Database
+ru: База данных в памяти
+
+en:  [read only]
+ru:  [только чтение]
+
+en: Do you want to save the changes made to the database file?
+ru: Сохранить изменения, внесённые в файл базы данных?
+
+en: Discard
+ru: Не сохранять
+
+en: The in-memory database will be lost. Do you want to save it to a file first?
+ru: База данных в памяти будет потеряна. Сначала сохранить её в файл?
+
+en: Save As…
+ru: Сохранить как…
+
+en: Are you sure you want to delete the {kind} '{name}'?\nAll data associated with it will be lost.
+ru: Вы действительно хотите удалить {kind} '{name}'?\nВсе связанные данные будут потеряны.
+
+en: Yes
+ru: Да
+
+en: No
+ru: Нет
+
+en: Compact Database
+ru: Сжать базу данных
+
+en: Compacting the database rebuilds the file to reclaim unused space (VACUUM). This may take a while for large databases.
+ru: Сжатие базы данных перестраивает файл, чтобы освободить неиспользуемое место (VACUUM). Для больших баз данных это может занять время.
+
+en: Database compacted.
+ru: База данных сжата.
+
+en: Delete Table
+ru: Удалить таблицу
+
+en: Delete View
+ru: Удалить представление
+
+en: Delete Index
+ru: Удалить индекс
+
+en: Delete Trigger
+ru: Удалить триггер
+
+en: SQLite Documentation
+ru: Документация SQLite
+
+en: SQLite SQL Syntax
+ru: Синтаксис SQL в SQLite
+
+en: Refusing to open '{path}'.
+ru: Отказано в открытии '{path}'.
+
+en: Could not start the web browser (xdg-open): {e}
+ru: Не удалось запустить веб-браузер (xdg-open): {e}
+
+en: Refusing to open the link '{url}'.
+ru: Отказано в открытии ссылки '{url}'.
+
+en: Project files
+ru: Файлы проектов
+
+en: SQLite database files
+ru: Файлы баз данных SQLite
+
+en: Move the mouse over a button or field to see what it does. Click or press Escape to leave.
+ru: Наведите мышь на кнопку или поле, чтобы узнать, что оно делает. Щёлкните или нажмите Escape для выхода.
+
+# --- Plot dock (gui/plot.rs) ---
+
+en: None
+ru: Нет
+
+en: Line
+ru: Линия
+
+en: Impulse
+ru: Импульсы
+
+en: Plot saved to {path}
+ru: График сохранён в {path}
+
+en: The plot could not be saved: {e}
+ru: Не удалось сохранить график: {e}
+
+en: Browse a table or run a query to plot its data.
+ru: Откройте таблицу или выполните запрос, чтобы построить график по её данным.
+
+en: Column
+ru: Столбец
+
+en: Colour
+ru: Цвет
+
+en: (row number)
+ru: (номер строки)
+
+en: Line type:
+ru: Тип линии:
+
+en: Point shape:
+ru: Форма точек:
+
+en: Load all data
+ru: Загрузить все данные
+
+en: Plot up to {max} rows instead of the first {first}
+ru: Строить до {max} строк вместо первых {first}
+
+en: Save current plot…
+ru: Сохранить текущий график…
+
+en: PNG image
+ru: Изображение PNG
+
+en: Choose one or more Y columns.
+ru: Выберите один или несколько столбцов Y.
+
+en: Showing the first {shown} of {total} rows.
+ru: Показаны первые {shown} из {total} строк.
+
+en: row number
+ru: номер строки
+
+en: The plot could not be captured.
+ru: Не удалось захватить график.
+
+en: Circle
+ru: Круг
+
+en: Diamond
+ru: Ромб
+
+en: Square
+ru: Квадрат
+
+en: Cross
+ru: Крест
+
+en: Plus
+ru: Плюс
+
+# --- Edit Pragmas (gui/pragmas.rs) ---
+
+en: not available
+ru: недоступно
+
+en: Discard the edited values
+ru: Отменить изменённые значения
+
+en: Pragmas saved.
+ru: Прагмы сохранены.
+
+# --- Printing (gui/print.rs) ---
+
+en: Could not create the print file: {e}
+ru: Не удалось создать файл для печати: {e}
+
+en: Could not write the print file: {e}
+ru: Не удалось записать файл для печати: {e}
+
+# --- Database Structure (gui/structure.rs) ---
+
+en: temporary
+ru: временная
+
+en: attached
+ru: присоединённая
+
+en: {name} ({n} rows)
+ru: {name} (строк: {n})
+
+en: on {table}
+ru: для {table}
+
+en: Clear the filter
+ru: Сбросить фильтр
+
+en: Filter tables and columns
+ru: Фильтр таблиц и столбцов
+
+en: Detach this database (DETACH DATABASE)
+ru: Отсоединить эту базу данных (DETACH DATABASE)
+
+en: Browse Table
+ru: Просмотреть таблицу
+
+en: Export as CSV file…
+ru: Экспорт в файл CSV…
+
+en: Copy Name
+ru: Копировать имя
+
+en: Copy Create statement
+ru: Копировать инструкцию CREATE
+
+en: No database opened.\nUse File > New Database or File > Open Database, or drop a file here.
+ru: Нет открытой базы данных.\nИспользуйте «Файл > Новая база данных» или «Файл > Открыть базу данных» либо перетащите сюда файл.
+
+# --- Import and export (import_export.rs) ---
+
+en: The CSV file does not contain any data.
+ru: Файл CSV не содержит данных.
+
+en: The table '{table}' has {n} columns but the CSV file has {width}.
+ru: В таблице '{table}' {n} столбцов, а в файле CSV — {width}.
+
+# --- Project files (project.rs) ---
+
+en: The project file is not valid XML: {e}
+ru: Файл проекта не является корректным XML: {e}
+
+en: This is not a DB Viewer project file.
+ru: Это не файл проекта DB Viewer.
+
+en: The project names no database.
+ru: В проекте не указана база данных.
+
+en: Could not save the project '{path}': {e}
+ru: Не удалось сохранить проект '{path}': {e}
+
+en: The project file is too large.
+ru: Файл проекта слишком велик.
+
+en: Could not read '{path}': {e}
+ru: Не удалось прочитать '{path}': {e}
+
+# --- Added: texts in calls that span several lines ---
+
+en: menu|View
+ru: Вид
+
+en: Views
+ru: Представления
+
+en: Indices
+ru: Индексы
+
+en: Triggers
+ru: Триггеры
+
+en: This change requires rebuilding the table, but the table is referenced by foreign keys of {tables} and Foreign Keys are enabled, so rows in those tables could be deleted.
+ru: Для этого изменения нужно перестроить таблицу, но на неё ссылаются внешние ключи {tables}, и внешние ключи включены, поэтому строки этих таблиц могут быть удалены.
+
+en: {keyword} cannot be executed while there are pending changes. Please write or revert your changes first.
+ru: {keyword} нельзя выполнить, пока есть ожидающие изменения. Сначала запишите или отмените изменения.
+
+en: -- The table is rebuilt: a new table is created, the data is copied and\n-- indices, triggers and views are recreated.
+ru: -- Таблица перестраивается: создаётся новая таблица, данные копируются и\n-- индексы, триггеры и представления создаются заново.
+
+en: Foreign keys of {tables} refer to this table. OK first writes all pending changes to the database file, then rebuilds the table with Foreign Keys switched off and writes the result. It cannot be undone.
+ru: На эту таблицу ссылаются внешние ключи {tables}. OK сначала записывает все ожидающие изменения в файл базы данных, затем перестраивает таблицу с отключёнными внешними ключами и записывает результат. Это нельзя отменить.
+
+en: These changes rebuild the table: a new table is created, the data is copied and indices, triggers and views are recreated. Indices on removed fields are deleted.
+ru: Эти изменения перестраивают таблицу: создаётся новая таблица, данные копируются, а индексы, триггеры и представления создаются заново. Индексы удалённых полей удаляются.
+
+# --- Browse Data: toolbar, find bar, column search and cell menu ---
+
+en: Between this and…
+ru: Между этим и…
+
+en: Case Sensitive
+ru: С учётом регистра
+
+en: Click here to jump to the specified record
+ru: Щёлкните здесь, чтобы перейти к указанной записи
+
+en: Close Find Bar
+ru: Закрыть панель поиска
+
+en: Close column search
+ru: Закрыть поиск столбцов
+
+en: Containing
+ru: Содержит
+
+en: Cut
+ru: Вырезать
+
+en: Duplicate record
+ru: Дублировать запись
+
+en: Enter column name
+ru: Введите имя столбца
+
+en: Row number to go to
+ru: Номер строки для перехода
+
+en: Save the rows that pass the filters as CSV
+ru: Сохранить строки, прошедшие фильтры, как CSV
+
+en: Save the rows that pass the filters as JSON
+ru: Сохранить строки, прошедшие фильтры, как JSON
+
+en: Export to CSV
+ru: Экспорт в CSV
+
+en: Export to JSON
+ru: Экспорт в JSON
+
+en: Find Column
+ru: Найти столбец
+
+en: Find a column by its name (Ctrl+Shift+F)
+ru: Найти столбец по имени (Ctrl+Shift+F)
+
+en: Find in cells (Ctrl+F)
+ru: Найти в ячейках (Ctrl+F)
+
+en: Find in table
+ru: Найти в таблице
+
+en: Find next column
+ru: Следующий столбец
+
+en: Next match (Enter, F3)
+ru: Следующее совпадение (Enter, F3)
+
+en: Find previous column
+ru: Предыдущий столбец
+
+en: Previous match (Shift+F3)
+ru: Предыдущее совпадение (Shift+F3)
+
+en: Greater or equal
+ru: Больше или равно
+
+en: Greater than
+ru: Больше
+
+en: Add a row with the default values to the table shown
+ru: Добавить строку со значениями по умолчанию в показанную таблицу
+
+en: Interpret the search pattern as a regular expression
+ru: Интерпретировать шаблон поиска как регулярное выражение
+
+en: Invalid regular expression: {e}
+ru: Недопустимое регулярное выражение: {e}
+
+en: Less or equal
+ru: Меньше или равно
+
+en: Less than
+ru: Меньше
+
+en: No column found
+ru: Столбец не найден
+
+en: Not containing
+ru: Не содержит
+
+en: Not equal to
+ru: Не равно
+
+en: Type the values of a new row in a dialog
+ru: Ввести значения новой строки в диалоге
+
+en: Open a new data browser for another table
+ru: Открыть новый обозреватель данных для другой таблицы
+
+en: Print currently browsed table data (Ctrl+P)
+ru: Напечатать данные просматриваемой таблицы (Ctrl+P)
+
+en: Refresh the data in the selected table (F5, Ctrl+R)
+ru: Обновить данные выбранной таблицы (F5, Ctrl+R)
+
+en: Regular Expression
+ru: Регулярное выражение
+
+en: Regular expression
+ru: Регулярное выражение
+
+en: Replace all
+ru: Заменить все
+
+en: Replace all matches
+ru: Заменить все совпадения
+
+en: Replace next match
+ru: Заменить следующее совпадение
+
+en: Replace text in cells (Ctrl+H)
+ru: Заменить текст в ячейках (Ctrl+H)
+
+en: Replace with
+ru: Заменить на
+
+en: Show the rows in their stored order again
+ru: Снова показать строки в порядке хранения
+
+en: Save Table As…
+ru: Сохранить таблицу как…
+
+en: Save as view
+ru: Сохранить как представление
+
+en: Create a view with the filters, sorting and display formats shown here
+ru: Создать представление с показанными здесь фильтрами, сортировкой и форматами отображения
+
+en: Save the table as it is shown now
+ru: Сохранить таблицу в том виде, в каком она показана сейчас
+
+en: Table or view whose data is shown
+ru: Таблица или представление, данные которого показаны
+
+en: Text to search for, using the options next to it
+ru: Искомый текст, с параметрами рядом
+
+en: Replacement text
+ru: Текст замены
+
+en: Upper and lower case must match
+ru: Заглавные и строчные буквы должны совпадать
+
+en: The found pattern must match the whole cell
+ru: Найденный шаблон должен совпадать со всей ячейкой
+
+en: Filter by This Exact Value
+ru: Фильтр по точно этому значению
+
+en: Whole Cell
+ru: Вся ячейка
+
+# --- Browse Data: selection in the status bar ---
+
+en: . Sum: {sum}; Average: {average}; Min: {min}; Max: {max}
+ru: . Сумма: {sum}; среднее: {average}; мин.: {min}; макс.: {max}
+
+en: {rows} row(s), {columns} column(s)
+ru: Строк: {rows}, столбцов: {columns}
+
+# --- Execute SQL: tabs, find bar, editor menu, collations ---
+
+en: -- EXECUTING ALL IN '{tab}'\n--
+ru: -- ВЫПОЛНЕНИЕ ВСЕГО В '{tab}'\n--
+
+en: -- EXECUTING LINE IN '{tab}'\n--
+ru: -- ВЫПОЛНЕНИЕ СТРОКИ В '{tab}'\n--
+
+en: -- EXECUTING SELECTION IN '{tab}'\n--
+ru: -- ВЫПОЛНЕНИЕ ВЫДЕЛЕННОГО В '{tab}'\n--
+
+en: Close Tab
+ru: Закрыть вкладку
+
+en: Close the database file (Ctrl+F4)
+ru: Закрыть файл базы данных (Ctrl+F4)
+
+en: Do you want to save the changes made to the SQL file {file}?
+ru: Сохранить изменения в файле SQL {file}?
+
+en: This SQL tab has changes. Save them in a new project file?
+ru: На этой вкладке SQL есть изменения. Сохранить их в новом файле проекта?
+
+en: Do you want to save the changes made to this SQL tab in the project file '{file}'?
+ru: Сохранить изменения этой вкладки SQL в файле проекта '{file}'?
+
+en: Duplicate Tab
+ru: Дублировать вкладку
+
+en: Find and Replace…
+ru: Найти и заменить…
+
+en: Find…
+ru: Найти…
+
+en: Rename Tab
+ru: Переименовать вкладку
+
+en: Some SQL tabs have unsaved changes. Do you want to save them? SQL files are saved to their files, the other tabs in the project file.
+ru: В некоторых вкладках SQL есть несохранённые изменения. Сохранить их? Файлы SQL сохраняются в свои файлы, остальные вкладки — в файл проекта.
+
+en: The file "{file}" was modified by another program. Do you want to reload it?
+ru: Файл «{file}» был изменён другой программой. Загрузить его заново?
+
+en: Matches must be whole words
+ru: Совпадения должны быть целыми словами
+
+en: Whole Words
+ru: Слова целиком
+
+en: Reloading discards your changes.
+ru: Перезагрузка отменит ваши изменения.
+
+# --- Main window: tabs, window layout, recent files, status bar ---
+
+en: All tabs are closed. Show them again from the View menu.
+ru: Все вкладки закрыты. Их можно снова показать через меню «Вид».
+
+en: Busy
+ru: Занято
+
+en: Clear List
+ru: Очистить список
+
+en: Close Edit Pragmas and hide all docks
+ru: Закрыть «Редактирование прагм» и скрыть все панели
+
+en: Ctrl+Shift+{n}: open read-only
+ru: Ctrl+Shift+{n}: открыть только для чтения
+
+en: Docks at the Bottom
+ru: Панели внизу
+
+en: Docks on the Left
+ru: Панели слева
+
+en: Docks on the Right
+ru: Панели справа
+
+en: Docks at the Top
+ru: Панели вверху
+
+en: Reset Window Layout
+ru: Сбросить расположение окон
+
+en: SQL is being executed
+ru: Выполняется SQL
+
+en: Simplify Window Layout
+ru: Упростить расположение окон
+
+en: The database file was changed by another program; the data was refreshed.
+ru: Файл базы данных был изменён другой программой; данные обновлены.
+
+en: The text encoding of the database
+ru: Кодировка текста базы данных
+
+en: Top
+ru: Сверху
+
+en: Window Layout
+ru: Расположение окон
+
+# --- Preferences ---
+
+en: "Double quotes" (standard SQL, recommended)
+ru: "Двойные кавычки" (стандартный SQL, рекомендуется)
+
+en: Always start in this folder
+ru: Всегда начинать в этой папке
+
+en: Ask whether to save changed SQL tabs that are not linked to a file in a project file when quitting
+ru: При выходе спрашивать, сохранять ли в файл проекта изменённые вкладки SQL, не связанные с файлом
+
+en: At character boundaries
+ru: По границам символов
+
+en: At whitespace boundaries
+ru: По границам пробелов
+
+en: At word boundaries
+ru: По границам слов
+
+en: Open the most recent database when DB Viewer starts
+ru: Открывать последнюю базу данных при запуске DB Viewer
+
+en: Choose a folder
+ru: Выбрать папку
+
+en: Show a close button on each tab
+ru: Показывать кнопку закрытия на каждой вкладке
+
+en: Code completion
+ru: Автодополнение кода
+
+en: DB file extensions:
+ru: Расширения файлов БД:
+
+en: Data Browser
+ru: Просмотр данных
+
+en: Database
+ru: База данных
+
+en: Database encoding
+ru: Кодировка базы данных
+
+en: Font size of the Database Structure tab
+ru: Размер шрифта вкладки «Структура базы данных»
+
+en: Default field type
+ru: Тип поля по умолчанию
+
+en: Default location
+ru: Расположение по умолчанию
+
+en: Delay time (ms)
+ru: Задержка (мс)
+
+en: Turn off the REGEXP function
+ru: Отключить функцию REGEXP
+
+en: Do not provide the REGEXP function (also used by /pattern/ filters). Takes effect when a database is opened.
+ru: Не предоставлять функцию REGEXP (её используют и фильтры /шаблон/). Действует при открытии базы данных.
+
+en: Error indicators
+ru: Индикаторы ошибок
+
+en: Escape character
+ru: Экранирующий символ
+
+en: Export Settings…
+ru: Экспорт настроек…
+
+en: Extensions
+ru: Расширения
+
+en: File name patterns of the Open Database dialog, separated by spaces, e.g. *.db *.sqlite
+ru: Шаблоны имён файлов диалога «Открыть базу данных», через пробел, например *.db *.sqlite
+
+en: Font size
+ru: Размер шрифта
+
+en: Foreign keys
+ru: Внешние ключи
+
+en: Formatted
+ru: Форматированные
+
+en: General
+ru: Общие
+
+en: Horizontal tiling
+ru: Горизонтальное размещение
+
+en: Import Settings…
+ru: Импорт настроек…
+
+en: Write SQL keywords in capitals
+ru: Писать ключевые слова SQL заглавными буквами
+
+en: Loading other extensions is not supported for security reasons.
+ru: Загрузка других расширений не поддерживается из соображений безопасности.
+
+en: Max Recent Files:
+ru: Макс. недавних файлов:
+
+en: Most characters shown in a cell of the grid
+ru: Наибольшее число символов, показываемых в ячейке таблицы
+
+en: NULL
+ru: NULL
+
+en: Never
+ru: Никогда
+
+en: Normal size
+ru: Обычный размер
+
+en: Show just the icon
+ru: Показывать только значок
+
+en: Show just the text
+ru: Показывать только текст
+
+en: Ask whether to keep SQL tabs in a new project file
+ru: Спрашивать, сохранять ли вкладки SQL в новом файле проекта
+
+en: Quotes for identifiers
+ru: Кавычки для идентификаторов
+
+en: Regular
+ru: Обычные
+
+en: Remember last location
+ru: Запоминать последнее расположение
+
+en: Remember last location for current session only
+ru: Запоминать последнее расположение только в текущем сеансе
+
+en: Show schema statements on one line
+ru: Показывать инструкции схемы в одну строку
+
+en: Results font size
+ru: Размер шрифта результатов
+
+en: SQL
+ru: SQL
+
+en: SQL run each time a database is opened
+ru: SQL, выполняемый при каждом открытии базы данных
+
+en: Save these settings to a file
+ru: Сохранить эти настройки в файл
+
+en: Settings exported to {path}.
+ru: Настройки экспортированы в {path}.
+
+en: Settings files
+ru: Файлы настроек
+
+en: Settings imported. Press OK to use them.
+ru: Настройки импортированы. Нажмите OK, чтобы применить их.
+
+en: Draw images inside cells
+ru: Рисовать изображения в ячейках
+
+en: Show the data again when another program changes a database that is opened read-only
+ru: Снова показывать данные, когда другая программа изменяет базу данных, открытую только для чтения
+
+en: Show the editor and the results side by side
+ru: Показывать редактор и результаты рядом
+
+en: Most characters shown per cell
+ru: Наибольшее число символов в ячейке
+
+en: Tab size
+ru: Размер табуляции
+
+en: The file is not a DB Viewer settings file.
+ru: Файл не является файлом настроек DB Viewer.
+
+en: The file is too large to be a settings file.
+ru: Файл слишком велик для файла настроек.
+
+en: The image could not be read.
+ru: Не удалось прочитать изображение.
+
+en: The quotes that auto-completion writes around names that need them
+ru: Кавычки, которые автодополнение ставит вокруг имён, которым они нужны
+
+en: Text to the right of the icon
+ru: Текст справа от значка
+
+en: Text below the icon
+ru: Текст под значком
+
+en: Row limit for auto-completion and selection totals
+ru: Предел строк для автодополнения и итогов выделения
+
+en: Time after the last key press before a filter is applied
+ru: Время после последнего нажатия клавиши до применения фильтра
+
+en: Toolbar style:
+ru: Стиль панели инструментов:
+
+en: Turn on foreign key checks when a database is opened
+ru: Включать проверку внешних ключей при открытии базы данных
+
+en: Underline the part of the SQL that caused an error
+ru: Подчёркивать часть SQL, вызвавшую ошибку
+
+en: Use Ctrl+Shift+1 … 9 to open recent files read-only
+ru: Использовать Ctrl+Shift+1 … 9 для открытия недавних файлов только для чтения
+
+en: Indent with tab characters
+ru: Отступ символами табуляции
+
+en: When off, the Tab key inserts spaces up to the next tab stop
+ru: Если выключено, клавиша Tab вставляет пробелы до следующей позиции табуляции
+
+en: When read-only, refresh on changed file
+ru: В режиме только для чтения обновлять при изменении файла
+
+en: Wrap lines
+ru: Перенос строк
+
+en: Write it before an operator character to search for that character, e.g. \\=1
+ru: Пишите его перед символом оператора, чтобы искать этот символ, например \\=1
+
+en: [Square brackets]
+ru: [Квадратные скобки]
+
+en: `Grave accents`
+ru: `Обратные апострофы`
+
+en: {kind}: text / background colour
+ru: {kind}: цвет текста / фона
+
+# --- Database Structure and DB Schema dock ---
+
+en: Browsables
+ru: Просматриваемые
+
+en: Clipboard/Drop Options
+ru: Параметры копирования/перетаскивания
+
+en: Copy as set in Clipboard/Drop Options
+ru: Копировать согласно параметрам копирования/перетаскивания
+
+en: Edit Index {name}
+ru: Редактирование индекса {name}
+
+en: Edit Trigger {name}
+ru: Редактирование триггера {name}
+
+en: Edit View {name}
+ru: Редактирование представления {name}
+
+en: Edit the statements and execute them to change the object.
+ru: Измените инструкции и выполните их, чтобы изменить объект.
+
+en: Enquoted Names
+ru: Имена в кавычках
+
+en: INSERT Statement
+ru: Инструкция INSERT
+
+en: Just Names
+ru: Только имена
+
+en: Modify Index
+ru: Изменить индекс
+
+en: Modify Trigger
+ru: Изменить триггер
+
+en: Modify View
+ru: Изменить представление
+
+en: Print the structure of the database (Ctrl+P)
+ru: Напечатать структуру базы данных (Ctrl+P)
+
+en: Printing is available in the Database Structure, Browse Data and Execute SQL tabs.
+ru: Печать доступна на вкладках «Структура базы данных», «Просмотр данных» и «Выполнить SQL».
+
+en: Qualified Names
+ru: Полные имена
+
+en: Reload the database structure (F5)
+ru: Перезагрузить структуру базы данных (F5)
+
+en: SELECT Statement
+ru: Инструкция SELECT
+
+en: Write names in quotes
+ru: Писать имена в кавычках
+
+en: Write names with their table (and database)
+ru: Писать имена с их таблицей (и базой данных)
+
+# --- Dialogs: import, export, index, compact ---
+
+en: Abort import
+ru: Прервать импорт
+
+en: Add expression column
+ru: Добавить столбец-выражение
+
+en: Advanced
+ru: Дополнительно
+
+en: An expression column must not contain ';'.
+ru: Столбец-выражение не должен содержать ';'.
+
+en: File to import
+ru: Файл для импорта
+
+en: Name of the file to write
+ru: Имя записываемого файла
+
+en: Conflict strategy:
+ru: Стратегия при конфликте:
+
+en: Data type detection
+ru: Определение типов данных
+
+en: Import the SQL file into a new database file?\nChoose No to run it on the database that is open now.
+ru: Импортировать файл SQL в новый файл базы данных?\nВыберите «Нет», чтобы выполнить его в открытой сейчас базе данных.
+
+en: Encoding:
+ru: Кодировка:
+
+en: Stop when a value is missing
+ru: Останавливаться, если значение отсутствует
+
+en: File {file} already exists. Please choose a different name.
+ru: Файл {file} уже существует. Выберите другое имя.
+
+en: Ignore default values
+ru: Игнорировать значения по умолчанию
+
+en: Ignore row
+ru: Пропустить строку
+
+en: Index an SQL expression instead of a column
+ru: Индексировать выражение SQL вместо столбца
+
+en: Missing value for the NOT NULL column '{column}' in line {line}.
+ru: Нет значения для столбца NOT NULL '{column}' в строке {line}.
+
+en: Several rows in each INSERT (VALUES lists)
+ru: Несколько строк в каждом INSERT (списки VALUES)
+
+en: Other
+ru: Другой
+
+en: Please write or revert the changes of the open database first.
+ru: Сначала запишите или отмените изменения открытой базы данных.
+
+en: Read numbers with a decimal comma, like 1 234,5
+ru: Читать числа с десятичной запятой, например 1 234,5
+
+en: Remove this expression column
+ru: Удалить этот столбец-выражение
+
+en: Replace existing row
+ru: Заменить существующую строку
+
+en: Replace non-alphanumeric characters in column names
+ru: Заменять не буквенно-цифровые символы в именах столбцов
+
+en: Select the databases to compact:
+ru: Выберите базы данных для сжатия:
+
+en: Stop the import at an empty field of a NOT NULL column without default value
+ru: Прерывать импорт на пустом поле столбца NOT NULL без значения по умолчанию
+
+en: The file is too large to be converted from its encoding.
+ru: Файл слишком велик для перекодирования.
+
+en: Use INTEGER and REAL for columns with numbers; when off, all columns of a new table are TEXT
+ru: Использовать INTEGER и REAL для столбцов с числами; если выключено, все столбцы новой таблицы имеют тип TEXT
+
+en: Read numbers in the local format
+ru: Читать числа в местном формате
+
+en: Compacting writes all pending changes to the database first.
+ru: Сжатие сначала записывает в базу данных все ожидающие изменения.
+
+en: When importing into an existing table, empty fields stay empty instead of getting the default value of the column
+ru: При импорте в существующую таблицу пустые поля остаются пустыми, а не получают значение столбца по умолчанию
+
+en: expression, e.g. lower(name)
+ru: выражение, например lower(name)
+
+# --- Edit Database Cell additions ---
+
+en: Copy Hex and Characters
+ru: Копировать hex и символы
+
+en: Editing row={row}, column={column}
+ru: Редактирование: строка={row}, столбец={column}
+
+en: Evaluation
+ru: Вычисление
+
+en: Fit to window
+ru: По размеру окна
+
+en: Open in default application
+ru: Открыть в приложении по умолчанию
+
+en: Original size
+ru: Исходный размер
+
+en: RTL Text
+ru: Текст справа налево
+
+en: Save file reference…
+ru: Сохранить ссылку на файл…
+
+en: Store the name of a file in this cell instead of its contents
+ru: Сохранить в этой ячейке имя файла вместо его содержимого
+
+en: The cell editor contains data that has not been applied to the database yet.\nDo you want to apply the edited data to the cell it came from?
+ru: Редактор ячейки содержит данные, ещё не применённые к базе данных.\nПрименить изменённые данные к ячейке, из которой они взяты?
+
+en: The data is not valid. Do you really want to apply it to the cell?
+ru: Данные недопустимы. Всё равно применить их к ячейке?
+
+en: The expression could not be evaluated: {e}
+ru: Не удалось вычислить выражение: {e}
+
+en: The cell editor has changes that are not applied
+ru: В редакторе ячейки есть неприменённые изменения
+
+en: Zoom
+ru: Масштаб
+
+# --- Plot dock additions ---
+
+en: Automatic
+ru: Автоматически
+
+en: BMP image
+ru: Изображение BMP
+
+en: Bars of a label X axis are stacked instead of side by side
+ru: Столбики оси X с метками располагаются друг над другом, а не рядом
+
+en: Date/Time
+ru: Дата/время
+
+en: Fixed number format
+ru: Фиксированный формат чисел
+
+en: JPEG image
+ru: Изображение JPEG
+
+en: Label
+ru: Метка
+
+en: Logarithmic scale (X)
+ru: Логарифмическая шкала (X)
+
+en: Logarithmic scale (Y)
+ru: Логарифмическая шкала (Y)
+
+en: Numeric
+ru: Числовой
+
+en: Open the plot as an image to print it
+ru: Открыть график как изображение для печати
+
+en: Show legend
+ru: Показывать легенду
+
+en: Stacked bars
+ru: Столбики с накоплением
+
+en: Write the axis numbers without abbreviations
+ru: Писать числа осей без сокращений
+
+en: X axis:
+ru: Ось X:
+
+# --- Browse Data grid additions ---
+
+en: Align Left
+ru: По левому краю
+
+en: Align Right
+ru: По правому краю
+
+en: 16-byte GUID to text
+ru: 16-байтовый GUID в текст
+
+en: Bold (Ctrl+B)
+ru: Жирный (Ctrl+B)
+
+en: Center Horizontally
+ru: По центру по горизонтали
+
+en: Remove All Conditional Formats
+ru: Удалить все условные форматы
+
+en: Copy column name
+ru: Копировать имя столбца
+
+en: Equal to
+ru: Равно
+
+en: Hide Columns
+ru: Скрыть столбцы
+
+en: In range
+ru: В диапазоне
+
+en: Is NULL
+ru: Является NULL
+
+en: Is empty
+ru: Пусто
+
+en: Is not NULL
+ru: Не является NULL
+
+en: Is not empty
+ru: Не пусто
+
+en: Opening '{value}'…
+ru: Открытие '{value}'…
+
+en: Select column
+ru: Выбрать столбец
+
+en: Set Filter Expression
+ru: Задать выражение фильтра
+
+en: Underline (Ctrl+U)
+ru: Подчёркнутый (Ctrl+U)
+
+en: Base a Conditional Format on This
+ru: Создать условный формат на основе этого
+
+en: Value is not a valid URL or filename: {value}
+ru: Значение не является корректным URL или именем файла: {value}
+
+en: Microseconds since 1601 to date
+ru: Микросекунды с 1601 года в дату
+
+en: Microseconds since 1601 to local time
+ru: Микросекунды с 1601 года в местное время
+
+# --- Foreign key values ---
+
+en: No matching value
+ru: Нет подходящего значения
+
+# --- Unlock view editing ---
+
+en: Edit this view, using this column to identify the rows. The view needs INSTEAD OF triggers.
+ru: Редактировать это представление, используя этот столбец для определения строк. Представлению нужны триггеры INSTEAD OF.
+
+en: Lock view editing
+ru: Запретить редактирование представления
+
+en: The view can be edited now; rows are identified by '{key}'. Editing needs INSTEAD OF triggers on the view.
+ru: Теперь представление можно редактировать; строки определяются по '{key}'. Для редактирования нужны триггеры INSTEAD OF на представлении.
+
+en: Unlock view editing
+ru: Разрешить редактирование представления
+
+# --- Find All ---
+
+en: Find All
+ru: Найти все
+
+en: Mark all matches
+ru: Отметить все совпадения
+
+en: {n} found
+ru: Найдено: {n}
+
+# --- Font sizes, Sort Keys, reloading SQL files ---
+
+en: Font size:
+ru: Размер шрифта:
+
+en: Ignore any external change of the file without asking
+ru: Игнорировать любые внешние изменения файла без вопросов
+
+en: Asking resumes once the file is changed and saved.
+ru: Вопрос вернётся, когда файл будет изменён и сохранён.
+
+en: No to All
+ru: Нет для всех
+
+en: Reload the file on any external change without asking
+ru: Перезагружать файл при любом внешнем изменении без вопросов
+
+en: Sort Keys
+ru: Сортировать ключи
+
+en: Sort the keys of JSON objects when the data is formatted
+ru: Сортировать ключи объектов JSON при форматировании данных
+
+en: Use an own font size
+ru: Использовать собственный размер шрифта
+
+en: Yes to All
+ru: Да для всех
+
+# --- Several CSV files ---
+
+en: Each file is imported into a table named after it
+ru: Каждый файл импортируется в таблицу с его именем
+
+en: Import each file into a table named after it
+ru: Импортировать каждый файл в таблицу с его именем
+
+en: Imported {n} rows from {files} files.
+ru: Импортировано строк: {n} из файлов: {files}.
+
+en: Match Similar
+ru: Выбрать похожие
+
+en: Select the files with the same columns as the shown one
+ru: Выбрать файлы с такими же столбцами, как у показанного
+
+en: Separate tables
+ru: Отдельные таблицы
+
+# --- Row heights ---
+
+en: Fit row heights to contents
+ru: Подогнать высоту строк под содержимое
+
+en: Make the rows tall enough for values with several lines
+ru: Делать строки достаточно высокими для многострочных значений
+
+# --- Plot: Date, Time and PDF ---
+
+en: Date
+ru: Дата
+
+en: PDF document
+ru: Документ PDF
+
+en: Time
+ru: Время
+
+# --- Edit Index ---
+
+en: Edit Index Definition
+ru: Редактировать определение индекса
+
+en: Index '{name}' changed.
+ru: Индекс '{name}' изменён.
+
+en: Move down
+ru: Вниз
+
+en: Move up
+ru: Вверх
+
+# --- Selection only ---
+
+en: Search and replace only in the text that was selected when this was checked
+ru: Искать и заменять только в тексте, который был выделен, когда отмечен этот флажок
+
+en: Select the text to search in first.
+ru: Сначала выделите текст для поиска.
+
+en: Selection only
+ru: Только выделенное
+
+# --- Printing cell images ---
+
+en: Text is printed from the web browser; images are opened in the image viewer to print them
+ru: Текст печатается из веб-браузера; изображения открываются в программе просмотра изображений для печати
+
+# --- Word wrap in cells ---
+
+en: Wrap long text in cells
+ru: Переносить длинный текст в ячейках
+
+en: Long text in a cell continues on the next line.
+ru: Длинный текст в ячейке продолжается на следующей строке.
+
+# --- Wrap around in the SQL find bar ---
+
+en: Wrap around
+ru: Продолжать с начала
+
+en: At the end of the text, continue searching from the other end
+ru: В конце текста продолжать поиск с другого конца
+
+# --- CSV export: other line ends ---
+
+en: The characters written at the end of each line
+ru: Символы, записываемые в конце каждой строки
+
+# --- Export SQL: Keep original CREATE statements ---
+
+en: Write CREATE statements as stored
+ru: Записывать инструкции CREATE в сохранённом виде
+
+en: Write the statements as they were written when the objects were created (with comments) instead of in DB Viewer's layout
+ru: Записывать инструкции так, как они были написаны при создании объектов (с комментариями), а не в оформлении DB Viewer
+
+# --- Plot: axis type per column ---
+
+en: Axis Type
+ru: Тип оси
+
+en: Only columns with numbers can be plotted on a Y axis
+ru: По оси Y можно строить только столбцы с числами
+
+# --- Custom display format checks ---
+
+en: Custom display format must contain a function call applied to {column}
+ru: Пользовательский формат отображения должен содержать вызов функции, применённой к {column}
+
+en: Custom display format must return only one column but it returned {n}.
+ru: Пользовательский формат отображения должен возвращать только один столбец, но вернул {n}.
+
+en: Error in custom display format. Message from database engine:\n\n{e}
+ru: Ошибка в пользовательском формате отображения. Сообщение движка базы данных:\n\n{e}
+
+# --- Find and Replace dialog (Execute SQL) ---
+
+en: Find and Replace
+ru: Найти и заменить
+
+en: Find text:
+ru: Найти текст:
+
+en: Replace with:
+ru: Заменить на:
+
+en: Match exact case
+ru: С учётом регистра
+
+en: Whole words only
+ru: Только целые слова
+
+en: Search backwards
+ru: Искать назад
+
+en: Search towards the start of the text instead of towards the end
+ru: Искать к началу текста, а не к концу
+
+en: When checked, the pattern to find is searched only in the current selection.
+ru: Если отмечено, шаблон ищется только в текущем выделении.
+
+en: Use regular expressions
+ru: Использовать регулярные выражения
+
+en: Find Next
+ru: Найти далее
+
+en: Go to the next match after the cursor (or before it, when searching backwards)
+ru: Перейти к следующему совпадению после курсора (или перед ним при поиске назад)
+
+en: Mark every match in the text
+ru: Отметить каждое совпадение в тексте
+
+en: Replace every match in the text
+ru: Заменить каждое совпадение в тексте
+
+# --- Collation needed ---
+
+en: Ask before creating unknown collations
+ru: Спрашивать перед созданием неизвестных сопоставлений
+
+en: A database can need a collation function that DB Viewer does not know; it can then be replaced by a simple text comparison
+ru: Базе данных может понадобиться функция сопоставления, которую DB Viewer не знает; тогда её можно заменить простым сравнением текста
+
+en: Collation needed! Proceed?
+ru: Требуется сопоставление! Продолжить?
+
+en: A table in this database requires a special collation function '{name}' that this application can't provide without further knowledge.\nIf you choose to proceed, be aware bad things can happen to your database.\nCreate a backup!
+ru: Таблица этой базы данных требует особой функции сопоставления '{name}', которую это приложение не может предоставить без дополнительных сведений.\nЕсли вы продолжите, с вашей базой данных может случиться что-то плохое.\nСделайте резервную копию!
+
+en: Yes, and don't ask again
+ru: Да, и больше не спрашивать
+
+en: Create unknown collations without asking (Preferences > Database)
+ru: Создавать неизвестные сопоставления без вопросов (Настройки > База данных)
+
+# --- Edit Table: constraint columns ---
+
+en: Available
+ru: Доступные
+
+en: Selected
+ru: Выбранные
+
+en: Add this column
+ru: Добавить этот столбец
+
+en: Remove this column
+ru: Удалить этот столбец
+
+# --- Toolbar styles per area ---
+
+en: Main Window
+ru: Главное окно
+
+# --- Row count ---
+
+en: determining row count…
+ru: подсчёт строк…
+
+en: {first} – {last} of ≥ {total}
+ru: {first} – {last} из ≥ {total}
+
+en: {first} – {last} of {total} (clipped at {limit} rows)
+ru: {first} – {last} из {total} (ограничено {limit} строками)
+
+# --- Edit Database Cell: open with ---
+
+en: Open the contents of this cell in the default application; changes saved there can be applied to the cell
+ru: Открыть содержимое этой ячейки в приложении по умолчанию; сохранённые там изменения можно применить к ячейке
+
+en: Open with
+ru: Открыть с помощью
+
+en: Open the contents of this cell in an application you choose
+ru: Открыть содержимое этой ячейки в выбранном вами приложении
+
+en: No application for this kind of data
+ru: Нет приложения для данных этого типа
+
+en: Other Application
+ru: Другое приложение
+
+en: Open in application
+ru: Открыть в приложении
+
+en: Open the link (http, https, ftp, mailto) or the file named in this cell
+ru: Открыть ссылку (http, https, ftp, mailto) или файл, указанный в этой ячейке
+
+en: The data of this cell is open in another application. Save it there, then apply it to the cell.
+ru: Данные этой ячейки открыты в другом приложении. Сохраните их там, затем примените к ячейке.
+
+en: Apply Saved Data
+ru: Применить сохранённые данные
+
+en: Store the file saved in the other application in this cell
+ru: Сохранить в этой ячейке файл, сохранённый в другом приложении
+
+en: Keep the cell as it is
+ru: Оставить ячейку как есть
+
+en: '{name}' has no program to start.
+ru: У '{name}' нет программы для запуска.
+
+en: Could not start '{name}': {e}
+ru: Не удалось запустить '{name}': {e}
+
+en: The command of '{name}' has an unclosed quote.
+ru: В команде '{name}' есть незакрытая кавычка.
+
+# --- Display format: geometry ---
+
+en: SpatiaLite geometry as an SVG picture
+ru: Геометрия SpatiaLite как изображение SVG
+
+# --- Font families ---
+
+en: Font
+ru: Шрифт
+
+en: Font:
+ru: Шрифт:
+
+en: SQL editor font
+ru: Шрифт редактора SQL
+
+en: Finding the installed fonts…
+ru: Поиск установленных шрифтов…
+
+en: Rename Data Browser
+ru: Переименовать обозреватель данных
+
+en: Close Data Browser
+ru: Закрыть обозреватель данных
+
+en: Set a new name for the data browser. An empty name shows the table name again.
+ru: Задать новое имя обозревателя данных. При пустом имени снова показывается имя таблицы.
+
+en: The clipboard holds more cells than are selected.\nPaste all of them anyway?
+ru: В буфере обмена больше ячеек, чем выделено.\nВсё равно вставить их все?
+
+en: Add to Filter
+ru: Добавить в фильтр
+
+en: Set to NULL
+ru: Установить в NULL
+
+en: Copy the CREATE statement and, for a table, INSERT statements with its data
+ru: Копировать оператор CREATE, а для таблицы также операторы INSERT с её данными
+
+en: Add New Record
+ru: Добавить новую запись
+
+en: Replace all the values you typed with the defaults?
+ru: Заменить все введённые значения значениями по умолчанию?
+
+en: Auto-increment
+ru: Автоинкремент
+
+en: Type the values of the new row. Bold fields must have a value.
+ru: Введите значения новой строки. Поля, выделенные жирным, должны иметь значение.
+
+en: Error adding record. Message from database engine:\n\n{e}
+ru: Ошибка при добавлении записи. Сообщение движка базы данных:\n\n{e}
+
+en: Unique constraint
+ru: Ограничение уникальности
+
+en: The values of the new row. Default values that are left unchanged are filled in by the database.
+ru: Значения новой строки. Неизменённые значения по умолчанию заполняет база данных.
+
+en: Check constraint: {check}
+ru: Ограничение CHECK: {check}
+
+en: Default value: {default}
+ru: Значение по умолчанию: {default}
+
+en: Foreign key: {fk}
+ru: Внешний ключ: {fk}
+
+en: A table with the name '{table}' already exists in schema '{schema}'.
+ru: Таблица с именем «{table}» уже существует в схеме «{schema}».
+
+en: Choose another database to move the table there, with its indices and triggers
+ru: Выберите другую базу данных, чтобы переместить туда таблицу вместе с индексами и триггерами
+
+en: The database the table is created in
+ru: База данных, в которой создаётся таблица
+
+en: Import CSV file(s)…
+ru: Импортировать файл(ы) CSV…
+
+en: Open a Database or Project
+ru: Открыть базу данных или проект
+
+en: Select the action to apply to the dropped file(s).\nNote: only 'Import' will process more than one file.
+ru: Выберите действие для перетащенных файлов.\nПримечание: только «Импорт» обрабатывает больше одного файла.
+
+en: Opened '{name}' from recent file list
+ru: «{name}» открыт из списка последних файлов
+
+en: Opened '{name}' in read-only mode from recent file list
+ru: «{name}» открыт только для чтения из списка последних файлов
+
+en: StepLeft
+ru: Ступенька слева
+
+en: StepRight
+ru: Ступенька справа
+
+en: StepCenter
+ru: Ступенька по центру
+
+en: Disc
+ru: Диск
+
+en: Star
+ru: Звезда
+
+en: Triangle
+ru: Треугольник
+
+en: TriangleInverted
+ru: Перевёрнутый треугольник
+
+en: CrossSquare
+ru: Крестик в квадрате
+
+en: PlusSquare
+ru: Плюс в квадрате
+
+en: CrossCircle
+ru: Крестик в круге
+
+en: PlusCircle
+ru: Плюс в круге
+
+en: Peace
+ru: Пацифик
+
+en: Other (code)
+ru: Другой (код)
+
+en: Other (printable)
+ru: Другой (печатный)
+
+en: The Unicode code of the character, e.g. 9 for a tab
+ru: Код символа в Unicode, например 9 для табуляции
+
+en: The data contains too many control characters to read it with this separator or quote character.
+ru: Данные содержат слишком много управляющих символов, чтобы прочитать их с этим разделителем или символом кавычек.
+
+# --- Syntax highlighting and INI settings files ---
+
+en: Syntax highlighting
+ru: Подсветка синтаксиса
+
+en: Context
+ru: Контекст
+
+en: Keyword
+ru: Ключевое слово
+
+en: Function
+ru: Функция
+
+en: Comment
+ru: Комментарий
+
+en: Identifier
+ru: Идентификатор
+
+en: String
+ru: Строка
+
+en: Current line
+ru: Текущая строка
+
+en: Foreground
+ru: Передний план
+
+en: Selection background
+ru: Фон выделения
+
+en: Selection foreground
+ru: Передний план выделения
+
+en: Highlight
+ru: Подсветка
+
+en: Use the colour of the application style
+ru: Использовать цвет стиля приложения
+
+en: Initialization File (*.ini)
+ru: Файл инициализации (*.ini)
+
+en: Read settings from a file written by Export Settings or from an INI settings file
+ru: Прочитать настройки из файла, записанного «Экспортом настроек», или из файла настроек INI
+
+en: Nothing was changed: the column(s) {columns} only take numbers (type INTEGER or REAL), but the new value is not a number.
+ru: Ничего не изменено: столбцы {columns} принимают только числа (тип INTEGER или REAL), а новое значение не является числом.
+
+en: Changing pragmas or compacting first writes all pending changes to the database.\nContinue?
+ru: Изменение прагм или сжатие сначала записывает в базу данных все ожидающие изменения.\nПродолжить?
+
+en: Execution stopped by the user
+ru: Выполнение остановлено пользователем
+
+en: The content of the clipboard is smaller than the range selected.\nDo you want to insert it anyway?
+ru: Содержимое буфера обмена меньше выделенного диапазона.\nВставить его всё равно?
+
+en: The field '{name}' cannot be removed while it is used by: {sql}\nChange or remove that constraint first.
+ru: Поле '{name}' нельзя удалить, пока его использует: {sql}\nСначала измените или удалите это ограничение.
+
+en: The field '{name}' is NOT NULL, but {n} row(s) have no value for it. Give it a default value, or fill in these rows first.
+ru: Поле '{name}' объявлено NOT NULL, но в {n} строк(ах) для него нет значения. Задайте значение по умолчанию или сначала заполните эти строки.
+
+en: The database '{path}' of the project was not found. Where is it?
+ru: База данных проекта '{path}' не найдена. Где она находится?
+
+en: The database '{path}' of the project was not found. Only the SQL tabs of the project were opened.
+ru: База данных проекта '{path}' не найдена. Открыты только вкладки SQL проекта.
+
+en: Page Size: SQLite kept the old value. The page size cannot be changed while the journal mode is WAL.
+ru: Размер страницы: SQLite сохранил старое значение. Размер страницы нельзя изменить, пока режим журнала — WAL.
+
+en: -- EXECUTING FILE '{file}'\n--
+ru: -- ВЫПОЛНЕНИЕ ФАЙЛА '{file}'\n--
+
+en: Line {line}: {e}
+ru: Строка {line}: {e}
+
+en: The table '{table}' does not exist.
+ru: Таблица '{table}' не существует.
+
+en: The database file was replaced by another program; it was opened again.
+ru: Файл базы данных был заменён другой программой; он открыт заново.
+
+en: Nothing was changed: the column(s) {columns} are NOT NULL and need a value; an empty value is not allowed there.
+ru: Ничего не изменено: столбцы {columns} имеют ограничение NOT NULL и требуют значения; пустое значение там недопустимо.
+
+en: The field '{name}' is NOT NULL, so it needs a default value: rows added without a value for it would be refused. Enter a default value, e.g. {example}.
+ru: Поле '{name}' имеет ограничение NOT NULL, поэтому ему нужно значение по умолчанию: строки, добавленные без значения для него, будут отклонены. Введите значение по умолчанию, например {example}.
+
+en: This is one of SQLite's own tables, which SQLite manages and does not let you change or delete. sqlite_sequence keeps the largest AUTOINCREMENT value of each table, so that values are never used twice; it is created when a table has AUTOINCREMENT. Its rows can be edited to reset a counter.
+ru: Это одна из собственных таблиц SQLite, которой управляет SQLite и которую нельзя изменить или удалить. sqlite_sequence хранит наибольшее значение AUTOINCREMENT каждой таблицы, чтобы значения никогда не использовались повторно; она создаётся, когда у таблицы есть AUTOINCREMENT. Её строки можно редактировать, чтобы сбросить счётчик.
+
+en: Clear the search
+ru: Очистить поиск

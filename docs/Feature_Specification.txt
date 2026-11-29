@@ -1,0 +1,81 @@
+# DB Viewer: Features and UI
+
+The intended features, window layout and workflow of DB Viewer. See
+Implemented_Features.txt for what already works, Roadmap.txt for what is
+planned and Intentional_Exclusions.txt for what is left out on purpose.
+
+## Window layout
+- Menu bar, toolbars, four main tabs, dock widgets and a status bar
+- Main tabs: Database Structure, Browse Data, Edit Pragmas, Execute SQL
+- Docks: Edit Database Cell, SQL Log, Plot, DB Schema. Docks can be moved,
+  stacked as tabs, floated and hidden.
+
+## Menus
+- File: New Database… (Ctrl+N), New In-Memory Database, Open Database…
+  (Ctrl+O), Open Database Read Only… (Ctrl+Shift+O), Attach Database…,
+  Recent Files, Save Database As…, Close Database (Ctrl+F4), Write Changes
+  (Ctrl+S), Revert Changes, Undo, Import (Database from SQL file…, Table from
+  CSV file…, Table from CSV data in Clipboard…), Export (Database to SQL
+  file…, Table(s) as CSV file…, Table(s) to JSON…), Open Project…, Save
+  Project, Save Project As…, Close Project (Ctrl+Shift+W), Save All
+  (Ctrl+Shift+S), Exit (Ctrl+Q)
+- Edit: Create Table…, Modify Table…, Delete Table…, Create Index…,
+  Preferences…
+- View: the docks and the toolbars (DB Toolbar, Extra DB Toolbar, Project
+  Toolbar)
+- Tools: Compact Database…, Integrity Check, Quick Integrity Check, Foreign-Key Check, Optimize, Show Row Counts
+- Help: What's This? (Shift+F1), SQLite Documentation (F1), SQLite SQL
+  Syntax, Bug Report…, Feature Request…, About…, Check for Updates…
+
+## Toolbars
+- DB Toolbar: New Database, Open Database, Write Changes, Revert Changes,
+  Undo
+- Extra DB Toolbar: Attach Database, Close Database
+- Project Toolbar: Open Project, Save Project
+
+## Database Structure tab
+- Toolbar: Create Table, Create Index, Modify, Delete, Print, Refresh
+- Tree of tables, indices, views and triggers with columns (Name, Type,
+  Schema), context menu, drag and drop of names into the SQL editor
+
+## Browse Data tab
+- Toolbar: table selector, New Data Browser, Refresh (F5), Clear Filters,
+  Clear Sorting, Save Table As…, Print (Ctrl+P), New Record, Delete Record,
+  Toggle Format Toolbar, Find in cells, Find and Replace
+- Format toolbar: Bold (Ctrl+B), Italic, Underline (Ctrl+U), Font Color,
+  Background Color, Align Left, Center Horizontally, Align Right, Justify,
+  Edit Conditional Formats…, Clear Format
+- Filter row with comparison, range and regular expression filters; sorting
+  by one or more columns; inline editing; display formats; hidden and frozen
+  columns; copy and paste; record navigation and Go to
+
+## Edit Pragmas tab
+- Analysis Limit, Auto Vacuum, Automatic Index, Case Sensitive Like,
+  Checkpoint Full FSYNC, Foreign Keys, Full FSYNC, Ignore Check Constraints,
+  Journal Mode, Journal Size Limit, Locking Mode, Max Page Count, Page Size,
+  Recursive Triggers, Secure Delete, Synchronous, Temp Store, User Version,
+  WAL Auto Checkpoint; Save and Cancel
+
+## Execute SQL tab
+- Toolbar: New tab (Ctrl+T), Open SQL file(s) (Ctrl+Shift+T), Save SQL file,
+  Print (Ctrl+P), Execute SQL (Ctrl+Return, also F5 and Ctrl+R), Execute
+  current line (Shift+F5), Stop SQL execution, Save results, Find (Ctrl+F),
+  Find or replace (Ctrl+H), Un/comment block (Ctrl+/)
+- Editor with syntax highlighting, auto-completion and error highlighting;
+  result grid; message pane
+
+## Edit Table Definition dialog
+- Table name, database schema, Without Rowid, Strict, On Conflict
+- Tabs: Fields, Index Constraints, Foreign Keys, Check Constraints
+- Fields columns: Name, Type, NN, PK, AI, U, Default, Check, Collation,
+  Foreign Key
+- Add, Remove, Move to top, Move up, Move down, Move to bottom; SQL preview
+
+## Workflow
+1. Open or create a database file. A new database starts with the Create
+   Table dialog.
+2. Inspect the schema in Database Structure, browse and edit the data in
+   Browse Data, change pragmas in Edit Pragmas, or run SQL in Execute SQL.
+3. All changes are collected and only written to the file with Write
+   Changes; Revert Changes discards them. Closing with pending changes asks
+   whether to save them.

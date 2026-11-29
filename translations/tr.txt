@@ -1,0 +1,3425 @@
+# Turkish translation of DB Viewer.
+#
+# Format: pairs of lines, "en: <English text>" followed by "tr: <Turkish
+# text>". In the texts, \n is a line break and \\ a backslash. Names in
+# braces, such as {path}, are filled in by the program and must be kept.
+# See README.md in this folder.
+
+# --- JSON and XML checks (cell_format.rs) ---
+
+en: {message} (line {line}, column {column})
+tr: {message} (satır {line}, sütun {column})
+
+en: Expected '{c}'
+tr: '{c}' bekleniyordu
+
+en: Too deeply nested
+tr: İç içe geçme çok derin
+
+en: Expected a string as object key
+tr: Nesne anahtarı olarak bir dize bekleniyordu
+
+en: Expected ',' or '}'
+tr: ',' veya '}' bekleniyordu
+
+en: Expected ',' or ']'
+tr: ',' veya ']' bekleniyordu
+
+en: Expected a JSON value
+tr: Bir JSON değeri bekleniyordu
+
+en: Unexpected end of the text
+tr: Metnin beklenmeyen sonu
+
+en: Unterminated string
+tr: Sonlandırılmamış dize
+
+en: Invalid \\u escape
+tr: Geçersiz \\u kaçış dizisi
+
+en: Invalid escape sequence
+tr: Geçersiz kaçış dizisi
+
+en: Control character in string
+tr: Dizede denetim karakteri
+
+en: Invalid number
+tr: Geçersiz sayı
+
+en: '&' must start a reference such as &amp;
+tr: '&' &amp; gibi bir başvuru başlatmalıdır
+
+en: Unknown reference '&{name};'
+tr: Bilinmeyen başvuru '&{name};'
+
+en: Attributes must be separated by white space
+tr: Öznitelikler boşlukla ayrılmalıdır
+
+en: Invalid attribute name
+tr: Geçersiz öznitelik adı
+
+en: Duplicate attribute '{name}'
+tr: Yinelenen öznitelik '{name}'
+
+en: Attribute '{name}' needs a value
+tr: '{name}' özniteliği bir değer gerektirir
+
+en: Attribute values must be quoted
+tr: Öznitelik değerleri tırnak içinde olmalıdır
+
+en: '<' is not allowed in attribute values
+tr: Öznitelik değerlerinde '<' kullanılamaz
+
+en: Unterminated attribute value
+tr: Sonlandırılmamış öznitelik değeri
+
+en: ']]>' is not allowed in text
+tr: Metinde ']]>' kullanılamaz
+
+en: '<' inside a tag
+tr: Etiket içinde '<'
+
+en: Unterminated markup
+tr: Sonlandırılmamış işaretleme
+
+en: Invalid end tag
+tr: Geçersiz kapanış etiketi
+
+en: Invalid element name
+tr: Geçersiz öğe adı
+
+en: '--' is not allowed inside a comment
+tr: Yorum içinde '--' kullanılamaz
+
+en: There must be exactly one root element
+tr: Tam olarak bir kök öğe olmalıdır
+
+en: Expected </{open}>
+tr: </{open}> bekleniyordu
+
+en: Text outside the root element
+tr: Kök öğe dışında metin
+
+en: CDATA outside the root element
+tr: Kök öğe dışında CDATA
+
+en: There is no root element
+tr: Kök öğe yok
+
+en: The data is not a supported image (PNG, JPEG, GIF, BMP or ICO).
+tr: Veri desteklenen bir görüntü değil (PNG, JPEG, GIF, BMP veya ICO).
+
+en: The image could not be read: {e}
+tr: Görüntü okunamadı: {e}
+
+en: Each byte needs two hex digits
+tr: Her bayt iki onaltılık basamak gerektirir
+
+# --- Settings (config.rs) ---
+
+en: Follow desktop style
+tr: Masaüstü stilini izle
+
+en: Light style
+tr: Açık stil
+
+en: Dark style
+tr: Koyu stil
+
+en: Edit Database Cell
+tr: Veritabanı hücresini düzenle
+
+en: SQL Log
+tr: SQL günlüğü
+
+en: DB Schema
+tr: VT şeması
+
+en: Plot
+tr: Grafik
+
+en: Right
+tr: Sağ
+
+en: Left
+tr: Sol
+
+en: Bottom
+tr: Alt
+
+en: Floating window
+tr: Kayan pencere
+
+# --- Database (db.rs) ---
+
+en: Table
+tr: Tablo
+
+en: View
+tr: Görünüm
+
+en: Index
+tr: Dizin
+
+en: Trigger
+tr: Tetikleyici
+
+en: Analysis Limit
+tr: Analiz sınırı
+
+en: Auto Vacuum
+tr: Auto Vacuum
+
+en: Automatic Index
+tr: Otomatik dizin
+
+en: Case Sensitive Like
+tr: Büyük/küçük harfe duyarlı Like
+
+en: Checkpoint Full FSYNC
+tr: Checkpoint Full FSYNC
+
+en: Foreign Keys
+tr: Yabancı anahtarlar
+
+en: Full FSYNC
+tr: Full FSYNC
+
+en: Ignore Check Constraints
+tr: CHECK kısıtlamalarını yok say
+
+en: Journal Mode
+tr: Günlük kipi
+
+en: Journal Size Limit
+tr: Günlük boyutu sınırı
+
+en: Locking Mode
+tr: Kilitleme kipi
+
+en: Max Page Count
+tr: En fazla sayfa sayısı
+
+en: Page Size
+tr: Sayfa boyutu
+
+en: Query Only
+tr: Yalnızca sorgu (Query Only)
+
+en: Recursive Triggers
+tr: Özyinelemeli tetikleyiciler
+
+en: Secure Delete
+tr: Güvenli silme
+
+en: Synchronous
+tr: Eşzamanlama
+
+en: Temp Store
+tr: Geçici depolama
+
+en: User Version
+tr: Kullanıcı sürümü
+
+en: WAL Auto Checkpoint
+tr: WAL otomatik denetim noktası
+
+en: The file '{path}' does not exist.
+tr: '{path}' dosyası yok.
+
+en: Could not open '{path}': {e}
+tr: '{path}' açılamadı: {e}
+
+en: The database is opened read-only.
+tr: Veritabanı salt okunur açıldı.
+
+en: There is nothing to undo.
+tr: Geri alınacak bir şey yok.
+
+en: The change can no longer be undone: {e}
+tr: Değişiklik artık geri alınamaz: {e}
+
+en: The change was not made: afterwards, {n} row(s) would break foreign keys (e.g. a row of '{table}' that refers to '{parent}').
+tr: Değişiklik yapılmadı: sonrasında {n} satır yabancı anahtarları bozacaktı (ör. '{parent}' öğesine başvuran bir '{table}' satırı).
+
+en: Please enter a schema name for the attached database.
+tr: Eklenen veritabanı için bir şema adı girin.
+
+en: Please write or revert the pending changes first: SQLite cannot attach a database inside a transaction.
+tr: Önce bekleyen değişiklikleri yazın veya geri alın: SQLite bir işlem içinde veritabanı ekleyemez.
+
+en: The file name is not valid UTF-8.
+tr: Dosya adı geçerli UTF-8 değil.
+
+en: Please write or revert the pending changes first: SQLite cannot detach a database inside a transaction.
+tr: Önce bekleyen değişiklikleri yazın veya geri alın: SQLite bir işlem içinde veritabanını ayıramaz.
+
+en: The row could not be found. It may have been changed or deleted.
+tr: Satır bulunamadı. Değiştirilmiş veya silinmiş olabilir.
+
+en: Invalid value '{value}' for {pragma}
+tr: {pragma} için geçersiz değer '{value}'
+
+en: Pragmas cannot be changed while there are pending changes. Please write or revert your changes first.
+tr: Bekleyen değişiklikler varken pragmalar değiştirilemez. Önce değişikliklerinizi yazın veya geri alın.
+
+en: Please write or revert pending changes first.
+tr: Önce bekleyen değişiklikleri yazın veya geri alın.
+
+en: Please choose a different file than the current database.
+tr: Lütfen geçerli veritabanından farklı bir dosya seçin.
+
+en: Please write or revert pending changes before compacting the database.
+tr: Veritabanını sıkıştırmadan önce bekleyen değişiklikleri yazın veya geri alın.
+
+# --- Browse Data (gui/browse.rs) ---
+
+en: Not found in the next {limit} cells
+tr: Sonraki {limit} hücrede bulunamadı
+
+en: Not found
+tr: Bulunamadı
+
+en: Replace
+tr: Değiştir
+
+en: Replace All
+tr: Tümünü değiştir
+
+en: {n} replaced (stopped after {max} cells)
+tr: {n} değiştirildi ({max} hücreden sonra durduruldu)
+
+en: {n} replaced
+tr: {n} değiştirildi
+
+en: Close
+tr: Kapat
+
+en: Edit Cell
+tr: Hücreyi düzenle
+
+en: Set as NULL
+tr: NULL olarak ayarla
+
+en: Text encoding for all tables: {encoding}
+tr: Tüm tablolar için metin kodlaması: {encoding}
+
+en: Paste
+tr: Yapıştır
+
+en: {n} cell(s) pasted.
+tr: {n} hücre yapıştırıldı.
+
+en: No cells were changed: an empty value is not valid in the number columns {columns}. Leave these columns out of the selection, or use Set as NULL (Alt+Delete) if they allow NULL.
+tr: Hiçbir hücre değiştirilmedi: {columns} sayı sütunlarında boş değer geçerli değildir. Bu sütunları seçimin dışında bırakın veya NULL'a izin veriyorlarsa NULL olarak ayarla (Alt+Delete) komutunu kullanın.
+
+en: The foreign key is NULL; there is no referenced record.
+tr: Yabancı anahtar NULL; başvurulan kayıt yok.
+
+en: Jump to referenced record
+tr: Başvurulan kayda git
+
+en: The table '{target}' has no primary key to look up.
+tr: '{target}' tablosunun aranacak birincil anahtarı yok.
+
+en: The referenced table '{target}' does not exist.
+tr: Başvurulan '{target}' tablosu yok.
+
+en: Showing the record of '{target}' referenced by '{column}'.
+tr: '{column}' tarafından başvurulan '{target}' kaydı gösteriliyor.
+
+en: Duplicate Record
+tr: Kaydı çoğalt
+
+en: Record duplicated.
+tr: Kayıt çoğaltıldı.
+
+en: Delete Record
+tr: Kaydı sil
+
+en: {n} record(s) deleted.
+tr: {n} kayıt silindi.
+
+en: New Record
+tr: Yeni kayıt
+
+en: New record inserted.
+tr: Yeni kayıt eklendi.
+
+en: New record inserted. The filters were cleared to show it.
+tr: Yeni kayıt eklendi. Göstermek için filtreler temizlendi.
+
+en: Could not insert a new record:\n{e}\n\nA CHECK, UNIQUE or foreign key constraint may require values that cannot be chosen automatically. Use Execute SQL to insert the record.
+tr: Yeni kayıt eklenemedi:\n{e}\n\nBir CHECK, UNIQUE veya yabancı anahtar kısıtlaması otomatik seçilemeyen değerler gerektirebilir. Kaydı eklemek için SQL Çalıştır'ı kullanın.
+
+en: No database opened.
+tr: Açık veritabanı yok.
+
+en: Table:
+tr: Tablo:
+
+en: Clear Filters
+tr: Filtreleri temizle
+
+en: Clear all filters
+tr: Tüm filtreleri temizle
+
+en: Clear Sorting
+tr: Sıralamayı temizle
+
+en: Filter on every column
+tr: Tüm sütunlarda filtrele
+
+en: Show only rows where any column matches:
+tr: Yalnızca herhangi bir sütunun eşleştiği satırları göster:
+
+en: Add a row to the table shown
+tr: Gösterilen tabloya bir satır ekle
+
+en: Insert Values…
+tr: Değer ekle…
+
+en: Delete the selected record(s)
+tr: Seçili kayıtları sil
+
+en: Export…
+tr: Dışa aktar…
+
+en: Format
+tr: Biçim
+
+en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
+tr: Biçim araç çubuğunu göster: seçili sütunların yazı tipi, renkleri ve hizalaması, görüntüleme ve koşullu biçimler
+
+en: (read only)
+tr: (salt okunur)
+
+en: Scroll to the beginning
+tr: Başa kaydır
+
+en: Go up one page
+tr: Bir sayfa yukarı
+
+en: 0 – 0 of 0
+tr: 0 – 0 / 0
+
+en: {first} – {last} of {total}
+tr: {first} – {last} / {total}
+
+en: Go down one page
+tr: Bir sayfa aşağı
+
+en: Go to the last row
+tr: Son satıra git
+
+en: Go to:
+tr: Git:
+
+en: The database does not contain any tables or views.
+tr: Veritabanında tablo veya görünüm yok.
+
+en: B
+tr: K
+
+en: Bold
+tr: Kalın
+
+en: I
+tr: İ
+
+en: Italic
+tr: İtalik
+
+en: U
+tr: A
+
+en: Underline
+tr: Altı çizili
+
+en: Text colour:
+tr: Metin rengi:
+
+en: Background:
+tr: Arka plan:
+
+en: Clear Format
+tr: Biçimi temizle
+
+en: Remove the style, display format and conditional formats of the selected columns
+tr: Seçili sütunların stilini, görüntüleme biçimini ve koşullu biçimlerini kaldır
+
+en: Display Format…
+tr: Görüntüleme biçimi…
+
+en: Conditional Formats…
+tr: Koşullu biçimler…
+
+en: Select cells to format their columns.
+tr: Sütunlarını biçimlendirmek için hücreleri seçin.
+
+en: The character '{c}' cannot be stored in the encoding {encoding}.
+tr: '{c}' karakteri {encoding} kodlamasında saklanamaz.
+
+en: Close this data browser
+tr: Bu veri tarayıcısını kapat
+
+# --- Dialogs (gui/dialogs.rs) ---
+
+en: Cancel
+tr: İptal
+
+en: Other type:
+tr: Diğer tür:
+
+en: e.g. VARCHAR(255)
+tr: ör. VARCHAR(255)
+
+en: (none)
+tr: (yok)
+
+en: Choose the columns
+tr: Sütunları seç
+
+en: must not contain ';'
+tr: ';' içermemelidir
+
+en: is empty
+tr: boş
+
+en: has no columns
+tr: sütunu yok
+
+en: has no referenced table
+tr: başvurulan tablosu yok
+
+en: has no condition
+tr: koşulu yok
+
+en: Index Constraints
+tr: Dizin kısıtlamaları
+
+en: Check Constraints
+tr: CHECK kısıtlamaları
+
+en: {tab}: constraint {n} {problem}.
+tr: {tab}: {n}. kısıtlama {problem}.
+
+en: Unknown conflict algorithm.
+tr: Bilinmeyen çakışma algoritması.
+
+en: Please enter a name for the table.
+tr: Lütfen tablo için bir ad girin.
+
+en: Table names starting with 'sqlite_' are reserved for internal use.
+tr: 'sqlite_' ile başlayan tablo adları iç kullanım için ayrılmıştır.
+
+en: The table needs at least one field.
+tr: Tablo en az bir alan gerektirir.
+
+en: Field {n} has no name.
+tr: {n}. alanın adı yok.
+
+en: There is more than one field named '{name}'.
+tr: '{name}' adında birden fazla alan var.
+
+en: The type of field '{name}' contains invalid characters.
+tr: '{name}' alanının türü geçersiz karakterler içeriyor.
+
+en: The collation of field '{name}' is not a valid name.
+tr: '{name}' alanının harmanlaması geçerli bir ad değil.
+
+en: Default value, check constraint and foreign key of field '{name}' must not contain ';'.
+tr: '{name}' alanının varsayılan değeri, CHECK kısıtlaması ve yabancı anahtarı ';' içermemelidir.
+
+en: A table can have only one primary key: use either the PK column of the fields or one primary key constraint.
+tr: Bir tablonun yalnızca bir birincil anahtarı olabilir: ya alanların BA sütununu ya da tek bir birincil anahtar kısıtlamasını kullanın.
+
+en: On Conflict needs a primary key field.
+tr: On Conflict bir birincil anahtar alanı gerektirir.
+
+en: AUTOINCREMENT is only allowed for a single INTEGER primary key field.
+tr: AUTOINCREMENT yalnızca tek bir INTEGER birincil anahtar alanı için kullanılabilir.
+
+en: AUTOINCREMENT cannot be used in WITHOUT ROWID tables.
+tr: AUTOINCREMENT, WITHOUT ROWID tablolarında kullanılamaz.
+
+en: WITHOUT ROWID tables need a primary key.
+tr: WITHOUT ROWID tabloları bir birincil anahtar gerektirir.
+
+en: The definition of this table could not be read, so only renaming the table and renaming, adding and removing fields are possible.
+tr: Bu tablonun tanımı okunamadı; yalnızca tabloyu yeniden adlandırmak ve alanları yeniden adlandırmak, eklemek ve kaldırmak mümkündür.
+
+en: -- No changes
+tr: -- Değişiklik yok
+
+en: The table could not be found.
+tr: Tablo bulunamadı.
+
+en: The table definition could not be read.
+tr: Tablo tanımı okunamadı.
+
+en: Modify Table
+tr: Tabloyu değiştir
+
+en: Create Table
+tr: Tablo oluştur
+
+en: Table '{name}' saved.
+tr: '{name}' tablosu kaydedildi.
+
+en: Table '{name}' saved. Indices on removed fields were deleted: {indices}
+tr: '{name}' tablosu kaydedildi. Kaldırılan alanlardaki dizinler silindi: {indices}
+
+en: ➕ Add
+tr: ➕ Ekle
+
+en: ➖ Remove
+tr: ➖ Kaldır
+
+en: ⏫ Move to top
+tr: ⏫ En üste
+
+en: ⏶ Move up
+tr: ⏶ Yukarı
+
+en: ⏷ Move down
+tr: ⏷ Aşağı
+
+en: ⏬ Move to bottom
+tr: ⏬ En alta
+
+en: Name
+tr: Ad
+
+en: Field name
+tr: Alan adı
+
+en: Type
+tr: Tür
+
+en: Field type
+tr: Alan türü
+
+en: Not null
+tr: Boş değil
+
+en: Primary key
+tr: Birincil anahtar
+
+en: Autoincrement
+tr: Otomatik artış
+
+en: Unique
+tr: Benzersiz
+
+en: Default
+tr: Varsayılan
+
+en: Default value
+tr: Varsayılan değer
+
+en: Check
+tr: Check
+
+en: Check constraint
+tr: CHECK kısıtlaması
+
+en: Collation
+tr: Harmanlama
+
+en: Foreign Key
+tr: Yabancı anahtar
+
+en: Referenced table and column, e.g. customers(id), optionally with actions such as ON DELETE CASCADE
+tr: Başvurulan tablo ve sütun, ör. customers(id), isteğe bağlı olarak ON DELETE CASCADE gibi eylemlerle
+
+en: table(column)
+tr: tablo(sütun)
+
+en: Remove this constraint
+tr: Bu kısıtlamayı kaldır
+
+en: Primary keys and unique constraints over one or more fields. A primary key of whole fields can also be set with the PK column of the Fields tab.
+tr: Bir veya daha fazla alan üzerinde birincil anahtarlar ve benzersizlik kısıtlamaları. Tam alanlardan oluşan bir birincil anahtar, Alanlar sekmesinin BA sütunuyla da ayarlanabilir.
+
+en: Add Primary Key
+tr: Birincil anahtar ekle
+
+en: Add Unique
+tr: Unique ekle
+
+en: Columns
+tr: Sütunlar
+
+en: The fields of the constraint, e.g. a, b DESC
+tr: Kısıtlamanın alanları, ör. a, b DESC
+
+en: Optional constraint name
+tr: İsteğe bağlı kısıtlama adı
+
+en: On Conflict
+tr: On Conflict
+
+en: Conflict algorithm
+tr: Çakışma algoritması
+
+en: Primary Key
+tr: Birincil anahtar
+
+en: Foreign keys over one or more fields. A foreign key of a single field can also be set in the Foreign Key column of the Fields tab.
+tr: Bir veya daha fazla alan üzerinde yabancı anahtarlar. Tek alanlı bir yabancı anahtar, Alanlar sekmesinin Yabancı anahtar sütununda da ayarlanabilir.
+
+en: Add Foreign Key
+tr: Yabancı anahtar ekle
+
+en: The fields of this table
+tr: Bu tablonun alanları
+
+en: Referenced Table
+tr: Başvurulan tablo
+
+en: Referenced Columns
+tr: Başvurulan sütunlar
+
+en: Empty: the primary key of the referenced table
+tr: Boş: başvurulan tablonun birincil anahtarı
+
+en: Clause
+tr: Yan tümce
+
+en: e.g. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+tr: ör. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+
+en: Conditions that every row must meet, e.g. a < b.
+tr: Her satırın sağlaması gereken koşullar, ör. a < b.
+
+en: Add Check
+tr: CHECK ekle
+
+en: The condition
+tr: Koşul
+
+en: This constraint is edited as SQL text
+tr: Bu kısıtlama SQL metni olarak düzenlenir
+
+en: Edit table definition
+tr: Tablo tanımını düzenle
+
+en: Table name
+tr: Tablo adı
+
+en: Schema:
+tr: Şema:
+
+en: Fields ({n})
+tr: Alanlar ({n})
+
+en: Index Constraints ({n})
+tr: Dizin kısıtlamaları ({n})
+
+en: Foreign Keys ({n})
+tr: Yabancı anahtarlar ({n})
+
+en: Check Constraints ({n})
+tr: CHECK kısıtlamaları ({n})
+
+en: Without Rowid
+tr: Rowid olmadan
+
+en: Make this a 'WITHOUT ROWID' table
+tr: Bunu bir 'WITHOUT ROWID' tablosu yap
+
+en: Strict
+tr: Strict
+
+en: Make this a 'STRICT' table: values must match the column types (INT, INTEGER, REAL, TEXT, BLOB or ANY)
+tr: Bunu bir 'STRICT' tablosu yap: değerler sütun türleriyle eşleşmelidir (INT, INTEGER, REAL, TEXT, BLOB veya ANY)
+
+en: On Conflict:
+tr: On Conflict:
+
+en: What happens when an insert or update would give two rows the same primary key
+tr: Bir ekleme veya güncelleme iki satıra aynı birincil anahtarı verecekse ne olacağı
+
+en: SQL statement:
+tr: SQL ifadesi:
+
+en: OK
+tr: Tamam
+
+en: Attach Database
+tr: Veritabanı ekle
+
+en: Please specify the database name under which you want to access the attached database:
+tr: Lütfen eklenen veritabanına erişmek istediğiniz adı belirtin:
+
+en: Database '{path}' attached as '{name}'.
+tr: '{path}' veritabanı '{name}' olarak eklendi.
+
+en: Display format
+tr: Görüntüleme biçimi
+
+en: Choose a display format for the column '{column}'. It is applied to each value before it is shown; the stored data does not change.
+tr: '{column}' sütunu için bir görüntüleme biçimi seçin. Her değere gösterilmeden önce uygulanır; saklanan veri değişmez.
+
+en: Custom
+tr: Özel
+
+en: SQL expression (refer to the column by its name):
+tr: SQL ifadesi (sütuna adıyla başvurun):
+
+en: Cells of a column with a display format cannot be edited in the grid.
+tr: Görüntüleme biçimi olan bir sütunun hücreleri ızgarada düzenlenemez.
+
+en: Conditional formats
+tr: Koşullu biçimler
+
+en: Formats for the cells of the column '{column}' whose value meets a condition. The first matching condition applies. Conditions use the filter syntax, e.g. >100, =0, /^A/ or a text that must be contained.
+tr: Değeri bir koşulu sağlayan '{column}' sütunu hücreleri için biçimler. Sağlanan ilk koşul uygulanır. Koşullar filtre sözdizimini kullanır, ör. >100, =0, /^A/ veya içermesi gereken bir metin.
+
+en: Condition
+tr: Koşul
+
+en: Text colour
+tr: Metin rengi
+
+en: Background
+tr: Arka plan
+
+en: Alignment
+tr: Hizalama
+
+en: e.g. >100
+tr: ör. >100
+
+en: Condition {n} is empty.
+tr: {n}. koşul boş.
+
+en: Center
+tr: Ortala
+
+en: Justify
+tr: İki yana yasla
+
+en: Please enter a name for the index.
+tr: Lütfen dizin için bir ad girin.
+
+en: Please select at least one column.
+tr: Lütfen en az bir sütun seçin.
+
+en: The partial index condition must not contain ';'.
+tr: Kısmi dizin koşulu ';' içermemelidir.
+
+en: Create New Index
+tr: Yeni dizin oluştur
+
+en: Index name:
+tr: Dizin adı:
+
+en: Unique:
+tr: Benzersiz:
+
+en: Index columns
+tr: Dizin sütunları
+
+en: Partial index clause (WHERE):
+tr: Kısmi dizin yan tümcesi (WHERE):
+
+en: optional
+tr: isteğe bağlı
+
+en: Create Index
+tr: Dizin oluştur
+
+en: Index '{name}' created.
+tr: '{name}' dizini oluşturuldu.
+
+en: Tab
+tr: Sekme
+
+en: Import CSV file
+tr: CSV dosyasını içe aktar
+
+en: Import CSV data from the clipboard
+tr: Panodan CSV verisini içe aktar
+
+en: Paste the CSV data here (Ctrl+V):
+tr: CSV verisini buraya yapıştırın (Ctrl+V):
+
+en: The pasted data is too large and was cut off; import it from a file instead.
+tr: Yapıştırılan veri çok büyük ve kesildi; bunun yerine bir dosyadan içe aktarın.
+
+en: Table name:
+tr: Tablo adı:
+
+en: Column names in first line:
+tr: İlk satırda sütun adları:
+
+en: Field separator:
+tr: Alan ayırıcı:
+
+en: Quote character:
+tr: Tırnak karakteri:
+
+en: Trim fields:
+tr: Alanları kırp:
+
+en: A table named '{name}' already exists. The data will be appended to it.
+tr: '{name}' adında bir tablo zaten var. Veriler ona eklenecek.
+
+en: Import CSV
+tr: CSV içe aktar
+
+en: Imported {n} rows into '{table}'.
+tr: '{table}' içine {n} satır aktarıldı.
+
+en: {format} files
+tr: {format} dosyaları
+
+en: All files
+tr: Tüm dosyalar
+
+en: Exported {n} rows to {path}.
+tr: {path} konumuna {n} satır aktarıldı.
+
+en: Database exported to {path}.
+tr: Veritabanı {path} konumuna aktarıldı.
+
+en: Exported {n} tables to {dir}.
+tr: {dir} konumuna {n} tablo aktarıldı.
+
+en: Export results
+tr: Sonuçları dışa aktar
+
+en: Save the data in a CSV file
+tr: Verileri bir CSV dosyasına kaydet
+
+en: Save the data in a JSON file
+tr: Verileri bir JSON dosyasına kaydet
+
+en: Export SQL
+tr: SQL dışa aktar
+
+en: Format:
+tr: Biçim:
+
+en: Tables
+tr: Tablolar
+
+en: Select All
+tr: Tümünü seç
+
+en: Deselect All
+tr: Seçimi kaldır
+
+en: New line characters:
+tr: Yeni satır karakterleri:
+
+en: Pretty print
+tr: Okunaklı biçimlendir
+
+en: Name the columns in each INSERT
+tr: Her INSERT içinde sütunları adlandır
+
+en: Export
+tr: Dışa aktar
+
+en: Everything
+tr: Her şey
+
+en: Schema only
+tr: Yalnızca şema
+
+en: Data only
+tr: Yalnızca veri
+
+en: Leave existing tables in place (CREATE TABLE IF NOT EXISTS)
+tr: Mevcut tabloları yerinde bırak (CREATE TABLE IF NOT EXISTS)
+
+en: Replace existing tables (DROP TABLE before CREATE TABLE)
+tr: Mevcut tabloları değiştir (CREATE TABLE öncesi DROP TABLE)
+
+en: Save
+tr: Kaydet
+
+en: Value
+tr: Değer
+
+en: Insert Values
+tr: Değer ekle
+
+en: Record inserted.
+tr: Kayıt eklendi.
+
+en: Save as View
+tr: Görünüm olarak kaydet
+
+en: View name:
+tr: Görünüm adı:
+
+en: Please enter a name for the view.
+tr: Lütfen görünüm için bir ad girin.
+
+en: An object named '{name}' already exists.
+tr: '{name}' adında bir nesne zaten var.
+
+en: View '{name}' created.
+tr: '{name}' görünümü oluşturuldu.
+
+en: Preferences
+tr: Tercihler
+
+en: Application style:
+tr: Uygulama stili:
+
+en: Language:
+tr: Dil:
+
+en: System
+tr: Sistem
+
+en: Zoom:
+tr: Yakınlaştırma:
+
+en: Text for NULL values:
+tr: NULL değerler için metin:
+
+en: Prefetch block size:
+tr: Önceden getirme blok boyutu:
+
+en: SQL editor font size:
+tr: SQL düzenleyici yazı boyutu:
+
+en: Restore Defaults
+tr: Varsayılanları geri yükle
+
+en: Clear recent files list
+tr: Son dosyalar listesini temizle
+
+en: Version {version}
+tr: Sürüm {version}
+
+en: View, create and edit SQLite databases.
+tr: SQLite veritabanlarını görüntüleyin, oluşturun ve düzenleyin.
+
+en: Written in Rust.
+tr: Rust ile yazılmıştır.
+
+en: SQLite version {version}
+tr: SQLite sürümü {version}
+
+en: Built with egui/eframe and rusqlite.
+tr: egui/eframe ve rusqlite ile yapıldı.
+
+en: Licensed under the MIT license.
+tr: MIT lisansı ile lisanslanmıştır.
+
+# --- Docks (gui/docks.rs) ---
+
+en: Text
+tr: Metin
+
+en: Binary
+tr: İkili
+
+en: Image
+tr: Görüntü
+
+en: Binary data cannot be shown as text. Use the Binary or Image mode.
+tr: İkili veri metin olarak gösterilemez. İkili veya Görüntü kipini kullanın.
+
+en: … ({n} more bytes)
+tr: … ({n} bayt daha)
+
+en: Values larger than {n} MiB cannot be edited as hex. Use Import and Export.
+tr: {n} MiB'tan büyük değerler onaltılık olarak düzenlenemez. İçe ve dışa aktarmayı kullanın.
+
+en: Invalid JSON: {e}
+tr: Geçersiz JSON: {e}
+
+en: Invalid XML: {e}
+tr: Geçersiz XML: {e}
+
+en: Invalid hex data: {e}
+tr: Geçersiz onaltılık veri: {e}
+
+en: Image: {w} × {h} pixels
+tr: Görüntü: {w} × {h} piksel
+
+en: Type of data currently in cell: NULL
+tr: Hücredeki veri türü: NULL
+
+en: Type of data currently in cell: Numeric\n{n} characters
+tr: Hücredeki veri türü: Sayısal\n{n} karakter
+
+en: Type of data currently in cell: Text / Numeric\n{n} characters
+tr: Hücredeki veri türü: Metin / Sayısal\n{n} karakter
+
+en: Type of data currently in cell: Binary\n{n} bytes
+tr: Hücredeki veri türü: İkili\n{n} bayt
+
+en: Select a cell in Browse Data or in the results of Execute SQL.
+tr: Veri Göz At'ta veya SQL Çalıştır sonuçlarında bir hücre seçin.
+
+en: Mode:
+tr: Kip:
+
+en: Correct it or undo the edit before switching the mode.
+tr: Kipi değiştirmeden önce bunu düzeltin veya düzenlemeyi geri alın.
+
+en: Auto-switch
+tr: Otomatik geçiş
+
+en: Choose the mode that fits the data of each cell (text, binary, image, JSON or XML)
+tr: Her hücrenin verisine uyan kipi seç (metin, ikili, görüntü, JSON veya XML)
+
+en: Auto-format
+tr: Otomatik biçimlendir
+
+en: Indent the data when it is loaded and remove the indentation when it is saved
+tr: Veri yüklenirken girinti ekle ve kaydedilirken girintiyi kaldır
+
+en: Import…
+tr: İçe aktar…
+
+en: Import a file into this cell
+tr: Bu hücreye bir dosya aktar
+
+en: Images
+tr: Görüntüler
+
+en: The file is too large to be imported into a cell.
+tr: Dosya bir hücreye aktarılamayacak kadar büyük.
+
+en: Export the contents of this cell to a file
+tr: Bu hücrenin içeriğini bir dosyaya aktar
+
+en: Word wrap
+tr: Sözcük kaydırma
+
+en: The cell does not contain an image.
+tr: Hücre bir görüntü içermiyor.
+
+en: Apply
+tr: Uygula
+
+en: Apply the changes to the cell (Ctrl+Return)
+tr: Değişiklikleri hücreye uygula (Ctrl+Enter)
+
+en: Submitted by:
+tr: Gönderen:
+
+en: All
+tr: Tümü
+
+en: User
+tr: Kullanıcı
+
+en: Application
+tr: Uygulama
+
+en: Clear
+tr: Temizle
+
+en: -- User
+tr: -- Kullanıcı
+
+en: -- Application
+tr: -- Uygulama
+
+en: Move to: {place}
+tr: Taşı: {place}
+
+en: Hide
+tr: Gizle
+
+en: Move or hide these docks
+tr: Bu panelleri taşı veya gizle
+
+en: Floating dock
+tr: Kayan panel
+
+# --- Execute SQL (gui/execute.rs) ---
+
+en: Could not save '{file}': {e}
+tr: '{file}' kaydedilemedi: {e}
+
+en: SQL files
+tr: SQL dosyaları
+
+en: Open SQL File
+tr: SQL dosyası aç
+
+en: The file is too large to be opened in the editor ({n} MiB).
+tr: Dosya düzenleyicide açılamayacak kadar büyük ({n} MiB).
+
+en: Could not read '{path}':\n{e}
+tr: '{path}' okunamadı:\n{e}
+
+en: Could not write '{path}':\n{e}
+tr: '{path}' yazılamadı:\n{e}
+
+en: No SQL statement to execute.
+tr: Çalıştırılacak SQL ifadesi yok.
+
+en: Executing…
+tr: Çalıştırılıyor…
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms, {n} rows affected\nAt line {line}:\n{sql}
+tr: Çalıştırma hatasız tamamlandı.\nSonuç: sorgu başarıyla çalıştırıldı. {ms} ms sürdü, {n} satır etkilendi\nSatır {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned (truncated) in {ms}ms\nAt line {line}:\n{sql}
+tr: Çalıştırma hatasız tamamlandı.\nSonuç: {ms} ms içinde {n} satır döndü (kesildi)\nSatır {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned in {ms}ms\nAt line {line}:\n{sql}
+tr: Çalıştırma hatasız tamamlandı.\nSonuç: {ms} ms içinde {n} satır döndü\nSatır {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms\nAt line {line}:\n{sql}
+tr: Çalıştırma hatasız tamamlandı.\nSonuç: sorgu başarıyla çalıştırıldı. {ms} ms sürdü\nSatır {line}:\n{sql}
+
+en: (line {line}, column {col})
+tr: (satır {line}, sütun {col})
+
+en: Execution aborted by errors.\nResult: {e}{position}\nAt line {line}:\n{sql}
+tr: Çalıştırma hatalar nedeniyle durduruldu.\nSonuç: {e}{position}\nSatır {line}:\n{sql}
+
+en: {count} statements executed in {ms}ms.
+tr: {ms} ms içinde {count} ifade çalıştırıldı.
+
+en: Open tab (Ctrl+T)
+tr: Sekme aç (Ctrl+T)
+
+en: Open SQL file(s)
+tr: SQL dosyaları aç
+
+en: Open one or more SQL files in new tabs (Ctrl+Shift+T)
+tr: Bir veya daha fazla SQL dosyasını yeni sekmelerde aç (Ctrl+Shift+T)
+
+en: Save SQL file
+tr: SQL dosyasını kaydet
+
+en: Save SQL file as…
+tr: SQL dosyasını farklı kaydet…
+
+en: Execute all
+tr: Tümünü çalıştır
+
+en: Execute all/selected SQL (F5, Ctrl+Return)
+tr: Tüm/seçili SQL'i çalıştır (F5, Ctrl+Enter)
+
+en: Execute current line
+tr: Geçerli satırı çalıştır
+
+en: Execute the statement under the cursor (Shift+F5)
+tr: İmlecin altındaki ifadeyi çalıştır (Shift+F5)
+
+en: Un/comment
+tr: Yorum yap/kaldır
+
+en: Comment or uncomment the selected lines (Ctrl+/)
+tr: Seçili satırları yorum yap veya yorumu kaldır (Ctrl+/)
+
+en: Find
+tr: Bul
+
+en: Find text in the SQL editor (Ctrl+F)
+tr: SQL düzenleyicide metin bul (Ctrl+F)
+
+en: Find or replace text in the SQL editor (Ctrl+H)
+tr: SQL düzenleyicide metin bul veya değiştir (Ctrl+H)
+
+en: Save these results
+tr: Bu sonuçları kaydet
+
+en: Export to CSV or JSON…
+tr: CSV veya JSON olarak dışa aktar…
+
+en: Save as view…
+tr: Görünüm olarak kaydet…
+
+en: Only SELECT results can be saved as a view
+tr: Yalnızca SELECT sonuçları görünüm olarak kaydedilebilir
+
+en: Close tab
+tr: Sekmeyi kapat
+
+en: Type SQL here, then press F5 or Ctrl+Return to execute it.
+tr: SQL'i buraya yazın, sonra çalıştırmak için F5 veya Ctrl+Enter'a basın.
+
+en: Save SQL File
+tr: SQL dosyasını kaydet
+
+# --- Display formats (gui/format.rs) ---
+
+en: Decimal number
+tr: Ondalık sayı
+
+en: Exponent notation
+tr: Üstel gösterim
+
+en: Hex blob
+tr: Onaltılık blob
+
+en: Hex number
+tr: Onaltılık sayı
+
+en: Octal number
+tr: Sekizlik sayı
+
+en: Round number
+tr: Yuvarlanmış sayı
+
+en: Seconds since 2001 to date
+tr: 2001'den beri saniyelerden tarihe
+
+en: Milliseconds since 1970 to date
+tr: 1970'ten beri milisaniyelerden tarihe
+
+en: Ticks (100 ns) since year 1 to date
+tr: 1. yıldan beri tiklerden (100 ns) tarihe
+
+en: Julian day number to date
+tr: Jülyen gün numarasından tarihe
+
+en: Seconds since 1970 to date
+tr: 1970'ten beri saniyelerden tarihe
+
+en: Seconds since 1970 to local time
+tr: 1970'ten beri saniyelerden yerel saate
+
+en: Days since 1899-12-30 to date
+tr: 30.12.1899'dan beri günlerden tarihe
+
+en: Date as dd/mm/yyyy
+tr: gg/aa/yyyy biçiminde tarih
+
+en: Lower case
+tr: Küçük harf
+
+en: Upper case
+tr: Büyük harf
+
+en: Please enter an SQL expression.
+tr: Lütfen bir SQL ifadesi girin.
+
+en: The expression must not contain ';'.
+tr: İfade ';' içermemelidir.
+
+# --- Data grid (gui/grid.rs) ---
+
+en: text: contains the text\n=value, <>value, >value, >=value, <value, <=value: compare\nlow~high: between two values\n/pattern/: matches the regular expression\n=NULL, <>NULL: is (not) NULL; =: is empty
+tr: metin: metni içerir\n=değer, <>değer, >değer, >=değer, <değer, <=değer: karşılaştır\ndüşük~yüksek: iki değer arasında\n/desen/: düzenli ifadeyle eşleşir\n=NULL, <>NULL: NULL'dur (değildir); =: boştur
+
+en: Error: {err}
+tr: Hata: {err}
+
+en: The rowid of each record (read-only)
+tr: Her kaydın rowid değeri (salt okunur)
+
+en: Filter
+tr: Filtre
+
+en: Click to sort by this column, Ctrl+click to add it to the sort order
+tr: Bu sütuna göre sıralamak için tıklayın, sıralamaya eklemek için Ctrl+tıklayın
+
+en: Display format: {format} (cells cannot be edited in the grid)
+tr: Görüntüleme biçimi: {format} (hücreler ızgarada düzenlenemez)
+
+en: Hide Column
+tr: Sütunu gizle
+
+en: Show All Columns
+tr: Tüm sütunları göster
+
+en: Show rowid column
+tr: Rowid sütununu göster
+
+en: Freeze columns
+tr: Sütunları dondur
+
+en: Keep the columns up to this one in place when scrolling sideways
+tr: Yatay kaydırırken bu sütuna kadar olan sütunları yerinde tut
+
+en: Unfreeze columns
+tr: Sütunların dondurmasını kaldır
+
+en: Set Encoding
+tr: Kodlamayı ayarla
+
+en: Encoding of the text stored in this table
+tr: Bu tabloda saklanan metnin kodlaması
+
+en: Use for all tables
+tr: Tüm tablolar için kullan
+
+en: Use this encoding for every table shown from now on
+tr: Bundan sonra gösterilen her tablo için bu kodlamayı kullan
+
+en: Edit Display Format…
+tr: Görüntüleme biçimini düzenle…
+
+en: Edit Conditional Formats…
+tr: Koşullu biçimleri düzenle…
+
+en: Copy
+tr: Kopyala
+
+en: Copy with Headers
+tr: Başlıklarla kopyala
+
+en: Copy as SQL
+tr: SQL olarak kopyala
+
+en: Delete Record(s)
+tr: Kayıtları sil
+
+# --- Main window (gui/mod.rs) ---
+
+en: Database Structure
+tr: Veritabanı yapısı
+
+en: Browse Data
+tr: Veri Göz At
+
+en: Edit Pragmas
+tr: Pragmaları düzenle
+
+en: Execute SQL
+tr: SQL Çalıştır
+
+en: Created new database {path}
+tr: Yeni veritabanı {path} oluşturuldu
+
+en: Create Database
+tr: Veritabanı oluştur
+
+en: Could not create the database file:\n{e}
+tr: Veritabanı dosyası oluşturulamadı:\n{e}
+
+en: Created a new in-memory database. Use File > Save Database As to keep it.
+tr: Yeni bir bellek içi veritabanı oluşturuldu. Saklamak için Dosya > Veritabanını farklı kaydet'i kullanın.
+
+en: New In-Memory Database
+tr: Yeni bellek içi veritabanı
+
+en: Opened {path} (read only)
+tr: {path} açıldı (salt okunur)
+
+en: Opened {path}
+tr: {path} açıldı
+
+en: Open Database
+tr: Veritabanı aç
+
+en: Open Project
+tr: Proje aç
+
+en: The database of the project could not be opened:\n{e}
+tr: Projenin veritabanı açılamadı:\n{e}
+
+en: Could not attach '{file}' as '{schema}': {e}
+tr: '{file}', '{schema}' olarak eklenemedi: {e}
+
+en: Opened project {path}
+tr: {path} projesi açıldı
+
+en: Save Project
+tr: Projeyi kaydet
+
+en: A project needs a database file. Save the in-memory database with Save Database As first.
+tr: Bir proje bir veritabanı dosyası gerektirir. Önce bellek içi veritabanını Veritabanını farklı kaydet ile kaydedin.
+
+en: Project saved to {path}
+tr: Proje {path} konumuna kaydedildi
+
+en: Save All
+tr: Tümünü kaydet
+
+en: All changes saved.
+tr: Tüm değişiklikler kaydedildi.
+
+en: Database saved as {path}
+tr: Veritabanı {path} olarak kaydedildi
+
+en: Save Database As
+tr: Veritabanını farklı kaydet
+
+en: Changes written to disk.
+tr: Değişiklikler diske yazıldı.
+
+en: Write Changes
+tr: Değişiklikleri yaz
+
+en: Undone: {label}
+tr: Geri alındı: {label}
+
+en: Undo
+tr: Geri al
+
+en: All changes reverted.
+tr: Tüm değişiklikler geri alındı.
+
+en: Revert Changes
+tr: Değişiklikleri geri al
+
+en: Schema
+tr: Şema
+
+en: Could not read the database schema:\n{e}
+tr: Veritabanı şeması okunamadı:\n{e}
+
+en: The first {shown} of {total} rows.
+tr: {total} satırın ilk {shown} tanesi.
+
+en: Data
+tr: Veri
+
+en: Print
+tr: Yazdır
+
+en: The page to print was opened in the web browser.
+tr: Yazdırılacak sayfa web tarayıcısında açıldı.
+
+en: (no table)
+tr: (tablo yok)
+
+en: Could not save settings: {e}
+tr: Ayarlar kaydedilemedi: {e}
+
+en: Please open a database first.
+tr: Lütfen önce bir veritabanı açın.
+
+en: Execution aborted: internal error.
+tr: Çalıştırma durduruldu: iç hata.
+
+en: Executing SQL…
+tr: SQL çalıştırılıyor…
+
+en: Execution stopped.
+tr: Çalıştırma durduruldu.
+
+en: Execution finished in {secs} s.
+tr: Çalıştırma {secs} sn içinde tamamlandı.
+
+en: The SQL execution failed unexpectedly and the database was closed. Unsaved changes were lost.
+tr: SQL çalıştırması beklenmedik şekilde başarısız oldu ve veritabanı kapatıldı. Kaydedilmemiş değişiklikler kayboldu.
+
+en: Stopping SQL execution…
+tr: SQL çalıştırması durduruluyor…
+
+en: Stop SQL execution
+tr: SQL çalıştırmasını durdur
+
+en: The database cannot be used until the execution has finished or was stopped.
+tr: Çalıştırma bitene veya durdurulana kadar veritabanı kullanılamaz.
+
+en: This is DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer does not connect to the internet by itself. The releases page, which lists the newest version, is opened in the web browser:\n{url}
+tr: Bu DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer kendi başına internete bağlanmaz. En yeni sürümü listeleyen sürümler sayfası web tarayıcısında açılır:\n{url}
+
+en: Check for Updates
+tr: Güncellemeleri denetle
+
+en: Choose a database file to attach
+tr: Eklenecek bir veritabanı dosyası seçin
+
+en: Database '{name}' detached.
+tr: '{name}' veritabanı ayrıldı.
+
+en: Detach Database
+tr: Veritabanını ayır
+
+en: {kind} '{name}' deleted.
+tr: {kind} '{name}' silindi.
+
+en: Delete
+tr: Sil
+
+en: File
+tr: Dosya
+
+en: New Database…
+tr: Yeni veritabanı…
+
+en: Open Database…
+tr: Veritabanı aç…
+
+en: Open Database Read Only…
+tr: Veritabanını salt okunur aç…
+
+en: Attach Database…
+tr: Veritabanı ekle…
+
+en: Open another database file in addition, under a schema name
+tr: Bir şema adı altında ek olarak başka bir veritabanı dosyası aç
+
+en: Recent Files
+tr: Son dosyalar
+
+en: No recent files
+tr: Son dosya yok
+
+en: Save Database As…
+tr: Veritabanını farklı kaydet…
+
+en: Write a copy of the database to a new file and continue with it
+tr: Veritabanının bir kopyasını yeni bir dosyaya yaz ve onunla devam et
+
+en: Close Database
+tr: Veritabanını kapat
+
+en: Open Project…
+tr: Proje aç…
+
+en: Open a project file (.sqbpro): database, settings and SQL tabs
+tr: Bir proje dosyası (.sqbpro) aç: veritabanı, ayarlar ve SQL sekmeleri
+
+en: Save the database file name, Browse Data settings and SQL tabs as a project
+tr: Veritabanı dosya adını, Veri Göz At ayarlarını ve SQL sekmelerini proje olarak kaydet
+
+en: Save Project As…
+tr: Projeyi farklı kaydet…
+
+en: Print…
+tr: Yazdır…
+
+en: Write changes, save changed SQL files and the project
+tr: Değişiklikleri yaz, değişen SQL dosyalarını ve projeyi kaydet
+
+en: Close Project
+tr: Projeyi kapat
+
+en: Close the project and its database
+tr: Projeyi ve veritabanını kapat
+
+en: Import
+tr: İçe aktar
+
+en: Database from SQL file…
+tr: SQL dosyasından veritabanı…
+
+en: Table from CSV file…
+tr: CSV dosyasından tablo…
+
+en: Text files
+tr: Metin dosyaları
+
+en: Table from CSV data in Clipboard…
+tr: Panodaki CSV verisinden tablo…
+
+en: Database to SQL file…
+tr: Veritabanını SQL dosyasına…
+
+en: Table(s) as CSV file…
+tr: Tabloları CSV dosyası olarak…
+
+en: Table(s) to JSON…
+tr: Tabloları JSON'a…
+
+en: Exit
+tr: Çıkış
+
+en: Edit
+tr: Düzen
+
+en: Undo {l}
+tr: Geri al: {l}
+
+en: Create Table…
+tr: Tablo oluştur…
+
+en: Modify Table…
+tr: Tabloyu değiştir…
+
+en: Delete Table…
+tr: Tabloyu sil…
+
+en: Create Index…
+tr: Dizin oluştur…
+
+en: Preferences…
+tr: Tercihler…
+
+en: Dock Positions
+tr: Panel konumları
+
+en: Reset Dock Positions
+tr: Panel konumlarını sıfırla
+
+en: All docks on the right, as at the start
+tr: Başlangıçtaki gibi tüm paneller sağda
+
+en: New Data Browser
+tr: Yeni veri tarayıcısı
+
+en: Open another Browse Data tab
+tr: Başka bir Veri Göz At sekmesi aç
+
+en: Toolbars
+tr: Araç çubukları
+
+en: DB Toolbar
+tr: VT araç çubuğu
+
+en: Extra DB Toolbar
+tr: Ek VT araç çubuğu
+
+en: Project Toolbar
+tr: Proje araç çubuğu
+
+en: Format Toolbar
+tr: Biçim araç çubuğu
+
+en: The Format toolbar of the Browse Data tab
+tr: Veri Göz At sekmesinin biçim araç çubuğu
+
+en: Zoom In
+tr: Yakınlaştır
+
+en: Zoom Out
+tr: Uzaklaştır
+
+en: Reset Zoom
+tr: Yakınlaştırmayı sıfırla
+
+en: Tools
+tr: Araçlar
+
+en: Compact Database…
+tr: Veritabanını sıkıştır…
+
+en: Integrity Check
+tr: Bütünlük denetimi
+
+en: Quick Integrity Check
+tr: Hızlı bütünlük denetimi
+
+en: Foreign-Key Check
+tr: Yabancı anahtar denetimi
+
+en: Optimize
+tr: İyileştir
+
+en: Show Row Counts
+tr: Satır sayılarını göster
+
+en: Show the number of rows of each table and view in the schema tree
+tr: Şema ağacında her tablo ve görünümün satır sayısını göster
+
+en: Help
+tr: Yardım
+
+en: Open Link
+tr: Bağlantıyı aç
+
+en: What's This?
+tr: Bu nedir?
+
+en: Show what the buttons and fields do when the mouse is over them
+tr: Fare üzerindeyken düğmelerin ve alanların ne yaptığını göster
+
+en: Bug Report…
+tr: Hata bildir…
+
+en: Report a problem on the project page (opens the web browser)
+tr: Proje sayfasında bir sorun bildir (web tarayıcısını açar)
+
+en: Bug Report
+tr: Hata bildirimi
+
+en: Feature Request…
+tr: Özellik iste…
+
+en: Suggest a feature on the project page (opens the web browser)
+tr: Proje sayfasında bir özellik öner (web tarayıcısını açar)
+
+en: Feature Request
+tr: Özellik isteği
+
+en: Check for Updates…
+tr: Güncellemeleri denetle…
+
+en: About…
+tr: Hakkında…
+
+en: Open another database file under a schema name
+tr: Bir şema adı altında başka bir veritabanı dosyası aç
+
+en: Open a project file (.sqbpro)
+tr: Bir proje dosyası (.sqbpro) aç
+
+en: Save the project
+tr: Projeyi kaydet
+
+en: New Database
+tr: Yeni veritabanı
+
+en: Create a new database file (Ctrl+N)
+tr: Yeni bir veritabanı dosyası oluştur (Ctrl+N)
+
+en: Open an existing database file (Ctrl+O)
+tr: Var olan bir veritabanı dosyasını aç (Ctrl+O)
+
+en: Write changes to the database file (Ctrl+S)
+tr: Değişiklikleri veritabanı dosyasına yaz (Ctrl+S)
+
+en: Revert the database to the last saved state
+tr: Veritabanını son kaydedilen duruma döndür
+
+en: Undo the last change: {l} (Ctrl+Z)
+tr: Son değişikliği geri al: {l} (Ctrl+Z)
+
+en: Nothing to undo
+tr: Geri alınacak bir şey yok
+
+en: Switch to the light style
+tr: Açık stile geç
+
+en: Switch to the dark style
+tr: Koyu stile geç
+
+en: Read only
+tr: Salt okunur
+
+en: Unsaved changes
+tr: Kaydedilmemiş değişiklikler
+
+en: In-Memory Database
+tr: Bellek içi veritabanı
+
+en:  [read only]
+tr:  [salt okunur]
+
+en: Do you want to save the changes made to the database file?
+tr: Veritabanı dosyasında yapılan değişiklikleri kaydetmek istiyor musunuz?
+
+en: Discard
+tr: Vazgeç
+
+en: The in-memory database will be lost. Do you want to save it to a file first?
+tr: Bellek içi veritabanı kaybolacak. Önce bir dosyaya kaydetmek istiyor musunuz?
+
+en: Save As…
+tr: Farklı kaydet…
+
+en: Are you sure you want to delete the {kind} '{name}'?\nAll data associated with it will be lost.
+tr: {kind} '{name}' öğesini silmek istediğinizden emin misiniz?\nİlişkili tüm veriler kaybolacak.
+
+en: Yes
+tr: Evet
+
+en: No
+tr: Hayır
+
+en: Compact Database
+tr: Veritabanını sıkıştır
+
+en: Compacting the database rebuilds the file to reclaim unused space (VACUUM). This may take a while for large databases.
+tr: Veritabanını sıkıştırmak, kullanılmayan alanı geri kazanmak için dosyayı yeniden oluşturur (VACUUM). Büyük veritabanlarında bu biraz sürebilir.
+
+en: Database compacted.
+tr: Veritabanı sıkıştırıldı.
+
+en: Delete Table
+tr: Tabloyu sil
+
+en: Delete View
+tr: Görünümü sil
+
+en: Delete Index
+tr: Dizini sil
+
+en: Delete Trigger
+tr: Tetikleyiciyi sil
+
+en: SQLite Documentation
+tr: SQLite belgeleri
+
+en: SQLite SQL Syntax
+tr: SQLite SQL sözdizimi
+
+en: Refusing to open '{path}'.
+tr: '{path}' açılması reddedildi.
+
+en: Could not start the web browser (xdg-open): {e}
+tr: Web tarayıcısı başlatılamadı (xdg-open): {e}
+
+en: Refusing to open the link '{url}'.
+tr: '{url}' bağlantısının açılması reddedildi.
+
+en: Project files
+tr: Proje dosyaları
+
+en: SQLite database files
+tr: SQLite veritabanı dosyaları
+
+en: Move the mouse over a button or field to see what it does. Click or press Escape to leave.
+tr: Ne yaptığını görmek için fareyi bir düğme veya alanın üzerine getirin. Çıkmak için tıklayın veya Escape'e basın.
+
+# --- Plot dock (gui/plot.rs) ---
+
+en: None
+tr: Yok
+
+en: Line
+tr: Çizgi
+
+en: Impulse
+tr: Darbe
+
+en: Plot saved to {path}
+tr: Grafik {path} konumuna kaydedildi
+
+en: The plot could not be saved: {e}
+tr: Grafik kaydedilemedi: {e}
+
+en: Browse a table or run a query to plot its data.
+tr: Verilerini çizmek için bir tabloya göz atın veya bir sorgu çalıştırın.
+
+en: Column
+tr: Sütun
+
+en: Colour
+tr: Renk
+
+en: (row number)
+tr: (satır numarası)
+
+en: Line type:
+tr: Çizgi türü:
+
+en: Point shape:
+tr: Nokta şekli:
+
+en: Load all data
+tr: Tüm verileri yükle
+
+en: Plot up to {max} rows instead of the first {first}
+tr: İlk {first} yerine en fazla {max} satır çiz
+
+en: Save current plot…
+tr: Geçerli grafiği kaydet…
+
+en: PNG image
+tr: PNG görüntüsü
+
+en: Choose one or more Y columns.
+tr: Bir veya daha fazla Y sütunu seçin.
+
+en: Showing the first {shown} of {total} rows.
+tr: {total} satırın ilk {shown} tanesi gösteriliyor.
+
+en: row number
+tr: satır numarası
+
+en: The plot could not be captured.
+tr: Grafik yakalanamadı.
+
+en: Circle
+tr: Daire
+
+en: Diamond
+tr: Baklava
+
+en: Square
+tr: Kare
+
+en: Cross
+tr: Çarpı
+
+en: Plus
+tr: Artı
+
+# --- Edit Pragmas (gui/pragmas.rs) ---
+
+en: not available
+tr: kullanılamıyor
+
+en: Discard the edited values
+tr: Düzenlenen değerleri at
+
+en: Pragmas saved.
+tr: Pragmalar kaydedildi.
+
+# --- Printing (gui/print.rs) ---
+
+en: Could not create the print file: {e}
+tr: Yazdırma dosyası oluşturulamadı: {e}
+
+en: Could not write the print file: {e}
+tr: Yazdırma dosyası yazılamadı: {e}
+
+# --- Database Structure (gui/structure.rs) ---
+
+en: temporary
+tr: geçici
+
+en: attached
+tr: eklenmiş
+
+en: {name} ({n} rows)
+tr: {name} ({n} satır)
+
+en: on {table}
+tr: {table} üzerinde
+
+en: Clear the filter
+tr: Filtreyi temizle
+
+en: Filter tables and columns
+tr: Tabloları ve sütunları filtrele
+
+en: Detach this database (DETACH DATABASE)
+tr: Bu veritabanını ayır (DETACH DATABASE)
+
+en: Browse Table
+tr: Tabloya göz at
+
+en: Export as CSV file…
+tr: CSV dosyası olarak dışa aktar…
+
+en: Copy Name
+tr: Adı kopyala
+
+en: Copy Create statement
+tr: CREATE ifadesini kopyala
+
+en: No database opened.\nUse File > New Database or File > Open Database, or drop a file here.
+tr: Açık veritabanı yok.\nDosya > Yeni veritabanı veya Dosya > Veritabanı aç'ı kullanın ya da buraya bir dosya bırakın.
+
+# --- Import and export (import_export.rs) ---
+
+en: The CSV file does not contain any data.
+tr: CSV dosyası hiç veri içermiyor.
+
+en: The table '{table}' has {n} columns but the CSV file has {width}.
+tr: '{table}' tablosunda {n} sütun var ama CSV dosyasında {width} var.
+
+# --- Project files (project.rs) ---
+
+en: The project file is not valid XML: {e}
+tr: Proje dosyası geçerli XML değil: {e}
+
+en: This is not a DB Viewer project file.
+tr: Bu bir DB Viewer proje dosyası değil.
+
+en: The project names no database.
+tr: Proje bir veritabanı belirtmiyor.
+
+en: Could not save the project '{path}': {e}
+tr: '{path}' projesi kaydedilemedi: {e}
+
+en: The project file is too large.
+tr: Proje dosyası çok büyük.
+
+en: Could not read '{path}': {e}
+tr: '{path}' okunamadı: {e}
+
+# --- Added: texts in calls that span several lines ---
+
+en: menu|View
+tr: Görünüm
+
+en: Views
+tr: Görünümler
+
+en: Indices
+tr: Dizinler
+
+en: Triggers
+tr: Tetikleyiciler
+
+en: This change requires rebuilding the table, but the table is referenced by foreign keys of {tables} and Foreign Keys are enabled, so rows in those tables could be deleted.
+tr: Bu değişiklik tablonun yeniden oluşturulmasını gerektiriyor, ancak tabloya {tables} tablolarının yabancı anahtarları başvuruyor ve yabancı anahtarlar etkin; bu nedenle o tablolardaki satırlar silinebilir.
+
+en: {keyword} cannot be executed while there are pending changes. Please write or revert your changes first.
+tr: Bekleyen değişiklikler varken {keyword} çalıştırılamaz. Önce değişikliklerinizi yazın veya geri alın.
+
+en: -- The table is rebuilt: a new table is created, the data is copied and\n-- indices, triggers and views are recreated.
+tr: -- Tablo yeniden oluşturuluyor: yeni bir tablo oluşturulur, veriler kopyalanır ve\n-- dizinler, tetikleyiciler ve görünümler yeniden oluşturulur.
+
+en: Foreign keys of {tables} refer to this table. OK first writes all pending changes to the database file, then rebuilds the table with Foreign Keys switched off and writes the result. It cannot be undone.
+tr: {tables} tablolarının yabancı anahtarları bu tabloya başvuruyor. Tamam önce bekleyen tüm değişiklikleri veritabanı dosyasına yazar, sonra yabancı anahtarlar kapalıyken tabloyu yeniden oluşturur ve sonucu yazar. Bu geri alınamaz.
+
+en: These changes rebuild the table: a new table is created, the data is copied and indices, triggers and views are recreated. Indices on removed fields are deleted.
+tr: Bu değişiklikler tabloyu yeniden oluşturur: yeni bir tablo oluşturulur, veriler kopyalanır ve dizinler, tetikleyiciler ve görünümler yeniden oluşturulur. Kaldırılan alanlardaki dizinler silinir.
+
+# --- Browse Data: toolbar, find bar, column search and cell menu ---
+
+en: Between this and…
+tr: Bununla … arasında
+
+en: Case Sensitive
+tr: Büyük/küçük harfe duyarlı
+
+en: Click here to jump to the specified record
+tr: Belirtilen kayda gitmek için buraya tıklayın
+
+en: Close Find Bar
+tr: Bul çubuğunu kapat
+
+en: Close column search
+tr: Sütun aramayı kapat
+
+en: Containing
+tr: İçeren
+
+en: Cut
+tr: Kes
+
+en: Duplicate record
+tr: Kaydı çoğalt
+
+en: Enter column name
+tr: Sütun adını girin
+
+en: Row number to go to
+tr: Gidilecek satır numarası
+
+en: Save the rows that pass the filters as CSV
+tr: Filtrelerden geçen satırları CSV olarak kaydet
+
+en: Save the rows that pass the filters as JSON
+tr: Filtrelerden geçen satırları JSON olarak kaydet
+
+en: Export to CSV
+tr: CSV'ye aktar
+
+en: Export to JSON
+tr: JSON'a aktar
+
+en: Find Column
+tr: Sütun bul
+
+en: Find a column by its name (Ctrl+Shift+F)
+tr: Adına göre bir sütun bul (Ctrl+Shift+F)
+
+en: Find in cells (Ctrl+F)
+tr: Hücrelerde bul (Ctrl+F)
+
+en: Find in table
+tr: Tabloda bul
+
+en: Find next column
+tr: Sonraki sütun
+
+en: Next match (Enter, F3)
+tr: Sonraki eşleşme (Enter, F3)
+
+en: Find previous column
+tr: Önceki sütun
+
+en: Previous match (Shift+F3)
+tr: Önceki eşleşme (Shift+F3)
+
+en: Greater or equal
+tr: Büyük veya eşit
+
+en: Greater than
+tr: Büyüktür
+
+en: Add a row with the default values to the table shown
+tr: Gösterilen tabloya varsayılan değerlerle bir satır ekle
+
+en: Interpret the search pattern as a regular expression
+tr: Arama desenini düzenli ifade olarak yorumla
+
+en: Invalid regular expression: {e}
+tr: Geçersiz düzenli ifade: {e}
+
+en: Less or equal
+tr: Küçük veya eşit
+
+en: Less than
+tr: Küçüktür
+
+en: No column found
+tr: Sütun bulunamadı
+
+en: Not containing
+tr: İçermeyen
+
+en: Not equal to
+tr: Eşit değil
+
+en: Type the values of a new row in a dialog
+tr: Yeni bir satırın değerlerini bir iletişim kutusunda yaz
+
+en: Open a new data browser for another table
+tr: Başka bir tablo için yeni bir veri tarayıcısı aç
+
+en: Print currently browsed table data (Ctrl+P)
+tr: Göz atılan tablonun verilerini yazdır (Ctrl+P)
+
+en: Refresh the data in the selected table (F5, Ctrl+R)
+tr: Seçili tablodaki verileri yenile (F5, Ctrl+R)
+
+en: Regular Expression
+tr: Düzenli ifade
+
+en: Regular expression
+tr: Düzenli ifade
+
+en: Replace all
+tr: Tümünü değiştir
+
+en: Replace all matches
+tr: Tüm eşleşmeleri değiştir
+
+en: Replace next match
+tr: Sonraki eşleşmeyi değiştir
+
+en: Replace text in cells (Ctrl+H)
+tr: Hücrelerdeki metni değiştir (Ctrl+H)
+
+en: Replace with
+tr: Şununla değiştir
+
+en: Show the rows in their stored order again
+tr: Satırları yeniden saklanan sırayla göster
+
+en: Save Table As…
+tr: Tabloyu farklı kaydet…
+
+en: Save as view
+tr: Görünüm olarak kaydet
+
+en: Create a view with the filters, sorting and display formats shown here
+tr: Burada gösterilen filtreler, sıralama ve görüntüleme biçimleriyle bir görünüm oluştur
+
+en: Save the table as it is shown now
+tr: Tabloyu şu an gösterildiği gibi kaydet
+
+en: Table or view whose data is shown
+tr: Verileri gösterilen tablo veya görünüm
+
+en: Text to search for, using the options next to it
+tr: Aranacak metin, yanındaki seçeneklerle
+
+en: Replacement text
+tr: Yerine konacak metin
+
+en: Upper and lower case must match
+tr: Büyük ve küçük harfler eşleşmeli
+
+en: The found pattern must match the whole cell
+tr: Bulunan desen tüm hücreyle eşleşmelidir
+
+en: Filter by This Exact Value
+tr: Tam olarak bu değere göre filtrele
+
+en: Whole Cell
+tr: Tüm hücre
+
+# --- Browse Data: selection in the status bar ---
+
+en: . Sum: {sum}; Average: {average}; Min: {min}; Max: {max}
+tr: . Toplam: {sum}; Ortalama: {average}; En küçük: {min}; En büyük: {max}
+
+en: {rows} row(s), {columns} column(s)
+tr: {rows} satır, {columns} sütun
+
+# --- Execute SQL: tabs, find bar, editor menu, collations ---
+
+en: -- EXECUTING ALL IN '{tab}'\n--
+tr: -- '{tab}' İÇİNDE TÜMÜ ÇALIŞTIRILIYOR\n--
+
+en: -- EXECUTING LINE IN '{tab}'\n--
+tr: -- '{tab}' İÇİNDE SATIR ÇALIŞTIRILIYOR\n--
+
+en: -- EXECUTING SELECTION IN '{tab}'\n--
+tr: -- '{tab}' İÇİNDE SEÇİM ÇALIŞTIRILIYOR\n--
+
+en: Close Tab
+tr: Sekmeyi kapat
+
+en: Close the database file (Ctrl+F4)
+tr: Veritabanı dosyasını kapat (Ctrl+F4)
+
+en: Do you want to save the changes made to the SQL file {file}?
+tr: {file} SQL dosyasındaki değişiklikleri kaydetmek istiyor musunuz?
+
+en: This SQL tab has changes. Save them in a new project file?
+tr: Bu SQL sekmesinde değişiklikler var. Yeni bir proje dosyasına kaydedilsin mi?
+
+en: Do you want to save the changes made to this SQL tab in the project file '{file}'?
+tr: Bu SQL sekmesindeki değişiklikleri '{file}' proje dosyasına kaydetmek istiyor musunuz?
+
+en: Duplicate Tab
+tr: Sekmeyi çoğalt
+
+en: Find and Replace…
+tr: Bul ve değiştir…
+
+en: Find…
+tr: Bul…
+
+en: Rename Tab
+tr: Sekmeyi yeniden adlandır
+
+en: Some SQL tabs have unsaved changes. Do you want to save them? SQL files are saved to their files, the other tabs in the project file.
+tr: Bazı SQL sekmelerinde kaydedilmemiş değişiklikler var. Kaydetmek istiyor musunuz? SQL dosyaları kendi dosyalarına, diğer sekmeler proje dosyasına kaydedilir.
+
+en: The file "{file}" was modified by another program. Do you want to reload it?
+tr: "{file}" dosyası başka bir program tarafından değiştirildi. Yeniden yüklemek istiyor musunuz?
+
+en: Matches must be whole words
+tr: Eşleşmeler tam sözcük olmalı
+
+en: Whole Words
+tr: Tam sözcükler
+
+en: Reloading discards your changes.
+tr: Yeniden yükleme değişikliklerinizi atar.
+
+# --- Main window: tabs, window layout, recent files, status bar ---
+
+en: All tabs are closed. Show them again from the View menu.
+tr: Tüm sekmeler kapalı. Görünüm menüsünden yeniden gösterin.
+
+en: Busy
+tr: Meşgul
+
+en: Clear List
+tr: Listeyi temizle
+
+en: Close Edit Pragmas and hide all docks
+tr: Pragmaları düzenle'yi kapat ve tüm panelleri gizle
+
+en: Ctrl+Shift+{n}: open read-only
+tr: Ctrl+Shift+{n}: salt okunur aç
+
+en: Docks at the Bottom
+tr: Paneller altta
+
+en: Docks on the Left
+tr: Paneller solda
+
+en: Docks on the Right
+tr: Paneller sağda
+
+en: Docks at the Top
+tr: Paneller üstte
+
+en: Reset Window Layout
+tr: Pencere düzenini sıfırla
+
+en: SQL is being executed
+tr: SQL çalıştırılıyor
+
+en: Simplify Window Layout
+tr: Pencere düzenini basitleştir
+
+en: The database file was changed by another program; the data was refreshed.
+tr: Veritabanı dosyası başka bir program tarafından değiştirildi; veriler yenilendi.
+
+en: The text encoding of the database
+tr: Veritabanının metin kodlaması
+
+en: Top
+tr: Üst
+
+en: Window Layout
+tr: Pencere düzeni
+
+# --- Preferences ---
+
+en: "Double quotes" (standard SQL, recommended)
+tr: "Çift tırnak" (standart SQL, önerilen)
+
+en: Always start in this folder
+tr: Her zaman bu klasörde başla
+
+en: Ask whether to save changed SQL tabs that are not linked to a file in a project file when quitting
+tr: Çıkarken bir dosyaya bağlı olmayan değişmiş SQL sekmelerinin proje dosyasına kaydedilip kaydedilmeyeceğini sor
+
+en: At character boundaries
+tr: Karakter sınırlarında
+
+en: At whitespace boundaries
+tr: Boşluk sınırlarında
+
+en: At word boundaries
+tr: Sözcük sınırlarında
+
+en: Open the most recent database when DB Viewer starts
+tr: DB Viewer başlarken en son veritabanını aç
+
+en: Choose a folder
+tr: Bir klasör seçin
+
+en: Show a close button on each tab
+tr: Her sekmede bir kapatma düğmesi göster
+
+en: Code completion
+tr: Kod tamamlama
+
+en: DB file extensions:
+tr: VT dosya uzantıları:
+
+en: Data Browser
+tr: Veri tarayıcısı
+
+en: Database
+tr: Veritabanı
+
+en: Database encoding
+tr: Veritabanı kodlaması
+
+en: Font size of the Database Structure tab
+tr: Veritabanı Yapısı sekmesinin yazı tipi boyutu
+
+en: Default field type
+tr: Varsayılan alan türü
+
+en: Default location
+tr: Varsayılan konum
+
+en: Delay time (ms)
+tr: Gecikme (ms)
+
+en: Turn off the REGEXP function
+tr: REGEXP işlevini kapat
+
+en: Do not provide the REGEXP function (also used by /pattern/ filters). Takes effect when a database is opened.
+tr: REGEXP işlevini sağlama (/desen/ filtreleri de kullanır). Bir veritabanı açıldığında etkili olur.
+
+en: Error indicators
+tr: Hata göstergeleri
+
+en: Escape character
+tr: Kaçış karakteri
+
+en: Export Settings…
+tr: Ayarları dışa aktar…
+
+en: Extensions
+tr: Uzantılar
+
+en: File name patterns of the Open Database dialog, separated by spaces, e.g. *.db *.sqlite
+tr: Veritabanı aç iletişim kutusunun dosya adı desenleri, boşlukla ayrılmış, ör. *.db *.sqlite
+
+en: Font size
+tr: Yazı boyutu
+
+en: Foreign keys
+tr: Yabancı anahtarlar
+
+en: Formatted
+tr: Biçimlendirilmiş
+
+en: General
+tr: Genel
+
+en: Horizontal tiling
+tr: Yatay döşeme
+
+en: Import Settings…
+tr: Ayarları içe aktar…
+
+en: Write SQL keywords in capitals
+tr: SQL anahtar sözcüklerini büyük harfle yaz
+
+en: Loading other extensions is not supported for security reasons.
+tr: Güvenlik nedeniyle başka uzantıların yüklenmesi desteklenmez.
+
+en: Max Recent Files:
+tr: En fazla son dosya:
+
+en: Most characters shown in a cell of the grid
+tr: Izgaranın bir hücresinde gösterilen en fazla karakter
+
+en: NULL
+tr: NULL
+
+en: Never
+tr: Asla
+
+en: Normal size
+tr: Normal boyut
+
+en: Show just the icon
+tr: Yalnızca simgeyi göster
+
+en: Show just the text
+tr: Yalnızca metni göster
+
+en: Ask whether to keep SQL tabs in a new project file
+tr: SQL sekmelerinin yeni bir proje dosyasında tutulup tutulmayacağını sor
+
+en: Quotes for identifiers
+tr: Tanımlayıcılar için tırnaklar
+
+en: Regular
+tr: Normal
+
+en: Remember last location
+tr: Son konumu hatırla
+
+en: Remember last location for current session only
+tr: Son konumu yalnızca geçerli oturum için hatırla
+
+en: Show schema statements on one line
+tr: Şema ifadelerini tek satırda göster
+
+en: Results font size
+tr: Sonuçların yazı boyutu
+
+en: SQL
+tr: SQL
+
+en: SQL run each time a database is opened
+tr: Her veritabanı açıldığında çalıştırılan SQL
+
+en: Save these settings to a file
+tr: Bu ayarları bir dosyaya kaydet
+
+en: Settings exported to {path}.
+tr: Ayarlar {path} konumuna aktarıldı.
+
+en: Settings files
+tr: Ayar dosyaları
+
+en: Settings imported. Press OK to use them.
+tr: Ayarlar içe aktarıldı. Kullanmak için Tamam'a basın.
+
+en: Draw images inside cells
+tr: Görüntüleri hücrelerin içinde çiz
+
+en: Show the data again when another program changes a database that is opened read-only
+tr: Başka bir program salt okunur açılmış bir veritabanını değiştirdiğinde verileri yeniden göster
+
+en: Show the editor and the results side by side
+tr: Düzenleyiciyi ve sonuçları yan yana göster
+
+en: Most characters shown per cell
+tr: Hücre başına gösterilen en fazla karakter
+
+en: Tab size
+tr: Sekme boyutu
+
+en: The file is not a DB Viewer settings file.
+tr: Dosya bir DB Viewer ayar dosyası değil.
+
+en: The file is too large to be a settings file.
+tr: Dosya bir ayar dosyası olamayacak kadar büyük.
+
+en: The image could not be read.
+tr: Görüntü okunamadı.
+
+en: The quotes that auto-completion writes around names that need them
+tr: Otomatik tamamlamanın gerektiğinde adların çevresine yazdığı tırnaklar
+
+en: Text to the right of the icon
+tr: Simgenin sağında metin
+
+en: Text below the icon
+tr: Simgenin altında metin
+
+en: Row limit for auto-completion and selection totals
+tr: Otomatik tamamlama ve seçim toplamları için satır sınırı
+
+en: Time after the last key press before a filter is applied
+tr: Son tuşa basıştan sonra filtre uygulanmadan önceki süre
+
+en: Toolbar style:
+tr: Araç çubuğu stili:
+
+en: Turn on foreign key checks when a database is opened
+tr: Bir veritabanı açıldığında yabancı anahtar denetimlerini aç
+
+en: Underline the part of the SQL that caused an error
+tr: SQL'in hataya neden olan kısmının altını çiz
+
+en: Use Ctrl+Shift+1 … 9 to open recent files read-only
+tr: Son dosyaları salt okunur açmak için Ctrl+Shift+1 … 9 kullan
+
+en: Indent with tab characters
+tr: Sekme karakterleriyle girintile
+
+en: When off, the Tab key inserts spaces up to the next tab stop
+tr: Kapalıyken Tab tuşu bir sonraki sekme durağına kadar boşluk ekler
+
+en: When read-only, refresh on changed file
+tr: Salt okunurken dosya değişince yenile
+
+en: Wrap lines
+tr: Satırları kaydır
+
+en: Write it before an operator character to search for that character, e.g. \\=1
+tr: Bu karakteri aramak için bir işleç karakterinin önüne yazın, ör. \\=1
+
+en: [Square brackets]
+tr: [Köşeli ayraçlar]
+
+en: `Grave accents`
+tr: `Ters tırnaklar`
+
+en: {kind}: text / background colour
+tr: {kind}: metin / arka plan rengi
+
+# --- Database Structure and DB Schema dock ---
+
+en: Browsables
+tr: Göz atılabilirler
+
+en: Clipboard/Drop Options
+tr: Kopyalama/Bırakma seçenekleri
+
+en: Copy as set in Clipboard/Drop Options
+tr: Kopyalama/Bırakma seçeneklerine göre kopyala
+
+en: Edit Index {name}
+tr: {name} dizinini düzenle
+
+en: Edit Trigger {name}
+tr: {name} tetikleyicisini düzenle
+
+en: Edit View {name}
+tr: {name} görünümünü düzenle
+
+en: Edit the statements and execute them to change the object.
+tr: Nesneyi değiştirmek için ifadeleri düzenleyip çalıştırın.
+
+en: Enquoted Names
+tr: Tırnak içindeki adlar
+
+en: INSERT Statement
+tr: INSERT ifadesi
+
+en: Just Names
+tr: Yalnızca adlar
+
+en: Modify Index
+tr: Dizini değiştir
+
+en: Modify Trigger
+tr: Tetikleyiciyi değiştir
+
+en: Modify View
+tr: Görünümü değiştir
+
+en: Print the structure of the database (Ctrl+P)
+tr: Veritabanının yapısını yazdır (Ctrl+P)
+
+en: Printing is available in the Database Structure, Browse Data and Execute SQL tabs.
+tr: Yazdırma Veritabanı yapısı, Veri Göz At ve SQL Çalıştır sekmelerinde kullanılabilir.
+
+en: Qualified Names
+tr: Nitelikli adlar
+
+en: Reload the database structure (F5)
+tr: Veritabanı yapısını yeniden yükle (F5)
+
+en: SELECT Statement
+tr: SELECT ifadesi
+
+en: Write names in quotes
+tr: Adları tırnak içinde yaz
+
+en: Write names with their table (and database)
+tr: Adları tablolarıyla (ve veritabanlarıyla) yaz
+
+# --- Dialogs: import, export, index, compact ---
+
+en: Abort import
+tr: İçe aktarmayı iptal et
+
+en: Add expression column
+tr: İfade sütunu ekle
+
+en: Advanced
+tr: Gelişmiş
+
+en: An expression column must not contain ';'.
+tr: Bir ifade sütunu ';' içermemelidir.
+
+en: File to import
+tr: İçe aktarılacak dosya
+
+en: Name of the file to write
+tr: Yazılacak dosyanın adı
+
+en: Conflict strategy:
+tr: Çakışma stratejisi:
+
+en: Data type detection
+tr: Veri türü algılama
+
+en: Import the SQL file into a new database file?\nChoose No to run it on the database that is open now.
+tr: SQL dosyası yeni bir veritabanı dosyasına içe aktarılsın mı?\nŞu an açık olan veritabanında çalıştırmak için Hayır'ı seçin.
+
+en: Encoding:
+tr: Kodlama:
+
+en: Stop when a value is missing
+tr: Bir değer eksik olduğunda dur
+
+en: File {file} already exists. Please choose a different name.
+tr: {file} dosyası zaten var. Lütfen başka bir ad seçin.
+
+en: Ignore default values
+tr: Varsayılan değerleri yok say
+
+en: Ignore row
+tr: Satırı atla
+
+en: Index an SQL expression instead of a column
+tr: Sütun yerine bir SQL ifadesini dizinle
+
+en: Missing value for the NOT NULL column '{column}' in line {line}.
+tr: {line}. satırda NOT NULL sütunu '{column}' için değer eksik.
+
+en: Several rows in each INSERT (VALUES lists)
+tr: Her INSERT içinde birden çok satır (VALUES listeleri)
+
+en: Other
+tr: Diğer
+
+en: Please write or revert the changes of the open database first.
+tr: Lütfen önce açık veritabanının değişikliklerini yazın veya geri alın.
+
+en: Read numbers with a decimal comma, like 1 234,5
+tr: Ondalık virgüllü sayıları oku, ör. 1 234,5
+
+en: Remove this expression column
+tr: Bu ifade sütununu kaldır
+
+en: Replace existing row
+tr: Var olan satırı değiştir
+
+en: Replace non-alphanumeric characters in column names
+tr: Sütun adlarındaki alfasayısal olmayan karakterleri değiştir
+
+en: Select the databases to compact:
+tr: Sıkıştırılacak veritabanlarını seçin:
+
+en: Stop the import at an empty field of a NOT NULL column without default value
+tr: Varsayılan değeri olmayan bir NOT NULL sütununun boş alanında içe aktarmayı durdur
+
+en: The file is too large to be converted from its encoding.
+tr: Dosya kodlamasından dönüştürülemeyecek kadar büyük.
+
+en: Use INTEGER and REAL for columns with numbers; when off, all columns of a new table are TEXT
+tr: Sayı içeren sütunlar için INTEGER ve REAL kullan; kapalıyken yeni tablonun tüm sütunları TEXT olur
+
+en: Read numbers in the local format
+tr: Sayıları yerel biçimde oku
+
+en: Compacting writes all pending changes to the database first.
+tr: Sıkıştırma önce bekleyen tüm değişiklikleri veritabanına yazar.
+
+en: When importing into an existing table, empty fields stay empty instead of getting the default value of the column
+tr: Var olan bir tabloya aktarırken boş alanlar sütunun varsayılan değerini almak yerine boş kalır
+
+en: expression, e.g. lower(name)
+tr: ifade, ör. lower(name)
+
+# --- Edit Database Cell additions ---
+
+en: Copy Hex and Characters
+tr: Onaltılığı ve karakterleri kopyala
+
+en: Editing row={row}, column={column}
+tr: Düzenleniyor satır={row}, sütun={column}
+
+en: Evaluation
+tr: Değerlendirme
+
+en: Fit to window
+tr: Pencereye sığdır
+
+en: Open in default application
+tr: Varsayılan uygulamada aç
+
+en: Original size
+tr: Özgün boyut
+
+en: RTL Text
+tr: Sağdan sola metin
+
+en: Save file reference…
+tr: Dosya başvurusu kaydet…
+
+en: Store the name of a file in this cell instead of its contents
+tr: Bu hücrede içeriği yerine bir dosyanın adını sakla
+
+en: The cell editor contains data that has not been applied to the database yet.\nDo you want to apply the edited data to the cell it came from?
+tr: Hücre düzenleyicisi henüz veritabanına uygulanmamış veri içeriyor.\nDüzenlenen veriyi geldiği hücreye uygulamak istiyor musunuz?
+
+en: The data is not valid. Do you really want to apply it to the cell?
+tr: Veri geçerli değil. Gerçekten hücreye uygulamak istiyor musunuz?
+
+en: The expression could not be evaluated: {e}
+tr: İfade değerlendirilemedi: {e}
+
+en: The cell editor has changes that are not applied
+tr: Hücre düzenleyicide uygulanmamış değişiklikler var
+
+en: Zoom
+tr: Yakınlaştırma
+
+# --- Plot dock additions ---
+
+en: Automatic
+tr: Otomatik
+
+en: BMP image
+tr: BMP görüntüsü
+
+en: Bars of a label X axis are stacked instead of side by side
+tr: Etiketli X ekseninin çubukları yan yana yerine üst üste yığılır
+
+en: Date/Time
+tr: Tarih/Saat
+
+en: Fixed number format
+tr: Sabit sayı biçimi
+
+en: JPEG image
+tr: JPEG görüntüsü
+
+en: Label
+tr: Etiket
+
+en: Logarithmic scale (X)
+tr: Logaritmik ölçek (X)
+
+en: Logarithmic scale (Y)
+tr: Logaritmik ölçek (Y)
+
+en: Numeric
+tr: Sayısal
+
+en: Open the plot as an image to print it
+tr: Yazdırmak için grafiği görüntü olarak aç
+
+en: Show legend
+tr: Göstergeyi göster
+
+en: Stacked bars
+tr: Yığılmış çubuklar
+
+en: Write the axis numbers without abbreviations
+tr: Eksen sayılarını kısaltmasız yaz
+
+en: X axis:
+tr: X ekseni:
+
+# --- Browse Data grid additions ---
+
+en: Align Left
+tr: Sola hizala
+
+en: Align Right
+tr: Sağa hizala
+
+en: 16-byte GUID to text
+tr: 16 baytlık GUID'den metne
+
+en: Bold (Ctrl+B)
+tr: Kalın (Ctrl+B)
+
+en: Center Horizontally
+tr: Yatay ortala
+
+en: Remove All Conditional Formats
+tr: Tüm koşullu biçimleri kaldır
+
+en: Copy column name
+tr: Sütun adını kopyala
+
+en: Equal to
+tr: Eşittir
+
+en: Hide Columns
+tr: Sütunları gizle
+
+en: In range
+tr: Aralıkta
+
+en: Is NULL
+tr: NULL
+
+en: Is empty
+tr: Boş
+
+en: Is not NULL
+tr: NULL değil
+
+en: Is not empty
+tr: Boş değil
+
+en: Opening '{value}'…
+tr: '{value}' açılıyor…
+
+en: Select column
+tr: Sütunu seç
+
+en: Set Filter Expression
+tr: Filtre ifadesini ayarla
+
+en: Underline (Ctrl+U)
+tr: Altı çizili (Ctrl+U)
+
+en: Base a Conditional Format on This
+tr: Buna dayalı bir koşullu biçim oluştur
+
+en: Value is not a valid URL or filename: {value}
+tr: Değer geçerli bir URL veya dosya adı değil: {value}
+
+en: Microseconds since 1601 to date
+tr: 1601'den beri mikrosaniyelerden tarihe
+
+en: Microseconds since 1601 to local time
+tr: 1601'den beri mikrosaniyelerden yerel saate
+
+# --- Foreign key values ---
+
+en: No matching value
+tr: Eşleşen değer yok
+
+# --- Unlock view editing ---
+
+en: Edit this view, using this column to identify the rows. The view needs INSTEAD OF triggers.
+tr: Satırları tanımlamak için bu sütunu kullanarak bu görünümü düzenle. Görünüm INSTEAD OF tetikleyicileri gerektirir.
+
+en: Lock view editing
+tr: Görünüm düzenlemeyi kilitle
+
+en: The view can be edited now; rows are identified by '{key}'. Editing needs INSTEAD OF triggers on the view.
+tr: Görünüm artık düzenlenebilir; satırlar '{key}' ile tanımlanır. Düzenleme görünümde INSTEAD OF tetikleyicileri gerektirir.
+
+en: Unlock view editing
+tr: Görünüm düzenleme kilidini aç
+
+# --- Find All ---
+
+en: Find All
+tr: Tümünü bul
+
+en: Mark all matches
+tr: Tüm eşleşmeleri işaretle
+
+en: {n} found
+tr: {n} bulundu
+
+# --- Font sizes, Sort Keys, reloading SQL files ---
+
+en: Font size:
+tr: Yazı boyutu:
+
+en: Ignore any external change of the file without asking
+tr: Dosyanın tüm dış değişikliklerini sormadan yok say
+
+en: Asking resumes once the file is changed and saved.
+tr: Dosya değiştirilip kaydedildiğinde soru yeniden sorulur.
+
+en: No to All
+tr: Tümüne hayır
+
+en: Reload the file on any external change without asking
+tr: Her dış değişiklikte dosyayı sormadan yeniden yükle
+
+en: Sort Keys
+tr: Anahtarları sırala
+
+en: Sort the keys of JSON objects when the data is formatted
+tr: Veri biçimlendirilirken JSON nesnelerinin anahtarlarını sırala
+
+en: Use an own font size
+tr: Kendi yazı boyutunu kullan
+
+en: Yes to All
+tr: Tümüne evet
+
+# --- Several CSV files ---
+
+en: Each file is imported into a table named after it
+tr: Her dosya kendi adını taşıyan bir tabloya aktarılır
+
+en: Import each file into a table named after it
+tr: Her dosyayı kendi adını taşıyan bir tabloya aktar
+
+en: Imported {n} rows from {files} files.
+tr: {files} dosyadan {n} satır aktarıldı.
+
+en: Match Similar
+tr: Benzerleri seç
+
+en: Select the files with the same columns as the shown one
+tr: Gösterilenle aynı sütunlara sahip dosyaları seç
+
+en: Separate tables
+tr: Ayrı tablolar
+
+# --- Row heights ---
+
+en: Fit row heights to contents
+tr: Satır yüksekliklerini içeriğe uydur
+
+en: Make the rows tall enough for values with several lines
+tr: Satırları birden çok satırlı değerler için yeterince yüksek yap
+
+# --- Plot: Date, Time and PDF ---
+
+en: Date
+tr: Tarih
+
+en: PDF document
+tr: PDF belgesi
+
+en: Time
+tr: Saat
+
+# --- Edit Index ---
+
+en: Edit Index Definition
+tr: Dizin tanımını düzenle
+
+en: Index '{name}' changed.
+tr: '{name}' dizini değiştirildi.
+
+en: Move down
+tr: Aşağı taşı
+
+en: Move up
+tr: Yukarı taşı
+
+# --- Selection only ---
+
+en: Search and replace only in the text that was selected when this was checked
+tr: Yalnızca bu işaretlendiğinde seçili olan metinde bul ve değiştir
+
+en: Select the text to search in first.
+tr: Önce aranacak metni seçin.
+
+en: Selection only
+tr: Yalnızca seçim
+
+# --- Printing cell images ---
+
+en: Text is printed from the web browser; images are opened in the image viewer to print them
+tr: Metin web tarayıcısından yazdırılır; görüntüler yazdırmak için görüntü görüntüleyicide açılır
+
+# --- Word wrap in cells ---
+
+en: Wrap long text in cells
+tr: Hücrelerde uzun metni kaydır
+
+en: Long text in a cell continues on the next line.
+tr: Bir hücredeki uzun metin sonraki satırda devam eder.
+
+# --- Wrap around in the SQL find bar ---
+
+en: Wrap around
+tr: Başa sar
+
+en: At the end of the text, continue searching from the other end
+tr: Metnin sonunda aramaya diğer uçtan devam et
+
+# --- CSV export: other line ends ---
+
+en: The characters written at the end of each line
+tr: Her satırın sonuna yazılan karakterler
+
+# --- Export SQL: Keep original CREATE statements ---
+
+en: Write CREATE statements as stored
+tr: CREATE ifadelerini saklandığı gibi yaz
+
+en: Write the statements as they were written when the objects were created (with comments) instead of in DB Viewer's layout
+tr: İfadeleri DB Viewer düzeni yerine nesneler oluşturulurken yazıldıkları gibi (yorumlarla) yaz
+
+# --- Plot: axis type per column ---
+
+en: Axis Type
+tr: Eksen türü
+
+en: Only columns with numbers can be plotted on a Y axis
+tr: Y eksenine yalnızca sayı içeren sütunlar çizilebilir
+
+# --- Custom display format checks ---
+
+en: Custom display format must contain a function call applied to {column}
+tr: Özel görüntüleme biçimi {column} üzerine uygulanan bir işlev çağrısı içermelidir
+
+en: Custom display format must return only one column but it returned {n}.
+tr: Özel görüntüleme biçimi yalnızca bir sütun döndürmelidir ama {n} döndürdü.
+
+en: Error in custom display format. Message from database engine:\n\n{e}
+tr: Özel görüntüleme biçiminde hata. Veritabanı motorunun iletisi:\n\n{e}
+
+# --- Find and Replace dialog (Execute SQL) ---
+
+en: Find and Replace
+tr: Bul ve değiştir
+
+en: Find text:
+tr: Bulunacak metin:
+
+en: Replace with:
+tr: Şununla değiştir:
+
+en: Match exact case
+tr: Büyük/küçük harf eşleşsin
+
+en: Whole words only
+tr: Yalnızca tam sözcükler
+
+en: Search backwards
+tr: Geriye doğru ara
+
+en: Search towards the start of the text instead of towards the end
+tr: Metnin sonu yerine başına doğru ara
+
+en: When checked, the pattern to find is searched only in the current selection.
+tr: İşaretliyse desen yalnızca geçerli seçimde aranır.
+
+en: Use regular expressions
+tr: Düzenli ifadeler kullan
+
+en: Find Next
+tr: Sonrakini bul
+
+en: Go to the next match after the cursor (or before it, when searching backwards)
+tr: İmleçten sonraki eşleşmeye git (geriye aramada imleçten önceki)
+
+en: Mark every match in the text
+tr: Metindeki her eşleşmeyi işaretle
+
+en: Replace every match in the text
+tr: Metindeki her eşleşmeyi değiştir
+
+# --- Collation needed ---
+
+en: Ask before creating unknown collations
+tr: Bilinmeyen harmanlamaları oluşturmadan önce sor
+
+en: A database can need a collation function that DB Viewer does not know; it can then be replaced by a simple text comparison
+tr: Bir veritabanı DB Viewer'ın bilmediği bir harmanlama işlevi gerektirebilir; bu durumda basit bir metin karşılaştırmasıyla değiştirilebilir
+
+en: Collation needed! Proceed?
+tr: Harmanlama gerekli! Devam edilsin mi?
+
+en: A table in this database requires a special collation function '{name}' that this application can't provide without further knowledge.\nIf you choose to proceed, be aware bad things can happen to your database.\nCreate a backup!
+tr: Bu veritabanındaki bir tablo, bu uygulamanın ek bilgi olmadan sağlayamayacağı özel bir '{name}' harmanlama işlevi gerektiriyor.\nDevam etmeyi seçerseniz veritabanınızın zarar görebileceğini unutmayın.\nBir yedek oluşturun!
+
+en: Yes, and don't ask again
+tr: Evet, bir daha sorma
+
+en: Create unknown collations without asking (Preferences > Database)
+tr: Bilinmeyen harmanlamaları sormadan oluştur (Tercihler > Veritabanı)
+
+# --- Edit Table: constraint columns ---
+
+en: Available
+tr: Kullanılabilir
+
+en: Selected
+tr: Seçili
+
+en: Add this column
+tr: Bu sütunu ekle
+
+en: Remove this column
+tr: Bu sütunu kaldır
+
+# --- Toolbar styles per area ---
+
+en: Main Window
+tr: Ana pencere
+
+# --- Row count ---
+
+en: determining row count…
+tr: satır sayısı belirleniyor…
+
+en: {first} – {last} of ≥ {total}
+tr: {first} – {last} / ≥ {total}
+
+en: {first} – {last} of {total} (clipped at {limit} rows)
+tr: {first} – {last} / {total} ({limit} satırla sınırlı)
+
+# --- Edit Database Cell: open with ---
+
+en: Open the contents of this cell in the default application; changes saved there can be applied to the cell
+tr: Bu hücrenin içeriğini varsayılan uygulamada aç; orada kaydedilen değişiklikler hücreye uygulanabilir
+
+en: Open with
+tr: Birlikte aç
+
+en: Open the contents of this cell in an application you choose
+tr: Bu hücrenin içeriğini seçtiğiniz bir uygulamada aç
+
+en: No application for this kind of data
+tr: Bu tür veriler için uygulama yok
+
+en: Other Application
+tr: Diğer uygulama
+
+en: Open in application
+tr: Uygulamada aç
+
+en: Open the link (http, https, ftp, mailto) or the file named in this cell
+tr: Bu hücrede adı geçen bağlantıyı (http, https, ftp, mailto) veya dosyayı aç
+
+en: The data of this cell is open in another application. Save it there, then apply it to the cell.
+tr: Bu hücrenin verisi başka bir uygulamada açık. Orada kaydedin, sonra hücreye uygulayın.
+
+en: Apply Saved Data
+tr: Kaydedilen veriyi uygula
+
+en: Store the file saved in the other application in this cell
+tr: Diğer uygulamada kaydedilen dosyayı bu hücrede sakla
+
+en: Keep the cell as it is
+tr: Hücreyi olduğu gibi bırak
+
+en: '{name}' has no program to start.
+tr: '{name}' başlatılacak bir programa sahip değil.
+
+en: Could not start '{name}': {e}
+tr: '{name}' başlatılamadı: {e}
+
+en: The command of '{name}' has an unclosed quote.
+tr: '{name}' komutunda kapatılmamış bir tırnak var.
+
+# --- Display format: geometry ---
+
+en: SpatiaLite geometry as an SVG picture
+tr: SVG resmi olarak SpatiaLite geometrisi
+
+# --- Font families ---
+
+en: Font
+tr: Yazı tipi
+
+en: Font:
+tr: Yazı tipi:
+
+en: SQL editor font
+tr: SQL düzenleyici yazı tipi
+
+en: Finding the installed fonts…
+tr: Yüklü yazı tipleri aranıyor…
+
+en: Rename Data Browser
+tr: Veri tarayıcısını yeniden adlandır
+
+en: Close Data Browser
+tr: Veri tarayıcısını kapat
+
+en: Set a new name for the data browser. An empty name shows the table name again.
+tr: Veri tarayıcısı için yeni bir ad belirleyin. Boş bir ad yeniden tablo adını gösterir.
+
+en: The clipboard holds more cells than are selected.\nPaste all of them anyway?
+tr: Pano seçili olandan daha fazla hücre içeriyor.\nYine de hepsi yapıştırılsın mı?
+
+en: Add to Filter
+tr: Filtreye ekle
+
+en: Set to NULL
+tr: NULL olarak ayarla
+
+en: Copy the CREATE statement and, for a table, INSERT statements with its data
+tr: CREATE deyimini ve bir tablo için verilerini içeren INSERT deyimlerini kopyala
+
+en: Add New Record
+tr: Yeni kayıt ekle
+
+en: Replace all the values you typed with the defaults?
+tr: Yazdığınız tüm değerler varsayılanlarla değiştirilsin mi?
+
+en: Auto-increment
+tr: Otomatik artış
+
+en: Type the values of the new row. Bold fields must have a value.
+tr: Yeni satırın değerlerini yazın. Kalın alanlar bir değer içermeli.
+
+en: Error adding record. Message from database engine:\n\n{e}
+tr: Kayıt eklenirken hata oluştu. Veritabanı motorunun iletisi:\n\n{e}
+
+en: Unique constraint
+tr: Benzersizlik kısıtlaması
+
+en: The values of the new row. Default values that are left unchanged are filled in by the database.
+tr: Yeni satırın değerleri. Değiştirilmeyen varsayılan değerleri veritabanı doldurur.
+
+en: Check constraint: {check}
+tr: CHECK kısıtlaması: {check}
+
+en: Default value: {default}
+tr: Varsayılan değer: {default}
+
+en: Foreign key: {fk}
+tr: Yabancı anahtar: {fk}
+
+en: A table with the name '{table}' already exists in schema '{schema}'.
+tr: '{schema}' şemasında '{table}' adlı bir tablo zaten var.
+
+en: Choose another database to move the table there, with its indices and triggers
+tr: Tabloyu dizinleri ve tetikleyicileriyle birlikte taşımak için başka bir veritabanı seçin
+
+en: The database the table is created in
+tr: Tablonun oluşturulacağı veritabanı
+
+en: Import CSV file(s)…
+tr: CSV dosya(lar)ını içe aktar…
+
+en: Open a Database or Project
+tr: Bir veritabanı veya proje aç
+
+en: Select the action to apply to the dropped file(s).\nNote: only 'Import' will process more than one file.
+tr: Bırakılan dosya(lar)a uygulanacak işlemi seçin.\nNot: yalnızca 'İçe aktar' birden fazla dosyayı işler.
+
+en: Opened '{name}' from recent file list
+tr: '{name}' son dosyalar listesinden açıldı
+
+en: Opened '{name}' in read-only mode from recent file list
+tr: '{name}' son dosyalar listesinden salt okunur açıldı
+
+en: StepLeft
+tr: Sol basamak
+
+en: StepRight
+tr: Sağ basamak
+
+en: StepCenter
+tr: Orta basamak
+
+en: Disc
+tr: Disk
+
+en: Star
+tr: Yıldız
+
+en: Triangle
+tr: Üçgen
+
+en: TriangleInverted
+tr: Ters üçgen
+
+en: CrossSquare
+tr: Kare içinde çarpı
+
+en: PlusSquare
+tr: Kare içinde artı
+
+en: CrossCircle
+tr: Daire içinde çarpı
+
+en: PlusCircle
+tr: Daire içinde artı
+
+en: Peace
+tr: Barış simgesi
+
+en: Other (code)
+tr: Diğer (kod)
+
+en: Other (printable)
+tr: Diğer (yazdırılabilir)
+
+en: The Unicode code of the character, e.g. 9 for a tab
+tr: Karakterin Unicode kodu, ör. sekme için 9
+
+en: The data contains too many control characters to read it with this separator or quote character.
+tr: Veriler, bu ayırıcı veya tırnak karakteriyle okunamayacak kadar çok denetim karakteri içeriyor.
+
+# --- Syntax highlighting and INI settings files ---
+
+en: Syntax highlighting
+tr: Sözdizimi vurgulama
+
+en: Context
+tr: Bağlam
+
+en: Keyword
+tr: Anahtar sözcük
+
+en: Function
+tr: İşlev
+
+en: Comment
+tr: Yorum
+
+en: Identifier
+tr: Tanımlayıcı
+
+en: String
+tr: Dize
+
+en: Current line
+tr: Geçerli satır
+
+en: Foreground
+tr: Ön plan
+
+en: Selection background
+tr: Seçim arka planı
+
+en: Selection foreground
+tr: Seçim ön planı
+
+en: Highlight
+tr: Vurgu
+
+en: Use the colour of the application style
+tr: Uygulama stilinin rengini kullan
+
+en: Initialization File (*.ini)
+tr: Başlatma Dosyası (*.ini)
+
+en: Read settings from a file written by Export Settings or from an INI settings file
+tr: Ayarları, Ayarları Dışa Aktar ile yazılmış bir dosyadan veya bir INI ayar dosyasından oku
+
+en: Nothing was changed: the column(s) {columns} only take numbers (type INTEGER or REAL), but the new value is not a number.
+tr: Hiçbir şey değiştirilmedi: {columns} sütunları yalnızca sayı alır (INTEGER veya REAL türü), ancak yeni değer bir sayı değil.
+
+en: Changing pragmas or compacting first writes all pending changes to the database.\nContinue?
+tr: Pragmaları değiştirmek veya sıkıştırmak önce bekleyen tüm değişiklikleri veritabanına yazar.\nDevam edilsin mi?
+
+en: Execution stopped by the user
+tr: Çalıştırma kullanıcı tarafından durduruldu
+
+en: The content of the clipboard is smaller than the range selected.\nDo you want to insert it anyway?
+tr: Panonun içeriği seçilen aralıktan küçük.\nYine de eklemek istiyor musunuz?
+
+en: The field '{name}' cannot be removed while it is used by: {sql}\nChange or remove that constraint first.
+tr: '{name}' alanı şu tarafından kullanıldığı sürece kaldırılamaz: {sql}\nÖnce bu kısıtlamayı değiştirin veya kaldırın.
+
+en: The field '{name}' is NOT NULL, but {n} row(s) have no value for it. Give it a default value, or fill in these rows first.
+tr: '{name}' alanı NOT NULL, ancak {n} satırda bunun için değer yok. Ona varsayılan bir değer verin veya önce bu satırları doldurun.
+
+en: The database '{path}' of the project was not found. Where is it?
+tr: Projenin '{path}' veritabanı bulunamadı. Nerede?
+
+en: The database '{path}' of the project was not found. Only the SQL tabs of the project were opened.
+tr: Projenin '{path}' veritabanı bulunamadı. Yalnızca projenin SQL sekmeleri açıldı.
+
+en: Page Size: SQLite kept the old value. The page size cannot be changed while the journal mode is WAL.
+tr: Sayfa Boyutu: SQLite eski değeri korudu. Günlük modu WAL iken sayfa boyutu değiştirilemez.
+
+en: -- EXECUTING FILE '{file}'\n--
+tr: -- '{file}' DOSYASI ÇALIŞTIRILIYOR\n--
+
+en: Line {line}: {e}
+tr: Satır {line}: {e}
+
+en: The table '{table}' does not exist.
+tr: '{table}' tablosu yok.
+
+en: The database file was replaced by another program; it was opened again.
+tr: Veritabanı dosyası başka bir program tarafından değiştirildi; yeniden açıldı.
+
+en: Nothing was changed: the column(s) {columns} are NOT NULL and need a value; an empty value is not allowed there.
+tr: Hiçbir şey değiştirilmedi: {columns} sütunları NOT NULL'dur ve bir değer gerektirir; orada boş değere izin verilmez.
+
+en: The field '{name}' is NOT NULL, so it needs a default value: rows added without a value for it would be refused. Enter a default value, e.g. {example}.
+tr: '{name}' alanı NOT NULL olduğu için varsayılan bir değere ihtiyaç duyar: onun için değer olmadan eklenen satırlar reddedilir. Varsayılan bir değer girin, örn. {example}.
+
+en: This is one of SQLite's own tables, which SQLite manages and does not let you change or delete. sqlite_sequence keeps the largest AUTOINCREMENT value of each table, so that values are never used twice; it is created when a table has AUTOINCREMENT. Its rows can be edited to reset a counter.
+tr: Bu, SQLite'ın kendi tablolarından biridir; SQLite tarafından yönetilir ve değiştirilmesine veya silinmesine izin verilmez. sqlite_sequence her tablonun en büyük AUTOINCREMENT değerini tutar, böylece değerler asla iki kez kullanılmaz; bir tabloda AUTOINCREMENT olduğunda oluşturulur. Bir sayacı sıfırlamak için satırları düzenlenebilir.
+
+en: Clear the search
+tr: Aramayı temizle

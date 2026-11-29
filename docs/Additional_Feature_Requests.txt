@@ -1,0 +1,146 @@
+# Additional Feature Requests
+
+Feature requests from users, and their status.
+
+1. Both dark and light mode.
+   Status: done (2026-11-12). Light, dark and "follow desktop" styles are
+   available in the View menu and in Preferences. 
+
+2. Clicking a row in the schema tree (Database Structure tab and DB Schema
+   dock) expands or collapses it, not only clicking the arrow.
+   Status: done (2026-11-12).
+
+3. Make it possible to filter columns in the schema tree.
+   Status: done (2026-11-12). A filter box above the tree (Database Structure
+   tab and DB Schema dock) matches table and column names.
+
+4. All images and other assets must be original work made for DB Viewer;
+   assets of other projects are never permitted to enter this project.
+   Status: done (2026-11-13). All icons in images/ were drawn from scratch
+   for DB Viewer (SVG sources in images/src/); see images/README.md.
+
+5. Check that values are valid before they are stored, also when many
+   cells of several columns are changed at once. For example, select cells
+   in an INTEGER column and in a text column and press Delete: the cells of
+   the INTEGER column must not be emptied (an empty text stored), since
+   that is not a valid value there. Always check,
+   so that invalid values are never stored.
+   Status: done (2026-11-18). Every change of cells is checked before
+   anything is written: Delete, Cut, Set as NULL, typing into a cell,
+   Paste, Find and Replace, the Edit Database Cell dock and Insert Values.
+   Text that is not a number cannot be stored in an INTEGER or REAL
+   column; nothing is changed then, and the error names the columns.
+   NOT NULL, CHECK, UNIQUE and foreign keys are checked by SQLite, and all
+   changes of one action are applied as one unit, so a failed check never
+   leaves some cells changed. (Columns with NUMERIC affinity, such as DATE
+   or BOOLEAN, may hold text like dates, so they are not restricted to
+   numbers; since request 7, an empty value is refused in them when they
+   are NOT NULL.)
+
+Requests of 2026-11-19 (after using DB Viewer with test_db/test.db):
+
+6. Explain what sqlite_sequence is and why it cannot be deleted.
+   sqlite_sequence is one of SQLite's own tables. SQLite creates it when a
+   table has an AUTOINCREMENT column and stores in it the largest value
+   used for each such table, so that a value is never used twice (also
+   after rows are deleted). SQLite refuses to drop or alter it ("table
+   sqlite_sequence may not be dropped"); its rows can be edited, which
+   resets the counter of a table.
+   Status: done (2026-11-19). Modify Table is disabled for all of SQLite's
+   own tables (sqlite_*), and Delete Table for sqlite_sequence, in the
+   toolbar, the Edit menu and the context menu of the schema tree; their
+   tooltip gives this explanation. (Statistics tables such as sqlite_stat1
+   can still be deleted, as SQLite allows that.)
+
+7. A NUMERIC column is NOT NULL, yet its value could be removed and the
+   table saved. Columns that may not be NULL or empty should get a default
+   value, so that every row is always valid; add an internal default when
+   NOT NULL is ticked.
+   Cause: an empty text is not NULL, so SQLite accepts it in a NOT NULL
+   column, and the check of request 5 covered only INTEGER and REAL.
+   Status: done (2026-11-19).
+   - Editing: an empty value is refused in NOT NULL number and date
+     columns (INTEGER, REAL and NUMERIC affinity, e.g. NUMERIC, DATE,
+     BOOLEAN), whether typed, applied in the Edit Database Cell dock, set
+     with Delete or Cut, or entered in Insert Values; nothing is changed
+     and the error names the columns. In NOT NULL text and BLOB columns an
+     empty value is a value of its own and stays allowed.
+   - Edit Table: ticking NN gives a field without a default value one that
+     suits its type: 0 for numbers, '' for text, X'' for BLOB and untyped
+     fields, CURRENT_DATE, CURRENT_TIME or CURRENT_TIMESTAMP for date and
+     time types. Unticking NN removes it again if it was not changed. A
+     field that is made NOT NULL without a default is refused with a
+     message; fields that already were NOT NULL without one are left as
+     they are, so existing tables can still be modified.
+   - New Record and Import CSV give NOT NULL columns without a default a
+     value that fits them (0, the current date or time, or an empty text),
+     instead of an empty text in number columns.
+
+8. The column search (Find Column) in Browse Data does not select the
+   whole column when it finds one.
+   Status: done (2026-11-19). The found column is selected with all its
+   rows.
+
+9. The different search bars do not close when another one is opened.
+   Status: done (2026-11-19). In Browse Data, the Find/Replace bar and the
+   Find Column bar close each other; in Execute SQL, the find
+   bar (Ctrl+F) and the Find and Replace dialog (Ctrl+H) do the same.
+
+10. With several data browsers, the close button is a separate button next
+    to the tab; merge them into one.
+    Status: done (2026-11-19). Each data browser is one tab with its title
+    and a small ✖ inside the same frame.
+
+11. The column lines of the Browse Data grid reach past the last row, so
+    it is hard to see where the table ends.
+    Status: done (2026-11-19). The grid is only as tall as its rows; the
+    lines end at the last row (also in the results of Execute SQL).
+
+12. The filter boxes should have a small ✖ that removes the text and puts
+    the cursor in the box, so the next filter can be typed at once.
+    Status: done (2026-11-19). The filter box of every column and "Filter
+    in any column" show a ✖ while they hold text.
+
+13. The rows of buttons in Browse Data are hard to tell apart; make them
+    visually different (and keep it looking good).
+    Status: done (2026-11-19). The buttons are in three framed bands with
+    their own shade, in light and dark mode: the table band (table, new
+    data browser, refresh, clear filters and sorting, Filter in any
+    column), the action band (Save Table As, print, records, Format and
+    the searches) and the Format toolbar (tinted, starting with
+    "Format:"). A band that wraps on a narrow window keeps its buttons
+    inside its frame.
+
+14. The search boxes should also have a ✖ that removes the current search
+    text and makes the box ready for new input.
+    Status: done (2026-11-19). The Find and Find Column bars of Browse Data
+    and the find bar and Find and Replace dialog of Execute SQL show a ✖
+    while they hold text; it empties the box, clears the "found" message
+    and marked matches, and leaves the cursor in the box.
+
+15. With several data browsers, the tab boxes were not centred in height,
+    and their height differed from title to title. Look over the whole
+    interface and make it consistent.
+    Status: done (2026-11-19). Every row of tabs uses one tab widget
+    (src/gui/tabs.rs): a fixed height, the title and the ✖ centred
+    vertically, the same frame and highlight. It is used by the main tabs,
+    the data browsers, the SQL tabs, the dock tabs and the tabs of the
+    Edit Table and Preferences dialogs. Also made consistent:
+    - the toolbars of Database Structure and Execute SQL are framed bands
+      like those of Browse Data;
+    - the SQL tabs are above the Execute SQL toolbar, like the data
+      browsers above the Browse Data toolbar (the toolbar acts on the
+      shown tab);
+    - a dock that is alone in its area (Edit Database Cell) has the same
+      header as tabbed docks: a tab with its name and the ▾ menu to move
+      it at the right;
+    - the "Filter tables and columns" box (Database Structure and the DB
+      Schema dock) has its ✖ inside the box, like all other filter and
+      search boxes, and spans the full width.
+
+Found while working on these (2026-11-19), also done:
+- The Format toolbar squeezed its Display Format… and Conditional
+  Formats… buttons into a narrow column, letter by letter, when the row
+  wrapped; all its controls now wrap together.
+- The Format toolbar was hidden again after every start; it is now kept
+  between sessions like the other toolbars.

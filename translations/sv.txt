@@ -1,0 +1,3425 @@
+# Swedish translation of DB Viewer.
+#
+# Format: pairs of lines, "en: <English text>" followed by "sv: <Swedish
+# text>". In the texts, \n is a line break and \\ a backslash. Names in
+# braces, such as {path}, are filled in by the program and must be kept.
+# See README.md in this folder.
+
+# --- JSON and XML checks (cell_format.rs) ---
+
+en: {message} (line {line}, column {column})
+sv: {message} (rad {line}, kolumn {column})
+
+en: Expected '{c}'
+sv: Förväntade '{c}'
+
+en: Too deeply nested
+sv: För djupt nästlat
+
+en: Expected a string as object key
+sv: Förväntade en sträng som objektnyckel
+
+en: Expected ',' or '}'
+sv: Förväntade ',' eller '}'
+
+en: Expected ',' or ']'
+sv: Förväntade ',' eller ']'
+
+en: Expected a JSON value
+sv: Förväntade ett JSON-värde
+
+en: Unexpected end of the text
+sv: Oväntat slut på texten
+
+en: Unterminated string
+sv: Oavslutad sträng
+
+en: Invalid \\u escape
+sv: Ogiltig \\u-escapesekvens
+
+en: Invalid escape sequence
+sv: Ogiltig escapesekvens
+
+en: Control character in string
+sv: Kontrolltecken i sträng
+
+en: Invalid number
+sv: Ogiltigt tal
+
+en: '&' must start a reference such as &amp;
+sv: '&' måste inleda en referens som &amp;
+
+en: Unknown reference '&{name};'
+sv: Okänd referens '&{name};'
+
+en: Attributes must be separated by white space
+sv: Attribut måste skiljas åt med blanksteg
+
+en: Invalid attribute name
+sv: Ogiltigt attributnamn
+
+en: Duplicate attribute '{name}'
+sv: Attributet '{name}' förekommer flera gånger
+
+en: Attribute '{name}' needs a value
+sv: Attributet '{name}' behöver ett värde
+
+en: Attribute values must be quoted
+sv: Attributvärden måste stå inom citattecken
+
+en: '<' is not allowed in attribute values
+sv: '<' är inte tillåtet i attributvärden
+
+en: Unterminated attribute value
+sv: Oavslutat attributvärde
+
+en: ']]>' is not allowed in text
+sv: ']]>' är inte tillåtet i text
+
+en: '<' inside a tag
+sv: '<' inuti en tagg
+
+en: Unterminated markup
+sv: Oavslutad markering
+
+en: Invalid end tag
+sv: Ogiltig sluttagg
+
+en: Invalid element name
+sv: Ogiltigt elementnamn
+
+en: '--' is not allowed inside a comment
+sv: '--' är inte tillåtet i en kommentar
+
+en: There must be exactly one root element
+sv: Det måste finnas exakt ett rotelement
+
+en: Expected </{open}>
+sv: Förväntade </{open}>
+
+en: Text outside the root element
+sv: Text utanför rotelementet
+
+en: CDATA outside the root element
+sv: CDATA utanför rotelementet
+
+en: There is no root element
+sv: Det finns inget rotelement
+
+en: The data is not a supported image (PNG, JPEG, GIF, BMP or ICO).
+sv: Datan är inte en bild i ett format som stöds (PNG, JPEG, GIF, BMP eller ICO).
+
+en: The image could not be read: {e}
+sv: Bilden kunde inte läsas: {e}
+
+en: Each byte needs two hex digits
+sv: Varje byte behöver två hexadecimala siffror
+
+# --- Settings (config.rs) ---
+
+en: Follow desktop style
+sv: Följ skrivbordets stil
+
+en: Light style
+sv: Ljus stil
+
+en: Dark style
+sv: Mörk stil
+
+en: Edit Database Cell
+sv: Redigera databascell
+
+en: SQL Log
+sv: SQL-logg
+
+en: DB Schema
+sv: DB-schema
+
+en: Plot
+sv: Diagram
+
+en: Right
+sv: Höger
+
+en: Left
+sv: Vänster
+
+en: Bottom
+sv: Nederkant
+
+en: Floating window
+sv: Flytande fönster
+
+# --- Database (db.rs) ---
+
+en: Table
+sv: Tabell
+
+en: View
+sv: Vy
+
+en: Index
+sv: Index
+
+en: Trigger
+sv: Utlösare
+
+en: Analysis Limit
+sv: Analysgräns
+
+en: Auto Vacuum
+sv: Automatisk vakuumering
+
+en: Automatic Index
+sv: Automatiskt index
+
+en: Case Sensitive Like
+sv: Skiftlägeskänslig LIKE
+
+en: Checkpoint Full FSYNC
+sv: Full FSYNC vid kontrollpunkt
+
+en: Foreign Keys
+sv: Främmande nycklar
+
+en: Full FSYNC
+sv: Full FSYNC
+
+en: Ignore Check Constraints
+sv: Ignorera kontrollvillkor
+
+en: Journal Mode
+sv: Journalläge
+
+en: Journal Size Limit
+sv: Gräns för journalstorlek
+
+en: Locking Mode
+sv: Låsläge
+
+en: Max Page Count
+sv: Största antal sidor
+
+en: Page Size
+sv: Sidstorlek
+
+en: Query Only
+sv: Endast frågor
+
+en: Recursive Triggers
+sv: Rekursiva utlösare
+
+en: Secure Delete
+sv: Säker borttagning
+
+en: Synchronous
+sv: Synkron
+
+en: Temp Store
+sv: Temporär lagring
+
+en: User Version
+sv: Användarversion
+
+en: WAL Auto Checkpoint
+sv: Automatisk WAL-kontrollpunkt
+
+en: The file '{path}' does not exist.
+sv: Filen '{path}' finns inte.
+
+en: Could not open '{path}': {e}
+sv: Kunde inte öppna '{path}': {e}
+
+en: The database is opened read-only.
+sv: Databasen är öppnad skrivskyddad.
+
+en: There is nothing to undo.
+sv: Det finns inget att ångra.
+
+en: The change can no longer be undone: {e}
+sv: Ändringen kan inte längre ångras: {e}
+
+en: The change was not made: afterwards, {n} row(s) would break foreign keys (e.g. a row of '{table}' that refers to '{parent}').
+sv: Ändringen gjordes inte: efteråt skulle {n} rad(er) bryta mot främmande nycklar (t.ex. en rad i '{table}' som refererar till '{parent}').
+
+en: Please enter a schema name for the attached database.
+sv: Ange ett schemanamn för den bifogade databasen.
+
+en: Please write or revert the pending changes first: SQLite cannot attach a database inside a transaction.
+sv: Skriv eller återställ de väntande ändringarna först: SQLite kan inte bifoga en databas inuti en transaktion.
+
+en: The file name is not valid UTF-8.
+sv: Filnamnet är inte giltig UTF-8.
+
+en: Please write or revert the pending changes first: SQLite cannot detach a database inside a transaction.
+sv: Skriv eller återställ de väntande ändringarna först: SQLite kan inte koppla från en databas inuti en transaktion.
+
+en: The row could not be found. It may have been changed or deleted.
+sv: Raden kunde inte hittas. Den kan ha ändrats eller tagits bort.
+
+en: Invalid value '{value}' for {pragma}
+sv: Ogiltigt värde '{value}' för {pragma}
+
+en: Pragmas cannot be changed while there are pending changes. Please write or revert your changes first.
+sv: Pragman kan inte ändras medan det finns väntande ändringar. Skriv eller återställ dina ändringar först.
+
+en: Please write or revert pending changes first.
+sv: Skriv eller återställ väntande ändringar först.
+
+en: Please choose a different file than the current database.
+sv: Välj en annan fil än den aktuella databasen.
+
+en: Please write or revert pending changes before compacting the database.
+sv: Skriv eller återställ väntande ändringar innan databasen komprimeras.
+
+# --- Browse Data (gui/browse.rs) ---
+
+en: Not found in the next {limit} cells
+sv: Hittades inte i de följande {limit} cellerna
+
+en: Not found
+sv: Hittades inte
+
+en: Replace
+sv: Ersätt
+
+en: Replace All
+sv: Ersätt alla
+
+en: {n} replaced (stopped after {max} cells)
+sv: {n} ersatta (avbröts efter {max} celler)
+
+en: {n} replaced
+sv: {n} ersatta
+
+en: Close
+sv: Stäng
+
+en: Edit Cell
+sv: Redigera cell
+
+en: Set as NULL
+sv: Sätt till NULL
+
+en: Text encoding for all tables: {encoding}
+sv: Textkodning för alla tabeller: {encoding}
+
+en: Paste
+sv: Klistra in
+
+en: {n} cell(s) pasted.
+sv: {n} cell(er) inklistrade.
+
+en: No cells were changed: an empty value is not valid in the number columns {columns}. Leave these columns out of the selection, or use Set as NULL (Alt+Delete) if they allow NULL.
+sv: Inga celler ändrades: ett tomt värde är inte giltigt i talkolumnerna {columns}. Lämna dessa kolumner utanför markeringen, eller använd Sätt till NULL (Alt+Delete) om de tillåter NULL.
+
+en: The foreign key is NULL; there is no referenced record.
+sv: Den främmande nyckeln är NULL; det finns ingen refererad post.
+
+en: Jump to referenced record
+sv: Hoppa till refererad post
+
+en: The table '{target}' has no primary key to look up.
+sv: Tabellen '{target}' har ingen primärnyckel att slå upp.
+
+en: The referenced table '{target}' does not exist.
+sv: Den refererade tabellen '{target}' finns inte.
+
+en: Showing the record of '{target}' referenced by '{column}'.
+sv: Visar posten i '{target}' som refereras av '{column}'.
+
+en: Duplicate Record
+sv: Duplicera post
+
+en: Record duplicated.
+sv: Posten duplicerades.
+
+en: Delete Record
+sv: Ta bort post
+
+en: {n} record(s) deleted.
+sv: {n} post(er) borttagna.
+
+en: New Record
+sv: Ny post
+
+en: New record inserted.
+sv: Ny post infogad.
+
+en: New record inserted. The filters were cleared to show it.
+sv: Ny post infogad. Filtren rensades för att visa den.
+
+en: Could not insert a new record:\n{e}\n\nA CHECK, UNIQUE or foreign key constraint may require values that cannot be chosen automatically. Use Execute SQL to insert the record.
+sv: Kunde inte infoga en ny post:\n{e}\n\nEtt CHECK-, UNIQUE- eller främmande nyckel-villkor kan kräva värden som inte kan väljas automatiskt. Använd Kör SQL för att infoga posten.
+
+en: No database opened.
+sv: Ingen databas öppnad.
+
+en: Table:
+sv: Tabell:
+
+en: Clear Filters
+sv: Rensa filter
+
+en: Clear all filters
+sv: Rensa alla filter
+
+en: Clear Sorting
+sv: Rensa sortering
+
+en: Filter on every column
+sv: Filtrera på alla kolumner
+
+en: Show only rows where any column matches:
+sv: Visa bara rader där någon kolumn matchar:
+
+en: Add a row to the table shown
+sv: Lägg till en rad i den visade tabellen
+
+en: Insert Values…
+sv: Infoga värden…
+
+en: Delete the selected record(s)
+sv: Ta bort de markerade posterna
+
+en: Export…
+sv: Exportera…
+
+en: Format
+sv: Format
+
+en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
+sv: Visa formatverktygsfältet: typsnitt, färger och justering för de markerade kolumnerna, visningsformat och villkorsstyrd formatering
+
+en: (read only)
+sv: (skrivskyddad)
+
+en: Scroll to the beginning
+sv: Rulla till början
+
+en: Go up one page
+sv: Gå upp en sida
+
+en: 0 – 0 of 0
+sv: 0 – 0 av 0
+
+en: {first} – {last} of {total}
+sv: {first} – {last} av {total}
+
+en: Go down one page
+sv: Gå ned en sida
+
+en: Go to the last row
+sv: Gå till sista raden
+
+en: Go to:
+sv: Gå till:
+
+en: The database does not contain any tables or views.
+sv: Databasen innehåller inga tabeller eller vyer.
+
+en: B
+sv: F
+
+en: Bold
+sv: Fet
+
+en: I
+sv: K
+
+en: Italic
+sv: Kursiv
+
+en: U
+sv: U
+
+en: Underline
+sv: Understruken
+
+en: Text colour:
+sv: Textfärg:
+
+en: Background:
+sv: Bakgrund:
+
+en: Clear Format
+sv: Rensa format
+
+en: Remove the style, display format and conditional formats of the selected columns
+sv: Ta bort stil, visningsformat och villkorsstyrd formatering för de markerade kolumnerna
+
+en: Display Format…
+sv: Visningsformat…
+
+en: Conditional Formats…
+sv: Villkorsstyrd formatering…
+
+en: Select cells to format their columns.
+sv: Markera celler för att formatera deras kolumner.
+
+en: The character '{c}' cannot be stored in the encoding {encoding}.
+sv: Tecknet '{c}' kan inte lagras i kodningen {encoding}.
+
+en: Close this data browser
+sv: Stäng denna databläddrare
+
+# --- Dialogs (gui/dialogs.rs) ---
+
+en: Cancel
+sv: Avbryt
+
+en: Other type:
+sv: Annan typ:
+
+en: e.g. VARCHAR(255)
+sv: t.ex. VARCHAR(255)
+
+en: (none)
+sv: (ingen)
+
+en: Choose the columns
+sv: Välj kolumnerna
+
+en: must not contain ';'
+sv: får inte innehålla ';'
+
+en: is empty
+sv: är tomt
+
+en: has no columns
+sv: har inga kolumner
+
+en: has no referenced table
+sv: har ingen refererad tabell
+
+en: has no condition
+sv: har inget villkor
+
+en: Index Constraints
+sv: Indexvillkor
+
+en: Check Constraints
+sv: Kontrollvillkor
+
+en: {tab}: constraint {n} {problem}.
+sv: {tab}: villkor {n} {problem}.
+
+en: Unknown conflict algorithm.
+sv: Okänd konfliktalgoritm.
+
+en: Please enter a name for the table.
+sv: Ange ett namn för tabellen.
+
+en: Table names starting with 'sqlite_' are reserved for internal use.
+sv: Tabellnamn som börjar med 'sqlite_' är reserverade för internt bruk.
+
+en: The table needs at least one field.
+sv: Tabellen behöver minst ett fält.
+
+en: Field {n} has no name.
+sv: Fält {n} saknar namn.
+
+en: There is more than one field named '{name}'.
+sv: Det finns mer än ett fält med namnet '{name}'.
+
+en: The type of field '{name}' contains invalid characters.
+sv: Typen för fältet '{name}' innehåller ogiltiga tecken.
+
+en: The collation of field '{name}' is not a valid name.
+sv: Sorteringsordningen för fältet '{name}' är inte ett giltigt namn.
+
+en: Default value, check constraint and foreign key of field '{name}' must not contain ';'.
+sv: Standardvärde, kontrollvillkor och främmande nyckel för fältet '{name}' får inte innehålla ';'.
+
+en: A table can have only one primary key: use either the PK column of the fields or one primary key constraint.
+sv: En tabell kan bara ha en primärnyckel: använd antingen PK-kolumnen för fälten eller ett primärnyckelvillkor.
+
+en: On Conflict needs a primary key field.
+sv: Vid konflikt kräver ett primärnyckelfält.
+
+en: AUTOINCREMENT is only allowed for a single INTEGER primary key field.
+sv: AUTOINCREMENT är bara tillåtet för ett enda primärnyckelfält av typen INTEGER.
+
+en: AUTOINCREMENT cannot be used in WITHOUT ROWID tables.
+sv: AUTOINCREMENT kan inte användas i WITHOUT ROWID-tabeller.
+
+en: WITHOUT ROWID tables need a primary key.
+sv: WITHOUT ROWID-tabeller behöver en primärnyckel.
+
+en: The definition of this table could not be read, so only renaming the table and renaming, adding and removing fields are possible.
+sv: Tabellens definition kunde inte läsas, så det går bara att byta namn på tabellen samt att byta namn på, lägga till och ta bort fält.
+
+en: -- No changes
+sv: -- Inga ändringar
+
+en: The table could not be found.
+sv: Tabellen kunde inte hittas.
+
+en: The table definition could not be read.
+sv: Tabelldefinitionen kunde inte läsas.
+
+en: Modify Table
+sv: Ändra tabell
+
+en: Create Table
+sv: Skapa tabell
+
+en: Table '{name}' saved.
+sv: Tabellen '{name}' sparades.
+
+en: Table '{name}' saved. Indices on removed fields were deleted: {indices}
+sv: Tabellen '{name}' sparades. Index på borttagna fält togs bort: {indices}
+
+en: ➕ Add
+sv: ➕ Lägg till
+
+en: ➖ Remove
+sv: ➖ Ta bort
+
+en: ⏫ Move to top
+sv: ⏫ Flytta överst
+
+en: ⏶ Move up
+sv: ⏶ Flytta upp
+
+en: ⏷ Move down
+sv: ⏷ Flytta ned
+
+en: ⏬ Move to bottom
+sv: ⏬ Flytta nederst
+
+en: Name
+sv: Namn
+
+en: Field name
+sv: Fältnamn
+
+en: Type
+sv: Typ
+
+en: Field type
+sv: Fälttyp
+
+en: Not null
+sv: Inte NULL
+
+en: Primary key
+sv: Primärnyckel
+
+en: Autoincrement
+sv: Autoinkrement
+
+en: Unique
+sv: Unik
+
+en: Default
+sv: Standard
+
+en: Default value
+sv: Standardvärde
+
+en: Check
+sv: Kontroll
+
+en: Check constraint
+sv: Kontrollvillkor
+
+en: Collation
+sv: Sorteringsordning
+
+en: Foreign Key
+sv: Främmande nyckel
+
+en: Referenced table and column, e.g. customers(id), optionally with actions such as ON DELETE CASCADE
+sv: Refererad tabell och kolumn, t.ex. kunder(id), eventuellt med åtgärder som ON DELETE CASCADE
+
+en: table(column)
+sv: tabell(kolumn)
+
+en: Remove this constraint
+sv: Ta bort detta villkor
+
+en: Primary keys and unique constraints over one or more fields. A primary key of whole fields can also be set with the PK column of the Fields tab.
+sv: Primärnycklar och unikhetsvillkor över ett eller flera fält. En primärnyckel av hela fält kan också anges med PK-kolumnen på fliken Fält.
+
+en: Add Primary Key
+sv: Lägg till primärnyckel
+
+en: Add Unique
+sv: Lägg till unikhetsvillkor
+
+en: Columns
+sv: Kolumner
+
+en: The fields of the constraint, e.g. a, b DESC
+sv: Villkorets fält, t.ex. a, b DESC
+
+en: Optional constraint name
+sv: Valfritt namn på villkoret
+
+en: On Conflict
+sv: Vid konflikt
+
+en: Conflict algorithm
+sv: Konfliktalgoritm
+
+en: Primary Key
+sv: Primärnyckel
+
+en: Foreign keys over one or more fields. A foreign key of a single field can also be set in the Foreign Key column of the Fields tab.
+sv: Främmande nycklar över ett eller flera fält. En främmande nyckel för ett enskilt fält kan också anges i kolumnen Främmande nyckel på fliken Fält.
+
+en: Add Foreign Key
+sv: Lägg till främmande nyckel
+
+en: The fields of this table
+sv: Fälten i denna tabell
+
+en: Referenced Table
+sv: Refererad tabell
+
+en: Referenced Columns
+sv: Refererade kolumner
+
+en: Empty: the primary key of the referenced table
+sv: Tomt: den refererade tabellens primärnyckel
+
+en: Clause
+sv: Klausul
+
+en: e.g. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+sv: t.ex. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+
+en: Conditions that every row must meet, e.g. a < b.
+sv: Villkor som varje rad måste uppfylla, t.ex. a < b.
+
+en: Add Check
+sv: Lägg till kontroll
+
+en: The condition
+sv: Villkoret
+
+en: This constraint is edited as SQL text
+sv: Detta villkor redigeras som SQL-text
+
+en: Edit table definition
+sv: Redigera tabelldefinition
+
+en: Table name
+sv: Tabellnamn
+
+en: Schema:
+sv: Schema:
+
+en: Fields ({n})
+sv: Fält ({n})
+
+en: Index Constraints ({n})
+sv: Indexvillkor ({n})
+
+en: Foreign Keys ({n})
+sv: Främmande nycklar ({n})
+
+en: Check Constraints ({n})
+sv: Kontrollvillkor ({n})
+
+en: Without Rowid
+sv: Utan rowid
+
+en: Make this a 'WITHOUT ROWID' table
+sv: Gör detta till en 'WITHOUT ROWID'-tabell
+
+en: Strict
+sv: Strikt
+
+en: Make this a 'STRICT' table: values must match the column types (INT, INTEGER, REAL, TEXT, BLOB or ANY)
+sv: Gör detta till en 'STRICT'-tabell: värdena måste stämma med kolumntyperna (INT, INTEGER, REAL, TEXT, BLOB eller ANY)
+
+en: On Conflict:
+sv: Vid konflikt:
+
+en: What happens when an insert or update would give two rows the same primary key
+sv: Vad som händer när en infogning eller uppdatering skulle ge två rader samma primärnyckel
+
+en: SQL statement:
+sv: SQL-sats:
+
+en: OK
+sv: OK
+
+en: Attach Database
+sv: Bifoga databas
+
+en: Please specify the database name under which you want to access the attached database:
+sv: Ange det databasnamn som du vill komma åt den bifogade databasen under:
+
+en: Database '{path}' attached as '{name}'.
+sv: Databasen '{path}' bifogades som '{name}'.
+
+en: Display format
+sv: Visningsformat
+
+en: Choose a display format for the column '{column}'. It is applied to each value before it is shown; the stored data does not change.
+sv: Välj ett visningsformat för kolumnen '{column}'. Det tillämpas på varje värde innan det visas; den lagrade datan ändras inte.
+
+en: Custom
+sv: Anpassat
+
+en: SQL expression (refer to the column by its name):
+sv: SQL-uttryck (referera till kolumnen med dess namn):
+
+en: Cells of a column with a display format cannot be edited in the grid.
+sv: Celler i en kolumn med visningsformat kan inte redigeras i rutnätet.
+
+en: Conditional formats
+sv: Villkorsstyrd formatering
+
+en: Formats for the cells of the column '{column}' whose value meets a condition. The first matching condition applies. Conditions use the filter syntax, e.g. >100, =0, /^A/ or a text that must be contained.
+sv: Format för de celler i kolumnen '{column}' vars värde uppfyller ett villkor. Det första villkoret som stämmer gäller. Villkoren använder filtersyntaxen, t.ex. >100, =0, /^A/ eller en text som måste ingå.
+
+en: Condition
+sv: Villkor
+
+en: Text colour
+sv: Textfärg
+
+en: Background
+sv: Bakgrund
+
+en: Alignment
+sv: Justering
+
+en: e.g. >100
+sv: t.ex. >100
+
+en: Condition {n} is empty.
+sv: Villkor {n} är tomt.
+
+en: Center
+sv: Centrerad
+
+en: Justify
+sv: Marginaljusterad
+
+en: Please enter a name for the index.
+sv: Ange ett namn för indexet.
+
+en: Please select at least one column.
+sv: Välj minst en kolumn.
+
+en: The partial index condition must not contain ';'.
+sv: Villkoret för det partiella indexet får inte innehålla ';'.
+
+en: Create New Index
+sv: Skapa nytt index
+
+en: Index name:
+sv: Indexnamn:
+
+en: Unique:
+sv: Unikt:
+
+en: Index columns
+sv: Indexkolumner
+
+en: Partial index clause (WHERE):
+sv: Villkor för partiellt index (WHERE):
+
+en: optional
+sv: valfritt
+
+en: Create Index
+sv: Skapa index
+
+en: Index '{name}' created.
+sv: Indexet '{name}' skapades.
+
+en: Tab
+sv: Tabb
+
+en: Import CSV file
+sv: Importera CSV-fil
+
+en: Import CSV data from the clipboard
+sv: Importera CSV-data från urklipp
+
+en: Paste the CSV data here (Ctrl+V):
+sv: Klistra in CSV-datan här (Ctrl+V):
+
+en: The pasted data is too large and was cut off; import it from a file instead.
+sv: Den inklistrade datan är för stor och klipptes av; importera den från en fil i stället.
+
+en: Table name:
+sv: Tabellnamn:
+
+en: Column names in first line:
+sv: Kolumnnamn på första raden:
+
+en: Field separator:
+sv: Fältavgränsare:
+
+en: Quote character:
+sv: Citattecken:
+
+en: Trim fields:
+sv: Trimma fält:
+
+en: A table named '{name}' already exists. The data will be appended to it.
+sv: Det finns redan en tabell med namnet '{name}'. Datan läggs till i den.
+
+en: Import CSV
+sv: Importera CSV
+
+en: Imported {n} rows into '{table}'.
+sv: Importerade {n} rader till '{table}'.
+
+en: {format} files
+sv: {format}-filer
+
+en: All files
+sv: Alla filer
+
+en: Exported {n} rows to {path}.
+sv: Exporterade {n} rader till {path}.
+
+en: Database exported to {path}.
+sv: Databasen exporterades till {path}.
+
+en: Exported {n} tables to {dir}.
+sv: Exporterade {n} tabeller till {dir}.
+
+en: Export results
+sv: Exportera resultat
+
+en: Save the data in a CSV file
+sv: Spara data i en CSV-fil
+
+en: Save the data in a JSON file
+sv: Spara data i en JSON-fil
+
+en: Export SQL
+sv: Exportera SQL
+
+en: Format:
+sv: Format:
+
+en: Tables
+sv: Tabeller
+
+en: Select All
+sv: Markera alla
+
+en: Deselect All
+sv: Avmarkera alla
+
+en: New line characters:
+sv: Radbrytningstecken:
+
+en: Pretty print
+sv: Snygg utskrift
+
+en: Name the columns in each INSERT
+sv: Namnge kolumnerna i varje INSERT
+
+en: Export
+sv: Exportera
+
+en: Everything
+sv: Allt
+
+en: Schema only
+sv: Endast schema
+
+en: Data only
+sv: Endast data
+
+en: Leave existing tables in place (CREATE TABLE IF NOT EXISTS)
+sv: Låt befintliga tabeller vara kvar (CREATE TABLE IF NOT EXISTS)
+
+en: Replace existing tables (DROP TABLE before CREATE TABLE)
+sv: Ersätt befintliga tabeller (DROP TABLE före CREATE TABLE)
+
+en: Save
+sv: Spara
+
+en: Value
+sv: Värde
+
+en: Insert Values
+sv: Infoga värden
+
+en: Record inserted.
+sv: Posten infogades.
+
+en: Save as View
+sv: Spara som vy
+
+en: View name:
+sv: Vynamn:
+
+en: Please enter a name for the view.
+sv: Ange ett namn för vyn.
+
+en: An object named '{name}' already exists.
+sv: Det finns redan ett objekt med namnet '{name}'.
+
+en: View '{name}' created.
+sv: Vyn '{name}' skapades.
+
+en: Preferences
+sv: Inställningar
+
+en: Application style:
+sv: Programmets stil:
+
+en: Language:
+sv: Språk:
+
+en: System
+sv: System
+
+en: Zoom:
+sv: Zoom:
+
+en: Text for NULL values:
+sv: Text för NULL-värden:
+
+en: Prefetch block size:
+sv: Blockstorlek för förhämtning:
+
+en: SQL editor font size:
+sv: Teckenstorlek i SQL-redigeraren:
+
+en: Restore Defaults
+sv: Återställ standardvärden
+
+en: Clear recent files list
+sv: Töm listan över senaste filer
+
+en: Version {version}
+sv: Version {version}
+
+en: View, create and edit SQLite databases.
+sv: Visa, skapa och redigera SQLite-databaser.
+
+en: Written in Rust.
+sv: Skrivet i Rust.
+
+en: SQLite version {version}
+sv: SQLite version {version}
+
+en: Built with egui/eframe and rusqlite.
+sv: Byggd med egui/eframe och rusqlite.
+
+en: Licensed under the MIT license.
+sv: Licensierad under MIT-licensen.
+
+# --- Docks (gui/docks.rs) ---
+
+en: Text
+sv: Text
+
+en: Binary
+sv: Binär
+
+en: Image
+sv: Bild
+
+en: Binary data cannot be shown as text. Use the Binary or Image mode.
+sv: Binärdata kan inte visas som text. Använd läget Binär eller Bild.
+
+en: … ({n} more bytes)
+sv: … ({n} byte till)
+
+en: Values larger than {n} MiB cannot be edited as hex. Use Import and Export.
+sv: Värden större än {n} MiB kan inte redigeras hexadecimalt. Använd Importera och Exportera.
+
+en: Invalid JSON: {e}
+sv: Ogiltig JSON: {e}
+
+en: Invalid XML: {e}
+sv: Ogiltig XML: {e}
+
+en: Invalid hex data: {e}
+sv: Ogiltiga hexadecimala data: {e}
+
+en: Image: {w} × {h} pixels
+sv: Bild: {w} × {h} bildpunkter
+
+en: Type of data currently in cell: NULL
+sv: Typ av data i cellen: NULL
+
+en: Type of data currently in cell: Numeric\n{n} characters
+sv: Typ av data i cellen: Numerisk\n{n} tecken
+
+en: Type of data currently in cell: Text / Numeric\n{n} characters
+sv: Typ av data i cellen: Text / Numerisk\n{n} tecken
+
+en: Type of data currently in cell: Binary\n{n} bytes
+sv: Typ av data i cellen: Binär\n{n} byte
+
+en: Select a cell in Browse Data or in the results of Execute SQL.
+sv: Markera en cell i Bläddra i data eller i resultaten från Kör SQL.
+
+en: Mode:
+sv: Läge:
+
+en: Correct it or undo the edit before switching the mode.
+sv: Rätta det eller ångra redigeringen innan du byter läge.
+
+en: Auto-switch
+sv: Byt automatiskt
+
+en: Choose the mode that fits the data of each cell (text, binary, image, JSON or XML)
+sv: Välj det läge som passar datan i varje cell (text, binär, bild, JSON eller XML)
+
+en: Auto-format
+sv: Formatera automatiskt
+
+en: Indent the data when it is loaded and remove the indentation when it is saved
+sv: Dra in datan när den läses in och ta bort indraget när den sparas
+
+en: Import…
+sv: Importera…
+
+en: Import a file into this cell
+sv: Importera en fil till denna cell
+
+en: Images
+sv: Bilder
+
+en: The file is too large to be imported into a cell.
+sv: Filen är för stor för att importeras till en cell.
+
+en: Export the contents of this cell to a file
+sv: Exportera innehållet i denna cell till en fil
+
+en: Word wrap
+sv: Radbrytning
+
+en: The cell does not contain an image.
+sv: Cellen innehåller ingen bild.
+
+en: Apply
+sv: Verkställ
+
+en: Apply the changes to the cell (Ctrl+Return)
+sv: Verkställ ändringarna i cellen (Ctrl+Retur)
+
+en: Submitted by:
+sv: Skickat av:
+
+en: All
+sv: Alla
+
+en: User
+sv: Användare
+
+en: Application
+sv: Program
+
+en: Clear
+sv: Rensa
+
+en: -- User
+sv: -- Användare
+
+en: -- Application
+sv: -- Program
+
+en: Move to: {place}
+sv: Flytta till: {place}
+
+en: Hide
+sv: Dölj
+
+en: Move or hide these docks
+sv: Flytta eller dölj dessa paneler
+
+en: Floating dock
+sv: Flytande panel
+
+# --- Execute SQL (gui/execute.rs) ---
+
+en: Could not save '{file}': {e}
+sv: Kunde inte spara '{file}': {e}
+
+en: SQL files
+sv: SQL-filer
+
+en: Open SQL File
+sv: Öppna SQL-fil
+
+en: The file is too large to be opened in the editor ({n} MiB).
+sv: Filen är för stor för att öppnas i redigeraren ({n} MiB).
+
+en: Could not read '{path}':\n{e}
+sv: Kunde inte läsa '{path}':\n{e}
+
+en: Could not write '{path}':\n{e}
+sv: Kunde inte skriva '{path}':\n{e}
+
+en: No SQL statement to execute.
+sv: Ingen SQL-sats att köra.
+
+en: Executing…
+sv: Kör…
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms, {n} rows affected\nAt line {line}:\n{sql}
+sv: Körningen avslutades utan fel.\nResultat: frågan kördes utan fel. Tog {ms} ms, {n} rader påverkades\nPå rad {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned (truncated) in {ms}ms\nAt line {line}:\n{sql}
+sv: Körningen avslutades utan fel.\nResultat: {n} rader returnerades (avkortat) på {ms} ms\nPå rad {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned in {ms}ms\nAt line {line}:\n{sql}
+sv: Körningen avslutades utan fel.\nResultat: {n} rader returnerades på {ms} ms\nPå rad {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms\nAt line {line}:\n{sql}
+sv: Körningen avslutades utan fel.\nResultat: frågan kördes utan fel. Tog {ms} ms\nPå rad {line}:\n{sql}
+
+en: (line {line}, column {col})
+sv: (rad {line}, kolumn {col})
+
+en: Execution aborted by errors.\nResult: {e}{position}\nAt line {line}:\n{sql}
+sv: Körningen avbröts av fel.\nResultat: {e}{position}\nPå rad {line}:\n{sql}
+
+en: {count} statements executed in {ms}ms.
+sv: {count} satser kördes på {ms} ms.
+
+en: Open tab (Ctrl+T)
+sv: Öppna flik (Ctrl+T)
+
+en: Open SQL file(s)
+sv: Öppna SQL-fil(er)
+
+en: Open one or more SQL files in new tabs (Ctrl+Shift+T)
+sv: Öppna en eller flera SQL-filer i nya flikar (Ctrl+Skift+T)
+
+en: Save SQL file
+sv: Spara SQL-fil
+
+en: Save SQL file as…
+sv: Spara SQL-fil som…
+
+en: Execute all
+sv: Kör allt
+
+en: Execute all/selected SQL (F5, Ctrl+Return)
+sv: Kör all/markerad SQL (F5, Ctrl+Retur)
+
+en: Execute current line
+sv: Kör aktuell rad
+
+en: Execute the statement under the cursor (Shift+F5)
+sv: Kör satsen under markören (Skift+F5)
+
+en: Un/comment
+sv: Av-/kommentera
+
+en: Comment or uncomment the selected lines (Ctrl+/)
+sv: Kommentera eller avkommentera de markerade raderna (Ctrl+/)
+
+en: Find
+sv: Sök
+
+en: Find text in the SQL editor (Ctrl+F)
+sv: Sök text i SQL-redigeraren (Ctrl+F)
+
+en: Find or replace text in the SQL editor (Ctrl+H)
+sv: Sök eller ersätt text i SQL-redigeraren (Ctrl+H)
+
+en: Save these results
+sv: Spara de här resultaten
+
+en: Export to CSV or JSON…
+sv: Exportera till CSV eller JSON…
+
+en: Save as view…
+sv: Spara som vy…
+
+en: Only SELECT results can be saved as a view
+sv: Bara resultat från SELECT kan sparas som vy
+
+en: Close tab
+sv: Stäng flik
+
+en: Type SQL here, then press F5 or Ctrl+Return to execute it.
+sv: Skriv SQL här och tryck sedan på F5 eller Ctrl+Retur för att köra den.
+
+en: Save SQL File
+sv: Spara SQL-fil
+
+# --- Display formats (gui/format.rs) ---
+
+en: Decimal number
+sv: Decimaltal
+
+en: Exponent notation
+sv: Exponentform
+
+en: Hex blob
+sv: Hexadecimal blob
+
+en: Hex number
+sv: Hexadecimalt tal
+
+en: Octal number
+sv: Oktalt tal
+
+en: Round number
+sv: Avrundat tal
+
+en: Seconds since 2001 to date
+sv: Sekunder sedan 2001 till datum
+
+en: Milliseconds since 1970 to date
+sv: Millisekunder sedan 1970 till datum
+
+en: Ticks (100 ns) since year 1 to date
+sv: Tick (100 ns) sedan år 1 till datum
+
+en: Julian day number to date
+sv: Juliansk dagnummer till datum
+
+en: Seconds since 1970 to date
+sv: Sekunder sedan 1970 till datum
+
+en: Seconds since 1970 to local time
+sv: Sekunder sedan 1970 till lokal tid
+
+en: Days since 1899-12-30 to date
+sv: Dagar sedan 1899-12-30 till datum
+
+en: Date as dd/mm/yyyy
+sv: Datum som dd/mm/åååå
+
+en: Lower case
+sv: Gemener
+
+en: Upper case
+sv: Versaler
+
+en: Please enter an SQL expression.
+sv: Ange ett SQL-uttryck.
+
+en: The expression must not contain ';'.
+sv: Uttrycket får inte innehålla ';'.
+
+# --- Data grid (gui/grid.rs) ---
+
+en: text: contains the text\n=value, <>value, >value, >=value, <value, <=value: compare\nlow~high: between two values\n/pattern/: matches the regular expression\n=NULL, <>NULL: is (not) NULL; =: is empty
+sv: text: innehåller texten\n=värde, <>värde, >värde, >=värde, <värde, <=värde: jämför\nlåg~hög: mellan två värden\n/mönster/: matchar det reguljära uttrycket\n=NULL, <>NULL: är (inte) NULL; =: är tomt
+
+en: Error: {err}
+sv: Fel: {err}
+
+en: The rowid of each record (read-only)
+sv: Varje posts rowid (skrivskyddad)
+
+en: Filter
+sv: Filter
+
+en: Click to sort by this column, Ctrl+click to add it to the sort order
+sv: Klicka för att sortera efter denna kolumn, Ctrl+klicka för att lägga till den i sorteringsordningen
+
+en: Display format: {format} (cells cannot be edited in the grid)
+sv: Visningsformat: {format} (cellerna kan inte redigeras i rutnätet)
+
+en: Hide Column
+sv: Dölj kolumn
+
+en: Show All Columns
+sv: Visa alla kolumner
+
+en: Show rowid column
+sv: Visa rowid-kolumn
+
+en: Freeze columns
+sv: Lås kolumner
+
+en: Keep the columns up to this one in place when scrolling sideways
+sv: Håll kolumnerna fram till denna på plats vid rullning i sidled
+
+en: Unfreeze columns
+sv: Lås upp kolumner
+
+en: Set Encoding
+sv: Ange kodning
+
+en: Encoding of the text stored in this table
+sv: Kodning för texten som lagras i denna tabell
+
+en: Use for all tables
+sv: Använd för alla tabeller
+
+en: Use this encoding for every table shown from now on
+sv: Använd denna kodning för varje tabell som visas från och med nu
+
+en: Edit Display Format…
+sv: Redigera visningsformat…
+
+en: Edit Conditional Formats…
+sv: Redigera villkorsstyrd formatering…
+
+en: Copy
+sv: Kopiera
+
+en: Copy with Headers
+sv: Kopiera med rubriker
+
+en: Copy as SQL
+sv: Kopiera som SQL
+
+en: Delete Record(s)
+sv: Ta bort post(er)
+
+# --- Main window (gui/mod.rs) ---
+
+en: Database Structure
+sv: Databasstruktur
+
+en: Browse Data
+sv: Bläddra i data
+
+en: Edit Pragmas
+sv: Redigera pragman
+
+en: Execute SQL
+sv: Kör SQL
+
+en: Created new database {path}
+sv: Skapade ny databas {path}
+
+en: Create Database
+sv: Skapa databas
+
+en: Could not create the database file:\n{e}
+sv: Kunde inte skapa databasfilen:\n{e}
+
+en: Created a new in-memory database. Use File > Save Database As to keep it.
+sv: Skapade en ny databas i minnet. Använd Arkiv > Spara databas som för att behålla den.
+
+en: New In-Memory Database
+sv: Ny databas i minnet
+
+en: Opened {path} (read only)
+sv: Öppnade {path} (skrivskyddad)
+
+en: Opened {path}
+sv: Öppnade {path}
+
+en: Open Database
+sv: Öppna databas
+
+en: Open Project
+sv: Öppna projekt
+
+en: The database of the project could not be opened:\n{e}
+sv: Projektets databas kunde inte öppnas:\n{e}
+
+en: Could not attach '{file}' as '{schema}': {e}
+sv: Kunde inte bifoga '{file}' som '{schema}': {e}
+
+en: Opened project {path}
+sv: Öppnade projektet {path}
+
+en: Save Project
+sv: Spara projekt
+
+en: A project needs a database file. Save the in-memory database with Save Database As first.
+sv: Ett projekt behöver en databasfil. Spara databasen i minnet med Spara databas som först.
+
+en: Project saved to {path}
+sv: Projektet sparades till {path}
+
+en: Save All
+sv: Spara allt
+
+en: All changes saved.
+sv: Alla ändringar sparades.
+
+en: Database saved as {path}
+sv: Databasen sparades som {path}
+
+en: Save Database As
+sv: Spara databas som
+
+en: Changes written to disk.
+sv: Ändringarna skrevs till disk.
+
+en: Write Changes
+sv: Skriv ändringar
+
+en: Undone: {label}
+sv: Ångrat: {label}
+
+en: Undo
+sv: Ångra
+
+en: All changes reverted.
+sv: Alla ändringar återställdes.
+
+en: Revert Changes
+sv: Återställ ändringar
+
+en: Schema
+sv: Schema
+
+en: Could not read the database schema:\n{e}
+sv: Kunde inte läsa databasschemat:\n{e}
+
+en: The first {shown} of {total} rows.
+sv: De första {shown} av {total} rader.
+
+en: Data
+sv: Data
+
+en: Print
+sv: Skriv ut
+
+en: The page to print was opened in the web browser.
+sv: Sidan som ska skrivas ut öppnades i webbläsaren.
+
+en: (no table)
+sv: (ingen tabell)
+
+en: Could not save settings: {e}
+sv: Kunde inte spara inställningarna: {e}
+
+en: Please open a database first.
+sv: Öppna en databas först.
+
+en: Execution aborted: internal error.
+sv: Körningen avbröts: internt fel.
+
+en: Executing SQL…
+sv: Kör SQL…
+
+en: Execution stopped.
+sv: Körningen stoppades.
+
+en: Execution finished in {secs} s.
+sv: Körningen avslutades på {secs} s.
+
+en: The SQL execution failed unexpectedly and the database was closed. Unsaved changes were lost.
+sv: SQL-körningen misslyckades oväntat och databasen stängdes. Osparade ändringar gick förlorade.
+
+en: Stopping SQL execution…
+sv: Stoppar SQL-körningen…
+
+en: Stop SQL execution
+sv: Stoppa SQL-körningen
+
+en: The database cannot be used until the execution has finished or was stopped.
+sv: Databasen kan inte användas förrän körningen har avslutats eller stoppats.
+
+en: This is DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer does not connect to the internet by itself. The releases page, which lists the newest version, is opened in the web browser:\n{url}
+sv: Detta är DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer ansluter inte till internet på egen hand. Sidan med utgåvor, som visar den senaste versionen, öppnas i webbläsaren:\n{url}
+
+en: Check for Updates
+sv: Sök efter uppdateringar
+
+en: Choose a database file to attach
+sv: Välj en databasfil att bifoga
+
+en: Database '{name}' detached.
+sv: Databasen '{name}' kopplades från.
+
+en: Detach Database
+sv: Koppla från databas
+
+en: {kind} '{name}' deleted.
+sv: {kind} '{name}' togs bort.
+
+en: Delete
+sv: Ta bort
+
+en: File
+sv: Arkiv
+
+en: New Database…
+sv: Ny databas…
+
+en: Open Database…
+sv: Öppna databas…
+
+en: Open Database Read Only…
+sv: Öppna databas skrivskyddad…
+
+en: Attach Database…
+sv: Bifoga databas…
+
+en: Open another database file in addition, under a schema name
+sv: Öppna ytterligare en databasfil under ett schemanamn
+
+en: Recent Files
+sv: Senaste filer
+
+en: No recent files
+sv: Inga senaste filer
+
+en: Save Database As…
+sv: Spara databas som…
+
+en: Write a copy of the database to a new file and continue with it
+sv: Skriv en kopia av databasen till en ny fil och fortsätt med den
+
+en: Close Database
+sv: Stäng databas
+
+en: Open Project…
+sv: Öppna projekt…
+
+en: Open a project file (.sqbpro): database, settings and SQL tabs
+sv: Öppna en projektfil (.sqbpro): databas, inställningar och SQL-flikar
+
+en: Save the database file name, Browse Data settings and SQL tabs as a project
+sv: Spara databasfilens namn, inställningarna för Bläddra i data och SQL-flikarna som ett projekt
+
+en: Save Project As…
+sv: Spara projekt som…
+
+en: Print…
+sv: Skriv ut…
+
+en: Write changes, save changed SQL files and the project
+sv: Skriv ändringar, spara ändrade SQL-filer och projektet
+
+en: Close Project
+sv: Stäng projekt
+
+en: Close the project and its database
+sv: Stäng projektet och dess databas
+
+en: Import
+sv: Importera
+
+en: Database from SQL file…
+sv: Databas från SQL-fil…
+
+en: Table from CSV file…
+sv: Tabell från CSV-fil…
+
+en: Text files
+sv: Textfiler
+
+en: Table from CSV data in Clipboard…
+sv: Tabell från CSV-data i urklipp…
+
+en: Database to SQL file…
+sv: Databas till SQL-fil…
+
+en: Table(s) as CSV file…
+sv: Tabell(er) som CSV-fil…
+
+en: Table(s) to JSON…
+sv: Tabell(er) till JSON…
+
+en: Exit
+sv: Avsluta
+
+en: Edit
+sv: Redigera
+
+en: Undo {l}
+sv: Ångra {l}
+
+en: Create Table…
+sv: Skapa tabell…
+
+en: Modify Table…
+sv: Ändra tabell…
+
+en: Delete Table…
+sv: Ta bort tabell…
+
+en: Create Index…
+sv: Skapa index…
+
+en: Preferences…
+sv: Inställningar…
+
+en: Dock Positions
+sv: Panelplaceringar
+
+en: Reset Dock Positions
+sv: Återställ panelplaceringar
+
+en: All docks on the right, as at the start
+sv: Alla paneler till höger, som från början
+
+en: New Data Browser
+sv: Ny databläddrare
+
+en: Open another Browse Data tab
+sv: Öppna ytterligare en flik för Bläddra i data
+
+en: Toolbars
+sv: Verktygsfält
+
+en: DB Toolbar
+sv: DB-verktygsfält
+
+en: Extra DB Toolbar
+sv: Extra DB-verktygsfält
+
+en: Project Toolbar
+sv: Projektverktygsfält
+
+en: Format Toolbar
+sv: Formatverktygsfält
+
+en: The Format toolbar of the Browse Data tab
+sv: Formatverktygsfältet i fliken Bläddra i data
+
+en: Zoom In
+sv: Zooma in
+
+en: Zoom Out
+sv: Zooma ut
+
+en: Reset Zoom
+sv: Återställ zoom
+
+en: Tools
+sv: Verktyg
+
+en: Compact Database…
+sv: Komprimera databas…
+
+en: Integrity Check
+sv: Integritetskontroll
+
+en: Quick Integrity Check
+sv: Snabb integritetskontroll
+
+en: Foreign-Key Check
+sv: Kontroll av främmande nycklar
+
+en: Optimize
+sv: Optimera
+
+en: Show Row Counts
+sv: Visa antal rader
+
+en: Show the number of rows of each table and view in the schema tree
+sv: Visa antalet rader för varje tabell och vy i schematrädet
+
+en: Help
+sv: Hjälp
+
+en: Open Link
+sv: Öppna länk
+
+en: What's This?
+sv: Vad är detta?
+
+en: Show what the buttons and fields do when the mouse is over them
+sv: Visa vad knapparna och fälten gör när musen är över dem
+
+en: Bug Report…
+sv: Felrapport…
+
+en: Report a problem on the project page (opens the web browser)
+sv: Rapportera ett problem på projektsidan (öppnar webbläsaren)
+
+en: Bug Report
+sv: Felrapport
+
+en: Feature Request…
+sv: Önskemål om funktion…
+
+en: Suggest a feature on the project page (opens the web browser)
+sv: Föreslå en funktion på projektsidan (öppnar webbläsaren)
+
+en: Feature Request
+sv: Önskemål om funktion
+
+en: Check for Updates…
+sv: Sök efter uppdateringar…
+
+en: About…
+sv: Om…
+
+en: Open another database file under a schema name
+sv: Öppna ytterligare en databasfil under ett schemanamn
+
+en: Open a project file (.sqbpro)
+sv: Öppna en projektfil (.sqbpro)
+
+en: Save the project
+sv: Spara projektet
+
+en: New Database
+sv: Ny databas
+
+en: Create a new database file (Ctrl+N)
+sv: Skapa en ny databasfil (Ctrl+N)
+
+en: Open an existing database file (Ctrl+O)
+sv: Öppna en befintlig databasfil (Ctrl+O)
+
+en: Write changes to the database file (Ctrl+S)
+sv: Skriv ändringar till databasfilen (Ctrl+S)
+
+en: Revert the database to the last saved state
+sv: Återställ databasen till det senast sparade läget
+
+en: Undo the last change: {l} (Ctrl+Z)
+sv: Ångra den senaste ändringen: {l} (Ctrl+Z)
+
+en: Nothing to undo
+sv: Inget att ångra
+
+en: Switch to the light style
+sv: Byt till den ljusa stilen
+
+en: Switch to the dark style
+sv: Byt till den mörka stilen
+
+en: Read only
+sv: Skrivskyddad
+
+en: Unsaved changes
+sv: Osparade ändringar
+
+en: In-Memory Database
+sv: Databas i minnet
+
+en:  [read only]
+sv:  [skrivskyddad]
+
+en: Do you want to save the changes made to the database file?
+sv: Vill du spara ändringarna som gjorts i databasfilen?
+
+en: Discard
+sv: Förkasta
+
+en: The in-memory database will be lost. Do you want to save it to a file first?
+sv: Databasen i minnet kommer att gå förlorad. Vill du spara den till en fil först?
+
+en: Save As…
+sv: Spara som…
+
+en: Are you sure you want to delete the {kind} '{name}'?\nAll data associated with it will be lost.
+sv: Vill du verkligen ta bort {kind} '{name}'?\nAll data som hör till den går förlorad.
+
+en: Yes
+sv: Ja
+
+en: No
+sv: Nej
+
+en: Compact Database
+sv: Komprimera databas
+
+en: Compacting the database rebuilds the file to reclaim unused space (VACUUM). This may take a while for large databases.
+sv: När databasen komprimeras byggs filen om för att frigöra oanvänt utrymme (VACUUM). Det kan ta en stund för stora databaser.
+
+en: Database compacted.
+sv: Databasen komprimerades.
+
+en: Delete Table
+sv: Ta bort tabell
+
+en: Delete View
+sv: Ta bort vy
+
+en: Delete Index
+sv: Ta bort index
+
+en: Delete Trigger
+sv: Ta bort utlösare
+
+en: SQLite Documentation
+sv: SQLite-dokumentation
+
+en: SQLite SQL Syntax
+sv: SQL-syntax för SQLite
+
+en: Refusing to open '{path}'.
+sv: Vägrar att öppna '{path}'.
+
+en: Could not start the web browser (xdg-open): {e}
+sv: Kunde inte starta webbläsaren (xdg-open): {e}
+
+en: Refusing to open the link '{url}'.
+sv: Vägrar att öppna länken '{url}'.
+
+en: Project files
+sv: Projektfiler
+
+en: SQLite database files
+sv: SQLite-databasfiler
+
+en: Move the mouse over a button or field to see what it does. Click or press Escape to leave.
+sv: För musen över en knapp eller ett fält för att se vad den gör. Klicka eller tryck på Escape för att avsluta.
+
+# --- Plot dock (gui/plot.rs) ---
+
+en: None
+sv: Ingen
+
+en: Line
+sv: Linje
+
+en: Impulse
+sv: Impuls
+
+en: Plot saved to {path}
+sv: Diagrammet sparades till {path}
+
+en: The plot could not be saved: {e}
+sv: Diagrammet kunde inte sparas: {e}
+
+en: Browse a table or run a query to plot its data.
+sv: Bläddra i en tabell eller kör en fråga för att rita upp dess data.
+
+en: Column
+sv: Kolumn
+
+en: Colour
+sv: Färg
+
+en: (row number)
+sv: (radnummer)
+
+en: Line type:
+sv: Linjetyp:
+
+en: Point shape:
+sv: Punktform:
+
+en: Load all data
+sv: Läs in all data
+
+en: Plot up to {max} rows instead of the first {first}
+sv: Rita upp till {max} rader i stället för de första {first}
+
+en: Save current plot…
+sv: Spara aktuellt diagram…
+
+en: PNG image
+sv: PNG-bild
+
+en: Choose one or more Y columns.
+sv: Välj en eller flera Y-kolumner.
+
+en: Showing the first {shown} of {total} rows.
+sv: Visar de första {shown} av {total} rader.
+
+en: row number
+sv: radnummer
+
+en: The plot could not be captured.
+sv: Diagrammet kunde inte fångas.
+
+en: Circle
+sv: Cirkel
+
+en: Diamond
+sv: Romb
+
+en: Square
+sv: Kvadrat
+
+en: Cross
+sv: Kryss
+
+en: Plus
+sv: Plus
+
+# --- Edit Pragmas (gui/pragmas.rs) ---
+
+en: not available
+sv: inte tillgängligt
+
+en: Discard the edited values
+sv: Förkasta de redigerade värdena
+
+en: Pragmas saved.
+sv: Pragman sparades.
+
+# --- Printing (gui/print.rs) ---
+
+en: Could not create the print file: {e}
+sv: Kunde inte skapa utskriftsfilen: {e}
+
+en: Could not write the print file: {e}
+sv: Kunde inte skriva utskriftsfilen: {e}
+
+# --- Database Structure (gui/structure.rs) ---
+
+en: temporary
+sv: temporär
+
+en: attached
+sv: bifogad
+
+en: {name} ({n} rows)
+sv: {name} ({n} rader)
+
+en: on {table}
+sv: på {table}
+
+en: Clear the filter
+sv: Rensa filtret
+
+en: Filter tables and columns
+sv: Filtrera tabeller och kolumner
+
+en: Detach this database (DETACH DATABASE)
+sv: Koppla från denna databas (DETACH DATABASE)
+
+en: Browse Table
+sv: Bläddra i tabell
+
+en: Export as CSV file…
+sv: Exportera som CSV-fil…
+
+en: Copy Name
+sv: Kopiera namn
+
+en: Copy Create statement
+sv: Kopiera Create-sats
+
+en: No database opened.\nUse File > New Database or File > Open Database, or drop a file here.
+sv: Ingen databas öppnad.\nAnvänd Arkiv > Ny databas eller Arkiv > Öppna databas, eller släpp en fil här.
+
+# --- Import and export (import_export.rs) ---
+
+en: The CSV file does not contain any data.
+sv: CSV-filen innehåller ingen data.
+
+en: The table '{table}' has {n} columns but the CSV file has {width}.
+sv: Tabellen '{table}' har {n} kolumner men CSV-filen har {width}.
+
+# --- Project files (project.rs) ---
+
+en: The project file is not valid XML: {e}
+sv: Projektfilen är inte giltig XML: {e}
+
+en: This is not a DB Viewer project file.
+sv: Detta är inte en projektfil för DB Viewer.
+
+en: The project names no database.
+sv: Projektet anger ingen databas.
+
+en: Could not save the project '{path}': {e}
+sv: Kunde inte spara projektet '{path}': {e}
+
+en: The project file is too large.
+sv: Projektfilen är för stor.
+
+en: Could not read '{path}': {e}
+sv: Kunde inte läsa '{path}': {e}
+
+# --- Added: texts in calls that span several lines ---
+
+en: menu|View
+sv: Visa
+
+en: Views
+sv: Vyer
+
+en: Indices
+sv: Index
+
+en: Triggers
+sv: Utlösare
+
+en: This change requires rebuilding the table, but the table is referenced by foreign keys of {tables} and Foreign Keys are enabled, so rows in those tables could be deleted.
+sv: Den här ändringen kräver att tabellen byggs om, men tabellen refereras av främmande nycklar i {tables} och Främmande nycklar är påslaget, så rader i de tabellerna kan tas bort.
+
+en: {keyword} cannot be executed while there are pending changes. Please write or revert your changes first.
+sv: {keyword} kan inte köras medan det finns väntande ändringar. Skriv eller återställ dina ändringar först.
+
+en: -- The table is rebuilt: a new table is created, the data is copied and\n-- indices, triggers and views are recreated.
+sv: -- Tabellen byggs om: en ny tabell skapas, datan kopieras och\n-- index, utlösare och vyer återskapas.
+
+en: Foreign keys of {tables} refer to this table. OK first writes all pending changes to the database file, then rebuilds the table with Foreign Keys switched off and writes the result. It cannot be undone.
+sv: Främmande nycklar i {tables} refererar till denna tabell. OK skriver först alla väntande ändringar till databasfilen, bygger sedan om tabellen med Främmande nycklar avslaget och skriver resultatet. Det kan inte ångras.
+
+en: These changes rebuild the table: a new table is created, the data is copied and indices, triggers and views are recreated. Indices on removed fields are deleted.
+sv: Dessa ändringar bygger om tabellen: en ny tabell skapas, datan kopieras och index, utlösare och vyer återskapas. Index på borttagna fält tas bort.
+
+# --- Browse Data: toolbar, find bar, column search and cell menu ---
+
+en: Between this and…
+sv: Mellan detta och…
+
+en: Case Sensitive
+sv: Skiftlägeskänslig
+
+en: Click here to jump to the specified record
+sv: Klicka här för att gå till den angivna posten
+
+en: Close Find Bar
+sv: Stäng sökfältet
+
+en: Close column search
+sv: Stäng kolumnsökningen
+
+en: Containing
+sv: Innehåller
+
+en: Cut
+sv: Klipp ut
+
+en: Duplicate record
+sv: Duplicera post
+
+en: Enter column name
+sv: Ange kolumnnamn
+
+en: Row number to go to
+sv: Radnummer att gå till
+
+en: Save the rows that pass the filters as CSV
+sv: Spara raderna som klarar filtren som CSV
+
+en: Save the rows that pass the filters as JSON
+sv: Spara raderna som klarar filtren som JSON
+
+en: Export to CSV
+sv: Exportera till CSV
+
+en: Export to JSON
+sv: Exportera till JSON
+
+en: Find Column
+sv: Sök kolumn
+
+en: Find a column by its name (Ctrl+Shift+F)
+sv: Sök en kolumn efter dess namn (Ctrl+Skift+F)
+
+en: Find in cells (Ctrl+F)
+sv: Sök i celler (Ctrl+F)
+
+en: Find in table
+sv: Sök i tabellen
+
+en: Find next column
+sv: Sök nästa kolumn
+
+en: Next match (Enter, F3)
+sv: Nästa träff (Enter, F3)
+
+en: Find previous column
+sv: Sök föregående kolumn
+
+en: Previous match (Shift+F3)
+sv: Föregående träff (Skift+F3)
+
+en: Greater or equal
+sv: Större än eller lika med
+
+en: Greater than
+sv: Större än
+
+en: Add a row with the default values to the table shown
+sv: Lägg till en rad med standardvärdena i den visade tabellen
+
+en: Interpret the search pattern as a regular expression
+sv: Tolka sökmönstret som ett reguljärt uttryck
+
+en: Invalid regular expression: {e}
+sv: Ogiltigt reguljärt uttryck: {e}
+
+en: Less or equal
+sv: Mindre än eller lika med
+
+en: Less than
+sv: Mindre än
+
+en: No column found
+sv: Ingen kolumn hittades
+
+en: Not containing
+sv: Innehåller inte
+
+en: Not equal to
+sv: Inte lika med
+
+en: Type the values of a new row in a dialog
+sv: Skriv in värdena för en ny rad i en dialogruta
+
+en: Open a new data browser for another table
+sv: Öppna en ny datavy för en annan tabell
+
+en: Print currently browsed table data (Ctrl+P)
+sv: Skriv ut den visade tabelldatan (Ctrl+P)
+
+en: Refresh the data in the selected table (F5, Ctrl+R)
+sv: Uppdatera datan i den valda tabellen (F5, Ctrl+R)
+
+en: Regular Expression
+sv: Reguljärt uttryck
+
+en: Regular expression
+sv: Reguljärt uttryck
+
+en: Replace all
+sv: Ersätt alla
+
+en: Replace all matches
+sv: Ersätt alla träffar
+
+en: Replace next match
+sv: Ersätt nästa träff
+
+en: Replace text in cells (Ctrl+H)
+sv: Ersätt text i celler (Ctrl+H)
+
+en: Replace with
+sv: Ersätt med
+
+en: Show the rows in their stored order again
+sv: Visa raderna i lagrad ordning igen
+
+en: Save Table As…
+sv: Spara tabell som…
+
+en: Save as view
+sv: Spara som vy
+
+en: Create a view with the filters, sorting and display formats shown here
+sv: Skapa en vy med filtren, sorteringen och visningsformaten som visas här
+
+en: Save the table as it is shown now
+sv: Spara tabellen så som den visas nu
+
+en: Table or view whose data is shown
+sv: Tabell eller vy vars data visas
+
+en: Text to search for, using the options next to it
+sv: Text att söka efter, med alternativen bredvid
+
+en: Replacement text
+sv: Ersättningstext
+
+en: Upper and lower case must match
+sv: Stora och små bokstäver måste stämma
+
+en: The found pattern must match the whole cell
+sv: Det funna mönstret måste matcha hela cellen
+
+en: Filter by This Exact Value
+sv: Filtrera på exakt detta värde
+
+en: Whole Cell
+sv: Hela cellen
+
+# --- Browse Data: selection in the status bar ---
+
+en: . Sum: {sum}; Average: {average}; Min: {min}; Max: {max}
+sv: . Summa: {sum}; Medelvärde: {average}; Min: {min}; Max: {max}
+
+en: {rows} row(s), {columns} column(s)
+sv: {rows} rad(er), {columns} kolumn(er)
+
+# --- Execute SQL: tabs, find bar, editor menu, collations ---
+
+en: -- EXECUTING ALL IN '{tab}'\n--
+sv: -- KÖR ALLT I '{tab}'\n--
+
+en: -- EXECUTING LINE IN '{tab}'\n--
+sv: -- KÖR RAD I '{tab}'\n--
+
+en: -- EXECUTING SELECTION IN '{tab}'\n--
+sv: -- KÖR MARKERING I '{tab}'\n--
+
+en: Close Tab
+sv: Stäng flik
+
+en: Close the database file (Ctrl+F4)
+sv: Stäng databasfilen (Ctrl+F4)
+
+en: Do you want to save the changes made to the SQL file {file}?
+sv: Vill du spara ändringarna i SQL-filen {file}?
+
+en: This SQL tab has changes. Save them in a new project file?
+sv: Den här SQL-fliken har ändringar. Spara dem i en ny projektfil?
+
+en: Do you want to save the changes made to this SQL tab in the project file '{file}'?
+sv: Vill du spara ändringarna i denna SQL-flik i projektfilen '{file}'?
+
+en: Duplicate Tab
+sv: Duplicera flik
+
+en: Find and Replace…
+sv: Sök och ersätt…
+
+en: Find…
+sv: Sök…
+
+en: Rename Tab
+sv: Byt namn på flik
+
+en: Some SQL tabs have unsaved changes. Do you want to save them? SQL files are saved to their files, the other tabs in the project file.
+sv: Några SQL-flikar har osparade ändringar. Vill du spara dem? SQL-filer sparas till sina filer, de övriga flikarna i projektfilen.
+
+en: The file "{file}" was modified by another program. Do you want to reload it?
+sv: Filen "{file}" ändrades av ett annat program. Vill du läsa in den igen?
+
+en: Matches must be whole words
+sv: Träffar måste vara hela ord
+
+en: Whole Words
+sv: Hela ord
+
+en: Reloading discards your changes.
+sv: Omläsning kastar dina ändringar.
+
+# --- Main window: tabs, window layout, recent files, status bar ---
+
+en: All tabs are closed. Show them again from the View menu.
+sv: Alla flikar är stängda. Visa dem igen från Visa-menyn.
+
+en: Busy
+sv: Upptagen
+
+en: Clear List
+sv: Töm listan
+
+en: Close Edit Pragmas and hide all docks
+sv: Stäng Redigera pragman och dölj alla paneler
+
+en: Ctrl+Shift+{n}: open read-only
+sv: Ctrl+Skift+{n}: öppna skrivskyddad
+
+en: Docks at the Bottom
+sv: Dockor längst ned
+
+en: Docks on the Left
+sv: Dockor till vänster
+
+en: Docks on the Right
+sv: Dockor till höger
+
+en: Docks at the Top
+sv: Dockor längst upp
+
+en: Reset Window Layout
+sv: Återställ fönsterlayout
+
+en: SQL is being executed
+sv: SQL körs
+
+en: Simplify Window Layout
+sv: Förenkla fönsterlayout
+
+en: The database file was changed by another program; the data was refreshed.
+sv: Databasfilen ändrades av ett annat program; datan uppdaterades.
+
+en: The text encoding of the database
+sv: Databasens textkodning
+
+en: Top
+sv: Överkant
+
+en: Window Layout
+sv: Fönsterlayout
+
+# --- Preferences ---
+
+en: "Double quotes" (standard SQL, recommended)
+sv: "Dubbla citattecken" (standard-SQL, rekommenderas)
+
+en: Always start in this folder
+sv: Börja alltid i den här mappen
+
+en: Ask whether to save changed SQL tabs that are not linked to a file in a project file when quitting
+sv: Fråga vid avslut om ändrade SQL-flikar som inte hör till en fil ska sparas i en projektfil
+
+en: At character boundaries
+sv: Vid teckengränser
+
+en: At whitespace boundaries
+sv: Vid blanksteg
+
+en: At word boundaries
+sv: Vid ordgränser
+
+en: Open the most recent database when DB Viewer starts
+sv: Öppna den senaste databasen när DB Viewer startar
+
+en: Choose a folder
+sv: Välj en mapp
+
+en: Show a close button on each tab
+sv: Visa en stängningsknapp på varje flik
+
+en: Code completion
+sv: Kodkomplettering
+
+en: DB file extensions:
+sv: Filändelser för databaser:
+
+en: Data Browser
+sv: Datavisare
+
+en: Database
+sv: Databas
+
+en: Database encoding
+sv: Databasens kodning
+
+en: Font size of the Database Structure tab
+sv: Teckenstorlek i fliken Databasstruktur
+
+en: Default field type
+sv: Standardtyp för fält
+
+en: Default location
+sv: Standardplats
+
+en: Delay time (ms)
+sv: Fördröjning (ms)
+
+en: Turn off the REGEXP function
+sv: Stäng av funktionen REGEXP
+
+en: Do not provide the REGEXP function (also used by /pattern/ filters). Takes effect when a database is opened.
+sv: Tillhandahåll inte funktionen REGEXP (används även av /mönster/-filter). Gäller när en databas öppnas.
+
+en: Error indicators
+sv: Felindikatorer
+
+en: Escape character
+sv: Escape-tecken
+
+en: Export Settings…
+sv: Exportera inställningar…
+
+en: Extensions
+sv: Tillägg
+
+en: File name patterns of the Open Database dialog, separated by spaces, e.g. *.db *.sqlite
+sv: Filnamnsmönster i dialogrutan Öppna databas, åtskilda av blanksteg, t.ex. *.db *.sqlite
+
+en: Font size
+sv: Teckenstorlek
+
+en: Foreign keys
+sv: Främmande nycklar
+
+en: Formatted
+sv: Formaterad
+
+en: General
+sv: Allmänt
+
+en: Horizontal tiling
+sv: Sida vid sida
+
+en: Import Settings…
+sv: Importera inställningar…
+
+en: Write SQL keywords in capitals
+sv: Skriv SQL-nyckelord med versaler
+
+en: Loading other extensions is not supported for security reasons.
+sv: Att läsa in andra tillägg stöds inte av säkerhetsskäl.
+
+en: Max Recent Files:
+sv: Max antal senaste filer:
+
+en: Most characters shown in a cell of the grid
+sv: Flest tecken som visas i en cell i tabellen
+
+en: NULL
+sv: NULL
+
+en: Never
+sv: Aldrig
+
+en: Normal size
+sv: Normal storlek
+
+en: Show just the icon
+sv: Visa bara ikonen
+
+en: Show just the text
+sv: Visa bara texten
+
+en: Ask whether to keep SQL tabs in a new project file
+sv: Fråga om SQL-flikar ska behållas i en ny projektfil
+
+en: Quotes for identifiers
+sv: Citattecken för identifierare
+
+en: Regular
+sv: Vanlig
+
+en: Remember last location
+sv: Kom ihåg senaste plats
+
+en: Remember last location for current session only
+sv: Kom ihåg senaste plats bara under denna session
+
+en: Show schema statements on one line
+sv: Visa schemasatser på en rad
+
+en: Results font size
+sv: Teckenstorlek för resultat
+
+en: SQL
+sv: SQL
+
+en: SQL run each time a database is opened
+sv: SQL som körs varje gång en databas öppnas
+
+en: Save these settings to a file
+sv: Spara dessa inställningar i en fil
+
+en: Settings exported to {path}.
+sv: Inställningarna exporterades till {path}.
+
+en: Settings files
+sv: Inställningsfiler
+
+en: Settings imported. Press OK to use them.
+sv: Inställningarna importerades. Tryck OK för att använda dem.
+
+en: Draw images inside cells
+sv: Rita bilder i cellerna
+
+en: Show the data again when another program changes a database that is opened read-only
+sv: Visa datan igen när ett annat program ändrar en databas som är öppnad skrivskyddad
+
+en: Show the editor and the results side by side
+sv: Visa redigeraren och resultaten sida vid sida
+
+en: Most characters shown per cell
+sv: Högst antal tecken som visas per cell
+
+en: Tab size
+sv: Tabbstorlek
+
+en: The file is not a DB Viewer settings file.
+sv: Filen är inte en inställningsfil för DB Viewer.
+
+en: The file is too large to be a settings file.
+sv: Filen är för stor för att vara en inställningsfil.
+
+en: The image could not be read.
+sv: Bilden kunde inte läsas.
+
+en: The quotes that auto-completion writes around names that need them
+sv: Citattecknen som kodkompletteringen skriver runt namn som behöver dem
+
+en: Text to the right of the icon
+sv: Text till höger om ikonen
+
+en: Text below the icon
+sv: Text under ikonen
+
+en: Row limit for auto-completion and selection totals
+sv: Radgräns för autokomplettering och summor för markeringen
+
+en: Time after the last key press before a filter is applied
+sv: Tid efter sista tangenttryckningen innan ett filter används
+
+en: Toolbar style:
+sv: Stil för verktygsfält:
+
+en: Turn on foreign key checks when a database is opened
+sv: Slå på kontroll av främmande nycklar när en databas öppnas
+
+en: Underline the part of the SQL that caused an error
+sv: Stryk under den del av SQL-koden som orsakade ett fel
+
+en: Use Ctrl+Shift+1 … 9 to open recent files read-only
+sv: Använd Ctrl+Skift+1 … 9 för att öppna senaste filer skrivskyddade
+
+en: Indent with tab characters
+sv: Indrag med tabbtecken
+
+en: When off, the Tab key inserts spaces up to the next tab stop
+sv: När det är av infogar Tabb-tangenten blanksteg fram till nästa tabbstopp
+
+en: When read-only, refresh on changed file
+sv: Uppdatera vid ändrad fil när skrivskyddad
+
+en: Wrap lines
+sv: Radbrytning
+
+en: Write it before an operator character to search for that character, e.g. \\=1
+sv: Skriv det före ett operatortecken för att söka efter det tecknet, t.ex. \\=1
+
+en: [Square brackets]
+sv: [Hakparenteser]
+
+en: `Grave accents`
+sv: `Gravaccenter`
+
+en: {kind}: text / background colour
+sv: {kind}: text- / bakgrundsfärg
+
+# --- Database Structure and DB Schema dock ---
+
+en: Browsables
+sv: Visningsbara
+
+en: Clipboard/Drop Options
+sv: Urklipps-/släppalternativ
+
+en: Copy as set in Clipboard/Drop Options
+sv: Kopiera enligt urklipps-/släppalternativen
+
+en: Edit Index {name}
+sv: Redigera index {name}
+
+en: Edit Trigger {name}
+sv: Redigera utlösare {name}
+
+en: Edit View {name}
+sv: Redigera vy {name}
+
+en: Edit the statements and execute them to change the object.
+sv: Redigera satserna och kör dem för att ändra objektet.
+
+en: Enquoted Names
+sv: Namn inom citattecken
+
+en: INSERT Statement
+sv: INSERT-sats
+
+en: Just Names
+sv: Bara namn
+
+en: Modify Index
+sv: Ändra index
+
+en: Modify Trigger
+sv: Ändra utlösare
+
+en: Modify View
+sv: Ändra vy
+
+en: Print the structure of the database (Ctrl+P)
+sv: Skriv ut databasens struktur (Ctrl+P)
+
+en: Printing is available in the Database Structure, Browse Data and Execute SQL tabs.
+sv: Utskrift finns i flikarna Databasstruktur, Bläddra i data och Kör SQL.
+
+en: Qualified Names
+sv: Kvalificerade namn
+
+en: Reload the database structure (F5)
+sv: Läs in databasens struktur igen (F5)
+
+en: SELECT Statement
+sv: SELECT-sats
+
+en: Write names in quotes
+sv: Skriv namn inom citattecken
+
+en: Write names with their table (and database)
+sv: Skriv namn med deras tabell (och databas)
+
+# --- Dialogs: import, export, index, compact ---
+
+en: Abort import
+sv: Avbryt importen
+
+en: Add expression column
+sv: Lägg till uttryckskolumn
+
+en: Advanced
+sv: Avancerat
+
+en: An expression column must not contain ';'.
+sv: En uttryckskolumn får inte innehålla ';'.
+
+en: File to import
+sv: Fil att importera
+
+en: Name of the file to write
+sv: Namn på filen som ska skrivas
+
+en: Conflict strategy:
+sv: Konfliktstrategi:
+
+en: Data type detection
+sv: Identifiera datatyper
+
+en: Import the SQL file into a new database file?\nChoose No to run it on the database that is open now.
+sv: Importera SQL-filen till en ny databasfil?\nVälj Nej för att köra den på databasen som är öppen nu.
+
+en: Encoding:
+sv: Kodning:
+
+en: Stop when a value is missing
+sv: Avbryt när ett värde saknas
+
+en: File {file} already exists. Please choose a different name.
+sv: Filen {file} finns redan. Välj ett annat namn.
+
+en: Ignore default values
+sv: Ignorera standardvärden
+
+en: Ignore row
+sv: Ignorera raden
+
+en: Index an SQL expression instead of a column
+sv: Indexera ett SQL-uttryck i stället för en kolumn
+
+en: Missing value for the NOT NULL column '{column}' in line {line}.
+sv: Värde saknas för NOT NULL-kolumnen '{column}' på rad {line}.
+
+en: Several rows in each INSERT (VALUES lists)
+sv: Flera rader i varje INSERT (VALUES-listor)
+
+en: Other
+sv: Annat
+
+en: Please write or revert the changes of the open database first.
+sv: Skriv eller återställ först ändringarna i den öppna databasen.
+
+en: Read numbers with a decimal comma, like 1 234,5
+sv: Läs tal med decimalkomma, som 1 234,5
+
+en: Remove this expression column
+sv: Ta bort denna uttryckskolumn
+
+en: Replace existing row
+sv: Ersätt befintlig rad
+
+en: Replace non-alphanumeric characters in column names
+sv: Ersätt icke-alfanumeriska tecken i kolumnnamn
+
+en: Select the databases to compact:
+sv: Välj databaserna som ska komprimeras:
+
+en: Stop the import at an empty field of a NOT NULL column without default value
+sv: Stoppa importen vid ett tomt fält i en NOT NULL-kolumn utan standardvärde
+
+en: The file is too large to be converted from its encoding.
+sv: Filen är för stor för att konverteras från sin kodning.
+
+en: Use INTEGER and REAL for columns with numbers; when off, all columns of a new table are TEXT
+sv: Använd INTEGER och REAL för kolumner med tal; när det är av blir alla kolumner i en ny tabell TEXT
+
+en: Read numbers in the local format
+sv: Läs tal i det lokala formatet
+
+en: Compacting writes all pending changes to the database first.
+sv: Komprimering skriver först alla väntande ändringar till databasen.
+
+en: When importing into an existing table, empty fields stay empty instead of getting the default value of the column
+sv: Vid import till en befintlig tabell förblir tomma fält tomma i stället för att få kolumnens standardvärde
+
+en: expression, e.g. lower(name)
+sv: uttryck, t.ex. lower(name)
+
+# --- Edit Database Cell additions ---
+
+en: Copy Hex and Characters
+sv: Kopiera hex och tecken
+
+en: Editing row={row}, column={column}
+sv: Redigerar rad={row}, kolumn={column}
+
+en: Evaluation
+sv: Utvärdering
+
+en: Fit to window
+sv: Anpassa till fönstret
+
+en: Open in default application
+sv: Öppna i standardprogrammet
+
+en: Original size
+sv: Originalstorlek
+
+en: RTL Text
+sv: Text höger till vänster
+
+en: Save file reference…
+sv: Spara filreferens…
+
+en: Store the name of a file in this cell instead of its contents
+sv: Spara namnet på en fil i denna cell i stället för dess innehåll
+
+en: The cell editor contains data that has not been applied to the database yet.\nDo you want to apply the edited data to the cell it came from?
+sv: Cellredigeraren innehåller data som inte har sparats i databasen än.\nVill du spara den redigerade datan i cellen den kom från?
+
+en: The data is not valid. Do you really want to apply it to the cell?
+sv: Datan är inte giltig. Vill du verkligen spara den i cellen?
+
+en: The expression could not be evaluated: {e}
+sv: Uttrycket kunde inte utvärderas: {e}
+
+en: The cell editor has changes that are not applied
+sv: Celleditorn har ändringar som inte är tillämpade
+
+en: Zoom
+sv: Zoom
+
+# --- Plot dock additions ---
+
+en: Automatic
+sv: Automatisk
+
+en: BMP image
+sv: BMP-bild
+
+en: Bars of a label X axis are stacked instead of side by side
+sv: Staplarna för en X-axel med etiketter läggs på varandra i stället för bredvid varandra
+
+en: Date/Time
+sv: Datum/tid
+
+en: Fixed number format
+sv: Fast talformat
+
+en: JPEG image
+sv: JPEG-bild
+
+en: Label
+sv: Etikett
+
+en: Logarithmic scale (X)
+sv: Logaritmisk skala (X)
+
+en: Logarithmic scale (Y)
+sv: Logaritmisk skala (Y)
+
+en: Numeric
+sv: Numerisk
+
+en: Open the plot as an image to print it
+sv: Öppna diagrammet som en bild för att skriva ut det
+
+en: Show legend
+sv: Visa teckenförklaring
+
+en: Stacked bars
+sv: Staplade staplar
+
+en: Write the axis numbers without abbreviations
+sv: Skriv axelns tal utan förkortningar
+
+en: X axis:
+sv: X-axel:
+
+# --- Browse Data grid additions ---
+
+en: Align Left
+sv: Vänsterjustera
+
+en: Align Right
+sv: Högerjustera
+
+en: 16-byte GUID to text
+sv: 16-byte-GUID till text
+
+en: Bold (Ctrl+B)
+sv: Fetstil (Ctrl+B)
+
+en: Center Horizontally
+sv: Centrera vågrätt
+
+en: Remove All Conditional Formats
+sv: Ta bort alla villkorliga format
+
+en: Copy column name
+sv: Kopiera kolumnnamn
+
+en: Equal to
+sv: Lika med
+
+en: Hide Columns
+sv: Dölj kolumner
+
+en: In range
+sv: Inom intervall
+
+en: Is NULL
+sv: Är NULL
+
+en: Is empty
+sv: Är tom
+
+en: Is not NULL
+sv: Är inte NULL
+
+en: Is not empty
+sv: Är inte tom
+
+en: Opening '{value}'…
+sv: Öppnar '{value}'…
+
+en: Select column
+sv: Markera kolumn
+
+en: Set Filter Expression
+sv: Ange filteruttryck
+
+en: Underline (Ctrl+U)
+sv: Understruken (Ctrl+U)
+
+en: Base a Conditional Format on This
+sv: Basera ett villkorligt format på detta
+
+en: Value is not a valid URL or filename: {value}
+sv: Värdet är inte en giltig URL eller ett giltigt filnamn: {value}
+
+en: Microseconds since 1601 to date
+sv: Mikrosekunder sedan 1601 till datum
+
+en: Microseconds since 1601 to local time
+sv: Mikrosekunder sedan 1601 till lokal tid
+
+# --- Foreign key values ---
+
+en: No matching value
+sv: Inget matchande värde
+
+# --- Unlock view editing ---
+
+en: Edit this view, using this column to identify the rows. The view needs INSTEAD OF triggers.
+sv: Redigera denna vy och använd denna kolumn för att identifiera raderna. Vyn behöver INSTEAD OF-utlösare.
+
+en: Lock view editing
+sv: Lås redigering av vyn
+
+en: The view can be edited now; rows are identified by '{key}'. Editing needs INSTEAD OF triggers on the view.
+sv: Vyn kan nu redigeras; raderna identifieras med '{key}'. Redigering kräver INSTEAD OF-utlösare på vyn.
+
+en: Unlock view editing
+sv: Lås upp redigering av vyn
+
+# --- Find All ---
+
+en: Find All
+sv: Sök alla
+
+en: Mark all matches
+sv: Markera alla träffar
+
+en: {n} found
+sv: {n} hittade
+
+# --- Font sizes, Sort Keys, reloading SQL files ---
+
+en: Font size:
+sv: Teckenstorlek:
+
+en: Ignore any external change of the file without asking
+sv: Ignorera alla ändringar av filen utifrån utan att fråga
+
+en: Asking resumes once the file is changed and saved.
+sv: Frågan återkommer när filen har ändrats och sparats.
+
+en: No to All
+sv: Nej till alla
+
+en: Reload the file on any external change without asking
+sv: Läs in filen igen vid varje ändring utifrån utan att fråga
+
+en: Sort Keys
+sv: Sortera nycklar
+
+en: Sort the keys of JSON objects when the data is formatted
+sv: Sortera nycklarna i JSON-objekt när datan formateras
+
+en: Use an own font size
+sv: Använd en egen teckenstorlek
+
+en: Yes to All
+sv: Ja till alla
+
+# --- Several CSV files ---
+
+en: Each file is imported into a table named after it
+sv: Varje fil importeras till en tabell med filens namn
+
+en: Import each file into a table named after it
+sv: Importera varje fil till en tabell med filens namn
+
+en: Imported {n} rows from {files} files.
+sv: Importerade {n} rader från {files} filer.
+
+en: Match Similar
+sv: Välj liknande
+
+en: Select the files with the same columns as the shown one
+sv: Välj filerna med samma kolumner som den visade
+
+en: Separate tables
+sv: Separata tabeller
+
+# --- Row heights ---
+
+en: Fit row heights to contents
+sv: Anpassa radhöjder efter innehållet
+
+en: Make the rows tall enough for values with several lines
+sv: Gör raderna tillräckligt höga för värden med flera rader
+
+# --- Plot: Date, Time and PDF ---
+
+en: Date
+sv: Datum
+
+en: PDF document
+sv: PDF-dokument
+
+en: Time
+sv: Tid
+
+# --- Edit Index ---
+
+en: Edit Index Definition
+sv: Redigera indexdefinition
+
+en: Index '{name}' changed.
+sv: Indexet '{name}' ändrades.
+
+en: Move down
+sv: Flytta ned
+
+en: Move up
+sv: Flytta upp
+
+# --- Selection only ---
+
+en: Search and replace only in the text that was selected when this was checked
+sv: Sök och ersätt bara i texten som var markerad när detta valdes
+
+en: Select the text to search in first.
+sv: Markera först texten att söka i.
+
+en: Selection only
+sv: Bara markeringen
+
+# --- Printing cell images ---
+
+en: Text is printed from the web browser; images are opened in the image viewer to print them
+sv: Text skrivs ut från webbläsaren; bilder öppnas i bildvisaren för att skrivas ut
+
+# --- Word wrap in cells ---
+
+en: Wrap long text in cells
+sv: Radbryt lång text i celler
+
+en: Long text in a cell continues on the next line.
+sv: Lång text i en cell fortsätter på nästa rad.
+
+# --- Wrap around in the SQL find bar ---
+
+en: Wrap around
+sv: Börja om från början
+
+en: At the end of the text, continue searching from the other end
+sv: Vid textens slut, fortsätt söka från andra änden
+
+# --- CSV export: other line ends ---
+
+en: The characters written at the end of each line
+sv: Tecknen som skrivs i slutet av varje rad
+
+# --- Export SQL: Keep original CREATE statements ---
+
+en: Write CREATE statements as stored
+sv: Skriv CREATE-satser som de är lagrade
+
+en: Write the statements as they were written when the objects were created (with comments) instead of in DB Viewer's layout
+sv: Skriv satserna så som de skrevs när objekten skapades (med kommentarer) i stället för i DB Viewers layout
+
+# --- Plot: axis type per column ---
+
+en: Axis Type
+sv: Axeltyp
+
+en: Only columns with numbers can be plotted on a Y axis
+sv: Bara kolumner med tal kan ritas mot en Y-axel
+
+# --- Custom display format checks ---
+
+en: Custom display format must contain a function call applied to {column}
+sv: Ett anpassat visningsformat måste innehålla ett funktionsanrop som tillämpas på {column}
+
+en: Custom display format must return only one column but it returned {n}.
+sv: Ett anpassat visningsformat får bara returnera en kolumn, men det returnerade {n}.
+
+en: Error in custom display format. Message from database engine:\n\n{e}
+sv: Fel i anpassat visningsformat. Meddelande från databasmotorn:\n\n{e}
+
+# --- Find and Replace dialog (Execute SQL) ---
+
+en: Find and Replace
+sv: Sök och ersätt
+
+en: Find text:
+sv: Sök text:
+
+en: Replace with:
+sv: Ersätt med:
+
+en: Match exact case
+sv: Matcha exakt skiftläge
+
+en: Whole words only
+sv: Endast hela ord
+
+en: Search backwards
+sv: Sök bakåt
+
+en: Search towards the start of the text instead of towards the end
+sv: Sök mot textens början i stället för mot slutet
+
+en: When checked, the pattern to find is searched only in the current selection.
+sv: När detta är markerat söks mönstret bara i den aktuella markeringen.
+
+en: Use regular expressions
+sv: Använd reguljära uttryck
+
+en: Find Next
+sv: Sök nästa
+
+en: Go to the next match after the cursor (or before it, when searching backwards)
+sv: Gå till nästa träff efter markören (eller före den vid sökning bakåt)
+
+en: Mark every match in the text
+sv: Markera varje träff i texten
+
+en: Replace every match in the text
+sv: Ersätt varje träff i texten
+
+# --- Collation needed ---
+
+en: Ask before creating unknown collations
+sv: Fråga innan okända sorteringsordningar skapas
+
+en: A database can need a collation function that DB Viewer does not know; it can then be replaced by a simple text comparison
+sv: En databas kan behöva en sorteringsfunktion som DB Viewer inte känner till; den kan då ersättas med en enkel textjämförelse
+
+en: Collation needed! Proceed?
+sv: Sorteringsordning behövs! Fortsätta?
+
+en: A table in this database requires a special collation function '{name}' that this application can't provide without further knowledge.\nIf you choose to proceed, be aware bad things can happen to your database.\nCreate a backup!
+sv: En tabell i denna databas kräver en särskild sorteringsfunktion '{name}' som detta program inte kan tillhandahålla utan ytterligare kunskap.\nOm du väljer att fortsätta, var medveten om att din databas kan ta skada.\nSkapa en säkerhetskopia!
+
+en: Yes, and don't ask again
+sv: Ja, och fråga inte igen
+
+en: Create unknown collations without asking (Preferences > Database)
+sv: Skapa okända sorteringsordningar utan att fråga (Inställningar > Databas)
+
+# --- Edit Table: constraint columns ---
+
+en: Available
+sv: Tillgängliga
+
+en: Selected
+sv: Valda
+
+en: Add this column
+sv: Lägg till denna kolumn
+
+en: Remove this column
+sv: Ta bort denna kolumn
+
+# --- Toolbar styles per area ---
+
+en: Main Window
+sv: Huvudfönster
+
+# --- Row count ---
+
+en: determining row count…
+sv: räknar rader…
+
+en: {first} – {last} of ≥ {total}
+sv: {first} – {last} av ≥ {total}
+
+en: {first} – {last} of {total} (clipped at {limit} rows)
+sv: {first} – {last} av {total} (begränsat till {limit} rader)
+
+# --- Edit Database Cell: open with ---
+
+en: Open the contents of this cell in the default application; changes saved there can be applied to the cell
+sv: Öppna innehållet i denna cell i standardprogrammet; ändringar som sparas där kan tillämpas på cellen
+
+en: Open with
+sv: Öppna med
+
+en: Open the contents of this cell in an application you choose
+sv: Öppna innehållet i denna cell i ett program du väljer
+
+en: No application for this kind of data
+sv: Inget program för denna typ av data
+
+en: Other Application
+sv: Annat program
+
+en: Open in application
+sv: Öppna i program
+
+en: Open the link (http, https, ftp, mailto) or the file named in this cell
+sv: Öppna länken (http, https, ftp, mailto) eller filen som anges i denna cell
+
+en: The data of this cell is open in another application. Save it there, then apply it to the cell.
+sv: Datan i denna cell är öppen i ett annat program. Spara den där och tillämpa den sedan på cellen.
+
+en: Apply Saved Data
+sv: Tillämpa sparad data
+
+en: Store the file saved in the other application in this cell
+sv: Lagra filen som sparades i det andra programmet i denna cell
+
+en: Keep the cell as it is
+sv: Behåll cellen som den är
+
+en: '{name}' has no program to start.
+sv: '{name}' har inget program att starta.
+
+en: Could not start '{name}': {e}
+sv: Kunde inte starta '{name}': {e}
+
+en: The command of '{name}' has an unclosed quote.
+sv: Kommandot för '{name}' har ett citattecken som inte avslutas.
+
+# --- Display format: geometry ---
+
+en: SpatiaLite geometry as an SVG picture
+sv: SpatiaLite-geometri som SVG-bild
+
+# --- Font families ---
+
+en: Font
+sv: Typsnitt
+
+en: Font:
+sv: Typsnitt:
+
+en: SQL editor font
+sv: Typsnitt i SQL-redigeraren
+
+en: Finding the installed fonts…
+sv: Letar efter installerade typsnitt…
+
+en: Rename Data Browser
+sv: Byt namn på databläddrare
+
+en: Close Data Browser
+sv: Stäng databläddrare
+
+en: Set a new name for the data browser. An empty name shows the table name again.
+sv: Ange ett nytt namn på databläddraren. Ett tomt namn visar tabellnamnet igen.
+
+en: The clipboard holds more cells than are selected.\nPaste all of them anyway?
+sv: Urklippet innehåller fler celler än som är markerade.\nKlistra in alla ändå?
+
+en: Add to Filter
+sv: Lägg till i filtret
+
+en: Set to NULL
+sv: Sätt till NULL
+
+en: Copy the CREATE statement and, for a table, INSERT statements with its data
+sv: Kopiera CREATE-satsen och, för en tabell, INSERT-satser med dess data
+
+en: Add New Record
+sv: Lägg till ny post
+
+en: Replace all the values you typed with the defaults?
+sv: Ersätt alla värden du har skrivit med standardvärdena?
+
+en: Auto-increment
+sv: Automatisk uppräkning
+
+en: Type the values of the new row. Bold fields must have a value.
+sv: Skriv in värdena för den nya raden. Fetstilta fält måste ha ett värde.
+
+en: Error adding record. Message from database engine:\n\n{e}
+sv: Fel när posten skulle läggas till. Meddelande från databasmotorn:\n\n{e}
+
+en: Unique constraint
+sv: UNIQUE-villkor
+
+en: The values of the new row. Default values that are left unchanged are filled in by the database.
+sv: Värdena för den nya raden. Standardvärden som lämnas oförändrade fylls i av databasen.
+
+en: Check constraint: {check}
+sv: CHECK-villkor: {check}
+
+en: Default value: {default}
+sv: Standardvärde: {default}
+
+en: Foreign key: {fk}
+sv: Främmande nyckel: {fk}
+
+en: A table with the name '{table}' already exists in schema '{schema}'.
+sv: Det finns redan en tabell med namnet '{table}' i schemat '{schema}'.
+
+en: Choose another database to move the table there, with its indices and triggers
+sv: Välj en annan databas för att flytta tabellen dit, med dess index och utlösare
+
+en: The database the table is created in
+sv: Databasen som tabellen skapas i
+
+en: Import CSV file(s)…
+sv: Importera CSV-fil(er)…
+
+en: Open a Database or Project
+sv: Öppna en databas eller ett projekt
+
+en: Select the action to apply to the dropped file(s).\nNote: only 'Import' will process more than one file.
+sv: Välj vad som ska göras med de släppta filerna.\nObs: endast 'Importera' hanterar mer än en fil.
+
+en: Opened '{name}' from recent file list
+sv: Öppnade '{name}' från listan med senaste filer
+
+en: Opened '{name}' in read-only mode from recent file list
+sv: Öppnade '{name}' skrivskyddat från listan med senaste filer
+
+en: StepLeft
+sv: Steg vänster
+
+en: StepRight
+sv: Steg höger
+
+en: StepCenter
+sv: Steg mitten
+
+en: Disc
+sv: Skiva
+
+en: Star
+sv: Stjärna
+
+en: Triangle
+sv: Triangel
+
+en: TriangleInverted
+sv: Omvänd triangel
+
+en: CrossSquare
+sv: Kryss i kvadrat
+
+en: PlusSquare
+sv: Plus i kvadrat
+
+en: CrossCircle
+sv: Kryss i cirkel
+
+en: PlusCircle
+sv: Plus i cirkel
+
+en: Peace
+sv: Fredssymbol
+
+en: Other (code)
+sv: Annat (kod)
+
+en: Other (printable)
+sv: Annat (utskrivbart)
+
+en: The Unicode code of the character, e.g. 9 for a tab
+sv: Teckenets Unicode-kod, t.ex. 9 för en tabb
+
+en: The data contains too many control characters to read it with this separator or quote character.
+sv: Datan innehåller för många styrtecken för att kunna läsas med detta avgränsar- eller citattecken.
+
+# --- Syntax highlighting and INI settings files ---
+
+en: Syntax highlighting
+sv: Syntaxmarkering
+
+en: Context
+sv: Sammanhang
+
+en: Keyword
+sv: Nyckelord
+
+en: Function
+sv: Funktion
+
+en: Comment
+sv: Kommentar
+
+en: Identifier
+sv: Identifierare
+
+en: String
+sv: Sträng
+
+en: Current line
+sv: Aktuell rad
+
+en: Foreground
+sv: Förgrund
+
+en: Selection background
+sv: Markeringens bakgrund
+
+en: Selection foreground
+sv: Markeringens förgrund
+
+en: Highlight
+sv: Framhävning
+
+en: Use the colour of the application style
+sv: Använd programstilens färg
+
+en: Initialization File (*.ini)
+sv: Initieringsfil (*.ini)
+
+en: Read settings from a file written by Export Settings or from an INI settings file
+sv: Läs inställningar från en fil som skrivits med Exportera inställningar eller från en INI-inställningsfil
+
+en: Nothing was changed: the column(s) {columns} only take numbers (type INTEGER or REAL), but the new value is not a number.
+sv: Inget ändrades: kolumnen/kolumnerna {columns} tar bara emot tal (typ INTEGER eller REAL), men det nya värdet är inget tal.
+
+en: Changing pragmas or compacting first writes all pending changes to the database.\nContinue?
+sv: Att ändra pragman eller komprimera skriver först alla väntande ändringar till databasen.\nFortsätta?
+
+en: Execution stopped by the user
+sv: Körningen stoppades av användaren
+
+en: The content of the clipboard is smaller than the range selected.\nDo you want to insert it anyway?
+sv: Urklippets innehåll är mindre än det markerade området.\nVill du klistra in det ändå?
+
+en: The field '{name}' cannot be removed while it is used by: {sql}\nChange or remove that constraint first.
+sv: Fältet '{name}' kan inte tas bort så länge det används av: {sql}\nÄndra eller ta bort den begränsningen först.
+
+en: The field '{name}' is NOT NULL, but {n} row(s) have no value for it. Give it a default value, or fill in these rows first.
+sv: Fältet '{name}' är NOT NULL, men {n} rad(er) saknar värde för det. Ge det ett standardvärde, eller fyll i de raderna först.
+
+en: The database '{path}' of the project was not found. Where is it?
+sv: Projektets databas '{path}' hittades inte. Var finns den?
+
+en: The database '{path}' of the project was not found. Only the SQL tabs of the project were opened.
+sv: Projektets databas '{path}' hittades inte. Endast projektets SQL-flikar öppnades.
+
+en: Page Size: SQLite kept the old value. The page size cannot be changed while the journal mode is WAL.
+sv: Sidstorlek: SQLite behöll det gamla värdet. Sidstorleken kan inte ändras så länge journalläget är WAL.
+
+en: -- EXECUTING FILE '{file}'\n--
+sv: -- KÖR FILEN '{file}'\n--
+
+en: Line {line}: {e}
+sv: Rad {line}: {e}
+
+en: The table '{table}' does not exist.
+sv: Tabellen '{table}' finns inte.
+
+en: The database file was replaced by another program; it was opened again.
+sv: Databasfilen ersattes av ett annat program; den öppnades igen.
+
+en: Nothing was changed: the column(s) {columns} are NOT NULL and need a value; an empty value is not allowed there.
+sv: Inget ändrades: kolumnen/kolumnerna {columns} är NOT NULL och behöver ett värde; ett tomt värde är inte tillåtet där.
+
+en: The field '{name}' is NOT NULL, so it needs a default value: rows added without a value for it would be refused. Enter a default value, e.g. {example}.
+sv: Fältet '{name}' är NOT NULL och behöver därför ett standardvärde: rader som läggs till utan värde för det skulle avvisas. Ange ett standardvärde, t.ex. {example}.
+
+en: This is one of SQLite's own tables, which SQLite manages and does not let you change or delete. sqlite_sequence keeps the largest AUTOINCREMENT value of each table, so that values are never used twice; it is created when a table has AUTOINCREMENT. Its rows can be edited to reset a counter.
+sv: Detta är en av SQLites egna tabeller, som SQLite hanterar och inte låter dig ändra eller ta bort. sqlite_sequence sparar det största AUTOINCREMENT-värdet för varje tabell, så att värden aldrig används två gånger; den skapas när en tabell har AUTOINCREMENT. Dess rader kan redigeras för att återställa en räknare.
+
+en: Clear the search
+sv: Rensa sökningen

@@ -1,0 +1,3425 @@
+# Romanian translation of DB Viewer.
+#
+# Format: pairs of lines, "en: <English text>" followed by "ro: <Romanian
+# text>". In the texts, \n is a line break and \\ a backslash. Names in
+# braces, such as {path}, are filled in by the program and must be kept.
+# See README.md in this folder.
+
+# --- JSON and XML checks (cell_format.rs) ---
+
+en: {message} (line {line}, column {column})
+ro: {message} (linia {line}, coloana {column})
+
+en: Expected '{c}'
+ro: Se aștepta '{c}'
+
+en: Too deeply nested
+ro: Imbricare prea adâncă
+
+en: Expected a string as object key
+ro: Se aștepta un șir drept cheie a obiectului
+
+en: Expected ',' or '}'
+ro: Se aștepta ',' sau '}'
+
+en: Expected ',' or ']'
+ro: Se aștepta ',' sau ']'
+
+en: Expected a JSON value
+ro: Se aștepta o valoare JSON
+
+en: Unexpected end of the text
+ro: Sfârșit neașteptat al textului
+
+en: Unterminated string
+ro: Șir neterminat
+
+en: Invalid \\u escape
+ro: Secvență \\u nevalidă
+
+en: Invalid escape sequence
+ro: Secvență de escape nevalidă
+
+en: Control character in string
+ro: Caracter de control în șir
+
+en: Invalid number
+ro: Număr nevalid
+
+en: '&' must start a reference such as &amp;
+ro: '&' trebuie să înceapă o referință precum &amp;
+
+en: Unknown reference '&{name};'
+ro: Referință necunoscută '&{name};'
+
+en: Attributes must be separated by white space
+ro: Atributele trebuie separate prin spații
+
+en: Invalid attribute name
+ro: Nume de atribut nevalid
+
+en: Duplicate attribute '{name}'
+ro: Atribut '{name}' duplicat
+
+en: Attribute '{name}' needs a value
+ro: Atributul '{name}' necesită o valoare
+
+en: Attribute values must be quoted
+ro: Valorile atributelor trebuie puse între ghilimele
+
+en: '<' is not allowed in attribute values
+ro: '<' nu este permis în valorile atributelor
+
+en: Unterminated attribute value
+ro: Valoare de atribut neterminată
+
+en: ']]>' is not allowed in text
+ro: ']]>' nu este permis în text
+
+en: '<' inside a tag
+ro: '<' în interiorul unei etichete
+
+en: Unterminated markup
+ro: Marcaj neterminat
+
+en: Invalid end tag
+ro: Etichetă de închidere nevalidă
+
+en: Invalid element name
+ro: Nume de element nevalid
+
+en: '--' is not allowed inside a comment
+ro: '--' nu este permis într-un comentariu
+
+en: There must be exactly one root element
+ro: Trebuie să existe exact un element rădăcină
+
+en: Expected </{open}>
+ro: Se aștepta </{open}>
+
+en: Text outside the root element
+ro: Text în afara elementului rădăcină
+
+en: CDATA outside the root element
+ro: CDATA în afara elementului rădăcină
+
+en: There is no root element
+ro: Nu există element rădăcină
+
+en: The data is not a supported image (PNG, JPEG, GIF, BMP or ICO).
+ro: Datele nu sunt o imagine acceptată (PNG, JPEG, GIF, BMP sau ICO).
+
+en: The image could not be read: {e}
+ro: Imaginea nu a putut fi citită: {e}
+
+en: Each byte needs two hex digits
+ro: Fiecare octet necesită două cifre hexazecimale
+
+# --- Settings (config.rs) ---
+
+en: Follow desktop style
+ro: Stilul desktopului
+
+en: Light style
+ro: Stil luminos
+
+en: Dark style
+ro: Stil întunecat
+
+en: Edit Database Cell
+ro: Editare celulă
+
+en: SQL Log
+ro: Jurnal SQL
+
+en: DB Schema
+ro: Schemă BD
+
+en: Plot
+ro: Grafic
+
+en: Right
+ro: Dreapta
+
+en: Left
+ro: Stânga
+
+en: Bottom
+ro: Jos
+
+en: Floating window
+ro: Fereastră flotantă
+
+# --- Database (db.rs) ---
+
+en: Table
+ro: Tabel
+
+en: View
+ro: Vedere
+
+en: Index
+ro: Index
+
+en: Trigger
+ro: Declanșator
+
+en: Analysis Limit
+ro: Limită de analiză
+
+en: Auto Vacuum
+ro: Auto Vacuum
+
+en: Automatic Index
+ro: Index automat
+
+en: Case Sensitive Like
+ro: Like sensibil la majuscule
+
+en: Checkpoint Full FSYNC
+ro: Checkpoint Full FSYNC
+
+en: Foreign Keys
+ro: Chei străine
+
+en: Full FSYNC
+ro: Full FSYNC
+
+en: Ignore Check Constraints
+ro: Ignoră constrângerile CHECK
+
+en: Journal Mode
+ro: Mod jurnal
+
+en: Journal Size Limit
+ro: Limită dimensiune jurnal
+
+en: Locking Mode
+ro: Mod de blocare
+
+en: Max Page Count
+ro: Număr maxim de pagini
+
+en: Page Size
+ro: Dimensiune pagină
+
+en: Query Only
+ro: Doar interogări (Query Only)
+
+en: Recursive Triggers
+ro: Declanșatoare recursive
+
+en: Secure Delete
+ro: Ștergere sigură
+
+en: Synchronous
+ro: Sincronizare
+
+en: Temp Store
+ro: Stocare temporară
+
+en: User Version
+ro: Versiune utilizator
+
+en: WAL Auto Checkpoint
+ro: Punct de control automat WAL
+
+en: The file '{path}' does not exist.
+ro: Fișierul '{path}' nu există.
+
+en: Could not open '{path}': {e}
+ro: Nu s-a putut deschide '{path}': {e}
+
+en: The database is opened read-only.
+ro: Baza de date este deschisă doar pentru citire.
+
+en: There is nothing to undo.
+ro: Nu există nimic de anulat.
+
+en: The change can no longer be undone: {e}
+ro: Modificarea nu mai poate fi anulată: {e}
+
+en: The change was not made: afterwards, {n} row(s) would break foreign keys (e.g. a row of '{table}' that refers to '{parent}').
+ro: Modificarea nu a fost făcută: după ea, {n} rând(uri) ar încălca cheile străine (de ex. un rând din '{table}' care se referă la '{parent}').
+
+en: Please enter a schema name for the attached database.
+ro: Introduceți un nume de schemă pentru baza de date atașată.
+
+en: Please write or revert the pending changes first: SQLite cannot attach a database inside a transaction.
+ro: Scrieți sau anulați mai întâi modificările în așteptare: SQLite nu poate atașa o bază de date într-o tranzacție.
+
+en: The file name is not valid UTF-8.
+ro: Numele fișierului nu este UTF-8 valid.
+
+en: Please write or revert the pending changes first: SQLite cannot detach a database inside a transaction.
+ro: Scrieți sau anulați mai întâi modificările în așteptare: SQLite nu poate detașa o bază de date într-o tranzacție.
+
+en: The row could not be found. It may have been changed or deleted.
+ro: Rândul nu a fost găsit. Este posibil să fi fost modificat sau șters.
+
+en: Invalid value '{value}' for {pragma}
+ro: Valoare '{value}' nevalidă pentru {pragma}
+
+en: Pragmas cannot be changed while there are pending changes. Please write or revert your changes first.
+ro: Pragmele nu pot fi modificate cât timp există modificări în așteptare. Scrieți sau anulați mai întâi modificările.
+
+en: Please write or revert pending changes first.
+ro: Scrieți sau anulați mai întâi modificările în așteptare.
+
+en: Please choose a different file than the current database.
+ro: Alegeți alt fișier decât baza de date curentă.
+
+en: Please write or revert pending changes before compacting the database.
+ro: Scrieți sau anulați modificările în așteptare înainte de compactarea bazei de date.
+
+# --- Browse Data (gui/browse.rs) ---
+
+en: Not found in the next {limit} cells
+ro: Negăsit în următoarele {limit} celule
+
+en: Not found
+ro: Negăsit
+
+en: Replace
+ro: Înlocuiește
+
+en: Replace All
+ro: Înlocuiește tot
+
+en: {n} replaced (stopped after {max} cells)
+ro: {n} înlocuite (oprit după {max} celule)
+
+en: {n} replaced
+ro: {n} înlocuite
+
+en: Close
+ro: Închide
+
+en: Edit Cell
+ro: Editare celulă
+
+en: Set as NULL
+ro: Setează NULL
+
+en: Text encoding for all tables: {encoding}
+ro: Codificarea textului pentru toate tabelele: {encoding}
+
+en: Paste
+ro: Lipește
+
+en: {n} cell(s) pasted.
+ro: {n} celulă/celule lipite.
+
+en: No cells were changed: an empty value is not valid in the number columns {columns}. Leave these columns out of the selection, or use Set as NULL (Alt+Delete) if they allow NULL.
+ro: Nicio celulă nu a fost modificată: o valoare goală nu este validă în coloanele numerice {columns}. Excludeți aceste coloane din selecție sau folosiți Setează NULL (Alt+Delete) dacă acestea permit NULL.
+
+en: The foreign key is NULL; there is no referenced record.
+ro: Cheia străină este NULL; nu există o înregistrare referită.
+
+en: Jump to referenced record
+ro: Salt la înregistrarea referită
+
+en: The table '{target}' has no primary key to look up.
+ro: Tabelul '{target}' nu are o cheie primară după care să se caute.
+
+en: The referenced table '{target}' does not exist.
+ro: Tabelul referit '{target}' nu există.
+
+en: Showing the record of '{target}' referenced by '{column}'.
+ro: Se afișează înregistrarea din '{target}' referită de '{column}'.
+
+en: Duplicate Record
+ro: Duplică înregistrarea
+
+en: Record duplicated.
+ro: Înregistrare duplicată.
+
+en: Delete Record
+ro: Șterge înregistrarea
+
+en: {n} record(s) deleted.
+ro: {n} înregistrare/înregistrări șterse.
+
+en: New Record
+ro: Înregistrare nouă
+
+en: New record inserted.
+ro: Înregistrare nouă inserată.
+
+en: New record inserted. The filters were cleared to show it.
+ro: Înregistrare nouă inserată. Filtrele au fost șterse pentru a o afișa.
+
+en: Could not insert a new record:\n{e}\n\nA CHECK, UNIQUE or foreign key constraint may require values that cannot be chosen automatically. Use Execute SQL to insert the record.
+ro: Nu s-a putut insera o înregistrare nouă:\n{e}\n\nO constrângere CHECK, UNIQUE sau de cheie străină poate cere valori care nu pot fi alese automat. Folosiți Execută SQL pentru a insera înregistrarea.
+
+en: No database opened.
+ro: Nicio bază de date deschisă.
+
+en: Table:
+ro: Tabel:
+
+en: Clear Filters
+ro: Șterge filtrele
+
+en: Clear all filters
+ro: Șterge toate filtrele
+
+en: Clear Sorting
+ro: Șterge sortarea
+
+en: Filter on every column
+ro: Filtrează pe toate coloanele
+
+en: Show only rows where any column matches:
+ro: Afișează doar rândurile în care orice coloană se potrivește:
+
+en: Add a row to the table shown
+ro: Adaugă un rând în tabelul afișat
+
+en: Insert Values…
+ro: Inserează valori…
+
+en: Delete the selected record(s)
+ro: Șterge înregistrările selectate
+
+en: Export…
+ro: Exportă…
+
+en: Format
+ro: Format
+
+en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
+ro: Afișează bara de formatare: fontul, culorile și alinierea coloanelor selectate, formate de afișare și condiționale
+
+en: (read only)
+ro: (doar citire)
+
+en: Scroll to the beginning
+ro: Derulează la început
+
+en: Go up one page
+ro: O pagină în sus
+
+en: 0 – 0 of 0
+ro: 0 – 0 din 0
+
+en: {first} – {last} of {total}
+ro: {first} – {last} din {total}
+
+en: Go down one page
+ro: O pagină în jos
+
+en: Go to the last row
+ro: Mergi la ultimul rând
+
+en: Go to:
+ro: Salt la:
+
+en: The database does not contain any tables or views.
+ro: Baza de date nu conține tabele sau vederi.
+
+en: B
+ro: Î
+
+en: Bold
+ro: Îngroșat
+
+en: I
+ro: C
+
+en: Italic
+ro: Cursiv
+
+en: U
+ro: S
+
+en: Underline
+ro: Subliniat
+
+en: Text colour:
+ro: Culoarea textului:
+
+en: Background:
+ro: Fundal:
+
+en: Clear Format
+ro: Șterge formatarea
+
+en: Remove the style, display format and conditional formats of the selected columns
+ro: Elimină stilul, formatul de afișare și formatele condiționale ale coloanelor selectate
+
+en: Display Format…
+ro: Format de afișare…
+
+en: Conditional Formats…
+ro: Formate condiționale…
+
+en: Select cells to format their columns.
+ro: Selectați celule pentru a le formata coloanele.
+
+en: The character '{c}' cannot be stored in the encoding {encoding}.
+ro: Caracterul '{c}' nu poate fi salvat în codificarea {encoding}.
+
+en: Close this data browser
+ro: Închide acest navigator de date
+
+# --- Dialogs (gui/dialogs.rs) ---
+
+en: Cancel
+ro: Anulează
+
+en: Other type:
+ro: Alt tip:
+
+en: e.g. VARCHAR(255)
+ro: de ex. VARCHAR(255)
+
+en: (none)
+ro: (niciunul)
+
+en: Choose the columns
+ro: Alege coloanele
+
+en: must not contain ';'
+ro: nu trebuie să conțină ';'
+
+en: is empty
+ro: este gol
+
+en: has no columns
+ro: nu are coloane
+
+en: has no referenced table
+ro: nu are tabel referit
+
+en: has no condition
+ro: nu are condiție
+
+en: Index Constraints
+ro: Constrângeri de index
+
+en: Check Constraints
+ro: Constrângeri CHECK
+
+en: {tab}: constraint {n} {problem}.
+ro: {tab}: constrângerea {n} {problem}.
+
+en: Unknown conflict algorithm.
+ro: Algoritm de conflict necunoscut.
+
+en: Please enter a name for the table.
+ro: Introduceți un nume pentru tabel.
+
+en: Table names starting with 'sqlite_' are reserved for internal use.
+ro: Numele de tabel care încep cu 'sqlite_' sunt rezervate pentru uz intern.
+
+en: The table needs at least one field.
+ro: Tabelul necesită cel puțin un câmp.
+
+en: Field {n} has no name.
+ro: Câmpul {n} nu are nume.
+
+en: There is more than one field named '{name}'.
+ro: Există mai multe câmpuri numite '{name}'.
+
+en: The type of field '{name}' contains invalid characters.
+ro: Tipul câmpului '{name}' conține caractere nevalide.
+
+en: The collation of field '{name}' is not a valid name.
+ro: Colaționarea câmpului '{name}' nu este un nume valid.
+
+en: Default value, check constraint and foreign key of field '{name}' must not contain ';'.
+ro: Valoarea implicită, constrângerea CHECK și cheia străină ale câmpului '{name}' nu trebuie să conțină ';'.
+
+en: A table can have only one primary key: use either the PK column of the fields or one primary key constraint.
+ro: Un tabel poate avea o singură cheie primară: folosiți fie coloana CP a câmpurilor, fie o constrângere de cheie primară.
+
+en: On Conflict needs a primary key field.
+ro: On Conflict necesită un câmp de cheie primară.
+
+en: AUTOINCREMENT is only allowed for a single INTEGER primary key field.
+ro: AUTOINCREMENT este permis doar pentru un singur câmp de cheie primară INTEGER.
+
+en: AUTOINCREMENT cannot be used in WITHOUT ROWID tables.
+ro: AUTOINCREMENT nu poate fi folosit în tabelele WITHOUT ROWID.
+
+en: WITHOUT ROWID tables need a primary key.
+ro: Tabelele WITHOUT ROWID necesită o cheie primară.
+
+en: The definition of this table could not be read, so only renaming the table and renaming, adding and removing fields are possible.
+ro: Definiția acestui tabel nu a putut fi citită, deci sunt posibile doar redenumirea tabelului și redenumirea, adăugarea și eliminarea câmpurilor.
+
+en: -- No changes
+ro: -- Nicio modificare
+
+en: The table could not be found.
+ro: Tabelul nu a fost găsit.
+
+en: The table definition could not be read.
+ro: Definiția tabelului nu a putut fi citită.
+
+en: Modify Table
+ro: Modifică tabelul
+
+en: Create Table
+ro: Creează tabel
+
+en: Table '{name}' saved.
+ro: Tabelul '{name}' a fost salvat.
+
+en: Table '{name}' saved. Indices on removed fields were deleted: {indices}
+ro: Tabelul '{name}' a fost salvat. Indecșii câmpurilor eliminate au fost șterși: {indices}
+
+en: ➕ Add
+ro: ➕ Adaugă
+
+en: ➖ Remove
+ro: ➖ Elimină
+
+en: ⏫ Move to top
+ro: ⏫ Sus de tot
+
+en: ⏶ Move up
+ro: ⏶ În sus
+
+en: ⏷ Move down
+ro: ⏷ În jos
+
+en: ⏬ Move to bottom
+ro: ⏬ Jos de tot
+
+en: Name
+ro: Nume
+
+en: Field name
+ro: Nume câmp
+
+en: Type
+ro: Tip
+
+en: Field type
+ro: Tip câmp
+
+en: Not null
+ro: Nu NULL
+
+en: Primary key
+ro: Cheie primară
+
+en: Autoincrement
+ro: Autoincrement
+
+en: Unique
+ro: Unic
+
+en: Default
+ro: Implicit
+
+en: Default value
+ro: Valoare implicită
+
+en: Check
+ro: Check
+
+en: Check constraint
+ro: Constrângere CHECK
+
+en: Collation
+ro: Colaționare
+
+en: Foreign Key
+ro: Cheie străină
+
+en: Referenced table and column, e.g. customers(id), optionally with actions such as ON DELETE CASCADE
+ro: Tabel și coloană referite, de ex. customers(id), opțional cu acțiuni precum ON DELETE CASCADE
+
+en: table(column)
+ro: tabel(coloană)
+
+en: Remove this constraint
+ro: Elimină această constrângere
+
+en: Primary keys and unique constraints over one or more fields. A primary key of whole fields can also be set with the PK column of the Fields tab.
+ro: Chei primare și constrângeri de unicitate pe unul sau mai multe câmpuri. O cheie primară din câmpuri întregi se poate seta și cu coloana CP din fila Câmpuri.
+
+en: Add Primary Key
+ro: Adaugă cheie primară
+
+en: Add Unique
+ro: Adaugă Unique
+
+en: Columns
+ro: Coloane
+
+en: The fields of the constraint, e.g. a, b DESC
+ro: Câmpurile constrângerii, de ex. a, b DESC
+
+en: Optional constraint name
+ro: Nume opțional al constrângerii
+
+en: On Conflict
+ro: On Conflict
+
+en: Conflict algorithm
+ro: Algoritm de conflict
+
+en: Primary Key
+ro: Cheie primară
+
+en: Foreign keys over one or more fields. A foreign key of a single field can also be set in the Foreign Key column of the Fields tab.
+ro: Chei străine pe unul sau mai multe câmpuri. O cheie străină a unui singur câmp se poate seta și în coloana Cheie străină din fila Câmpuri.
+
+en: Add Foreign Key
+ro: Adaugă cheie străină
+
+en: The fields of this table
+ro: Câmpurile acestui tabel
+
+en: Referenced Table
+ro: Tabel referit
+
+en: Referenced Columns
+ro: Coloane referite
+
+en: Empty: the primary key of the referenced table
+ro: Gol: cheia primară a tabelului referit
+
+en: Clause
+ro: Clauză
+
+en: e.g. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+ro: de ex. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+
+en: Conditions that every row must meet, e.g. a < b.
+ro: Condiții pe care trebuie să le îndeplinească fiecare rând, de ex. a < b.
+
+en: Add Check
+ro: Adaugă CHECK
+
+en: The condition
+ro: Condiția
+
+en: This constraint is edited as SQL text
+ro: Această constrângere se editează ca text SQL
+
+en: Edit table definition
+ro: Editează definiția tabelului
+
+en: Table name
+ro: Nume tabel
+
+en: Schema:
+ro: Schemă:
+
+en: Fields ({n})
+ro: Câmpuri ({n})
+
+en: Index Constraints ({n})
+ro: Constrângeri de index ({n})
+
+en: Foreign Keys ({n})
+ro: Chei străine ({n})
+
+en: Check Constraints ({n})
+ro: Constrângeri CHECK ({n})
+
+en: Without Rowid
+ro: Fără rowid
+
+en: Make this a 'WITHOUT ROWID' table
+ro: Fă din acesta un tabel 'WITHOUT ROWID'
+
+en: Strict
+ro: Strict
+
+en: Make this a 'STRICT' table: values must match the column types (INT, INTEGER, REAL, TEXT, BLOB or ANY)
+ro: Fă din acesta un tabel 'STRICT': valorile trebuie să corespundă tipurilor coloanelor (INT, INTEGER, REAL, TEXT, BLOB sau ANY)
+
+en: On Conflict:
+ro: On Conflict:
+
+en: What happens when an insert or update would give two rows the same primary key
+ro: Ce se întâmplă când o inserare sau actualizare ar da aceeași cheie primară la două rânduri
+
+en: SQL statement:
+ro: Instrucțiune SQL:
+
+en: OK
+ro: OK
+
+en: Attach Database
+ro: Atașează baza de date
+
+en: Please specify the database name under which you want to access the attached database:
+ro: Indicați numele sub care doriți să accesați baza de date atașată:
+
+en: Database '{path}' attached as '{name}'.
+ro: Baza de date '{path}' a fost atașată ca '{name}'.
+
+en: Display format
+ro: Format de afișare
+
+en: Choose a display format for the column '{column}'. It is applied to each value before it is shown; the stored data does not change.
+ro: Alegeți un format de afișare pentru coloana '{column}'. Se aplică fiecărei valori înainte de afișare; datele salvate nu se schimbă.
+
+en: Custom
+ro: Personalizat
+
+en: SQL expression (refer to the column by its name):
+ro: Expresie SQL (referiți coloana prin numele ei):
+
+en: Cells of a column with a display format cannot be edited in the grid.
+ro: Celulele unei coloane cu format de afișare nu pot fi editate în grilă.
+
+en: Conditional formats
+ro: Formate condiționale
+
+en: Formats for the cells of the column '{column}' whose value meets a condition. The first matching condition applies. Conditions use the filter syntax, e.g. >100, =0, /^A/ or a text that must be contained.
+ro: Formate pentru celulele coloanei '{column}' a căror valoare îndeplinește o condiție. Se aplică prima condiție îndeplinită. Condițiile folosesc sintaxa filtrelor, de ex. >100, =0, /^A/ sau un text care trebuie să fie conținut.
+
+en: Condition
+ro: Condiție
+
+en: Text colour
+ro: Culoarea textului
+
+en: Background
+ro: Fundal
+
+en: Alignment
+ro: Aliniere
+
+en: e.g. >100
+ro: de ex. >100
+
+en: Condition {n} is empty.
+ro: Condiția {n} este goală.
+
+en: Center
+ro: Centrat
+
+en: Justify
+ro: Stânga-dreapta
+
+en: Please enter a name for the index.
+ro: Introduceți un nume pentru index.
+
+en: Please select at least one column.
+ro: Selectați cel puțin o coloană.
+
+en: The partial index condition must not contain ';'.
+ro: Condiția indexului parțial nu trebuie să conțină ';'.
+
+en: Create New Index
+ro: Creează index nou
+
+en: Index name:
+ro: Nume index:
+
+en: Unique:
+ro: Unic:
+
+en: Index columns
+ro: Coloanele indexului
+
+en: Partial index clause (WHERE):
+ro: Clauza indexului parțial (WHERE):
+
+en: optional
+ro: opțional
+
+en: Create Index
+ro: Creează index
+
+en: Index '{name}' created.
+ro: Indexul '{name}' a fost creat.
+
+en: Tab
+ro: Tab
+
+en: Import CSV file
+ro: Importă fișier CSV
+
+en: Import CSV data from the clipboard
+ro: Importă date CSV din clipboard
+
+en: Paste the CSV data here (Ctrl+V):
+ro: Lipiți aici datele CSV (Ctrl+V):
+
+en: The pasted data is too large and was cut off; import it from a file instead.
+ro: Datele lipite sunt prea mari și au fost trunchiate; importați-le dintr-un fișier.
+
+en: Table name:
+ro: Nume tabel:
+
+en: Column names in first line:
+ro: Nume de coloane pe prima linie:
+
+en: Field separator:
+ro: Separator de câmpuri:
+
+en: Quote character:
+ro: Caracter de ghilimele:
+
+en: Trim fields:
+ro: Elimină spațiile din câmpuri:
+
+en: A table named '{name}' already exists. The data will be appended to it.
+ro: Există deja un tabel numit '{name}'. Datele vor fi adăugate la el.
+
+en: Import CSV
+ro: Importă CSV
+
+en: Imported {n} rows into '{table}'.
+ro: {n} rânduri importate în '{table}'.
+
+en: {format} files
+ro: Fișiere {format}
+
+en: All files
+ro: Toate fișierele
+
+en: Exported {n} rows to {path}.
+ro: {n} rânduri exportate în {path}.
+
+en: Database exported to {path}.
+ro: Baza de date a fost exportată în {path}.
+
+en: Exported {n} tables to {dir}.
+ro: {n} tabele exportate în {dir}.
+
+en: Export results
+ro: Exportă rezultatele
+
+en: Save the data in a CSV file
+ro: Salvează datele într-un fișier CSV
+
+en: Save the data in a JSON file
+ro: Salvează datele într-un fișier JSON
+
+en: Export SQL
+ro: Exportă SQL
+
+en: Format:
+ro: Format:
+
+en: Tables
+ro: Tabele
+
+en: Select All
+ro: Selectează tot
+
+en: Deselect All
+ro: Deselectează tot
+
+en: New line characters:
+ro: Caractere de linie nouă:
+
+en: Pretty print
+ro: Formatare lizibilă
+
+en: Name the columns in each INSERT
+ro: Numește coloanele în fiecare INSERT
+
+en: Export
+ro: Exportă
+
+en: Everything
+ro: Tot
+
+en: Schema only
+ro: Doar schema
+
+en: Data only
+ro: Doar datele
+
+en: Leave existing tables in place (CREATE TABLE IF NOT EXISTS)
+ro: Păstrează tabelele existente (CREATE TABLE IF NOT EXISTS)
+
+en: Replace existing tables (DROP TABLE before CREATE TABLE)
+ro: Înlocuiește tabelele existente (DROP TABLE înainte de CREATE TABLE)
+
+en: Save
+ro: Salvează
+
+en: Value
+ro: Valoare
+
+en: Insert Values
+ro: Inserează valori
+
+en: Record inserted.
+ro: Înregistrare inserată.
+
+en: Save as View
+ro: Salvează ca vedere
+
+en: View name:
+ro: Nume vedere:
+
+en: Please enter a name for the view.
+ro: Introduceți un nume pentru vedere.
+
+en: An object named '{name}' already exists.
+ro: Există deja un obiect numit '{name}'.
+
+en: View '{name}' created.
+ro: Vederea '{name}' a fost creată.
+
+en: Preferences
+ro: Preferințe
+
+en: Application style:
+ro: Stilul aplicației:
+
+en: Language:
+ro: Limbă:
+
+en: System
+ro: Sistem
+
+en: Zoom:
+ro: Mărire:
+
+en: Text for NULL values:
+ro: Text pentru valorile NULL:
+
+en: Prefetch block size:
+ro: Dimensiunea blocului de preîncărcare:
+
+en: SQL editor font size:
+ro: Dimensiunea fontului editorului SQL:
+
+en: Restore Defaults
+ro: Restabilește valorile implicite
+
+en: Clear recent files list
+ro: Golește lista fișierelor recente
+
+en: Version {version}
+ro: Versiunea {version}
+
+en: View, create and edit SQLite databases.
+ro: Vizualizați, creați și editați baze de date SQLite.
+
+en: Written in Rust.
+ro: Scris în Rust.
+
+en: SQLite version {version}
+ro: SQLite versiunea {version}
+
+en: Built with egui/eframe and rusqlite.
+ro: Realizat cu egui/eframe și rusqlite.
+
+en: Licensed under the MIT license.
+ro: Licențiat sub licența MIT.
+
+# --- Docks (gui/docks.rs) ---
+
+en: Text
+ro: Text
+
+en: Binary
+ro: Binar
+
+en: Image
+ro: Imagine
+
+en: Binary data cannot be shown as text. Use the Binary or Image mode.
+ro: Datele binare nu pot fi afișate ca text. Folosiți modul Binar sau Imagine.
+
+en: … ({n} more bytes)
+ro: … (încă {n} octeți)
+
+en: Values larger than {n} MiB cannot be edited as hex. Use Import and Export.
+ro: Valorile mai mari de {n} MiB nu pot fi editate hexazecimal. Folosiți importul și exportul.
+
+en: Invalid JSON: {e}
+ro: JSON nevalid: {e}
+
+en: Invalid XML: {e}
+ro: XML nevalid: {e}
+
+en: Invalid hex data: {e}
+ro: Date hexazecimale nevalide: {e}
+
+en: Image: {w} × {h} pixels
+ro: Imagine: {w} × {h} pixeli
+
+en: Type of data currently in cell: NULL
+ro: Tipul datelor din celulă: NULL
+
+en: Type of data currently in cell: Numeric\n{n} characters
+ro: Tipul datelor din celulă: numeric\n{n} caractere
+
+en: Type of data currently in cell: Text / Numeric\n{n} characters
+ro: Tipul datelor din celulă: text / numeric\n{n} caractere
+
+en: Type of data currently in cell: Binary\n{n} bytes
+ro: Tipul datelor din celulă: binar\n{n} octeți
+
+en: Select a cell in Browse Data or in the results of Execute SQL.
+ro: Selectați o celulă în Navigare date sau în rezultatele Execută SQL.
+
+en: Mode:
+ro: Mod:
+
+en: Correct it or undo the edit before switching the mode.
+ro: Corectați sau anulați editarea înainte de a schimba modul.
+
+en: Auto-switch
+ro: Comutare automată
+
+en: Choose the mode that fits the data of each cell (text, binary, image, JSON or XML)
+ro: Alege modul potrivit datelor fiecărei celule (text, binar, imagine, JSON sau XML)
+
+en: Auto-format
+ro: Formatare automată
+
+en: Indent the data when it is loaded and remove the indentation when it is saved
+ro: Indentează datele la încărcare și elimină indentarea la salvare
+
+en: Import…
+ro: Importă…
+
+en: Import a file into this cell
+ro: Importă un fișier în această celulă
+
+en: Images
+ro: Imagini
+
+en: The file is too large to be imported into a cell.
+ro: Fișierul este prea mare pentru a fi importat într-o celulă.
+
+en: Export the contents of this cell to a file
+ro: Exportă conținutul acestei celule într-un fișier
+
+en: Word wrap
+ro: Încadrare cuvinte
+
+en: The cell does not contain an image.
+ro: Celula nu conține o imagine.
+
+en: Apply
+ro: Aplică
+
+en: Apply the changes to the cell (Ctrl+Return)
+ro: Aplică modificările celulei (Ctrl+Enter)
+
+en: Submitted by:
+ro: Trimis de:
+
+en: All
+ro: Toate
+
+en: User
+ro: Utilizator
+
+en: Application
+ro: Aplicație
+
+en: Clear
+ro: Golește
+
+en: -- User
+ro: -- Utilizator
+
+en: -- Application
+ro: -- Aplicație
+
+en: Move to: {place}
+ro: Mută la: {place}
+
+en: Hide
+ro: Ascunde
+
+en: Move or hide these docks
+ro: Mută sau ascunde aceste panouri
+
+en: Floating dock
+ro: Panou flotant
+
+# --- Execute SQL (gui/execute.rs) ---
+
+en: Could not save '{file}': {e}
+ro: Nu s-a putut salva '{file}': {e}
+
+en: SQL files
+ro: Fișiere SQL
+
+en: Open SQL File
+ro: Deschide fișier SQL
+
+en: The file is too large to be opened in the editor ({n} MiB).
+ro: Fișierul este prea mare pentru a fi deschis în editor ({n} MiB).
+
+en: Could not read '{path}':\n{e}
+ro: Nu s-a putut citi '{path}':\n{e}
+
+en: Could not write '{path}':\n{e}
+ro: Nu s-a putut scrie '{path}':\n{e}
+
+en: No SQL statement to execute.
+ro: Nicio instrucțiune SQL de executat.
+
+en: Executing…
+ro: Se execută…
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms, {n} rows affected\nAt line {line}:\n{sql}
+ro: Execuție terminată fără erori.\nRezultat: interogare executată cu succes. A durat {ms} ms, {n} rânduri afectate\nLa linia {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned (truncated) in {ms}ms\nAt line {line}:\n{sql}
+ro: Execuție terminată fără erori.\nRezultat: {n} rânduri returnate (trunchiat) în {ms} ms\nLa linia {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned in {ms}ms\nAt line {line}:\n{sql}
+ro: Execuție terminată fără erori.\nRezultat: {n} rânduri returnate în {ms} ms\nLa linia {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms\nAt line {line}:\n{sql}
+ro: Execuție terminată fără erori.\nRezultat: interogare executată cu succes. A durat {ms} ms\nLa linia {line}:\n{sql}
+
+en: (line {line}, column {col})
+ro: (linia {line}, coloana {col})
+
+en: Execution aborted by errors.\nResult: {e}{position}\nAt line {line}:\n{sql}
+ro: Execuție întreruptă de erori.\nRezultat: {e}{position}\nLa linia {line}:\n{sql}
+
+en: {count} statements executed in {ms}ms.
+ro: {count} instrucțiuni executate în {ms} ms.
+
+en: Open tab (Ctrl+T)
+ro: Deschide filă (Ctrl+T)
+
+en: Open SQL file(s)
+ro: Deschide fișiere SQL
+
+en: Open one or more SQL files in new tabs (Ctrl+Shift+T)
+ro: Deschide unul sau mai multe fișiere SQL în file noi (Ctrl+Shift+T)
+
+en: Save SQL file
+ro: Salvează fișierul SQL
+
+en: Save SQL file as…
+ro: Salvează fișierul SQL ca…
+
+en: Execute all
+ro: Execută tot
+
+en: Execute all/selected SQL (F5, Ctrl+Return)
+ro: Execută tot SQL-ul sau selecția (F5, Ctrl+Enter)
+
+en: Execute current line
+ro: Execută linia curentă
+
+en: Execute the statement under the cursor (Shift+F5)
+ro: Execută instrucțiunea de sub cursor (Shift+F5)
+
+en: Un/comment
+ro: Comentează/decomentează
+
+en: Comment or uncomment the selected lines (Ctrl+/)
+ro: Comentează sau decomentează liniile selectate (Ctrl+/)
+
+en: Find
+ro: Caută
+
+en: Find text in the SQL editor (Ctrl+F)
+ro: Caută text în editorul SQL (Ctrl+F)
+
+en: Find or replace text in the SQL editor (Ctrl+H)
+ro: Caută sau înlocuiește text în editorul SQL (Ctrl+H)
+
+en: Save these results
+ro: Salvează aceste rezultate
+
+en: Export to CSV or JSON…
+ro: Exportă în CSV sau JSON…
+
+en: Save as view…
+ro: Salvează ca vedere…
+
+en: Only SELECT results can be saved as a view
+ro: Doar rezultatele unui SELECT pot fi salvate ca vedere
+
+en: Close tab
+ro: Închide fila
+
+en: Type SQL here, then press F5 or Ctrl+Return to execute it.
+ro: Scrieți SQL aici, apoi apăsați F5 sau Ctrl+Enter pentru a-l executa.
+
+en: Save SQL File
+ro: Salvează fișierul SQL
+
+# --- Display formats (gui/format.rs) ---
+
+en: Decimal number
+ro: Număr zecimal
+
+en: Exponent notation
+ro: Notație exponențială
+
+en: Hex blob
+ro: Blob hexazecimal
+
+en: Hex number
+ro: Număr hexazecimal
+
+en: Octal number
+ro: Număr octal
+
+en: Round number
+ro: Număr rotunjit
+
+en: Seconds since 2001 to date
+ro: Secunde din 2001 în dată
+
+en: Milliseconds since 1970 to date
+ro: Milisecunde din 1970 în dată
+
+en: Ticks (100 ns) since year 1 to date
+ro: Tick-uri (100 ns) din anul 1 în dată
+
+en: Julian day number to date
+ro: Numărul zilei iuliene în dată
+
+en: Seconds since 1970 to date
+ro: Secunde din 1970 în dată
+
+en: Seconds since 1970 to local time
+ro: Secunde din 1970 în ora locală
+
+en: Days since 1899-12-30 to date
+ro: Zile din 30.12.1899 în dată
+
+en: Date as dd/mm/yyyy
+ro: Dată ca zz/ll/aaaa
+
+en: Lower case
+ro: Litere mici
+
+en: Upper case
+ro: Litere mari
+
+en: Please enter an SQL expression.
+ro: Introduceți o expresie SQL.
+
+en: The expression must not contain ';'.
+ro: Expresia nu trebuie să conțină ';'.
+
+# --- Data grid (gui/grid.rs) ---
+
+en: text: contains the text\n=value, <>value, >value, >=value, <value, <=value: compare\nlow~high: between two values\n/pattern/: matches the regular expression\n=NULL, <>NULL: is (not) NULL; =: is empty
+ro: text: conține textul\n=valoare, <>valoare, >valoare, >=valoare, <valoare, <=valoare: comparare\njos~sus: între două valori\n/model/: se potrivește cu expresia regulată\n=NULL, <>NULL: este (nu este) NULL; =: este gol
+
+en: Error: {err}
+ro: Eroare: {err}
+
+en: The rowid of each record (read-only)
+ro: rowid-ul fiecărei înregistrări (doar citire)
+
+en: Filter
+ro: Filtru
+
+en: Click to sort by this column, Ctrl+click to add it to the sort order
+ro: Clic pentru a sorta după această coloană, Ctrl+clic pentru a o adăuga la ordinea de sortare
+
+en: Display format: {format} (cells cannot be edited in the grid)
+ro: Format de afișare: {format} (celulele nu pot fi editate în grilă)
+
+en: Hide Column
+ro: Ascunde coloana
+
+en: Show All Columns
+ro: Afișează toate coloanele
+
+en: Show rowid column
+ro: Afișează coloana rowid
+
+en: Freeze columns
+ro: Îngheață coloanele
+
+en: Keep the columns up to this one in place when scrolling sideways
+ro: Păstrează pe loc coloanele până la aceasta la derularea orizontală
+
+en: Unfreeze columns
+ro: Dezgheață coloanele
+
+en: Set Encoding
+ro: Setează codificarea
+
+en: Encoding of the text stored in this table
+ro: Codificarea textului stocat în acest tabel
+
+en: Use for all tables
+ro: Folosește pentru toate tabelele
+
+en: Use this encoding for every table shown from now on
+ro: Folosește această codificare pentru toate tabelele afișate de acum înainte
+
+en: Edit Display Format…
+ro: Editează formatul de afișare…
+
+en: Edit Conditional Formats…
+ro: Editează formatele condiționale…
+
+en: Copy
+ro: Copiază
+
+en: Copy with Headers
+ro: Copiază cu antete
+
+en: Copy as SQL
+ro: Copiază ca SQL
+
+en: Delete Record(s)
+ro: Șterge înregistrările
+
+# --- Main window (gui/mod.rs) ---
+
+en: Database Structure
+ro: Structura bazei de date
+
+en: Browse Data
+ro: Navigare date
+
+en: Edit Pragmas
+ro: Editare pragme
+
+en: Execute SQL
+ro: Execută SQL
+
+en: Created new database {path}
+ro: Baza de date nouă {path} a fost creată
+
+en: Create Database
+ro: Creează baza de date
+
+en: Could not create the database file:\n{e}
+ro: Nu s-a putut crea fișierul bazei de date:\n{e}
+
+en: Created a new in-memory database. Use File > Save Database As to keep it.
+ro: A fost creată o bază de date nouă în memorie. Folosiți Fișier > Salvează baza de date ca pentru a o păstra.
+
+en: New In-Memory Database
+ro: Bază de date nouă în memorie
+
+en: Opened {path} (read only)
+ro: {path} deschis (doar citire)
+
+en: Opened {path}
+ro: {path} deschis
+
+en: Open Database
+ro: Deschide baza de date
+
+en: Open Project
+ro: Deschide proiect
+
+en: The database of the project could not be opened:\n{e}
+ro: Baza de date a proiectului nu a putut fi deschisă:\n{e}
+
+en: Could not attach '{file}' as '{schema}': {e}
+ro: Nu s-a putut atașa '{file}' ca '{schema}': {e}
+
+en: Opened project {path}
+ro: Proiectul {path} a fost deschis
+
+en: Save Project
+ro: Salvează proiectul
+
+en: A project needs a database file. Save the in-memory database with Save Database As first.
+ro: Un proiect necesită un fișier de bază de date. Salvați mai întâi baza de date din memorie cu Salvează baza de date ca.
+
+en: Project saved to {path}
+ro: Proiectul a fost salvat în {path}
+
+en: Save All
+ro: Salvează tot
+
+en: All changes saved.
+ro: Toate modificările au fost salvate.
+
+en: Database saved as {path}
+ro: Baza de date a fost salvată ca {path}
+
+en: Save Database As
+ro: Salvează baza de date ca
+
+en: Changes written to disk.
+ro: Modificările au fost scrise pe disc.
+
+en: Write Changes
+ro: Scrie modificările
+
+en: Undone: {label}
+ro: Anulat: {label}
+
+en: Undo
+ro: Anulează
+
+en: All changes reverted.
+ro: Toate modificările au fost anulate.
+
+en: Revert Changes
+ro: Anulează modificările
+
+en: Schema
+ro: Schemă
+
+en: Could not read the database schema:\n{e}
+ro: Nu s-a putut citi schema bazei de date:\n{e}
+
+en: The first {shown} of {total} rows.
+ro: Primele {shown} din {total} rânduri.
+
+en: Data
+ro: Date
+
+en: Print
+ro: Tipărește
+
+en: The page to print was opened in the web browser.
+ro: Pagina de tipărit a fost deschisă în browserul web.
+
+en: (no table)
+ro: (niciun tabel)
+
+en: Could not save settings: {e}
+ro: Nu s-au putut salva setările: {e}
+
+en: Please open a database first.
+ro: Deschideți mai întâi o bază de date.
+
+en: Execution aborted: internal error.
+ro: Execuție întreruptă: eroare internă.
+
+en: Executing SQL…
+ro: Se execută SQL…
+
+en: Execution stopped.
+ro: Execuție oprită.
+
+en: Execution finished in {secs} s.
+ro: Execuție terminată în {secs} s.
+
+en: The SQL execution failed unexpectedly and the database was closed. Unsaved changes were lost.
+ro: Execuția SQL a eșuat neașteptat și baza de date a fost închisă. Modificările nesalvate s-au pierdut.
+
+en: Stopping SQL execution…
+ro: Se oprește execuția SQL…
+
+en: Stop SQL execution
+ro: Oprește execuția SQL
+
+en: The database cannot be used until the execution has finished or was stopped.
+ro: Baza de date nu poate fi folosită până când execuția nu s-a terminat sau nu a fost oprită.
+
+en: This is DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer does not connect to the internet by itself. The releases page, which lists the newest version, is opened in the web browser:\n{url}
+ro: Acesta este DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer nu se conectează singur la internet. Pagina versiunilor, cu cea mai nouă versiune, se deschide în browserul web:\n{url}
+
+en: Check for Updates
+ro: Caută actualizări
+
+en: Choose a database file to attach
+ro: Alegeți un fișier de bază de date de atașat
+
+en: Database '{name}' detached.
+ro: Baza de date '{name}' a fost detașată.
+
+en: Detach Database
+ro: Detașează baza de date
+
+en: {kind} '{name}' deleted.
+ro: {kind} '{name}' a fost șters.
+
+en: Delete
+ro: Șterge
+
+en: File
+ro: Fișier
+
+en: New Database…
+ro: Bază de date nouă…
+
+en: Open Database…
+ro: Deschide baza de date…
+
+en: Open Database Read Only…
+ro: Deschide baza de date doar pentru citire…
+
+en: Attach Database…
+ro: Atașează baza de date…
+
+en: Open another database file in addition, under a schema name
+ro: Deschide în plus un alt fișier de bază de date, sub un nume de schemă
+
+en: Recent Files
+ro: Fișiere recente
+
+en: No recent files
+ro: Niciun fișier recent
+
+en: Save Database As…
+ro: Salvează baza de date ca…
+
+en: Write a copy of the database to a new file and continue with it
+ro: Scrie o copie a bazei de date într-un fișier nou și continuă cu ea
+
+en: Close Database
+ro: Închide baza de date
+
+en: Open Project…
+ro: Deschide proiect…
+
+en: Open a project file (.sqbpro): database, settings and SQL tabs
+ro: Deschide un fișier de proiect (.sqbpro): bază de date, setări și file SQL
+
+en: Save the database file name, Browse Data settings and SQL tabs as a project
+ro: Salvează ca proiect numele fișierului bazei de date, setările Navigare date și filele SQL
+
+en: Save Project As…
+ro: Salvează proiectul ca…
+
+en: Print…
+ro: Tipărește…
+
+en: Write changes, save changed SQL files and the project
+ro: Scrie modificările, salvează fișierele SQL modificate și proiectul
+
+en: Close Project
+ro: Închide proiectul
+
+en: Close the project and its database
+ro: Închide proiectul și baza lui de date
+
+en: Import
+ro: Importă
+
+en: Database from SQL file…
+ro: Bază de date din fișier SQL…
+
+en: Table from CSV file…
+ro: Tabel din fișier CSV…
+
+en: Text files
+ro: Fișiere text
+
+en: Table from CSV data in Clipboard…
+ro: Tabel din date CSV din clipboard…
+
+en: Database to SQL file…
+ro: Bază de date în fișier SQL…
+
+en: Table(s) as CSV file…
+ro: Tabele ca fișier CSV…
+
+en: Table(s) to JSON…
+ro: Tabele în JSON…
+
+en: Exit
+ro: Ieșire
+
+en: Edit
+ro: Editare
+
+en: Undo {l}
+ro: Anulează {l}
+
+en: Create Table…
+ro: Creează tabel…
+
+en: Modify Table…
+ro: Modifică tabelul…
+
+en: Delete Table…
+ro: Șterge tabelul…
+
+en: Create Index…
+ro: Creează index…
+
+en: Preferences…
+ro: Preferințe…
+
+en: Dock Positions
+ro: Pozițiile panourilor
+
+en: Reset Dock Positions
+ro: Resetează pozițiile panourilor
+
+en: All docks on the right, as at the start
+ro: Toate panourile în dreapta, ca la început
+
+en: New Data Browser
+ro: Navigator de date nou
+
+en: Open another Browse Data tab
+ro: Deschide încă o filă Navigare date
+
+en: Toolbars
+ro: Bare de instrumente
+
+en: DB Toolbar
+ro: Bara BD
+
+en: Extra DB Toolbar
+ro: Bara BD suplimentară
+
+en: Project Toolbar
+ro: Bara de proiect
+
+en: Format Toolbar
+ro: Bara de formatare
+
+en: The Format toolbar of the Browse Data tab
+ro: Bara de formatare a filei Navigare date
+
+en: Zoom In
+ro: Mărește
+
+en: Zoom Out
+ro: Micșorează
+
+en: Reset Zoom
+ro: Resetează mărirea
+
+en: Tools
+ro: Instrumente
+
+en: Compact Database…
+ro: Compactează baza de date…
+
+en: Integrity Check
+ro: Verificare integritate
+
+en: Quick Integrity Check
+ro: Verificare rapidă a integrității
+
+en: Foreign-Key Check
+ro: Verificare chei străine
+
+en: Optimize
+ro: Optimizează
+
+en: Show Row Counts
+ro: Afișează numărul de rânduri
+
+en: Show the number of rows of each table and view in the schema tree
+ro: Afișează numărul de rânduri al fiecărui tabel și fiecărei vederi în arborele schemei
+
+en: Help
+ro: Ajutor
+
+en: Open Link
+ro: Deschide legătura
+
+en: What's This?
+ro: Ce este aceasta?
+
+en: Show what the buttons and fields do when the mouse is over them
+ro: Arată ce fac butoanele și câmpurile când mouse-ul este deasupra lor
+
+en: Bug Report…
+ro: Raportează o eroare…
+
+en: Report a problem on the project page (opens the web browser)
+ro: Raportează o problemă pe pagina proiectului (deschide browserul web)
+
+en: Bug Report
+ro: Raport de eroare
+
+en: Feature Request…
+ro: Cere o funcție…
+
+en: Suggest a feature on the project page (opens the web browser)
+ro: Propune o funcție pe pagina proiectului (deschide browserul web)
+
+en: Feature Request
+ro: Cerere de funcție
+
+en: Check for Updates…
+ro: Caută actualizări…
+
+en: About…
+ro: Despre…
+
+en: Open another database file under a schema name
+ro: Deschide un alt fișier de bază de date sub un nume de schemă
+
+en: Open a project file (.sqbpro)
+ro: Deschide un fișier de proiect (.sqbpro)
+
+en: Save the project
+ro: Salvează proiectul
+
+en: New Database
+ro: Bază de date nouă
+
+en: Create a new database file (Ctrl+N)
+ro: Creează un fișier de bază de date nou (Ctrl+N)
+
+en: Open an existing database file (Ctrl+O)
+ro: Deschide un fișier de bază de date existent (Ctrl+O)
+
+en: Write changes to the database file (Ctrl+S)
+ro: Scrie modificările în fișierul bazei de date (Ctrl+S)
+
+en: Revert the database to the last saved state
+ro: Readuce baza de date la ultima stare salvată
+
+en: Undo the last change: {l} (Ctrl+Z)
+ro: Anulează ultima modificare: {l} (Ctrl+Z)
+
+en: Nothing to undo
+ro: Nimic de anulat
+
+en: Switch to the light style
+ro: Comută la stilul luminos
+
+en: Switch to the dark style
+ro: Comută la stilul întunecat
+
+en: Read only
+ro: Doar citire
+
+en: Unsaved changes
+ro: Modificări nesalvate
+
+en: In-Memory Database
+ro: Bază de date în memorie
+
+en:  [read only]
+ro:  [doar citire]
+
+en: Do you want to save the changes made to the database file?
+ro: Doriți să salvați modificările aduse fișierului bazei de date?
+
+en: Discard
+ro: Renunță
+
+en: The in-memory database will be lost. Do you want to save it to a file first?
+ro: Baza de date din memorie se va pierde. Doriți să o salvați mai întâi într-un fișier?
+
+en: Save As…
+ro: Salvează ca…
+
+en: Are you sure you want to delete the {kind} '{name}'?\nAll data associated with it will be lost.
+ro: Sigur doriți să ștergeți {kind} '{name}'?\nToate datele asociate se vor pierde.
+
+en: Yes
+ro: Da
+
+en: No
+ro: Nu
+
+en: Compact Database
+ro: Compactează baza de date
+
+en: Compacting the database rebuilds the file to reclaim unused space (VACUUM). This may take a while for large databases.
+ro: Compactarea bazei de date reconstruiește fișierul pentru a recupera spațiul nefolosit (VACUUM). Pentru baze de date mari poate dura.
+
+en: Database compacted.
+ro: Baza de date a fost compactată.
+
+en: Delete Table
+ro: Șterge tabelul
+
+en: Delete View
+ro: Șterge vederea
+
+en: Delete Index
+ro: Șterge indexul
+
+en: Delete Trigger
+ro: Șterge declanșatorul
+
+en: SQLite Documentation
+ro: Documentația SQLite
+
+en: SQLite SQL Syntax
+ro: Sintaxa SQL SQLite
+
+en: Refusing to open '{path}'.
+ro: Deschiderea '{path}' a fost refuzată.
+
+en: Could not start the web browser (xdg-open): {e}
+ro: Nu s-a putut porni browserul web (xdg-open): {e}
+
+en: Refusing to open the link '{url}'.
+ro: Deschiderea legăturii '{url}' a fost refuzată.
+
+en: Project files
+ro: Fișiere de proiect
+
+en: SQLite database files
+ro: Fișiere de baze de date SQLite
+
+en: Move the mouse over a button or field to see what it does. Click or press Escape to leave.
+ro: Mutați mouse-ul peste un buton sau câmp pentru a vedea ce face. Faceți clic sau apăsați Escape pentru a ieși.
+
+# --- Plot dock (gui/plot.rs) ---
+
+en: None
+ro: Niciunul
+
+en: Line
+ro: Linie
+
+en: Impulse
+ro: Impuls
+
+en: Plot saved to {path}
+ro: Graficul a fost salvat în {path}
+
+en: The plot could not be saved: {e}
+ro: Graficul nu a putut fi salvat: {e}
+
+en: Browse a table or run a query to plot its data.
+ro: Navigați într-un tabel sau executați o interogare pentru a-i desena datele.
+
+en: Column
+ro: Coloană
+
+en: Colour
+ro: Culoare
+
+en: (row number)
+ro: (număr rând)
+
+en: Line type:
+ro: Tip linie:
+
+en: Point shape:
+ro: Formă puncte:
+
+en: Load all data
+ro: Încarcă toate datele
+
+en: Plot up to {max} rows instead of the first {first}
+ro: Desenează până la {max} rânduri în loc de primele {first}
+
+en: Save current plot…
+ro: Salvează graficul curent…
+
+en: PNG image
+ro: Imagine PNG
+
+en: Choose one or more Y columns.
+ro: Alegeți una sau mai multe coloane Y.
+
+en: Showing the first {shown} of {total} rows.
+ro: Se afișează primele {shown} din {total} rânduri.
+
+en: row number
+ro: număr rând
+
+en: The plot could not be captured.
+ro: Graficul nu a putut fi capturat.
+
+en: Circle
+ro: Cerc
+
+en: Diamond
+ro: Romb
+
+en: Square
+ro: Pătrat
+
+en: Cross
+ro: Cruce
+
+en: Plus
+ro: Plus
+
+# --- Edit Pragmas (gui/pragmas.rs) ---
+
+en: not available
+ro: indisponibil
+
+en: Discard the edited values
+ro: Renunță la valorile editate
+
+en: Pragmas saved.
+ro: Pragmele au fost salvate.
+
+# --- Printing (gui/print.rs) ---
+
+en: Could not create the print file: {e}
+ro: Nu s-a putut crea fișierul de tipărit: {e}
+
+en: Could not write the print file: {e}
+ro: Nu s-a putut scrie fișierul de tipărit: {e}
+
+# --- Database Structure (gui/structure.rs) ---
+
+en: temporary
+ro: temporară
+
+en: attached
+ro: atașată
+
+en: {name} ({n} rows)
+ro: {name} ({n} rânduri)
+
+en: on {table}
+ro: pe {table}
+
+en: Clear the filter
+ro: Șterge filtrul
+
+en: Filter tables and columns
+ro: Filtrează tabelele și coloanele
+
+en: Detach this database (DETACH DATABASE)
+ro: Detașează această bază de date (DETACH DATABASE)
+
+en: Browse Table
+ro: Navighează în tabel
+
+en: Export as CSV file…
+ro: Exportă ca fișier CSV…
+
+en: Copy Name
+ro: Copiază numele
+
+en: Copy Create statement
+ro: Copiază instrucțiunea CREATE
+
+en: No database opened.\nUse File > New Database or File > Open Database, or drop a file here.
+ro: Nicio bază de date deschisă.\nFolosiți Fișier > Bază de date nouă sau Fișier > Deschide baza de date, sau trageți aici un fișier.
+
+# --- Import and export (import_export.rs) ---
+
+en: The CSV file does not contain any data.
+ro: Fișierul CSV nu conține date.
+
+en: The table '{table}' has {n} columns but the CSV file has {width}.
+ro: Tabelul '{table}' are {n} coloane, dar fișierul CSV are {width}.
+
+# --- Project files (project.rs) ---
+
+en: The project file is not valid XML: {e}
+ro: Fișierul de proiect nu este XML valid: {e}
+
+en: This is not a DB Viewer project file.
+ro: Acesta nu este un fișier de proiect DB Viewer.
+
+en: The project names no database.
+ro: Proiectul nu indică nicio bază de date.
+
+en: Could not save the project '{path}': {e}
+ro: Nu s-a putut salva proiectul '{path}': {e}
+
+en: The project file is too large.
+ro: Fișierul de proiect este prea mare.
+
+en: Could not read '{path}': {e}
+ro: Nu s-a putut citi '{path}': {e}
+
+# --- Added: texts in calls that span several lines ---
+
+en: menu|View
+ro: Vizualizare
+
+en: Views
+ro: Vederi
+
+en: Indices
+ro: Indecși
+
+en: Triggers
+ro: Declanșatoare
+
+en: This change requires rebuilding the table, but the table is referenced by foreign keys of {tables} and Foreign Keys are enabled, so rows in those tables could be deleted.
+ro: Această modificare necesită reconstruirea tabelului, dar tabelul este referit de chei străine din {tables} și cheile străine sunt activate, deci rânduri din acele tabele ar putea fi șterse.
+
+en: {keyword} cannot be executed while there are pending changes. Please write or revert your changes first.
+ro: {keyword} nu poate fi executat cât timp există modificări în așteptare. Scrieți sau anulați mai întâi modificările.
+
+en: -- The table is rebuilt: a new table is created, the data is copied and\n-- indices, triggers and views are recreated.
+ro: -- Tabelul este reconstruit: se creează un tabel nou, datele sunt copiate și\n-- indecșii, declanșatoarele și vederile sunt recreate.
+
+en: Foreign keys of {tables} refer to this table. OK first writes all pending changes to the database file, then rebuilds the table with Foreign Keys switched off and writes the result. It cannot be undone.
+ro: Chei străine din {tables} se referă la acest tabel. OK scrie mai întâi toate modificările în așteptare în fișierul bazei de date, apoi reconstruiește tabelul cu cheile străine dezactivate și scrie rezultatul. Nu poate fi anulat.
+
+en: These changes rebuild the table: a new table is created, the data is copied and indices, triggers and views are recreated. Indices on removed fields are deleted.
+ro: Aceste modificări reconstruiesc tabelul: se creează un tabel nou, datele sunt copiate, iar indecșii, declanșatoarele și vederile sunt recreate. Indecșii câmpurilor eliminate sunt șterși.
+
+# --- Browse Data: toolbar, find bar, column search and cell menu ---
+
+en: Between this and…
+ro: Între aceasta și…
+
+en: Case Sensitive
+ro: Sensibil la majuscule
+
+en: Click here to jump to the specified record
+ro: Faceți clic aici pentru a sări la înregistrarea indicată
+
+en: Close Find Bar
+ro: Închide bara de căutare
+
+en: Close column search
+ro: Închide căutarea coloanelor
+
+en: Containing
+ro: Conține
+
+en: Cut
+ro: Decupează
+
+en: Duplicate record
+ro: Duplică înregistrarea
+
+en: Enter column name
+ro: Introduceți numele coloanei
+
+en: Row number to go to
+ro: Numărul rândului la care să mergi
+
+en: Save the rows that pass the filters as CSV
+ro: Salvează ca CSV rândurile care trec de filtre
+
+en: Save the rows that pass the filters as JSON
+ro: Salvează ca JSON rândurile care trec de filtre
+
+en: Export to CSV
+ro: Exportă în CSV
+
+en: Export to JSON
+ro: Exportă în JSON
+
+en: Find Column
+ro: Caută coloana
+
+en: Find a column by its name (Ctrl+Shift+F)
+ro: Caută o coloană după nume (Ctrl+Shift+F)
+
+en: Find in cells (Ctrl+F)
+ro: Caută în celule (Ctrl+F)
+
+en: Find in table
+ro: Caută în tabel
+
+en: Find next column
+ro: Coloana următoare
+
+en: Next match (Enter, F3)
+ro: Potrivirea următoare (Enter, F3)
+
+en: Find previous column
+ro: Coloana anterioară
+
+en: Previous match (Shift+F3)
+ro: Potrivirea anterioară (Shift+F3)
+
+en: Greater or equal
+ro: Mai mare sau egal
+
+en: Greater than
+ro: Mai mare decât
+
+en: Add a row with the default values to the table shown
+ro: Adaugă un rând cu valorile implicite în tabelul afișat
+
+en: Interpret the search pattern as a regular expression
+ro: Interpretează modelul de căutare ca expresie regulată
+
+en: Invalid regular expression: {e}
+ro: Expresie regulată nevalidă: {e}
+
+en: Less or equal
+ro: Mai mic sau egal
+
+en: Less than
+ro: Mai mic decât
+
+en: No column found
+ro: Nicio coloană găsită
+
+en: Not containing
+ro: Nu conține
+
+en: Not equal to
+ro: Diferit de
+
+en: Type the values of a new row in a dialog
+ro: Introdu valorile unui rând nou într-un dialog
+
+en: Open a new data browser for another table
+ro: Deschide un navigator de date nou pentru alt tabel
+
+en: Print currently browsed table data (Ctrl+P)
+ro: Tipărește datele tabelului navigat (Ctrl+P)
+
+en: Refresh the data in the selected table (F5, Ctrl+R)
+ro: Reîmprospătează datele tabelului selectat (F5, Ctrl+R)
+
+en: Regular Expression
+ro: Expresie regulată
+
+en: Regular expression
+ro: Expresie regulată
+
+en: Replace all
+ro: Înlocuiește tot
+
+en: Replace all matches
+ro: Înlocuiește toate potrivirile
+
+en: Replace next match
+ro: Înlocuiește potrivirea următoare
+
+en: Replace text in cells (Ctrl+H)
+ro: Înlocuiește text în celule (Ctrl+H)
+
+en: Replace with
+ro: Înlocuiește cu
+
+en: Show the rows in their stored order again
+ro: Arată din nou rândurile în ordinea stocată
+
+en: Save Table As…
+ro: Salvează tabelul ca…
+
+en: Save as view
+ro: Salvează ca vedere
+
+en: Create a view with the filters, sorting and display formats shown here
+ro: Creează o vedere cu filtrele, sortarea și formatele de afișare arătate aici
+
+en: Save the table as it is shown now
+ro: Salvează tabelul așa cum este afișat acum
+
+en: Table or view whose data is shown
+ro: Tabelul sau vederea ale cărei date sunt afișate
+
+en: Text to search for, using the options next to it
+ro: Text de căutat, cu opțiunile de alături
+
+en: Replacement text
+ro: Text de înlocuire
+
+en: Upper and lower case must match
+ro: Literele mari și mici trebuie să se potrivească
+
+en: The found pattern must match the whole cell
+ro: Modelul găsit trebuie să se potrivească cu toată celula
+
+en: Filter by This Exact Value
+ro: Filtrează după exact această valoare
+
+en: Whole Cell
+ro: Toată celula
+
+# --- Browse Data: selection in the status bar ---
+
+en: . Sum: {sum}; Average: {average}; Min: {min}; Max: {max}
+ro: . Sumă: {sum}; Medie: {average}; Min: {min}; Max: {max}
+
+en: {rows} row(s), {columns} column(s)
+ro: {rows} rând(uri), {columns} coloană/coloane
+
+# --- Execute SQL: tabs, find bar, editor menu, collations ---
+
+en: -- EXECUTING ALL IN '{tab}'\n--
+ro: -- SE EXECUTĂ TOT ÎN '{tab}'\n--
+
+en: -- EXECUTING LINE IN '{tab}'\n--
+ro: -- SE EXECUTĂ LINIA ÎN '{tab}'\n--
+
+en: -- EXECUTING SELECTION IN '{tab}'\n--
+ro: -- SE EXECUTĂ SELECȚIA ÎN '{tab}'\n--
+
+en: Close Tab
+ro: Închide fila
+
+en: Close the database file (Ctrl+F4)
+ro: Închide fișierul bazei de date (Ctrl+F4)
+
+en: Do you want to save the changes made to the SQL file {file}?
+ro: Doriți să salvați modificările aduse fișierului SQL {file}?
+
+en: This SQL tab has changes. Save them in a new project file?
+ro: Această filă SQL are modificări. Le salvezi într-un fișier de proiect nou?
+
+en: Do you want to save the changes made to this SQL tab in the project file '{file}'?
+ro: Doriți să salvați modificările acestei file SQL în fișierul de proiect '{file}'?
+
+en: Duplicate Tab
+ro: Duplică fila
+
+en: Find and Replace…
+ro: Caută și înlocuiește…
+
+en: Find…
+ro: Caută…
+
+en: Rename Tab
+ro: Redenumește fila
+
+en: Some SQL tabs have unsaved changes. Do you want to save them? SQL files are saved to their files, the other tabs in the project file.
+ro: Unele file SQL au modificări nesalvate. Doriți să le salvați? Fișierele SQL se salvează în fișierele lor, celelalte file în fișierul de proiect.
+
+en: The file "{file}" was modified by another program. Do you want to reload it?
+ro: Fișierul „{file}” a fost modificat de alt program. Doriți să-l reîncărcați?
+
+en: Matches must be whole words
+ro: Potrivirile trebuie să fie cuvinte întregi
+
+en: Whole Words
+ro: Cuvinte întregi
+
+en: Reloading discards your changes.
+ro: Reîncărcarea renunță la modificările tale.
+
+# --- Main window: tabs, window layout, recent files, status bar ---
+
+en: All tabs are closed. Show them again from the View menu.
+ro: Toate filele sunt închise. Afișați-le din nou din meniul Vizualizare.
+
+en: Busy
+ro: Ocupat
+
+en: Clear List
+ro: Golește lista
+
+en: Close Edit Pragmas and hide all docks
+ro: Închide Editare pragme și ascunde toate panourile
+
+en: Ctrl+Shift+{n}: open read-only
+ro: Ctrl+Shift+{n}: deschide doar pentru citire
+
+en: Docks at the Bottom
+ro: Panouri jos
+
+en: Docks on the Left
+ro: Panouri în stânga
+
+en: Docks on the Right
+ro: Panouri în dreapta
+
+en: Docks at the Top
+ro: Panouri sus
+
+en: Reset Window Layout
+ro: Resetează aranjarea ferestrelor
+
+en: SQL is being executed
+ro: Se execută SQL
+
+en: Simplify Window Layout
+ro: Simplifică aranjarea ferestrelor
+
+en: The database file was changed by another program; the data was refreshed.
+ro: Fișierul bazei de date a fost modificat de alt program; datele au fost reîmprospătate.
+
+en: The text encoding of the database
+ro: Codificarea textului bazei de date
+
+en: Top
+ro: Sus
+
+en: Window Layout
+ro: Aranjarea ferestrelor
+
+# --- Preferences ---
+
+en: "Double quotes" (standard SQL, recommended)
+ro: "Ghilimele duble" (SQL standard, recomandat)
+
+en: Always start in this folder
+ro: Începe mereu în acest dosar
+
+en: Ask whether to save changed SQL tabs that are not linked to a file in a project file when quitting
+ro: La ieșire, întreabă dacă filele SQL modificate care nu sunt legate de un fișier se salvează într-un fișier de proiect
+
+en: At character boundaries
+ro: La limitele caracterelor
+
+en: At whitespace boundaries
+ro: La limitele spațiilor
+
+en: At word boundaries
+ro: La limitele cuvintelor
+
+en: Open the most recent database when DB Viewer starts
+ro: Deschide cea mai recentă bază de date când pornește DB Viewer
+
+en: Choose a folder
+ro: Alegeți un dosar
+
+en: Show a close button on each tab
+ro: Arată un buton de închidere pe fiecare filă
+
+en: Code completion
+ro: Completare cod
+
+en: DB file extensions:
+ro: Extensii fișiere BD:
+
+en: Data Browser
+ro: Navigator de date
+
+en: Database
+ro: Bază de date
+
+en: Database encoding
+ro: Codificarea bazei de date
+
+en: Font size of the Database Structure tab
+ro: Mărimea fontului filei Structura bazei de date
+
+en: Default field type
+ro: Tip implicit de câmp
+
+en: Default location
+ro: Locație implicită
+
+en: Delay time (ms)
+ro: Întârziere (ms)
+
+en: Turn off the REGEXP function
+ro: Dezactivează funcția REGEXP
+
+en: Do not provide the REGEXP function (also used by /pattern/ filters). Takes effect when a database is opened.
+ro: Nu oferi funcția REGEXP (folosită și de filtrele /model/). Are efect la deschiderea unei baze de date.
+
+en: Error indicators
+ro: Indicatori de eroare
+
+en: Escape character
+ro: Caracter de escape
+
+en: Export Settings…
+ro: Exportă setările…
+
+en: Extensions
+ro: Extensii
+
+en: File name patterns of the Open Database dialog, separated by spaces, e.g. *.db *.sqlite
+ro: Modelele de nume de fișiere ale dialogului Deschide baza de date, separate prin spații, de ex. *.db *.sqlite
+
+en: Font size
+ro: Dimensiune font
+
+en: Foreign keys
+ro: Chei străine
+
+en: Formatted
+ro: Formatate
+
+en: General
+ro: General
+
+en: Horizontal tiling
+ro: Alăturare orizontală
+
+en: Import Settings…
+ro: Importă setările…
+
+en: Write SQL keywords in capitals
+ro: Scrie cuvintele cheie SQL cu majuscule
+
+en: Loading other extensions is not supported for security reasons.
+ro: Încărcarea altor extensii nu este acceptată din motive de securitate.
+
+en: Max Recent Files:
+ro: Număr maxim de fișiere recente:
+
+en: Most characters shown in a cell of the grid
+ro: Numărul maxim de caractere afișate într-o celulă a grilei
+
+en: NULL
+ro: NULL
+
+en: Never
+ro: Niciodată
+
+en: Normal size
+ro: Dimensiune normală
+
+en: Show just the icon
+ro: Arată doar pictograma
+
+en: Show just the text
+ro: Arată doar textul
+
+en: Ask whether to keep SQL tabs in a new project file
+ro: Întreabă dacă filele SQL se păstrează într-un fișier de proiect nou
+
+en: Quotes for identifiers
+ro: Ghilimele pentru identificatori
+
+en: Regular
+ro: Obișnuite
+
+en: Remember last location
+ro: Ține minte ultima locație
+
+en: Remember last location for current session only
+ro: Ține minte ultima locație doar pentru sesiunea curentă
+
+en: Show schema statements on one line
+ro: Arată instrucțiunile schemei pe un singur rând
+
+en: Results font size
+ro: Dimensiunea fontului rezultatelor
+
+en: SQL
+ro: SQL
+
+en: SQL run each time a database is opened
+ro: SQL rulat de fiecare dată când se deschide o bază de date
+
+en: Save these settings to a file
+ro: Salvează aceste setări într-un fișier
+
+en: Settings exported to {path}.
+ro: Setările au fost exportate în {path}.
+
+en: Settings files
+ro: Fișiere de setări
+
+en: Settings imported. Press OK to use them.
+ro: Setările au fost importate. Apăsați OK pentru a le folosi.
+
+en: Draw images inside cells
+ro: Desenează imaginile în celule
+
+en: Show the data again when another program changes a database that is opened read-only
+ro: Afișează din nou datele când alt program modifică o bază de date deschisă doar pentru citire
+
+en: Show the editor and the results side by side
+ro: Afișează editorul și rezultatele alăturate
+
+en: Most characters shown per cell
+ro: Numărul maxim de caractere afișate pe celulă
+
+en: Tab size
+ro: Dimensiune tab
+
+en: The file is not a DB Viewer settings file.
+ro: Fișierul nu este un fișier de setări DB Viewer.
+
+en: The file is too large to be a settings file.
+ro: Fișierul este prea mare pentru a fi un fișier de setări.
+
+en: The image could not be read.
+ro: Imaginea nu a putut fi citită.
+
+en: The quotes that auto-completion writes around names that need them
+ro: Ghilimelele pe care completarea automată le scrie în jurul numelor care au nevoie de ele
+
+en: Text to the right of the icon
+ro: Text în dreapta pictogramei
+
+en: Text below the icon
+ro: Text sub pictogramă
+
+en: Row limit for auto-completion and selection totals
+ro: Limită de rânduri pentru completarea automată și totalurile selecției
+
+en: Time after the last key press before a filter is applied
+ro: Timpul de la ultima apăsare de tastă până la aplicarea unui filtru
+
+en: Toolbar style:
+ro: Stilul barei de instrumente:
+
+en: Turn on foreign key checks when a database is opened
+ro: Activează verificarea cheilor străine la deschiderea unei baze de date
+
+en: Underline the part of the SQL that caused an error
+ro: Subliniază partea din SQL care a cauzat o eroare
+
+en: Use Ctrl+Shift+1 … 9 to open recent files read-only
+ro: Folosește Ctrl+Shift+1 … 9 pentru a deschide fișierele recente doar pentru citire
+
+en: Indent with tab characters
+ro: Indentează cu caractere tab
+
+en: When off, the Tab key inserts spaces up to the next tab stop
+ro: Când este dezactivat, tasta Tab inserează spații până la următorul tab
+
+en: When read-only, refresh on changed file
+ro: În modul doar citire, reîmprospătează la modificarea fișierului
+
+en: Wrap lines
+ro: Încadrare linii
+
+en: Write it before an operator character to search for that character, e.g. \\=1
+ro: Scrieți-l înaintea unui caracter operator pentru a căuta acel caracter, de ex. \\=1
+
+en: [Square brackets]
+ro: [Paranteze drepte]
+
+en: `Grave accents`
+ro: `Accente grave`
+
+en: {kind}: text / background colour
+ro: {kind}: culoarea textului / fundalului
+
+# --- Database Structure and DB Schema dock ---
+
+en: Browsables
+ro: Navigabile
+
+en: Clipboard/Drop Options
+ro: Opțiuni copiere/plasare
+
+en: Copy as set in Clipboard/Drop Options
+ro: Copiază conform opțiunilor de copiere/plasare
+
+en: Edit Index {name}
+ro: Editează indexul {name}
+
+en: Edit Trigger {name}
+ro: Editează declanșatorul {name}
+
+en: Edit View {name}
+ro: Editează vederea {name}
+
+en: Edit the statements and execute them to change the object.
+ro: Editați instrucțiunile și executați-le pentru a modifica obiectul.
+
+en: Enquoted Names
+ro: Nume între ghilimele
+
+en: INSERT Statement
+ro: Instrucțiune INSERT
+
+en: Just Names
+ro: Doar nume
+
+en: Modify Index
+ro: Modifică indexul
+
+en: Modify Trigger
+ro: Modifică declanșatorul
+
+en: Modify View
+ro: Modifică vederea
+
+en: Print the structure of the database (Ctrl+P)
+ro: Tipărește structura bazei de date (Ctrl+P)
+
+en: Printing is available in the Database Structure, Browse Data and Execute SQL tabs.
+ro: Tipărirea este disponibilă în filele Structura bazei de date, Navigare date și Execută SQL.
+
+en: Qualified Names
+ro: Nume calificate
+
+en: Reload the database structure (F5)
+ro: Reîncarcă structura bazei de date (F5)
+
+en: SELECT Statement
+ro: Instrucțiune SELECT
+
+en: Write names in quotes
+ro: Scrie numele între ghilimele
+
+en: Write names with their table (and database)
+ro: Scrie numele cu tabelul lor (și baza de date)
+
+# --- Dialogs: import, export, index, compact ---
+
+en: Abort import
+ro: Întrerupe importul
+
+en: Add expression column
+ro: Adaugă coloană-expresie
+
+en: Advanced
+ro: Avansat
+
+en: An expression column must not contain ';'.
+ro: O coloană-expresie nu trebuie să conțină ';'.
+
+en: File to import
+ro: Fișierul de importat
+
+en: Name of the file to write
+ro: Numele fișierului de scris
+
+en: Conflict strategy:
+ro: Strategie la conflict:
+
+en: Data type detection
+ro: Detectarea tipului de date
+
+en: Import the SQL file into a new database file?\nChoose No to run it on the database that is open now.
+ro: Imporți fișierul SQL într-un fișier nou de bază de date?\nAlege Nu pentru a-l rula pe baza de date deschisă acum.
+
+en: Encoding:
+ro: Codificare:
+
+en: Stop when a value is missing
+ro: Oprește-te când lipsește o valoare
+
+en: File {file} already exists. Please choose a different name.
+ro: Fișierul {file} există deja. Alegeți alt nume.
+
+en: Ignore default values
+ro: Ignoră valorile implicite
+
+en: Ignore row
+ro: Ignoră rândul
+
+en: Index an SQL expression instead of a column
+ro: Indexează o expresie SQL în loc de o coloană
+
+en: Missing value for the NOT NULL column '{column}' in line {line}.
+ro: Valoare lipsă pentru coloana NOT NULL '{column}' la linia {line}.
+
+en: Several rows in each INSERT (VALUES lists)
+ro: Mai multe rânduri în fiecare INSERT (liste VALUES)
+
+en: Other
+ro: Altul
+
+en: Please write or revert the changes of the open database first.
+ro: Scrieți sau anulați mai întâi modificările bazei de date deschise.
+
+en: Read numbers with a decimal comma, like 1 234,5
+ro: Citește numerele cu virgulă zecimală, de ex. 1 234,5
+
+en: Remove this expression column
+ro: Elimină această coloană-expresie
+
+en: Replace existing row
+ro: Înlocuiește rândul existent
+
+en: Replace non-alphanumeric characters in column names
+ro: Înlocuiește caracterele nealfanumerice din numele coloanelor
+
+en: Select the databases to compact:
+ro: Selectați bazele de date de compactat:
+
+en: Stop the import at an empty field of a NOT NULL column without default value
+ro: Oprește importul la un câmp gol al unei coloane NOT NULL fără valoare implicită
+
+en: The file is too large to be converted from its encoding.
+ro: Fișierul este prea mare pentru a fi convertit din codificarea sa.
+
+en: Use INTEGER and REAL for columns with numbers; when off, all columns of a new table are TEXT
+ro: Folosește INTEGER și REAL pentru coloanele cu numere; dezactivat, toate coloanele unui tabel nou sunt TEXT
+
+en: Read numbers in the local format
+ro: Citește numerele în formatul local
+
+en: Compacting writes all pending changes to the database first.
+ro: Compactarea scrie mai întâi toate modificările în așteptare în baza de date.
+
+en: When importing into an existing table, empty fields stay empty instead of getting the default value of the column
+ro: La importul într-un tabel existent, câmpurile goale rămân goale în loc să primească valoarea implicită a coloanei
+
+en: expression, e.g. lower(name)
+ro: expresie, de ex. lower(name)
+
+# --- Edit Database Cell additions ---
+
+en: Copy Hex and Characters
+ro: Copiază hex și caractere
+
+en: Editing row={row}, column={column}
+ro: Editare rând={row}, coloană={column}
+
+en: Evaluation
+ro: Evaluare
+
+en: Fit to window
+ro: Potrivește în fereastră
+
+en: Open in default application
+ro: Deschide în aplicația implicită
+
+en: Original size
+ro: Dimensiune originală
+
+en: RTL Text
+ro: Text de la dreapta la stânga
+
+en: Save file reference…
+ro: Salvează referință la fișier…
+
+en: Store the name of a file in this cell instead of its contents
+ro: Stochează în această celulă numele unui fișier în loc de conținutul lui
+
+en: The cell editor contains data that has not been applied to the database yet.\nDo you want to apply the edited data to the cell it came from?
+ro: Editorul de celule conține date care nu au fost încă aplicate bazei de date.\nDoriți să aplicați datele editate celulei din care provin?
+
+en: The data is not valid. Do you really want to apply it to the cell?
+ro: Datele nu sunt valide. Sigur doriți să le aplicați celulei?
+
+en: The expression could not be evaluated: {e}
+ro: Expresia nu a putut fi evaluată: {e}
+
+en: The cell editor has changes that are not applied
+ro: Editorul de celulă are modificări neaplicate
+
+en: Zoom
+ro: Mărire
+
+# --- Plot dock additions ---
+
+en: Automatic
+ro: Automat
+
+en: BMP image
+ro: Imagine BMP
+
+en: Bars of a label X axis are stacked instead of side by side
+ro: Barele unei axe X cu etichete sunt stivuite în loc să fie alăturate
+
+en: Date/Time
+ro: Dată/Oră
+
+en: Fixed number format
+ro: Format numeric fix
+
+en: JPEG image
+ro: Imagine JPEG
+
+en: Label
+ro: Etichetă
+
+en: Logarithmic scale (X)
+ro: Scară logaritmică (X)
+
+en: Logarithmic scale (Y)
+ro: Scară logaritmică (Y)
+
+en: Numeric
+ro: Numeric
+
+en: Open the plot as an image to print it
+ro: Deschide graficul ca imagine pentru a-l tipări
+
+en: Show legend
+ro: Afișează legenda
+
+en: Stacked bars
+ro: Bare stivuite
+
+en: Write the axis numbers without abbreviations
+ro: Scrie numerele axelor fără prescurtări
+
+en: X axis:
+ro: Axa X:
+
+# --- Browse Data grid additions ---
+
+en: Align Left
+ro: Aliniază la stânga
+
+en: Align Right
+ro: Aliniază la dreapta
+
+en: 16-byte GUID to text
+ro: GUID de 16 octeți în text
+
+en: Bold (Ctrl+B)
+ro: Îngroșat (Ctrl+B)
+
+en: Center Horizontally
+ro: Centrează orizontal
+
+en: Remove All Conditional Formats
+ro: Elimină toate formatele condiționale
+
+en: Copy column name
+ro: Copiază numele coloanei
+
+en: Equal to
+ro: Egal cu
+
+en: Hide Columns
+ro: Ascunde coloanele
+
+en: In range
+ro: În interval
+
+en: Is NULL
+ro: Este NULL
+
+en: Is empty
+ro: Este gol
+
+en: Is not NULL
+ro: Nu este NULL
+
+en: Is not empty
+ro: Nu este gol
+
+en: Opening '{value}'…
+ro: Se deschide '{value}'…
+
+en: Select column
+ro: Selectează coloana
+
+en: Set Filter Expression
+ro: Setează expresia de filtrare
+
+en: Underline (Ctrl+U)
+ro: Subliniat (Ctrl+U)
+
+en: Base a Conditional Format on This
+ro: Bazează un format condițional pe aceasta
+
+en: Value is not a valid URL or filename: {value}
+ro: Valoarea nu este un URL sau nume de fișier valid: {value}
+
+en: Microseconds since 1601 to date
+ro: Microsecunde din 1601 în dată
+
+en: Microseconds since 1601 to local time
+ro: Microsecunde din 1601 în ora locală
+
+# --- Foreign key values ---
+
+en: No matching value
+ro: Nicio valoare potrivită
+
+# --- Unlock view editing ---
+
+en: Edit this view, using this column to identify the rows. The view needs INSTEAD OF triggers.
+ro: Editează această vedere folosind această coloană pentru a identifica rândurile. Vederea necesită declanșatoare INSTEAD OF.
+
+en: Lock view editing
+ro: Blochează editarea vederii
+
+en: The view can be edited now; rows are identified by '{key}'. Editing needs INSTEAD OF triggers on the view.
+ro: Vederea poate fi editată acum; rândurile sunt identificate prin '{key}'. Editarea necesită declanșatoare INSTEAD OF pe vedere.
+
+en: Unlock view editing
+ro: Deblochează editarea vederii
+
+# --- Find All ---
+
+en: Find All
+ro: Caută tot
+
+en: Mark all matches
+ro: Marchează toate potrivirile
+
+en: {n} found
+ro: {n} găsite
+
+# --- Font sizes, Sort Keys, reloading SQL files ---
+
+en: Font size:
+ro: Dimensiune font:
+
+en: Ignore any external change of the file without asking
+ro: Ignoră fără să întrebi orice modificare externă a fișierului
+
+en: Asking resumes once the file is changed and saved.
+ro: Întrebarea revine după ce fișierul este modificat și salvat.
+
+en: No to All
+ro: Nu la toate
+
+en: Reload the file on any external change without asking
+ro: Reîncarcă fișierul fără să întrebi la orice modificare externă
+
+en: Sort Keys
+ro: Sortează cheile
+
+en: Sort the keys of JSON objects when the data is formatted
+ro: Sortează cheile obiectelor JSON la formatarea datelor
+
+en: Use an own font size
+ro: Folosește o dimensiune proprie a fontului
+
+en: Yes to All
+ro: Da la toate
+
+# --- Several CSV files ---
+
+en: Each file is imported into a table named after it
+ro: Fiecare fișier este importat într-un tabel cu numele lui
+
+en: Import each file into a table named after it
+ro: Importă fiecare fișier într-un tabel cu numele lui
+
+en: Imported {n} rows from {files} files.
+ro: {n} rânduri importate din {files} fișiere.
+
+en: Match Similar
+ro: Selectează similare
+
+en: Select the files with the same columns as the shown one
+ro: Selectează fișierele cu aceleași coloane ca cel afișat
+
+en: Separate tables
+ro: Tabele separate
+
+# --- Row heights ---
+
+en: Fit row heights to contents
+ro: Potrivește înălțimea rândurilor după conținut
+
+en: Make the rows tall enough for values with several lines
+ro: Fă rândurile suficient de înalte pentru valori pe mai multe linii
+
+# --- Plot: Date, Time and PDF ---
+
+en: Date
+ro: Dată
+
+en: PDF document
+ro: Document PDF
+
+en: Time
+ro: Oră
+
+# --- Edit Index ---
+
+en: Edit Index Definition
+ro: Editează definiția indexului
+
+en: Index '{name}' changed.
+ro: Indexul '{name}' a fost modificat.
+
+en: Move down
+ro: Mută în jos
+
+en: Move up
+ro: Mută în sus
+
+# --- Selection only ---
+
+en: Search and replace only in the text that was selected when this was checked
+ro: Caută și înlocuiește doar în textul selectat când a fost bifată această opțiune
+
+en: Select the text to search in first.
+ro: Selectați mai întâi textul în care să se caute.
+
+en: Selection only
+ro: Doar selecția
+
+# --- Printing cell images ---
+
+en: Text is printed from the web browser; images are opened in the image viewer to print them
+ro: Textul se tipărește din browserul web; imaginile se deschid în vizualizatorul de imagini pentru tipărire
+
+# --- Word wrap in cells ---
+
+en: Wrap long text in cells
+ro: Încadrează textul lung în celule
+
+en: Long text in a cell continues on the next line.
+ro: Textul lung dintr-o celulă continuă pe rândul următor.
+
+# --- Wrap around in the SQL find bar ---
+
+en: Wrap around
+ro: Continuă de la început
+
+en: At the end of the text, continue searching from the other end
+ro: La sfârșitul textului, continuă căutarea de la celălalt capăt
+
+# --- CSV export: other line ends ---
+
+en: The characters written at the end of each line
+ro: Caracterele scrise la sfârșitul fiecărei linii
+
+# --- Export SQL: Keep original CREATE statements ---
+
+en: Write CREATE statements as stored
+ro: Scrie instrucțiunile CREATE așa cum sunt stocate
+
+en: Write the statements as they were written when the objects were created (with comments) instead of in DB Viewer's layout
+ro: Scrie instrucțiunile așa cum au fost scrise la crearea obiectelor (cu comentarii) în loc de aranjarea DB Viewer
+
+# --- Plot: axis type per column ---
+
+en: Axis Type
+ro: Tip axă
+
+en: Only columns with numbers can be plotted on a Y axis
+ro: Doar coloanele cu numere pot fi desenate pe o axă Y
+
+# --- Custom display format checks ---
+
+en: Custom display format must contain a function call applied to {column}
+ro: Un format de afișare personalizat trebuie să conțină un apel de funcție aplicat lui {column}
+
+en: Custom display format must return only one column but it returned {n}.
+ro: Un format de afișare personalizat trebuie să returneze o singură coloană, dar a returnat {n}.
+
+en: Error in custom display format. Message from database engine:\n\n{e}
+ro: Eroare în formatul de afișare personalizat. Mesajul motorului bazei de date:\n\n{e}
+
+# --- Find and Replace dialog (Execute SQL) ---
+
+en: Find and Replace
+ro: Caută și înlocuiește
+
+en: Find text:
+ro: Text de căutat:
+
+en: Replace with:
+ro: Înlocuiește cu:
+
+en: Match exact case
+ro: Potrivire exactă a majusculelor
+
+en: Whole words only
+ro: Doar cuvinte întregi
+
+en: Search backwards
+ro: Caută înapoi
+
+en: Search towards the start of the text instead of towards the end
+ro: Caută spre începutul textului în loc de spre sfârșit
+
+en: When checked, the pattern to find is searched only in the current selection.
+ro: Când este bifat, modelul este căutat doar în selecția curentă.
+
+en: Use regular expressions
+ro: Folosește expresii regulate
+
+en: Find Next
+ro: Caută următorul
+
+en: Go to the next match after the cursor (or before it, when searching backwards)
+ro: Mergi la potrivirea următoare după cursor (sau înaintea lui, la căutarea înapoi)
+
+en: Mark every match in the text
+ro: Marchează fiecare potrivire din text
+
+en: Replace every match in the text
+ro: Înlocuiește fiecare potrivire din text
+
+# --- Collation needed ---
+
+en: Ask before creating unknown collations
+ro: Întreabă înainte de a crea colaționări necunoscute
+
+en: A database can need a collation function that DB Viewer does not know; it can then be replaced by a simple text comparison
+ro: O bază de date poate avea nevoie de o funcție de colaționare pe care DB Viewer nu o cunoaște; ea poate fi atunci înlocuită cu o simplă comparare de text
+
+en: Collation needed! Proceed?
+ro: Colaționare necesară! Continuați?
+
+en: A table in this database requires a special collation function '{name}' that this application can't provide without further knowledge.\nIf you choose to proceed, be aware bad things can happen to your database.\nCreate a backup!
+ro: Un tabel din această bază de date necesită o funcție de colaționare specială '{name}' pe care această aplicație nu o poate oferi fără informații suplimentare.\nDacă alegeți să continuați, baza de date ar putea fi afectată.\nFaceți o copie de rezervă!
+
+en: Yes, and don't ask again
+ro: Da, și nu mai întreba
+
+en: Create unknown collations without asking (Preferences > Database)
+ro: Creează colaționările necunoscute fără să întrebi (Preferințe > Bază de date)
+
+# --- Edit Table: constraint columns ---
+
+en: Available
+ro: Disponibile
+
+en: Selected
+ro: Selectate
+
+en: Add this column
+ro: Adaugă această coloană
+
+en: Remove this column
+ro: Elimină această coloană
+
+# --- Toolbar styles per area ---
+
+en: Main Window
+ro: Fereastra principală
+
+# --- Row count ---
+
+en: determining row count…
+ro: se numără rândurile…
+
+en: {first} – {last} of ≥ {total}
+ro: {first} – {last} din ≥ {total}
+
+en: {first} – {last} of {total} (clipped at {limit} rows)
+ro: {first} – {last} din {total} (limitat la {limit} rânduri)
+
+# --- Edit Database Cell: open with ---
+
+en: Open the contents of this cell in the default application; changes saved there can be applied to the cell
+ro: Deschide conținutul acestei celule în aplicația implicită; modificările salvate acolo pot fi aplicate celulei
+
+en: Open with
+ro: Deschide cu
+
+en: Open the contents of this cell in an application you choose
+ro: Deschide conținutul acestei celule într-o aplicație aleasă de dvs.
+
+en: No application for this kind of data
+ro: Nicio aplicație pentru acest tip de date
+
+en: Other Application
+ro: Altă aplicație
+
+en: Open in application
+ro: Deschide în aplicație
+
+en: Open the link (http, https, ftp, mailto) or the file named in this cell
+ro: Deschide legătura (http, https, ftp, mailto) sau fișierul indicat în această celulă
+
+en: The data of this cell is open in another application. Save it there, then apply it to the cell.
+ro: Datele acestei celule sunt deschise în altă aplicație. Salvați-le acolo, apoi aplicați-le celulei.
+
+en: Apply Saved Data
+ro: Aplică datele salvate
+
+en: Store the file saved in the other application in this cell
+ro: Stochează în această celulă fișierul salvat în cealaltă aplicație
+
+en: Keep the cell as it is
+ro: Păstrează celula așa cum este
+
+en: '{name}' has no program to start.
+ro: '{name}' nu are niciun program de pornit.
+
+en: Could not start '{name}': {e}
+ro: Nu s-a putut porni '{name}': {e}
+
+en: The command of '{name}' has an unclosed quote.
+ro: Comanda lui '{name}' are ghilimele neînchise.
+
+# --- Display format: geometry ---
+
+en: SpatiaLite geometry as an SVG picture
+ro: Geometrie SpatiaLite ca imagine SVG
+
+# --- Font families ---
+
+en: Font
+ro: Font
+
+en: Font:
+ro: Font:
+
+en: SQL editor font
+ro: Fontul editorului SQL
+
+en: Finding the installed fonts…
+ro: Se caută fonturile instalate…
+
+en: Rename Data Browser
+ro: Redenumește navigatorul de date
+
+en: Close Data Browser
+ro: Închide navigatorul de date
+
+en: Set a new name for the data browser. An empty name shows the table name again.
+ro: Setează un nume nou pentru navigatorul de date. Un nume gol afișează din nou numele tabelului.
+
+en: The clipboard holds more cells than are selected.\nPaste all of them anyway?
+ro: Clipboardul conține mai multe celule decât sunt selectate.\nLe lipești totuși pe toate?
+
+en: Add to Filter
+ro: Adaugă la filtru
+
+en: Set to NULL
+ro: Setează la NULL
+
+en: Copy the CREATE statement and, for a table, INSERT statements with its data
+ro: Copiază instrucțiunea CREATE și, pentru un tabel, instrucțiuni INSERT cu datele lui
+
+en: Add New Record
+ro: Adaugă înregistrare nouă
+
+en: Replace all the values you typed with the defaults?
+ro: Înlocuiești toate valorile introduse cu cele implicite?
+
+en: Auto-increment
+ro: Autoincrementare
+
+en: Type the values of the new row. Bold fields must have a value.
+ro: Introdu valorile rândului nou. Câmpurile îngroșate trebuie să aibă o valoare.
+
+en: Error adding record. Message from database engine:\n\n{e}
+ro: Eroare la adăugarea înregistrării. Mesaj de la motorul bazei de date:\n\n{e}
+
+en: Unique constraint
+ro: Constrângere de unicitate
+
+en: The values of the new row. Default values that are left unchanged are filled in by the database.
+ro: Valorile rândului nou. Valorile implicite lăsate neschimbate sunt completate de baza de date.
+
+en: Check constraint: {check}
+ro: Constrângere CHECK: {check}
+
+en: Default value: {default}
+ro: Valoare implicită: {default}
+
+en: Foreign key: {fk}
+ro: Cheie străină: {fk}
+
+en: A table with the name '{table}' already exists in schema '{schema}'.
+ro: Există deja un tabel cu numele „{table}” în schema „{schema}”.
+
+en: Choose another database to move the table there, with its indices and triggers
+ro: Alegeți altă bază de date pentru a muta tabelul acolo, cu indecșii și declanșatoarele lui
+
+en: The database the table is created in
+ro: Baza de date în care este creat tabelul
+
+en: Import CSV file(s)…
+ro: Importă fișier(e) CSV…
+
+en: Open a Database or Project
+ro: Deschide o bază de date sau un proiect
+
+en: Select the action to apply to the dropped file(s).\nNote: only 'Import' will process more than one file.
+ro: Alegeți acțiunea pentru fișierul (fișierele) plasat(e).\nNotă: doar „Import” procesează mai mult de un fișier.
+
+en: Opened '{name}' from recent file list
+ro: „{name}” a fost deschis din lista fișierelor recente
+
+en: Opened '{name}' in read-only mode from recent file list
+ro: „{name}” a fost deschis doar pentru citire din lista fișierelor recente
+
+en: StepLeft
+ro: Treaptă stânga
+
+en: StepRight
+ro: Treaptă dreapta
+
+en: StepCenter
+ro: Treaptă centrată
+
+en: Disc
+ro: Disc
+
+en: Star
+ro: Stea
+
+en: Triangle
+ro: Triunghi
+
+en: TriangleInverted
+ro: Triunghi inversat
+
+en: CrossSquare
+ro: X în pătrat
+
+en: PlusSquare
+ro: Plus în pătrat
+
+en: CrossCircle
+ro: X în cerc
+
+en: PlusCircle
+ro: Plus în cerc
+
+en: Peace
+ro: Simbolul păcii
+
+en: Other (code)
+ro: Altul (cod)
+
+en: Other (printable)
+ro: Altul (imprimabil)
+
+en: The Unicode code of the character, e.g. 9 for a tab
+ro: Codul Unicode al caracterului, de ex. 9 pentru tab
+
+en: The data contains too many control characters to read it with this separator or quote character.
+ro: Datele conțin prea multe caractere de control pentru a fi citite cu acest separator sau caracter de citare.
+
+# --- Syntax highlighting and INI settings files ---
+
+en: Syntax highlighting
+ro: Evidențierea sintaxei
+
+en: Context
+ro: Context
+
+en: Keyword
+ro: Cuvânt cheie
+
+en: Function
+ro: Funcție
+
+en: Comment
+ro: Comentariu
+
+en: Identifier
+ro: Identificator
+
+en: String
+ro: Șir
+
+en: Current line
+ro: Linia curentă
+
+en: Foreground
+ro: Prim-plan
+
+en: Selection background
+ro: Fundalul selecției
+
+en: Selection foreground
+ro: Prim-planul selecției
+
+en: Highlight
+ro: Evidențiere
+
+en: Use the colour of the application style
+ro: Folosește culoarea stilului aplicației
+
+en: Initialization File (*.ini)
+ro: Fișier de inițializare (*.ini)
+
+en: Read settings from a file written by Export Settings or from an INI settings file
+ro: Citește setările dintr-un fișier scris de Exportă setările sau dintr-un fișier de setări INI
+
+en: Nothing was changed: the column(s) {columns} only take numbers (type INTEGER or REAL), but the new value is not a number.
+ro: Nu s-a modificat nimic: coloana/coloanele {columns} acceptă doar numere (tip INTEGER sau REAL), dar noua valoare nu este un număr.
+
+en: Changing pragmas or compacting first writes all pending changes to the database.\nContinue?
+ro: Modificarea pragmelor sau compactarea scrie mai întâi toate modificările în așteptare în baza de date.\nContinui?
+
+en: Execution stopped by the user
+ro: Execuție oprită de utilizator
+
+en: The content of the clipboard is smaller than the range selected.\nDo you want to insert it anyway?
+ro: Conținutul clipboard-ului este mai mic decât zona selectată.\nDoriți să îl inserați oricum?
+
+en: The field '{name}' cannot be removed while it is used by: {sql}\nChange or remove that constraint first.
+ro: Câmpul '{name}' nu poate fi eliminat cât timp este folosit de: {sql}\nModificați sau eliminați mai întâi acea constrângere.
+
+en: The field '{name}' is NOT NULL, but {n} row(s) have no value for it. Give it a default value, or fill in these rows first.
+ro: Câmpul '{name}' este NOT NULL, dar {n} rând(uri) nu au valoare pentru el. Dați-i o valoare implicită sau completați mai întâi aceste rânduri.
+
+en: The database '{path}' of the project was not found. Where is it?
+ro: Baza de date '{path}' a proiectului nu a fost găsită. Unde se află?
+
+en: The database '{path}' of the project was not found. Only the SQL tabs of the project were opened.
+ro: Baza de date '{path}' a proiectului nu a fost găsită. Au fost deschise doar filele SQL ale proiectului.
+
+en: Page Size: SQLite kept the old value. The page size cannot be changed while the journal mode is WAL.
+ro: Dimensiunea paginii: SQLite a păstrat valoarea veche. Dimensiunea paginii nu poate fi schimbată cât timp modul jurnalului este WAL.
+
+en: -- EXECUTING FILE '{file}'\n--
+ro: -- SE EXECUTĂ FIȘIERUL '{file}'\n--
+
+en: Line {line}: {e}
+ro: Linia {line}: {e}
+
+en: The table '{table}' does not exist.
+ro: Tabelul '{table}' nu există.
+
+en: The database file was replaced by another program; it was opened again.
+ro: Fișierul bazei de date a fost înlocuit de alt program; a fost redeschis.
+
+en: Nothing was changed: the column(s) {columns} are NOT NULL and need a value; an empty value is not allowed there.
+ro: Nu s-a modificat nimic: coloanele {columns} sunt NOT NULL și au nevoie de o valoare; o valoare goală nu este permisă acolo.
+
+en: The field '{name}' is NOT NULL, so it needs a default value: rows added without a value for it would be refused. Enter a default value, e.g. {example}.
+ro: Câmpul '{name}' este NOT NULL, deci are nevoie de o valoare implicită: rândurile adăugate fără o valoare pentru el ar fi refuzate. Introduceți o valoare implicită, de ex. {example}.
+
+en: This is one of SQLite's own tables, which SQLite manages and does not let you change or delete. sqlite_sequence keeps the largest AUTOINCREMENT value of each table, so that values are never used twice; it is created when a table has AUTOINCREMENT. Its rows can be edited to reset a counter.
+ro: Acesta este unul dintre tabelele proprii ale SQLite, pe care SQLite îl gestionează și nu vă permite să-l modificați sau să-l ștergeți. sqlite_sequence păstrează cea mai mare valoare AUTOINCREMENT a fiecărui tabel, ca valorile să nu fie folosite de două ori; este creat când un tabel are AUTOINCREMENT. Rândurile sale pot fi editate pentru a reseta un contor.
+
+en: Clear the search
+ro: Șterge căutarea

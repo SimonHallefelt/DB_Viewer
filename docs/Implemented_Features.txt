@@ -1,0 +1,971 @@
+# Implemented Features
+
+The features that DB Viewer implements, and how they behave. The
+features that are still planned are listed in Roadmap.txt.
+
+Last checked against the code: 2026-11-29.
+
+## Main window
+- Menu bar: File, Edit, View, Tools, Help
+- Toolbar row: DB Toolbar (New Database, Open Database with a
+  drop-down for Open Database Read Only, Write Changes, Revert Changes,
+  Undo), Extra DB Toolbar (Attach Database, Close Database; shown by
+  default) and, if switched on, the Project Toolbar; a sun/moon
+  button at the right end switches between the light and dark style
+- Icons on the toolbar buttons, in the schema tree and in the table
+  selector. They were all drawn for DB Viewer
+- Main tabs: Database Structure, Browse Data, Edit Pragmas, Execute SQL
+  (Alt+1 to Alt+4). Each can be hidden and shown again from the View
+  menu; the open tabs are saved.
+- Docks: Edit Database Cell, SQL Log, DB Schema and Plot. Each can be shown
+  or hidden (View menu) and placed on the right (the default: Edit Database
+  Cell at the top, the others as tabs below it), on the left, at the bottom
+  at the top or in a floating window, from the ⏷ menu of the dock or View
+  > Dock Positions (Reset Dock Positions puts all on the right). Docks in
+  the same place are tabs; the panels can be resized; closing a floating
+  window hides the dock. The positions are saved. Docks are moved
+  with a menu, not by dragging
+- Dock shortcuts: Edit Database Cell Ctrl+E, SQL Log Ctrl+L, Plot Ctrl+D,
+  DB Schema Ctrl+I (show or hide)
+- Status bar: the last status message, "Unsaved changes", "Read only",
+  "Busy" while SQL runs, the SQLite version and the text encoding of the
+  database (UTF-8, UTF-16le, UTF-16be)
+- Read-only databases can be refreshed automatically when another program
+  changes the file (setting "refresh_read_only_on_change", off by default
+ )
+- Window title: "DB Viewer - <full path>" (or "In-Memory Database"),
+  followed by "[read only]" and "*" when there are unsaved changes
+- Drag and drop: .sql files are loaded into Execute SQL tabs. Without an
+  open database a database or project file is opened and CSV files
+  (.csv, .tsv, .txt, .dsv, .dat) open the Import CSV dialog. With an open
+  database DB Viewer asks: Open a Database or Project, Attach
+  Database… or Import CSV file(s)… (several files in one import dialog)
+- Shortcuts are ignored while a dialog is open
+- Toolbars wrap onto a second line when the window is narrow
+
+## File menu
+The items are in this order: New Database, New In-Memory Database, Open
+Database, Open Database Read Only, Attach Database (and Detach Database),
+Recent Files, Save Database As, Close Database | Write Changes, Revert
+Changes, Undo | Import, Export | Open Project, Save Project, Save Project
+As, Close Project | Save All | Exit.
+
+- New Database… (Ctrl+N): asks for a file name, creates the file and then
+  opens the Create Table dialog. An existing file at that name is
+  replaced (the save dialog asks first).
+- New In-Memory Database: a database that only exists in memory. Closing it,
+  opening another database or quitting asks whether to save it to a file
+  first (Save As…, Discard, Cancel).
+- Open Database… (Ctrl+O), Open Database Read Only… (Ctrl+Shift+O)
+- File filter: SQLite database files (.db, .sqlite, .sqlite3, .db3, .s3db,
+  .sl3) and All files
+- Recent Files: the last opened files (5 by default, setting
+  "max_recent_files"), Ctrl+1 … Ctrl+9, "Automatically load the last
+  opened DB file at startup" (a check box, also in Preferences) and Clear
+  List; with the setting "recent_read_only_shortcuts", Ctrl+Shift+1 … 9
+  open them read-only. The status bar says "Opened '…' from recent file
+  list" (or "in read-only mode").
+- Detach Database: a submenu with the attached databases
+- Attach Database…: choose a database file, then the schema name to use for
+  it (the file name by default). Its tables and views appear in the schema
+  tree under that name and as "name.table" in Browse Data; they can be
+  browsed, edited and modified like those of the main database. SQLite
+  cannot attach inside a transaction, so pending changes must be written or
+  reverted first.
+- Save Database As…: writes a copy of the database (VACUUM INTO) and
+  continues with the copy. Pending changes are written or
+  discarded first (the usual question is asked).
+- Close Database (Ctrl+F4, Alt+Shift+W)
+- Write Changes (Ctrl+S), Revert Changes and Undo (see below)
+- Projects (.sqbpro): Open Project…, Save Project,
+  Save Project As…, Save All (Ctrl+Shift+S; write changes, save changed
+  SQL files and the project) and Close Project (Ctrl+Shift+W,
+  Ctrl+Shift+F4). A project holds the database file (relative to the
+  project when it is in the same folder), read-only mode, the pragmas stored
+  with it (Foreign Keys, Case Sensitive Like, Temp Store, WAL Auto
+  Checkpoint, Synchronous; set again when the project is opened), attached
+  databases, the current main tab, the tables of all data browsers, the
+  default encoding, the Browse Data settings of each table (filters,
+  global filter, sort order, hidden and frozen columns, rowid column,
+  encoding, display and conditional formats, column styles and widths,
+  plot) and the SQL tabs (text, or the linked file). Project files written by
+  other versions can be opened; settings DB Viewer does not have (dock layout) are
+  ignored. Opening a project never executes SQL. Projects can also be
+  opened from Open Database…, Recent Files, the command line and by drag
+  and drop.
+- "Do you want to save the changes made to the database file?" with Save,
+  Discard and Cancel before New, Open, Close and Exit, and when the window is
+  closed. Unsaved changes are never written silently.
+- Print… (Ctrl+P, and the print buttons of the tabs; not in
+  the File menu) in Browse Data and Execute SQL: the table (or the
+  selected cells; at most 10,000 rows) or the SQL of the editor is written
+  as an HTML page and opened in the web browser, whose print dialog opens
+  by itself. The page is a private file in
+  $XDG_RUNTIME_DIR, removed at the next print.
+- Import > Database from SQL file…: loads the file into a new Execute SQL tab
+  and executes it
+- Import > Table from CSV file… and Table from CSV data in Clipboard… (see
+  Import CSV below)
+- Export > Database to SQL file…, Table(s) as CSV file…, Table(s) to JSON…
+- Exit (Ctrl+Q)
+
+## Undo (File menu)
+- Undo <last change> (Ctrl+Z; also a toolbar button): reverts the last
+  change, one step at a time. Steps: Edit Cell, Set as NULL, Paste, New
+  Record, Duplicate Record, Delete Record, Create Table, Modify Table,
+  Delete <object>, Create Index, Import CSV, Save as View and Execute SQL
+  (one step per execution). Ctrl+Z is not used while a text field has the
+  focus (text fields have their own undo). Write Changes, Revert Changes
+  and transaction statements typed in Execute SQL (BEGIN, COMMIT, …) clear
+  the undo steps.
+
+## Edit menu
+- Create Table…, Modify Table…, Delete Table… (for the table shown in
+  Browse Data when that tab is open, otherwise the table selected in the
+  Database Structure tab), Create Index…, Preferences…
+
+## View menu
+- Toolbars: DB Toolbar (shown by default), Extra DB Toolbar (Attach
+  Database, Close Database), Project Toolbar (Open Project, Save Project,
+  Save All) and the Format Toolbar of Browse Data; the choice is saved in
+  the settings
+- Show or hide the Edit Database Cell, SQL Log, Plot and DB Schema docks,
+  and the four main tabs
+- Window Layout: Reset Window Layout (Ctrl+0), Simplify Window Layout
+  (Alt+Shift+0: closes Edit Pragmas and hides the docks), Dock Windows at
+  Bottom, at Left Side, at Top, at Right Side
+- Follow desktop style, Light style, Dark style
+- Zoom In, Zoom Out, Reset Zoom (50 % to 300 %)
+
+## Tools menu
+- Compact Database… (VACUUM; asks first and requires that there are no
+  pending changes)
+- Integrity Check, Quick Integrity Check, Foreign-Key Check, Optimize: run
+  the pragma in a new Execute SQL tab
+- Show Row Counts: shows the number of rows of each table and view in the
+  schema tree; the counts are refreshed after changes
+
+## Help menu
+In this order: What's This? | the web pages | Bug Report, Feature
+Request | About, Check for Updates.
+
+- What's This? (Shift+F1): tooltips appear at once; the next click (which
+  does not press anything) or Escape leaves the mode
+- SQLite Documentation (F1), SQLite SQL Syntax: open in the web browser
+- Bug Report… and Feature Request…: open a new issue on the project page
+  with the versions of DB Viewer and SQLite filled in
+- Check for Updates…: shows the version and opens the releases page
+  (DB Viewer makes no network connections by itself)
+- About… (version, SQLite version, license, link to the project page)
+
+## Database Structure tab
+- Toolbar: Create Table, Create Index, Modify <object>, Delete <object>,
+  Print (Ctrl+P: the structure as a page in the web browser) and Refresh
+  (F5)
+- Modify View and Modify Trigger open "DROP … IF EXISTS" and the CREATE
+  statement in a new Execute SQL tab ("Edit View v"), to be changed and
+  executed; Modify Index opens the Edit Index dialog (an index
+  the dialog cannot read is opened as SQL)
+- Drag a table, view or column into the SQL editor: inserts a SELECT or
+  INSERT statement or just the name where it is dropped; the context
+  menu's Copy does the same, and Clipboard/Drop Options choose SELECT
+  Statement, INSERT Statement or Just Names, Qualified Names and
+  Enquoted Names. Dragging an item by its Schema column (DB Structure tab),
+  or Copy in the context menu opened there, gives its CREATE statement
+  and, for a table, an INSERT statement for every row, with the values as
+  SQL literals (NULL, X'…', numbers, quoted text).
+- DB Schema dock: the groups Browsables (all tables and views) and All,
+ 
+- Filter box above the tree: matches table, view, index, trigger and column
+  names (ignoring case). Objects that are shown because of a matching column
+  are expanded and list only the matching columns.
+- Tree with the groups Tables, Indices, Views and Triggers, each with a count.
+  Tables and views can be expanded to show their columns.
+- Clicking anywhere on a row selects it and expands or collapses it
+- Columns: Name, Type (column type, or "on <table>" for indices and
+  triggers), Schema (the CREATE statement on one line; the full statement is
+  shown as a tooltip)
+- Double-click a table or view to browse it
+- Context menu: Browse Table, Modify Table…, Delete <object>…, Export as CSV
+  file…, Copy Name, Copy Create statement
+- Attached databases (and the temp database when it has objects) are shown
+  as nodes below the main database's groups, with their own Tables, Indices,
+  Views and Triggers; their context menu has Detach Database
+- Delete asks for confirmation
+
+## Edit Table Definition dialog (Create Table / Modify Table)
+- Table name and Schema: the database the new table is created in (main,
+  temp or an attached database). For an existing table, choosing another
+  database moves the table there with its data, indices and triggers
+  (refused when the name is taken there).
+- Fields table with the columns Name, Type, NN (not null), PK (primary key),
+  AI (autoincrement), U (unique), Default, Check, Collation and Foreign Key
+  (the referenced table and column, e.g. customers(id), optionally with
+  actions such as ON DELETE CASCADE)
+- Type: an editable drop-down that shows the whole type, lists INTEGER, TEXT,
+  BLOB, REAL and NUMERIC and accepts any other type (e.g. VARCHAR(255))
+- Add, Remove, Move to top, Move up, Move down, Move to bottom
+- Tabs: Fields, Index Constraints, Foreign Keys and Check
+  Constraints, each with a table and the number of entries in its title
+- Index Constraints: Add Primary Key, Add Unique; columns Type, Columns
+  (text such as "a, b DESC" plus a drop-down with Available and Selected
+  lists: add, remove and reorder columns), Name,
+  On Conflict and the resulting SQL
+- Foreign Keys: Add Foreign Key; columns Columns, Referenced Table (with a
+  drop-down of the tables), Referenced Columns (drop-down of the referenced
+  table's columns), Clause (e.g. ON DELETE CASCADE), Name and SQL
+- Check Constraints: Add Check; columns Check, Name and SQL. Table
+  constraints the dialog cannot split into parts are listed here and edited
+  as SQL text
+- Advanced: Without Rowid, Strict, and On Conflict for the primary key of
+  the fields (ROLLBACK, ABORT, FAIL, IGNORE, REPLACE)
+- Live preview of the generated SQL, in a standard layout
+  (composite and AUTOINCREMENT primary keys as a PRIMARY KEY(...) clause)
+- Validation: table and field names, duplicate fields, reserved "sqlite_"
+  names, types, collations, AUTOINCREMENT rules, WITHOUT ROWID needs a
+  primary key, only one primary key, constraints need their columns,
+  referenced table or condition, no ";" in any text
+- Default values that are not numbers, keywords (NULL, TRUE, FALSE,
+  CURRENT_TIME, CURRENT_DATE, CURRENT_TIMESTAMP), quoted strings or
+  expressions in parentheses are quoted automatically
+- Modify Table can change everything: rename the table and fields, change
+  types and constraints, reorder, add and remove fields, and change Without
+  Rowid and Strict. Changes that ALTER TABLE cannot make rebuild the table
+ : a new table is created, the data is copied, and indices,
+  triggers and views are recreated (indices on removed fields are deleted
+  and reported). Constraints that the dialog does not show (conflict
+  clauses, named constraints, foreign key actions, table constraints such as
+  UNIQUE(a, b)) and generated columns are kept exactly as written. The whole
+  change succeeds or fails as one unit and is one undo step.
+- Generated columns are shown, but their definition cannot be edited
+- With Foreign Keys enabled, a table that other tables reference is rebuilt
+  safely: pending changes are written, Foreign Keys are switched
+  off during the rebuild (so ON DELETE actions do not run), a foreign key
+  check must pass, and the result is written. The dialog warns about this
+  before OK is clicked; the change cannot be undone
+
+## Create Index dialog
+- Index name, table (also tables of attached databases; the index is
+  created in the table's database), Unique
+- Column list with a check box per column and ASC/DESC order
+- Partial index clause (WHERE)
+- Preview of the CREATE INDEX statement
+
+## Browse Data tab
+- New Data Browser (➕ in the toolbar, or View > New Data Browser): more
+  Browse Data tabs, each with its own table, filters, sort order and
+  formats; a tab reads its data again when it is shown. Tabs can be closed
+  (the ✖ inside the tab, or Close Data Browser) except the last one. Rename Data Browser
+  (context menu or double-click of a tab) gives a tab a name of its own;
+  an empty name shows the table again. Projects store all data browsers
+  (including custom titles) and the settings of
+  their tables.
+- Toolbar in two framed bands of their own shade
+  (additional request 13): the table band with the table/view selector,
+  New Data Browser, Refresh (F5, Ctrl+R, Ctrl+Enter), Clear Filters, Clear
+  Sorting and "Filter on every column" at the right end; the action band
+  with Save Table As… (Export to CSV, Export to JSON, Save as view; the
+  exports contain the filtered and sorted data), Print | New Record (with
+  a drop-down: New Record, Insert Values…), Delete Record | Format, Find
+  in cells (🔍), Replace, Find Column. The Format toolbar is a third,
+  tinted band. Filter and search boxes have a ✖ that empties them
+  (requests 12 and 14).
+- Ctrl+PageUp / Ctrl+PageDown show the previous / next table
+- Status bar: for a selection of several cells, the number of rows and
+  columns and, below 1000 cells, Sum, Average, Min and Max of the values
+  (text that is not a number counts as 0)
+- Rows are loaded lazily in blocks ("prefetch block size", default 512), so
+  tables with millions of rows scroll smoothly
+- Filter row under the column headers with this syntax:
+  text (contains), =, <>, !=, >, >=, <, <=, a~b (between), =NULL / IS NULL,
+  <>NULL / !=NULL / IS NOT NULL, = or ='' (empty text), /pattern/ (regular
+  expression). The syntax is shown as a tooltip.
+- "Filter on every column": the text is split at spaces into terms (same
+  syntax); a row is shown if every term matches some column. A /regular
+  expression/ term may contain spaces. Projects store each term.
+- Sorting by clicking anywhere on a column title: ascending, descending,
+  none. Ctrl+click adds a column to the sort order (the headers show the
+  position, e.g. ⏶2).
+- Header context menu: Hide Column, Show All Columns, Show rowid column
+  (read-only), Freeze columns / Unfreeze columns, Set Encoding, Edit
+  Display Format…, Edit Conditional Formats…
+- Set Encoding: the encoding of the text stored in the table (UTF-8,
+  ISO-8859-1, ISO-8859-15, Windows-1252, UTF-16LE, UTF-16BE, the other
+  ISO-8859 and Windows code pages, KOI8-R/U, IBM866, Macintosh,
+  Shift_JIS, EUC-JP, EUC-KR, GBK, GB18030, Big5), e.g. for
+  Latin-1 text in a UTF-8 database. Text is shown decoded and edits are
+  stored in that encoding again (characters it cannot hold are refused).
+  "Use for all tables" makes it the default for tables shown afterwards.
+  (the 36 encodings of the WHATWG Encoding Standard that are useful for
+  stored text)
+- Text that is not valid UTF-8 is shown with replacement characters
+  instead of preventing the table from being shown
+- Freeze columns: the columns up to the chosen one (and the row numbers)
+  stay in place when scrolling sideways; both parts scroll up and down
+  together
+- Edit Display Format…: Default, Decimal number, Exponent notation, Hex blob,
+  Hex number, Octal number, Round number, seconds since 2001,
+  milliseconds since 1970, ticks (100 ns) since year 1, Julian day, Unix
+  epoch (UTC or local time), days since 1899-12-30, dd/mm/yyyy, Lower case, Upper case, 16-byte GUID to text,
+  SpatiaLite geometry as an SVG picture (DB Viewer reads the SpatiaLite geometry
+  format itself, so the SpatiaLite extension is not needed), JSON, or a
+  custom SQL expression,
+  checked first (a function call applied to the column that compiles
+  and returns one column; it is only prepared, not run). The values are
+  converted by SQLite; filters and sorting use the stored values.
+  Cells of a formatted column cannot be edited in the grid or the Edit
+  Database Cell dock (the header is shown in italics).
+- Edit Conditional Formats…: rules with a condition in filter syntax, text
+  colour, background colour, bold, italic, underline and alignment; the
+  first rule that matches applies. The conditions are evaluated by SQLite
+  together with the data.
+- Format toolbar (Format button): bold, italic, underline, alignment (left,
+  centre, right, justify; justified cells look left-aligned because they
+  show a single line), text and background colour for the columns of the selection, Clear Format, and
+  the two format dialogs for the current column. Bold uses the Bold face of an
+  installed font family; with the built-in font (which has no bold face)
+  it is drawn by overprinting
+- Filters, sort order, hidden columns, the rowid column, frozen columns,
+  formats and the encoding are remembered per table while the file is open
+- Editing: double-click, F2 or Enter edits the cell; typing into a selected
+  cell starts editing with the typed text, like a spreadsheet; Escape
+  cancels. BLOB values are edited in the Edit Database Cell dock.
+- Cell context menu: Filter by This Exact Value, Add to Filter
+  (Containing, Not containing, Not equal to, Greater than, Less than,
+  Greater or equal, Less or equal, Between this and…, Regular expression),
+  Edit Conditional Formats… (the filter items are hidden when the grid has
+  no filter row), Set to NULL (Alt+Del), Cut (Ctrl+X), Copy (Ctrl+C), Copy
+  with Headers (Ctrl+Shift+C), Copy as SQL (Ctrl+Alt+C; INSERT
+  statements), Paste (Ctrl+V), Print…; Set to NULL, Cut and Paste are
+  shown disabled for read-only data. Jump to referenced record (for single-column
+  foreign keys: browses the referenced table filtered to that record),
+  Duplicate record (Ctrl+Shift+'), Delete Record(s)
+- Row number context menu: Duplicate record, Delete Record(s)
+- Keyboard: Delete deletes the records when whole rows are
+  selected (with the row numbers or Shift+Space), otherwise it empties the
+  selected cells (also Backspace); Alt+Delete sets them to NULL; Cut sets
+  NOT NULL columns to an empty text and others to NULL; Ctrl+' copies the
+  value of the cell above into the editor; Tab and Shift+Tab move through
+  the cells and Tab in the last cell inserts a new record; Ctrl+Space
+  selects the column, Shift+Space the row
+- Every change of cells (Delete, Cut, typing, Paste, Find
+  and Replace, Edit Database Cell, Insert Values) is checked first: text
+  that is not a number is not stored in an INTEGER or REAL column, and
+  nothing is changed then; the error names those columns
+  (Additional_Feature_Requests.txt, request 5)
+- Numbers typed or pasted into a column without a type are stored as
+  numbers; text that
+  would change, such as "007", stays text
+- SQLite's mathematical functions (ceil, floor, mod, pi, power, sqrt, …)
+  are available in SQL (.cargo/config.toml)
+- Find bar below the table, above the navigation bar (Ctrl+F, or Ctrl+H
+  with the replace row): Case Sensitive, Whole Cell, Regular Expression
+  (the replacement can use the groups as $1), next (Enter, F3), previous
+  (Shift+Enter, Shift+F3), Close Find Bar; the search goes cell by cell
+  through the visible columns from the current cell and wraps around.
+  Replace changes the current match; Replace all changes every match as
+  one change (one undo step). NULL and binary cells are skipped; a search
+  looks at no more than 1,000,000 cells.
+- Find Column (Ctrl+Shift+F): a bar below the table that selects and
+  scrolls to the next or previous column whose name contains the text
+  (Case Sensitive); while typing, the current column stays selected if it
+  still matches
+- Insert Values… (the Add New Record dialog): a value for each field.
+  Unchanged fields show their default value (or NULL) in italics and are
+  left out of the INSERT, so SQLite uses the default. NOT NULL fields are
+  bold, primary and foreign keys have an icon, and a tooltip lists the
+  constraints (auto-increment, unique, check, foreign key, default value).
+  Set to NULL (context menu, Alt+Del or the NULL column), Restore Defaults
+  (with a question), and the INSERT statement with the values as SQL
+  literals; numbers are inserted as numbers unless the column has text
+  affinity.
+- Column widths fit the header and the first 50 rows when a table or a
+  query result is first shown (between 40 and 300 points); they can be
+  resized by dragging
+- Rectangular selection with click, Shift+click, row numbers and the keyboard
+  (arrow keys, Page Up/Down, Home/End, Ctrl+Home/End; Shift extends)
+- Copy (Ctrl+C) as tab-separated text, quoted
+- Paste (Ctrl+V or the cell context menu) of tab-separated text: a single value fills all
+  selected cells; a block is pasted from the top-left selected cell and cut
+  off at the last row and column. All cells are changed as one unit, so a
+  constraint error leaves the table unchanged. The pasted cells are selected
+  afterwards. When the block does not fit the selection, DB Viewer asks
+  first ("The content of the clipboard is bigger than the range
+  selected."). An empty unquoted field is pasted as NULL; the character
+  0x01, which some spreadsheets write for a tab inside a cell, becomes a tab.
+- New Record inserts an empty row: columns with a default get
+  their default, NOT NULL columns without a default get 0 (number types),
+  the current date or time (date and time types) or an empty string (text,
+  BLOB and untyped columns), other columns get NULL (additional request 7). An INTEGER
+  PRIMARY KEY gets the next rowid; other single-column keys that are NOT NULL,
+  and keys of WITHOUT ROWID tables, get the largest value plus one. The new
+  row is selected where the current sort order puts it, scrolled into view
+  and shown in the Edit Database Cell dock; filters that would hide it are
+  cleared.
+- Duplicate Record copies the row under the cursor; the key gets a new
+  value as for New Record
+- Save Table As… > Save as view saves the current filters and sort order
+  as a view
+- Navigation bar: scroll to the beginning, one page up, "first – last of
+  total", one page down, scroll to the end, Go to row
+- Row count: a large table of a database file without unwritten
+  changes is counted on a read-only connection of its own while its first
+  rows can already be browsed ("of ≥ n"; more rows become reachable when
+  scrolling to the end); small results are counted from their first rows.
+  Finding, going to the end and Ctrl+A wait for the count. The grid shows
+  at most databrowser/rows_limit rows (10,000,000; set with -o) and then
+  says "(clipped at n rows)"
+- NULL values are shown in italics on a coloured background, BLOBs in
+  italics; numbers are right-aligned; long and multi-line values are
+  shortened in the grid
+- Views and tables of read-only databases are shown read-only. Rows are
+  identified by their rowid; WITHOUT ROWID tables are edited through their
+  primary key.
+
+## Edit Pragmas tab
+- Analysis Limit, Auto Vacuum, Automatic Index, Case Sensitive Like,
+  Checkpoint Full FSYNC, Foreign Keys, Full FSYNC, Ignore Check Constraints,
+  Journal Mode, Journal Size Limit, Locking Mode, Max Page Count, Page Size,
+  Query Only, Recursive Triggers, Secure Delete, Synchronous, Temp Store,
+  User Version, WAL Auto Checkpoint
+- Case Sensitive Like cannot be read from SQLite; DB Viewer shows the value
+  it last set (off when a database is opened)
+- Save and Cancel; a VACUUM is run after changing Page Size or Auto Vacuum
+- The values are re-read when the tab is opened and after Write Changes
+- Note: the SQLite built into DB Viewer enables Foreign Keys by default
+
+## Execute SQL tab
+- REGEXP: `text REGEXP 'pattern'` works in all SQL (regular
+  expressions of the Rust regex crate; NULL gives NULL)
+- Several SQL tabs ("SQL 1", "SQL 2", …): new tab (Ctrl+T), close tab
+  (✖ or Ctrl+W), a "*" marks unsaved editor text
+- Tab context menu: Rename Tab (also by double-clicking the tab), Duplicate
+  Tab ("SQL 1 (1)"), Close Tab; tabs can be reordered by dragging;
+  Ctrl+Tab / Ctrl+Shift+Tab and Ctrl+PageDown / Ctrl+PageUp switch tabs
+- Closing a tab with unsaved changes asks whether to save it: SQL files
+  to their file, other tabs in the project file. Quitting or opening
+  another project asks too when SQL tabs have unsaved changes (tabs that
+  are not linked to a file only with the "Prompt to save SQL tabs in new
+  project file" setting, on by default).
+- SQL files changed by another program are reloaded; a tab with changes of
+  its own asks first ("Reloading discards your changes.")
+- The executed SQL is written to the SQL Log after a header
+  ("-- EXECUTING ALL IN 'SQL 1'", SELECTION or LINE)
+- Unknown collations: "Collation needed! Proceed?" asks before a simple
+  text comparison is created for the collation (Yes, and don't ask again /
+  Yes / No). Execute SQL waits for the answer; browsing repeats
+  the query after Yes. Preferences > Database: Ask before creating unknown
+  collations. The command line creates them without asking. The UTF16 and
+  UTF16CI collations exist
+- Open SQL file(s) (Ctrl+Shift+T; several files open in several tabs),
+  Save SQL file, Save SQL file as…
+- Syntax highlighting (keywords, functions, the names of tables
+  and views, other identifiers, strings and comments, with the colours and
+  font styles of Preferences > SQL), the current line, matching
+  parentheses next to the cursor (an unmatched one in red) and line
+  numbers; font size set in Preferences
+- Execute all, or the selection if there is one (F5, Ctrl+Return, Ctrl+R)
+- Execute the current statement (Shift+F5)
+- Statements run in a background thread: the window stays responsive, the
+  editor stays visible (read-only) below a bar with the elapsed time and
+  "Stop SQL execution", which interrupts the statement. Menus, toolbar and
+  shortcuts are disabled meanwhile. Closing the window during a run stops
+  it first.
+- Auto-completion: while typing a word of three or more letters, after
+  "table." or on Ctrl+Space, a popup suggests table, view and column names
+  (quoted when needed), common functions and SQL keywords; after "table."
+  only that table's columns. Up/Down select, Enter or Tab insert, Escape
+  closes, a click inserts.
+- Statements are split correctly, including strings, comments and
+  CREATE TRIGGER … BEGIN … END bodies
+- Result grid for the last statement; SELECT/WITH/VALUES results are loaded
+  lazily, other results (e.g. PRAGMA) are collected up to 100,000 rows
+- Message pane: "Execution finished without errors." with rows returned or
+  affected, the time taken and the line of the statement; errors show the
+  error and the failing statement. Execution stops at the first error.
+- Error position: on a syntax error the offending word is selected in the
+  editor and the message names its line and column
+- Find bar (Ctrl+F): Case Sensitive, Whole Words, Regular Expression,
+  next (Enter, F3), previous (Shift+Enter, Shift+F3), Find All, Close Find
+  Bar; searching starts with the selected text
+- Find and Replace dialog (Ctrl+H): Find text, Replace with,
+  Match exact case, Whole words only, Wrap around, Search backwards,
+  Selection only, Use regular expressions (the replacement can use groups
+  as $1); Find Next (F3), Replace, Find All, Replace All, Close. It shares
+  the text and options with the find bar
+- Editor context menu: Cut, Copy, Paste, Select All, Find…, Find and
+  Replace…, Un/comment, Print…
+- Un/comment (Ctrl+/): adds "-- " to the selected lines, or removes it if
+  all of them are already comments
+- Changes made with SQL are collected in the savepoint like all other changes.
+  VACUUM, ATTACH, DETACH and pragma assignments are refused while there are
+  pending changes.
+- Save these results: export the results to CSV or JSON, or save a
+  SELECT as a view
+- Clicking a result cell shows it in the Edit Database Cell dock (read-only)
+
+## Edit Database Cell dock
+- Shows the selected cell of Browse Data or of a query result
+- Mode: Text, Binary, Image, JSON and XML
+  - Auto-switch (on by default): the mode follows the data of each cell
+    (images, binary data, JSON, XML or text); choosing a mode by hand turns
+    it off
+  - Binary: the bytes as editable hex digits, 16 per line (values over
+    1 MiB are shown in part and cannot be edited)
+  - Image: PNG, JPEG, GIF, BMP and ICO images, shrunk to fit, with their size
+    in pixels; Import… replaces the image
+  - JSON and XML: the data is checked while typing (errors with line and
+    column; Apply is disabled until it is valid). Auto-format indents the
+    data when it is loaded and removes the indentation when it is saved.
+  - Edits are carried over when the mode is changed; binary data cannot be
+    shown in the text modes
+- Type and size of the value ("Type of data currently in cell: …")
+- Import… a file into the cell (text, or BLOB for binary files and images),
+  Export… the cell to a file (the name suggests the format), Set as NULL,
+  Apply (Ctrl+Return)
+- Word wrap (on by default)
+- Editable only for cells of the Browse Data tab of a writable table
+
+## Plot dock
+- A tab next to SQL Log and DB Schema (View > Plot); plots the data of the
+  visible tab: the Browse Data grid or the current query result, with its
+  filters and sort order
+- Column table: X (one column or the row number), Y1 and Y2 (any number of
+  columns, on the left or the right axis), a colour per series and the
+  Axis Type of each column (Numeric, Date, Date/Time, Time or Label, found
+  from its first 1,000 values);, only Numeric columns can be
+  chosen for Y1 and Y2
+- X values: numbers, dates and times (YYYY-MM-DD [HH:MM[:SS]], shown as
+  dates with calendar-aligned grid lines) or text (categories)
+- Y values: numbers and numeric text; other values are left out
+- Line type: None, Line, StepLeft, StepRight, StepCenter,
+  Impulse; Point shape: None, Cross, Plus, Circle, Disc, Square, Diamond,
+  Star, Triangle, TriangleInverted, CrossSquare, PlusSquare, CrossCircle,
+  PlusCircle, Peace. Projects store them as numbers.
+- Legend, zooming and panning with the mouse, double-click to reset
+- The first 10,000 rows are plotted; Load all data plots up to 1,000,000
+- Save current plot… writes the plot as a PNG image (later also JPEG, BMP
+  and PDF, and Print; see below)
+
+## SQL Log dock
+- Lists the statements submitted by the user and by the application
+- "Submitted by" filter: All, User, Application; Clear
+- Keeps the last 2000 entries
+
+## DB Schema dock
+- Compact schema tree (Name and Type) with the same filter box as the
+  Database Structure tab; double-click a table or view to browse it
+
+## Import CSV dialog
+- From a file, or from CSV data pasted into the dialog (Table from CSV data
+  in Clipboard; egui can only read the clipboard on Ctrl+V, so the data is
+  pasted into a text box, at most 64 MiB)
+- Table name (default: the file name), column names in first line, field
+  separator (",", ";", Tab, "|"), quote character (", ', none), trim fields
+- Preview of the first rows
+- New tables get INTEGER, REAL or TEXT columns depending on the data
+- If the table exists, the rows are appended (a warning is shown)
+- The import is part of the pending changes (Write/Revert Changes)
+
+## Export dialogs
+- Table(s) as CSV: table/view selection (Select All, Deselect All), column
+  names in first line, field separator, quote character, new line characters
+  (LF or CR+LF). Several tables are written as one file each into a chosen
+  folder.
+- Table(s) to JSON: table/view selection, pretty print
+- Database to SQL file: table selection, keep column names in INSERT INTO,
+  Everything / Schema only / Data only, keep old schema (CREATE … IF NOT
+  EXISTS) or overwrite old schema (DROP … IF EXISTS before each table,
+  index, view and trigger, then CREATE), Write CREATE statements as stored
+  (off by default: tables and indices are then written in the
+  layout of the Edit Table and Edit Index dialogs, without comments;
+  virtual tables, views and triggers keep their statements). Indices and
+  triggers of the selected tables and all views are included. The dump is
+  wrapped in BEGIN TRANSACTION … COMMIT.
+
+## Save as View dialog
+- View name and a preview of the CREATE VIEW statement; filter values are
+  written into the view as quoted literals
+
+## Preferences dialog
+Tabs; OK applies the changes, Cancel discards them.
+- General: Default location of the file dialogs (Remember last location,
+  Always start in this folder, Remember last location for current session
+  only (the default); each kind of file remembers its own folder and the
+  home folder is used when none is known), language, application style,
+  zoom, toolbar styles (icon only, text only, text beside or under the
+  icon) for the Main Window, Database Structure, Browse Data, Execute SQL
+  and Edit Database Cell toolbars with sensible defaults,
+  Max Recent Files, Ctrl+Shift+1 … 9 open recent files read-only,
+  automatically load the last opened DB file at startup, Prompt to save SQL
+  tabs in new project file, DB file extensions (the patterns of the Open
+  Database dialog)
+- Database: Database encoding of new databases (UTF-8, UTF-16), Foreign
+  keys (on by default), Show schema statements on one line
+  (each line break and the white space around it become one space), When
+  read-only refresh on changed file, Default field type, Database
+  structure font size, prefetch block size, SQL to execute after opening
+  database
+- Data Browser: font size, text and background colours for NULL, regular,
+  formatted and binary values, text for NULL values, Most characters shown per cell,
+  Row limit for auto-completion and selection totals, Draw images
+  inside cells (small pictures of PNG, JPEG, GIF, BMP and ICO values), filter delay
+  time and escape character
+- SQL: Syntax highlighting table: Colour, Bold, Italic and
+  Underline of Keyword, Function, Table, Comment, Identifier and String,
+  and the colours of Current line, Background, Foreground, Selection
+  background, Selection foreground and Highlight (matching parentheses);
+  default colours for the light and dark style (keywords,
+  functions and tables bold). Double-quoted text is shown as an
+  identifier only when double quotes are the quotes for identifiers. A
+  new application style resets the colours to its own. The
+  Edit Database Cell dock uses the same colours and font styles for JSON
+  and XML.
+  Editor font size, results font size, tab size, Use tabs for
+  indentation (otherwise Tab inserts spaces), Wrap lines (never, at word,
+  character or whitespace boundaries), Quotes for identifiers (written by
+  auto-completion), Code completion, Write SQL keywords in capitals, Error
+  indicators (the failing part is underlined in red), Horizontal tiling
+  (editor and results side by side), Show a close button on each tab
+- Extensions: Turn off the REGEXP function
+- Language: System (the desktop language), English, English (United
+  Kingdom) (the same texts, which use British spelling), Bahasa Indonesia
+  (Indonesian), Deutsch (German), Español (Spanish), Français (French),
+  Italiano (Italian), Nederlands (Dutch), Polski (Polish), Português do
+  Brasil (Brazilian Portuguese), Română (Romanian), Svenska (Swedish),
+  Türkçe (Turkish), Čeština (Czech), Русский (Russian), Українська
+  (Ukrainian), ਪੰਜਾਬੀ (Punjabi, in the Gurmukhi script, drawn with an
+  installed font such as Noto Sans Gurmukhi), 日本語 (Japanese), 简体中文
+  (Simplified Chinese), 繁體中文 (Traditional Chinese), 한국어 (Korean).
+  Menu letters (Alt+letter) are underlined only when they are Latin
+  letters or digits that can be typed.
+  The change takes effect at once, without a restart. See translations/README.md for adding a language.
+- Restore Defaults, Clear recent files list, Export Settings… and Import
+  Settings… (a settings file of DB Viewer, or an INI settings file:
+  the settings DB Viewer has, including colours,
+  are read; the others keep their values)
+
+## Command line
+- db_viewer [DATABASE | PROJECT | CSV-FILE]: a database, a project file
+  (*.sqbpro), or a CSV file that is imported into an in-memory database
+- -R/--read-only, -t/--table TABLE (browse it, or the target table of an
+  import), -s/--sql FILE (can be repeated; each file is loaded into an
+  Execute SQL tab and executed), --import-csv FILE (can be repeated;
+  imports into the database or a new in-memory database with the Import
+  CSV dialog)
+- -q/--quit: without a window, import the CSV files and run the SQL files
+  on the database, write the changes and exit
+- -S/--settings FILE (and the variable DB_VIEWER_SETTINGS_FILE), -o/--option
+  and -O/--save-option [GROUP/]SETTING=VALUE (for this run / saved; INI
+  group and setting names such as editor/tabsize, General/toolbarStyle or
+  databrowser/null_text, or DB Viewer's names),
+  -v/--version, -h/--help
+- Subcommands: info, tables, schema,
+  view (with --size and --page) and query (read-only unless --write)
+
+## Dialogs (additions)
+- Import CSV: Encoding (the encodings of Set Encoding), "Other
+  (printable)" and "Other (code)" (a Unicode number) field separator and
+  quote character; any character can be used, also one that is
+  not ASCII such as "§". Advanced:
+  Replace non-alphanumeric characters in column names, Ignore default
+  values, Stop when a value is missing, Data type detection, Read numbers
+  in the local format (decimal comma) and Conflict strategy (Abort import, Ignore
+  row, Replace existing row). A failed import changes nothing.
+- Import CSV of several files in one dialog: a file list with check
+  boxes (click a name to preview it), Select All, Deselect All, Match
+  Similar (the files with the same columns) and Separate tables (each
+  file into a table named after it; otherwise all into one table)
+- Export CSV: "Other" field separator and quote character (any character,
+  also one that is not ASCII)
+- Export SQL: Several rows in each INSERT (VALUES lists); generated
+  columns are left out
+- Create Index: expression columns (e.g. lower(name)) with ASC/DESC
+- Compact Database: choose the databases (main and attached ones); pending
+  changes are written first, with a warning
+- Insert Values: NOT NULL fields in bold
+- Import > Database from SQL file: asks whether to create a new database
+  file for the data or to import into the open database. The name of the
+  new file suggests the SQL file's name; when the chosen file exists, the
+  file dialog is shown again with "File … already exists. Please choose a
+  different name." as its title.
+
+## Edit Database Cell dock (additions)
+- Modes RTL Text (right-aligned text) and Evaluation (an SQL expression,
+  shown as the value's SQL literal; its result is stored)
+- "Editing row=…, column=…"; leaving a cell with unapplied edits asks
+  whether to apply them ("The cell editor has changes that are not applied")
+- JSON or XML that is not valid can be applied after confirming
+- Binary mode shows the ASCII text next to the hex digits; Copy Hex and
+  ASCII (also Ctrl+Shift+C)
+- Open in default application (a private temporary file with an
+  extension that fits the data), Save file reference…, Print…
+- Open with: the installed applications (from their desktop entries, also
+  Flatpak) that open this kind of data, and Other Application with the
+  rest; the program is started without a shell. After opening in another
+  application, "Apply Saved Data" stores the saved file in the cell after
+  editing externally
+- Open in application: opens the link (http, https, ftp, mailto) or
+  the existing file named in a text cell; other link schemes are refused
+- Image mode: Fit to window, Original size and a zoom slider
+
+## Plot dock (additions)
+- X axis type: Automatic, Numeric, Label, Date, Date/Time, Time (HH:MM or
+  HH:MM:SS)
+- Label X axes are drawn as bar charts, side by side or stacked
+- Context menu: Show legend, Stacked bars, Fixed number format,
+  Logarithmic scale (X) and (Y), Copy (to the clipboard), Print… (opens
+  the plot as an image), Save current plot… as PNG, JPEG, BMP or PDF
+  (one page, written by DB Viewer itself without extra libraries)
+- The plot of the shown table (X and Y columns, axes, colours, line style
+  and point shape) is stored in project files and
+  restored when they are opened
+
+## Browse Data grid (additions)
+- Header menu: Select column, Copy column name, Hide Columns (all
+  selected columns at once)
+- Filter box menu: Set Filter Expression (Equal to, Not equal to, Greater
+  than, Less than, Greater or equal, Less or equal, In range, Regular
+  expression, Containing, Not containing, Is NULL, Is not NULL, Is empty,
+  Is not empty), Base a Conditional Format on This, Edit Conditional Formats…,
+  Remove All Conditional Formats
+- Ctrl+Shift+click on a cell follows its foreign key, or opens a URL
+  (http, https, ftp, mailto) in the web browser or a file name (relative
+  to the database's folder) in its default application
+- Display formats: microseconds since 1601 to date and to local time,
+  16-byte GUID to text, JSON
+- Format toolbar: separate Align Left, Center Horizontally, Align Right
+  and Justify buttons; Bold Ctrl+B and Underline Ctrl+U
+- Editing a foreign key cell shows the values of the referenced column
+  that contain the typed text in a drop-down (up to 1000 values)
+
+## Execute SQL (additions)
+- Call tips: while typing the arguments of a common SQLite function, its
+  argument list is shown below the cursor
+- Errors have a Help button that opens the SQLite documentation of the
+  failed statement (SELECT, INSERT, CREATE INDEX, PRAGMA, …)
+- Unlock view editing (header menu of a view): the clicked column
+  identifies the rows and the view can be edited, which needs INSTEAD OF
+  triggers; Lock view editing ends it. The key column is stored in project
+  files (unlock_view_pk).
+- Find All in the find bar marks every match in the editor (until the
+  text changes or the bar is closed)
+
+## Edit Database Cell dock (more)
+- JSON and XML modes highlight keys, strings, numbers, tags, attributes
+  and comments
+
+## More additions (2026-11-14)
+- Font size per column (Format toolbar) and per conditional format rule,
+  stored in project files as a font string
+- Icons drawn for DB Viewer (images/src) on the toolbar buttons:
+  Print, Clear Filters, Clear Sorting, Save Table As, Replace,
+  Find Column, New Data Browser, Un/comment, Save these results, the
+  Edit Database Cell buttons (Import, Export, Set as NULL, Apply, Open in
+  default application, Print), Save current plot, and on the menu items
+  of the File, Edit and Import/Export menus and Preferences
+- Font families: the installed fonts (found in the usual font folders by
+  reading the names in the font files; loaded when first used, with the
+  built-in fonts for missing characters) for each column (Format
+  toolbar), each conditional format rule (both stored in project files),
+  the data grids (Preferences > Data Browser > Font) and the SQL editor
+  (Preferences > SQL > SQL editor font)
+- Characters the built-in fonts lack (Chinese, Japanese, Korean, Arabic,
+  Hebrew, Thai, …) are drawn with an installed font that has them (found
+  by reading the character maps of the installed fonts, Noto, DejaVu and
+  Droid fonts first), in the data and everywhere else
+- Edit Database Cell: Sort Keys for JSON when Auto-format is on
+- SQL files changed on disk: "Yes to All" (reload without asking while
+  the tab has no changes) and "No to All" (ignore changes); saving the
+  file asks again
+- Export CSV: line ends LF, CR+LF, CR or any other text (up to 16
+  characters, like "<br>"); fields that contain it are quoted
+- Row number menu: Fit row heights to contents, a check item: while
+  it is on, the rows on screen grow to show values with several lines
+  (up to 30) as you scroll; it stays on when another table is shown
+- Menu bar mnemonics: Alt+F, Alt+E, Alt+V, Alt+L (Tools) and Alt+H open
+  the menus, with the letter underlined; translated menus use
+  the first free letter of their name
+- Column widths are remembered per table while the database is open and
+  stored in project files (column_widths)
+
+## Performance
+- Performance tests for copying and pasting whole rows and columns,
+  browsing, sorting and filtering 200,000 rows, deleting many records,
+  CSV and SQL import/export, large schemas and Find/Replace All (see
+  IMPLEMENTATION.md for how to run them and the measured times)
+- Pasting many cells and deleting many records prepare each statement
+  once and log one entry per statement; deleting is all-or-nothing
+- Modify Index opens the Edit Index dialog with the index's
+  columns in their order (Move up / Move down), ASC/DESC, expression
+  columns (anywhere in the order, also before plain columns), UNIQUE and
+  the WHERE clause; OK drops and creates the index as one change
+- Find bar of the SQL editor: Selection only (Find, Find All and Replace
+  all stay in the text that was selected when the option was checked)
+- Schema tree: Ctrl+click selects several tables, views or columns; Copy
+  and dragging then use all of them (columns of one table become one
+  statement such as SELECT a, b FROM t; other items a list of names)
+- Find bar of the SQL editor: Wrap around (on by default; off, the
+  search stops at the end or the start of the text)
+- Mnemonics inside the menus: each item of an open menu or submenu has a
+  letter underlined; pressing it chooses the item, switches the check box
+  or opens the submenu. In English the standard items
+  use fixed letters (&New Database, Open
+  Data&base Read Only, E&xit, …); other items and translations get the
+  first free initial of a word
+- Preferences > Data Browser: Wrap long text in cells (on by
+  default): rows adjusted with Fit row heights to contents wrap
+  long values at the column width and are tall enough for the wrapped
+  lines
+- Edit Database Cell: Print… also for images (opened in the image viewer
+  to print them)
+
+## Bugs avoided on purpose (2026-11-18)
+
+Mistakes that are easy to make in a program of this kind; each is covered
+by a regression test.
+- Modify Table keeps table and column names exactly, also with spaces at
+  the start or end
+- Modify Table can change only the case of a table name
+- Rebuilding a table keeps its rowids
+- New Record uses the default value of a key column, and a key of
+  several NOT NULL columns gets a new value each time
+- CSV import keeps leading zeros: such columns become TEXT
+- Project files, SQL files and the settings file are written to a
+  temporary file first, which then replaces the old one, so a crash or a
+  full disk never leaves them empty
+- Control characters in SQL tabs are kept in project files
+- Execute SQL: BEGIN, COMMIT/END and ROLLBACK keep the changes pending
+  until Write Changes; BEGIN also works after other changes, and ROLLBACK undoes only the changes since BEGIN
+- Execute SQL: the result of the last query is shown even when
+  statements without results follow it
+- Execute SQL: VACUUM and setting a pragma with pending changes ask
+  "Setting PRAGMA values or vacuuming will commit your current
+  transaction. Are you sure?", and write the changes after Yes
+- Execute SQL: ATTACH creates a database file that does not exist yet
+- Browse Data: BLOBs that hold text are shown as text and can be edited
+  in the grid; they stay BLOBs
+- Browse Data: a column with a display format is sorted by its stored
+  values
+- Browse Data: text filters ignore the case of all letters, not only of
+  ASCII ones ("ü" finds "Ü"); saved views use LIKE
+- Browse Data: filters, hidden columns, formats and widths follow their
+  columns by name when Modify Table adds, removes or moves columns
+- Paste: a cell copied from DB Viewer is pasted as one value, also with
+  line breaks; a quote that does not end its field is text; the question tells whether the clipboard is bigger or smaller
+  than the selection
+- The read-only Edit Database Cell dock and the SQL previews of the
+  dialogs can be selected and copied
+- Edit Database Cell: text that starts with "BM" is not taken for a BMP
+  image
+- Modify Table: removing a field takes it out of primary key, unique and
+  foreign key constraints (constraints without columns are removed); a
+  CHECK constraint or default that uses it is named in an error
+- Modify Table: a NOT NULL field without a default on rows without a
+  value gets a clear message
+- Export SQL: a statement that ends with a -- comment gets its ";" on
+  the next line; SQLite's internal tables are not offered, and
+  the AUTOINCREMENT counters of the exported tables are written as
+  DELETE FROM / INSERT INTO sqlite_sequence statements
+- Export CSV and JSON: binary BLOBs are written in Base64; in
+  CSV, BLOBs that hold text are written as text
+- Export CSV: fields with any Unicode line break are quoted; the
+  encoding of the file can be chosen (UTF-16 gets a byte order mark)
+- Import CSV into an existing table: when the header line names columns
+  of the table, the data goes into those columns in any order
+- Open Project: when the project's database file is missing, DB Viewer
+  asks where it is; without one, the SQL tabs of the project are still
+  opened
+- Save Database As: the copy opens writable, also when the original was
+  opened read-only
+- Browse Data: after an edit moves a row (its key or sort value
+  changed), the row stays selected, so the next edit changes the same
+  record
+- Browse Data: filters work on tables shown with Set Encoding
+- Edit Database Cell: edits left in the editor are applied to their
+  record (found by its key) even when filters or sorting moved it, and quitting asks about them first; a BLOB that holds
+  text is exported with the extension of its mode
+- Database Structure: Copy Create statement copies all selected objects,
+  each statement with its ";"
+- Edit Pragmas: when SQLite keeps the page size (WAL journal mode), a
+  message says so
+- Import Database from SQL file: files too large for the editor are
+  executed from the file, piece by piece; long scripts run
+  faster (line numbers are no longer counted from the start for every
+  statement)
+- The choices of the Import CSV and Export CSV/JSON/SQL dialogs are kept
+  between sessions, also when read from INI
+  settings with Import Settings
+- Execute SQL: query results use the encoding set with "Set encoding for
+  all tables"
+- Edit Database Cell: Auto-format of XML keeps elements that contain
+  text (also mixed with child elements) as they are, so formatting never
+  changes the text, namespaces or attributes
+- Opening a project from Recent Files or as a file asks to save the
+  changed SQL tabs first, like Open Project
+- Browse Data: rows with equal values in the sort columns are ordered by
+  their key, so paging through a sorted table never shows a row twice or
+  leaves one out, and edited rows are found again
+- REAL values are shown, copied, exported to CSV and loaded into the Edit
+  Database Cell dock like SQLite writes them ("3.0", "1.0e+20"), with all
+  the digits needed to read them back as the same number; a REAL 3.0 no
+  longer turns into the INTEGER 3 when its text is applied again in a
+  column without a type
+- Browse Data: vertical tab, form feed, NEL and the Unicode line and
+  paragraph separators count as line breaks in cells, and other control
+  characters are shown as visible symbols (␀, ␛, …)
+- Browse Data: when several cells are copied, an empty text is written
+  as "" so that pasting it gives an empty text again instead of NULL, and values with a lone CR are quoted so they stay one value
+- Browse Data: Refresh (F5, Ctrl+R) reads the schema again, so
+  columns and tables that another program added or dropped are shown
+- Closing the database clears the status bar
+- Edit Pragmas: the values are read again whenever the tab is shown, so
+  PRAGMA statements run in Execute SQL are reflected
+- Cells of virtual tables (FTS5 and others) can be edited again
+- Edit Table: unticking PK also unticks AI, as AUTOINCREMENT needs the
+  primary key; the Advanced section is
+  translated
+- Edit Pragmas: error messages name the pragma in the chosen language
+- Import CSV: empty fields follow these rules: NULL in a new table; in
+  an existing table the column's default, else 0 (INTEGER) or an empty
+  text for NOT NULL columns, else NULL
+- Import CSV: when a row cannot be inserted, the message names its line
+  in the file
+- SQL Log: statements of DB Viewer (New Record, cell edits, …) show the
+  values they write instead of "?"
+- Edit Database Cell: BLOBs with NUL bytes open in Binary mode, like in
+  the grid; data that is applied although it
+  is not valid JSON or XML stays a BLOB when it was one
+- Edit Database Cell: the Word wrap choice is kept between sessions
+  (INI: editor_word_wrap, also read by Import Settings) and follows
+  Restore Defaults
+- Edit Database Cell: text is shown in the data font of the preferences
+  (Data Browser > Font and size); hex stays monospace
+- Plot: the view fits the data again when other columns are chosen or
+  the data changes, also after zooming
+- Older project files open on the table they were saved with
+  (the old current_table entry, serialised or as "schema.name")
+- Command line: -t/--table with a table that does not exist says so
+- Refresh (and the watch of read-only files) opens the database again
+  when another program replaced the file with a new one; the shown
+  table, attached databases and the project are kept
+- Consistent interface (additional request 15): all rows of tabs share
+  one tab widget of fixed height; all toolbars are framed bands; SQL tabs
+  above their toolbar; every dock has a tab header with the ▾ menu.
+
+## Bugs fixed by the second review (2026-11-20)
+
+Found by a review of filters, paste and exports; fixed in DB Viewer:
+- Exact-match filters (=value, <>value) compare a number as text when it
+  is not written the way it reads back, so =007 finds the text "007" and
+  =1.50 the text "1.50"; columns with a type still compare numbers, and
+  computed columns such as count(*) find the number
+- Duplicate Record no longer copies columns of UNIQUE constraints and
+  unique indices, which always failed; they get their default or NULL
+  like in New Record
+- Cells copied from a grid are pasted with their types, also several
+  cells at once, so binary data stays a BLOB instead of becoming its hex
+  text
+- Export to CSV, JSON and SQL writes a temporary file first, which then
+  replaces the old file, so a failed export (a full disk, a character the
+  encoding lacks) keeps the old file instead of a cut-off one

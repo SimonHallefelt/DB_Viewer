@@ -1,0 +1,3425 @@
+# Dutch translation of DB Viewer.
+#
+# Format: pairs of lines, "en: <English text>" followed by "nl: <Dutch
+# text>". In the texts, \n is a line break and \\ a backslash. Names in
+# braces, such as {path}, are filled in by the program and must be kept.
+# See README.md in this folder.
+
+# --- JSON and XML checks (cell_format.rs) ---
+
+en: {message} (line {line}, column {column})
+nl: {message} (regel {line}, kolom {column})
+
+en: Expected '{c}'
+nl: '{c}' verwacht
+
+en: Too deeply nested
+nl: Te diep genest
+
+en: Expected a string as object key
+nl: Een tekenreeks als objectsleutel verwacht
+
+en: Expected ',' or '}'
+nl: ',' of '}' verwacht
+
+en: Expected ',' or ']'
+nl: ',' of ']' verwacht
+
+en: Expected a JSON value
+nl: Een JSON-waarde verwacht
+
+en: Unexpected end of the text
+nl: Onverwacht einde van de tekst
+
+en: Unterminated string
+nl: Niet-afgesloten tekenreeks
+
+en: Invalid \\u escape
+nl: Ongeldige \\u-escape
+
+en: Invalid escape sequence
+nl: Ongeldige escapereeks
+
+en: Control character in string
+nl: Besturingsteken in tekenreeks
+
+en: Invalid number
+nl: Ongeldig getal
+
+en: '&' must start a reference such as &amp;
+nl: '&' moet een verwijzing zoals &amp; beginnen
+
+en: Unknown reference '&{name};'
+nl: Onbekende verwijzing '&{name};'
+
+en: Attributes must be separated by white space
+nl: Attributen moeten door witruimte gescheiden zijn
+
+en: Invalid attribute name
+nl: Ongeldige attribuutnaam
+
+en: Duplicate attribute '{name}'
+nl: Dubbel attribuut '{name}'
+
+en: Attribute '{name}' needs a value
+nl: Attribuut '{name}' heeft een waarde nodig
+
+en: Attribute values must be quoted
+nl: Attribuutwaarden moeten tussen aanhalingstekens staan
+
+en: '<' is not allowed in attribute values
+nl: '<' is niet toegestaan in attribuutwaarden
+
+en: Unterminated attribute value
+nl: Niet-afgesloten attribuutwaarde
+
+en: ']]>' is not allowed in text
+nl: ']]>' is niet toegestaan in tekst
+
+en: '<' inside a tag
+nl: '<' binnen een tag
+
+en: Unterminated markup
+nl: Niet-afgesloten opmaak
+
+en: Invalid end tag
+nl: Ongeldige eindtag
+
+en: Invalid element name
+nl: Ongeldige elementnaam
+
+en: '--' is not allowed inside a comment
+nl: '--' is niet toegestaan binnen commentaar
+
+en: There must be exactly one root element
+nl: Er moet precies één hoofdelement zijn
+
+en: Expected </{open}>
+nl: </{open}> verwacht
+
+en: Text outside the root element
+nl: Tekst buiten het hoofdelement
+
+en: CDATA outside the root element
+nl: CDATA buiten het hoofdelement
+
+en: There is no root element
+nl: Er is geen hoofdelement
+
+en: The data is not a supported image (PNG, JPEG, GIF, BMP or ICO).
+nl: De gegevens zijn geen ondersteunde afbeelding (PNG, JPEG, GIF, BMP of ICO).
+
+en: The image could not be read: {e}
+nl: De afbeelding kon niet worden gelezen: {e}
+
+en: Each byte needs two hex digits
+nl: Elke byte heeft twee hexadecimale cijfers nodig
+
+# --- Settings (config.rs) ---
+
+en: Follow desktop style
+nl: Bureaubladstijl volgen
+
+en: Light style
+nl: Lichte stijl
+
+en: Dark style
+nl: Donkere stijl
+
+en: Edit Database Cell
+nl: Databasecel bewerken
+
+en: SQL Log
+nl: SQL-logboek
+
+en: DB Schema
+nl: DB-schema
+
+en: Plot
+nl: Grafiek
+
+en: Right
+nl: Rechts
+
+en: Left
+nl: Links
+
+en: Bottom
+nl: Onder
+
+en: Floating window
+nl: Zwevend venster
+
+# --- Database (db.rs) ---
+
+en: Table
+nl: Tabel
+
+en: View
+nl: View
+
+en: Index
+nl: Index
+
+en: Trigger
+nl: Trigger
+
+en: Analysis Limit
+nl: Analyselimiet
+
+en: Auto Vacuum
+nl: Auto Vacuum
+
+en: Automatic Index
+nl: Automatische index
+
+en: Case Sensitive Like
+nl: Hoofdlettergevoelige Like
+
+en: Checkpoint Full FSYNC
+nl: Checkpoint Full FSYNC
+
+en: Foreign Keys
+nl: Externe sleutels
+
+en: Full FSYNC
+nl: Full FSYNC
+
+en: Ignore Check Constraints
+nl: CHECK-beperkingen negeren
+
+en: Journal Mode
+nl: Journaalmodus
+
+en: Journal Size Limit
+nl: Maximale journaalgrootte
+
+en: Locking Mode
+nl: Vergrendelingsmodus
+
+en: Max Page Count
+nl: Maximaal aantal pagina's
+
+en: Page Size
+nl: Paginagrootte
+
+en: Query Only
+nl: Alleen query's (Query Only)
+
+en: Recursive Triggers
+nl: Recursieve triggers
+
+en: Secure Delete
+nl: Veilig verwijderen
+
+en: Synchronous
+nl: Synchronisatie
+
+en: Temp Store
+nl: Tijdelijke opslag
+
+en: User Version
+nl: Gebruikersversie
+
+en: WAL Auto Checkpoint
+nl: Automatisch WAL-checkpoint
+
+en: The file '{path}' does not exist.
+nl: Het bestand '{path}' bestaat niet.
+
+en: Could not open '{path}': {e}
+nl: Kon '{path}' niet openen: {e}
+
+en: The database is opened read-only.
+nl: De database is alleen-lezen geopend.
+
+en: There is nothing to undo.
+nl: Er is niets om ongedaan te maken.
+
+en: The change can no longer be undone: {e}
+nl: De wijziging kan niet meer ongedaan worden gemaakt: {e}
+
+en: The change was not made: afterwards, {n} row(s) would break foreign keys (e.g. a row of '{table}' that refers to '{parent}').
+nl: De wijziging is niet uitgevoerd: daarna zouden {n} rij(en) externe sleutels schenden (bijv. een rij van '{table}' die naar '{parent}' verwijst).
+
+en: Please enter a schema name for the attached database.
+nl: Voer een schemanaam in voor de gekoppelde database.
+
+en: Please write or revert the pending changes first: SQLite cannot attach a database inside a transaction.
+nl: Schrijf of herstel eerst de openstaande wijzigingen: SQLite kan geen database koppelen binnen een transactie.
+
+en: The file name is not valid UTF-8.
+nl: De bestandsnaam is geen geldige UTF-8.
+
+en: Please write or revert the pending changes first: SQLite cannot detach a database inside a transaction.
+nl: Schrijf of herstel eerst de openstaande wijzigingen: SQLite kan geen database ontkoppelen binnen een transactie.
+
+en: The row could not be found. It may have been changed or deleted.
+nl: De rij is niet gevonden. Mogelijk is ze gewijzigd of verwijderd.
+
+en: Invalid value '{value}' for {pragma}
+nl: Ongeldige waarde '{value}' voor {pragma}
+
+en: Pragmas cannot be changed while there are pending changes. Please write or revert your changes first.
+nl: Pragma's kunnen niet worden gewijzigd zolang er openstaande wijzigingen zijn. Schrijf of herstel eerst uw wijzigingen.
+
+en: Please write or revert pending changes first.
+nl: Schrijf of herstel eerst de openstaande wijzigingen.
+
+en: Please choose a different file than the current database.
+nl: Kies een ander bestand dan de huidige database.
+
+en: Please write or revert pending changes before compacting the database.
+nl: Schrijf of herstel de openstaande wijzigingen voordat u de database comprimeert.
+
+# --- Browse Data (gui/browse.rs) ---
+
+en: Not found in the next {limit} cells
+nl: Niet gevonden in de volgende {limit} cellen
+
+en: Not found
+nl: Niet gevonden
+
+en: Replace
+nl: Vervangen
+
+en: Replace All
+nl: Alles vervangen
+
+en: {n} replaced (stopped after {max} cells)
+nl: {n} vervangen (gestopt na {max} cellen)
+
+en: {n} replaced
+nl: {n} vervangen
+
+en: Close
+nl: Sluiten
+
+en: Edit Cell
+nl: Cel bewerken
+
+en: Set as NULL
+nl: Op NULL zetten
+
+en: Text encoding for all tables: {encoding}
+nl: Tekstcodering voor alle tabellen: {encoding}
+
+en: Paste
+nl: Plakken
+
+en: {n} cell(s) pasted.
+nl: {n} cel(len) geplakt.
+
+en: No cells were changed: an empty value is not valid in the number columns {columns}. Leave these columns out of the selection, or use Set as NULL (Alt+Delete) if they allow NULL.
+nl: Er zijn geen cellen gewijzigd: een lege waarde is niet geldig in de getalkolommen {columns}. Laat deze kolommen buiten de selectie, of gebruik Op NULL zetten (Alt+Delete) als ze NULL toestaan.
+
+en: The foreign key is NULL; there is no referenced record.
+nl: De externe sleutel is NULL; er is geen record waarnaar verwezen wordt.
+
+en: Jump to referenced record
+nl: Naar het record springen waarnaar verwezen wordt
+
+en: The table '{target}' has no primary key to look up.
+nl: De tabel '{target}' heeft geen primaire sleutel om op te zoeken.
+
+en: The referenced table '{target}' does not exist.
+nl: De tabel '{target}' waarnaar verwezen wordt bestaat niet.
+
+en: Showing the record of '{target}' referenced by '{column}'.
+nl: Het record van '{target}' waarnaar '{column}' verwijst, wordt getoond.
+
+en: Duplicate Record
+nl: Record dupliceren
+
+en: Record duplicated.
+nl: Record gedupliceerd.
+
+en: Delete Record
+nl: Record verwijderen
+
+en: {n} record(s) deleted.
+nl: {n} record(s) verwijderd.
+
+en: New Record
+nl: Nieuw record
+
+en: New record inserted.
+nl: Nieuw record ingevoegd.
+
+en: New record inserted. The filters were cleared to show it.
+nl: Nieuw record ingevoegd. De filters zijn gewist om het te tonen.
+
+en: Could not insert a new record:\n{e}\n\nA CHECK, UNIQUE or foreign key constraint may require values that cannot be chosen automatically. Use Execute SQL to insert the record.
+nl: Kon geen nieuw record invoegen:\n{e}\n\nEen CHECK-, UNIQUE- of externe-sleutelbeperking kan waarden vereisen die niet automatisch gekozen kunnen worden. Gebruik SQL uitvoeren om het record in te voegen.
+
+en: No database opened.
+nl: Geen database geopend.
+
+en: Table:
+nl: Tabel:
+
+en: Clear Filters
+nl: Filters wissen
+
+en: Clear all filters
+nl: Alle filters wissen
+
+en: Clear Sorting
+nl: Sortering wissen
+
+en: Filter on every column
+nl: Filteren op alle kolommen
+
+en: Show only rows where any column matches:
+nl: Alleen rijen tonen waarin een kolom overeenkomt:
+
+en: Add a row to the table shown
+nl: Een rij toevoegen aan de getoonde tabel
+
+en: Insert Values…
+nl: Waarden invoegen…
+
+en: Delete the selected record(s)
+nl: De geselecteerde record(s) verwijderen
+
+en: Export…
+nl: Exporteren…
+
+en: Format
+nl: Opmaak
+
+en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
+nl: De opmaakwerkbalk tonen: lettertype, kleuren en uitlijning van de geselecteerde kolommen, weergave- en voorwaardelijke opmaak
+
+en: (read only)
+nl: (alleen-lezen)
+
+en: Scroll to the beginning
+nl: Naar het begin scrollen
+
+en: Go up one page
+nl: Eén pagina omhoog
+
+en: 0 – 0 of 0
+nl: 0 – 0 van 0
+
+en: {first} – {last} of {total}
+nl: {first} – {last} van {total}
+
+en: Go down one page
+nl: Eén pagina omlaag
+
+en: Go to the last row
+nl: Naar de laatste rij
+
+en: Go to:
+nl: Ga naar:
+
+en: The database does not contain any tables or views.
+nl: De database bevat geen tabellen of views.
+
+en: B
+nl: V
+
+en: Bold
+nl: Vet
+
+en: I
+nl: C
+
+en: Italic
+nl: Cursief
+
+en: U
+nl: O
+
+en: Underline
+nl: Onderstreept
+
+en: Text colour:
+nl: Tekstkleur:
+
+en: Background:
+nl: Achtergrond:
+
+en: Clear Format
+nl: Opmaak wissen
+
+en: Remove the style, display format and conditional formats of the selected columns
+nl: De stijl, weergaveopmaak en voorwaardelijke opmaak van de geselecteerde kolommen verwijderen
+
+en: Display Format…
+nl: Weergaveopmaak…
+
+en: Conditional Formats…
+nl: Voorwaardelijke opmaak…
+
+en: Select cells to format their columns.
+nl: Selecteer cellen om hun kolommen op te maken.
+
+en: The character '{c}' cannot be stored in the encoding {encoding}.
+nl: Het teken '{c}' kan niet worden opgeslagen in de codering {encoding}.
+
+en: Close this data browser
+nl: Deze gegevensbrowser sluiten
+
+# --- Dialogs (gui/dialogs.rs) ---
+
+en: Cancel
+nl: Annuleren
+
+en: Other type:
+nl: Ander type:
+
+en: e.g. VARCHAR(255)
+nl: bijv. VARCHAR(255)
+
+en: (none)
+nl: (geen)
+
+en: Choose the columns
+nl: De kolommen kiezen
+
+en: must not contain ';'
+nl: mag geen ';' bevatten
+
+en: is empty
+nl: is leeg
+
+en: has no columns
+nl: heeft geen kolommen
+
+en: has no referenced table
+nl: heeft geen tabel waarnaar verwezen wordt
+
+en: has no condition
+nl: heeft geen voorwaarde
+
+en: Index Constraints
+nl: Indexbeperkingen
+
+en: Check Constraints
+nl: CHECK-beperkingen
+
+en: {tab}: constraint {n} {problem}.
+nl: {tab}: beperking {n} {problem}.
+
+en: Unknown conflict algorithm.
+nl: Onbekend conflictalgoritme.
+
+en: Please enter a name for the table.
+nl: Voer een naam in voor de tabel.
+
+en: Table names starting with 'sqlite_' are reserved for internal use.
+nl: Tabelnamen die met 'sqlite_' beginnen, zijn gereserveerd voor intern gebruik.
+
+en: The table needs at least one field.
+nl: De tabel heeft minstens één veld nodig.
+
+en: Field {n} has no name.
+nl: Veld {n} heeft geen naam.
+
+en: There is more than one field named '{name}'.
+nl: Er is meer dan één veld met de naam '{name}'.
+
+en: The type of field '{name}' contains invalid characters.
+nl: Het type van veld '{name}' bevat ongeldige tekens.
+
+en: The collation of field '{name}' is not a valid name.
+nl: De collatie van veld '{name}' is geen geldige naam.
+
+en: Default value, check constraint and foreign key of field '{name}' must not contain ';'.
+nl: Standaardwaarde, CHECK-beperking en externe sleutel van veld '{name}' mogen geen ';' bevatten.
+
+en: A table can have only one primary key: use either the PK column of the fields or one primary key constraint.
+nl: Een tabel kan maar één primaire sleutel hebben: gebruik de PS-kolom van de velden of één primaire-sleutelbeperking.
+
+en: On Conflict needs a primary key field.
+nl: On Conflict heeft een primaire-sleutelveld nodig.
+
+en: AUTOINCREMENT is only allowed for a single INTEGER primary key field.
+nl: AUTOINCREMENT is alleen toegestaan voor één INTEGER-primaire-sleutelveld.
+
+en: AUTOINCREMENT cannot be used in WITHOUT ROWID tables.
+nl: AUTOINCREMENT kan niet worden gebruikt in WITHOUT ROWID-tabellen.
+
+en: WITHOUT ROWID tables need a primary key.
+nl: WITHOUT ROWID-tabellen hebben een primaire sleutel nodig.
+
+en: The definition of this table could not be read, so only renaming the table and renaming, adding and removing fields are possible.
+nl: De definitie van deze tabel kon niet worden gelezen; alleen het hernoemen van de tabel en het hernoemen, toevoegen en verwijderen van velden is mogelijk.
+
+en: -- No changes
+nl: -- Geen wijzigingen
+
+en: The table could not be found.
+nl: De tabel is niet gevonden.
+
+en: The table definition could not be read.
+nl: De tabeldefinitie kon niet worden gelezen.
+
+en: Modify Table
+nl: Tabel wijzigen
+
+en: Create Table
+nl: Tabel maken
+
+en: Table '{name}' saved.
+nl: Tabel '{name}' opgeslagen.
+
+en: Table '{name}' saved. Indices on removed fields were deleted: {indices}
+nl: Tabel '{name}' opgeslagen. Indexen op verwijderde velden zijn verwijderd: {indices}
+
+en: ➕ Add
+nl: ➕ Toevoegen
+
+en: ➖ Remove
+nl: ➖ Verwijderen
+
+en: ⏫ Move to top
+nl: ⏫ Naar boven
+
+en: ⏶ Move up
+nl: ⏶ Omhoog
+
+en: ⏷ Move down
+nl: ⏷ Omlaag
+
+en: ⏬ Move to bottom
+nl: ⏬ Naar onder
+
+en: Name
+nl: Naam
+
+en: Field name
+nl: Veldnaam
+
+en: Type
+nl: Type
+
+en: Field type
+nl: Veldtype
+
+en: Not null
+nl: Niet null
+
+en: Primary key
+nl: Primaire sleutel
+
+en: Autoincrement
+nl: Autoincrement
+
+en: Unique
+nl: Uniek
+
+en: Default
+nl: Standaard
+
+en: Default value
+nl: Standaardwaarde
+
+en: Check
+nl: Check
+
+en: Check constraint
+nl: CHECK-beperking
+
+en: Collation
+nl: Collatie
+
+en: Foreign Key
+nl: Externe sleutel
+
+en: Referenced table and column, e.g. customers(id), optionally with actions such as ON DELETE CASCADE
+nl: Tabel en kolom waarnaar verwezen wordt, bijv. customers(id), eventueel met acties zoals ON DELETE CASCADE
+
+en: table(column)
+nl: tabel(kolom)
+
+en: Remove this constraint
+nl: Deze beperking verwijderen
+
+en: Primary keys and unique constraints over one or more fields. A primary key of whole fields can also be set with the PK column of the Fields tab.
+nl: Primaire sleutels en uniciteitsbeperkingen over een of meer velden. Een primaire sleutel van hele velden kan ook worden ingesteld met de PS-kolom van het tabblad Velden.
+
+en: Add Primary Key
+nl: Primaire sleutel toevoegen
+
+en: Add Unique
+nl: Unique toevoegen
+
+en: Columns
+nl: Kolommen
+
+en: The fields of the constraint, e.g. a, b DESC
+nl: De velden van de beperking, bijv. a, b DESC
+
+en: Optional constraint name
+nl: Optionele naam van de beperking
+
+en: On Conflict
+nl: On Conflict
+
+en: Conflict algorithm
+nl: Conflictalgoritme
+
+en: Primary Key
+nl: Primaire sleutel
+
+en: Foreign keys over one or more fields. A foreign key of a single field can also be set in the Foreign Key column of the Fields tab.
+nl: Externe sleutels over een of meer velden. Een externe sleutel van één veld kan ook worden ingesteld in de kolom Externe sleutel van het tabblad Velden.
+
+en: Add Foreign Key
+nl: Externe sleutel toevoegen
+
+en: The fields of this table
+nl: De velden van deze tabel
+
+en: Referenced Table
+nl: Tabel waarnaar verwezen wordt
+
+en: Referenced Columns
+nl: Kolommen waarnaar verwezen wordt
+
+en: Empty: the primary key of the referenced table
+nl: Leeg: de primaire sleutel van de tabel waarnaar verwezen wordt
+
+en: Clause
+nl: Clausule
+
+en: e.g. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+nl: bijv. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+
+en: Conditions that every row must meet, e.g. a < b.
+nl: Voorwaarden waaraan elke rij moet voldoen, bijv. a < b.
+
+en: Add Check
+nl: CHECK toevoegen
+
+en: The condition
+nl: De voorwaarde
+
+en: This constraint is edited as SQL text
+nl: Deze beperking wordt als SQL-tekst bewerkt
+
+en: Edit table definition
+nl: Tabeldefinitie bewerken
+
+en: Table name
+nl: Tabelnaam
+
+en: Schema:
+nl: Schema:
+
+en: Fields ({n})
+nl: Velden ({n})
+
+en: Index Constraints ({n})
+nl: Indexbeperkingen ({n})
+
+en: Foreign Keys ({n})
+nl: Externe sleutels ({n})
+
+en: Check Constraints ({n})
+nl: CHECK-beperkingen ({n})
+
+en: Without Rowid
+nl: Zonder rowid
+
+en: Make this a 'WITHOUT ROWID' table
+nl: Van deze tabel een 'WITHOUT ROWID'-tabel maken
+
+en: Strict
+nl: Strict
+
+en: Make this a 'STRICT' table: values must match the column types (INT, INTEGER, REAL, TEXT, BLOB or ANY)
+nl: Van deze tabel een 'STRICT'-tabel maken: waarden moeten overeenkomen met de kolomtypen (INT, INTEGER, REAL, TEXT, BLOB of ANY)
+
+en: On Conflict:
+nl: On Conflict:
+
+en: What happens when an insert or update would give two rows the same primary key
+nl: Wat er gebeurt als een invoeging of wijziging twee rijen dezelfde primaire sleutel zou geven
+
+en: SQL statement:
+nl: SQL-instructie:
+
+en: OK
+nl: OK
+
+en: Attach Database
+nl: Database koppelen
+
+en: Please specify the database name under which you want to access the attached database:
+nl: Geef de naam op waaronder u de gekoppelde database wilt gebruiken:
+
+en: Database '{path}' attached as '{name}'.
+nl: Database '{path}' gekoppeld als '{name}'.
+
+en: Display format
+nl: Weergaveopmaak
+
+en: Choose a display format for the column '{column}'. It is applied to each value before it is shown; the stored data does not change.
+nl: Kies een weergaveopmaak voor de kolom '{column}'. Deze wordt op elke waarde toegepast voordat die wordt getoond; de opgeslagen gegevens veranderen niet.
+
+en: Custom
+nl: Aangepast
+
+en: SQL expression (refer to the column by its name):
+nl: SQL-expressie (verwijs naar de kolom met haar naam):
+
+en: Cells of a column with a display format cannot be edited in the grid.
+nl: Cellen van een kolom met een weergaveopmaak kunnen niet in het raster worden bewerkt.
+
+en: Conditional formats
+nl: Voorwaardelijke opmaak
+
+en: Formats for the cells of the column '{column}' whose value meets a condition. The first matching condition applies. Conditions use the filter syntax, e.g. >100, =0, /^A/ or a text that must be contained.
+nl: Opmaak voor de cellen van de kolom '{column}' waarvan de waarde aan een voorwaarde voldoet. De eerste vervulde voorwaarde geldt. Voorwaarden gebruiken de filtersyntaxis, bijv. >100, =0, /^A/ of een tekst die erin moet staan.
+
+en: Condition
+nl: Voorwaarde
+
+en: Text colour
+nl: Tekstkleur
+
+en: Background
+nl: Achtergrond
+
+en: Alignment
+nl: Uitlijning
+
+en: e.g. >100
+nl: bijv. >100
+
+en: Condition {n} is empty.
+nl: Voorwaarde {n} is leeg.
+
+en: Center
+nl: Gecentreerd
+
+en: Justify
+nl: Uitgevuld
+
+en: Please enter a name for the index.
+nl: Voer een naam in voor de index.
+
+en: Please select at least one column.
+nl: Selecteer minstens één kolom.
+
+en: The partial index condition must not contain ';'.
+nl: De voorwaarde van de partiële index mag geen ';' bevatten.
+
+en: Create New Index
+nl: Nieuwe index maken
+
+en: Index name:
+nl: Indexnaam:
+
+en: Unique:
+nl: Uniek:
+
+en: Index columns
+nl: Indexkolommen
+
+en: Partial index clause (WHERE):
+nl: Partiële-indexclausule (WHERE):
+
+en: optional
+nl: optioneel
+
+en: Create Index
+nl: Index maken
+
+en: Index '{name}' created.
+nl: Index '{name}' gemaakt.
+
+en: Tab
+nl: Tab
+
+en: Import CSV file
+nl: CSV-bestand importeren
+
+en: Import CSV data from the clipboard
+nl: CSV-gegevens van het klembord importeren
+
+en: Paste the CSV data here (Ctrl+V):
+nl: Plak hier de CSV-gegevens (Ctrl+V):
+
+en: The pasted data is too large and was cut off; import it from a file instead.
+nl: De geplakte gegevens zijn te groot en zijn afgekapt; importeer ze liever uit een bestand.
+
+en: Table name:
+nl: Tabelnaam:
+
+en: Column names in first line:
+nl: Kolomnamen in de eerste regel:
+
+en: Field separator:
+nl: Veldscheidingsteken:
+
+en: Quote character:
+nl: Aanhalingsteken:
+
+en: Trim fields:
+nl: Velden inkorten:
+
+en: A table named '{name}' already exists. The data will be appended to it.
+nl: Er bestaat al een tabel met de naam '{name}'. De gegevens worden eraan toegevoegd.
+
+en: Import CSV
+nl: CSV importeren
+
+en: Imported {n} rows into '{table}'.
+nl: {n} rijen geïmporteerd in '{table}'.
+
+en: {format} files
+nl: {format}-bestanden
+
+en: All files
+nl: Alle bestanden
+
+en: Exported {n} rows to {path}.
+nl: {n} rijen geëxporteerd naar {path}.
+
+en: Database exported to {path}.
+nl: Database geëxporteerd naar {path}.
+
+en: Exported {n} tables to {dir}.
+nl: {n} tabellen geëxporteerd naar {dir}.
+
+en: Export results
+nl: Resultaten exporteren
+
+en: Save the data in a CSV file
+nl: De gegevens in een CSV-bestand opslaan
+
+en: Save the data in a JSON file
+nl: De gegevens in een JSON-bestand opslaan
+
+en: Export SQL
+nl: SQL exporteren
+
+en: Format:
+nl: Opmaak:
+
+en: Tables
+nl: Tabellen
+
+en: Select All
+nl: Alles selecteren
+
+en: Deselect All
+nl: Alles deselecteren
+
+en: New line characters:
+nl: Nieuweregeltekens:
+
+en: Pretty print
+nl: Leesbaar opmaken
+
+en: Name the columns in each INSERT
+nl: De kolommen in elke INSERT benoemen
+
+en: Export
+nl: Exporteren
+
+en: Everything
+nl: Alles
+
+en: Schema only
+nl: Alleen het schema
+
+en: Data only
+nl: Alleen de gegevens
+
+en: Leave existing tables in place (CREATE TABLE IF NOT EXISTS)
+nl: Bestaande tabellen laten staan (CREATE TABLE IF NOT EXISTS)
+
+en: Replace existing tables (DROP TABLE before CREATE TABLE)
+nl: Bestaande tabellen vervangen (DROP TABLE vóór CREATE TABLE)
+
+en: Save
+nl: Opslaan
+
+en: Value
+nl: Waarde
+
+en: Insert Values
+nl: Waarden invoegen
+
+en: Record inserted.
+nl: Record ingevoegd.
+
+en: Save as View
+nl: Opslaan als view
+
+en: View name:
+nl: Naam van de view:
+
+en: Please enter a name for the view.
+nl: Voer een naam in voor de view.
+
+en: An object named '{name}' already exists.
+nl: Er bestaat al een object met de naam '{name}'.
+
+en: View '{name}' created.
+nl: View '{name}' gemaakt.
+
+en: Preferences
+nl: Voorkeuren
+
+en: Application style:
+nl: Toepassingsstijl:
+
+en: Language:
+nl: Taal:
+
+en: System
+nl: Systeem
+
+en: Zoom:
+nl: Zoom:
+
+en: Text for NULL values:
+nl: Tekst voor NULL-waarden:
+
+en: Prefetch block size:
+nl: Grootte van het vooruitleesblok:
+
+en: SQL editor font size:
+nl: Lettergrootte van de SQL-editor:
+
+en: Restore Defaults
+nl: Standaardwaarden herstellen
+
+en: Clear recent files list
+nl: Lijst met recente bestanden wissen
+
+en: Version {version}
+nl: Versie {version}
+
+en: View, create and edit SQLite databases.
+nl: SQLite-databases bekijken, maken en bewerken.
+
+en: Written in Rust.
+nl: Geschreven in Rust.
+
+en: SQLite version {version}
+nl: SQLite-versie {version}
+
+en: Built with egui/eframe and rusqlite.
+nl: Gebouwd met egui/eframe en rusqlite.
+
+en: Licensed under the MIT license.
+nl: Uitgegeven onder de MIT-licentie.
+
+# --- Docks (gui/docks.rs) ---
+
+en: Text
+nl: Tekst
+
+en: Binary
+nl: Binair
+
+en: Image
+nl: Afbeelding
+
+en: Binary data cannot be shown as text. Use the Binary or Image mode.
+nl: Binaire gegevens kunnen niet als tekst worden getoond. Gebruik de modus Binair of Afbeelding.
+
+en: … ({n} more bytes)
+nl: … ({n} bytes meer)
+
+en: Values larger than {n} MiB cannot be edited as hex. Use Import and Export.
+nl: Waarden groter dan {n} MiB kunnen niet hexadecimaal worden bewerkt. Gebruik Importeren en Exporteren.
+
+en: Invalid JSON: {e}
+nl: Ongeldige JSON: {e}
+
+en: Invalid XML: {e}
+nl: Ongeldige XML: {e}
+
+en: Invalid hex data: {e}
+nl: Ongeldige hexadecimale gegevens: {e}
+
+en: Image: {w} × {h} pixels
+nl: Afbeelding: {w} × {h} pixels
+
+en: Type of data currently in cell: NULL
+nl: Type gegevens in de cel: NULL
+
+en: Type of data currently in cell: Numeric\n{n} characters
+nl: Type gegevens in de cel: numeriek\n{n} tekens
+
+en: Type of data currently in cell: Text / Numeric\n{n} characters
+nl: Type gegevens in de cel: tekst / numeriek\n{n} tekens
+
+en: Type of data currently in cell: Binary\n{n} bytes
+nl: Type gegevens in de cel: binair\n{n} bytes
+
+en: Select a cell in Browse Data or in the results of Execute SQL.
+nl: Selecteer een cel in Gegevens bekijken of in de resultaten van SQL uitvoeren.
+
+en: Mode:
+nl: Modus:
+
+en: Correct it or undo the edit before switching the mode.
+nl: Corrigeer het of maak de bewerking ongedaan voordat u van modus wisselt.
+
+en: Auto-switch
+nl: Automatisch wisselen
+
+en: Choose the mode that fits the data of each cell (text, binary, image, JSON or XML)
+nl: De modus kiezen die past bij de gegevens van elke cel (tekst, binair, afbeelding, JSON of XML)
+
+en: Auto-format
+nl: Automatisch opmaken
+
+en: Indent the data when it is loaded and remove the indentation when it is saved
+nl: De gegevens laten inspringen bij het laden en het inspringen verwijderen bij het opslaan
+
+en: Import…
+nl: Importeren…
+
+en: Import a file into this cell
+nl: Een bestand in deze cel importeren
+
+en: Images
+nl: Afbeeldingen
+
+en: The file is too large to be imported into a cell.
+nl: Het bestand is te groot om in een cel te importeren.
+
+en: Export the contents of this cell to a file
+nl: De inhoud van deze cel naar een bestand exporteren
+
+en: Word wrap
+nl: Regelafbreking
+
+en: The cell does not contain an image.
+nl: De cel bevat geen afbeelding.
+
+en: Apply
+nl: Toepassen
+
+en: Apply the changes to the cell (Ctrl+Return)
+nl: De wijzigingen op de cel toepassen (Ctrl+Enter)
+
+en: Submitted by:
+nl: Ingediend door:
+
+en: All
+nl: Alles
+
+en: User
+nl: Gebruiker
+
+en: Application
+nl: Toepassing
+
+en: Clear
+nl: Wissen
+
+en: -- User
+nl: -- Gebruiker
+
+en: -- Application
+nl: -- Toepassing
+
+en: Move to: {place}
+nl: Verplaatsen naar: {place}
+
+en: Hide
+nl: Verbergen
+
+en: Move or hide these docks
+nl: Deze panelen verplaatsen of verbergen
+
+en: Floating dock
+nl: Zwevend paneel
+
+# --- Execute SQL (gui/execute.rs) ---
+
+en: Could not save '{file}': {e}
+nl: Kon '{file}' niet opslaan: {e}
+
+en: SQL files
+nl: SQL-bestanden
+
+en: Open SQL File
+nl: SQL-bestand openen
+
+en: The file is too large to be opened in the editor ({n} MiB).
+nl: Het bestand is te groot om in de editor te openen ({n} MiB).
+
+en: Could not read '{path}':\n{e}
+nl: Kon '{path}' niet lezen:\n{e}
+
+en: Could not write '{path}':\n{e}
+nl: Kon '{path}' niet schrijven:\n{e}
+
+en: No SQL statement to execute.
+nl: Geen SQL-instructie om uit te voeren.
+
+en: Executing…
+nl: Bezig met uitvoeren…
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms, {n} rows affected\nAt line {line}:\n{sql}
+nl: Uitvoering zonder fouten voltooid.\nResultaat: query met succes uitgevoerd. Duurde {ms} ms, {n} rijen beïnvloed\nOp regel {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned (truncated) in {ms}ms\nAt line {line}:\n{sql}
+nl: Uitvoering zonder fouten voltooid.\nResultaat: {n} rijen teruggegeven (afgekapt) in {ms} ms\nOp regel {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned in {ms}ms\nAt line {line}:\n{sql}
+nl: Uitvoering zonder fouten voltooid.\nResultaat: {n} rijen teruggegeven in {ms} ms\nOp regel {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms\nAt line {line}:\n{sql}
+nl: Uitvoering zonder fouten voltooid.\nResultaat: query met succes uitgevoerd. Duurde {ms} ms\nOp regel {line}:\n{sql}
+
+en: (line {line}, column {col})
+nl: (regel {line}, kolom {col})
+
+en: Execution aborted by errors.\nResult: {e}{position}\nAt line {line}:\n{sql}
+nl: Uitvoering door fouten afgebroken.\nResultaat: {e}{position}\nOp regel {line}:\n{sql}
+
+en: {count} statements executed in {ms}ms.
+nl: {count} instructies uitgevoerd in {ms} ms.
+
+en: Open tab (Ctrl+T)
+nl: Tabblad openen (Ctrl+T)
+
+en: Open SQL file(s)
+nl: SQL-bestand(en) openen
+
+en: Open one or more SQL files in new tabs (Ctrl+Shift+T)
+nl: Een of meer SQL-bestanden in nieuwe tabbladen openen (Ctrl+Shift+T)
+
+en: Save SQL file
+nl: SQL-bestand opslaan
+
+en: Save SQL file as…
+nl: SQL-bestand opslaan als…
+
+en: Execute all
+nl: Alles uitvoeren
+
+en: Execute all/selected SQL (F5, Ctrl+Return)
+nl: Alle/geselecteerde SQL uitvoeren (F5, Ctrl+Enter)
+
+en: Execute current line
+nl: Huidige regel uitvoeren
+
+en: Execute the statement under the cursor (Shift+F5)
+nl: De instructie onder de cursor uitvoeren (Shift+F5)
+
+en: Un/comment
+nl: (De)commentariëren
+
+en: Comment or uncomment the selected lines (Ctrl+/)
+nl: De geselecteerde regels als commentaar markeren of niet (Ctrl+/)
+
+en: Find
+nl: Zoeken
+
+en: Find text in the SQL editor (Ctrl+F)
+nl: Tekst zoeken in de SQL-editor (Ctrl+F)
+
+en: Find or replace text in the SQL editor (Ctrl+H)
+nl: Tekst zoeken of vervangen in de SQL-editor (Ctrl+H)
+
+en: Save these results
+nl: Deze resultaten opslaan
+
+en: Export to CSV or JSON…
+nl: Exporteren naar CSV of JSON…
+
+en: Save as view…
+nl: Opslaan als view…
+
+en: Only SELECT results can be saved as a view
+nl: Alleen resultaten van een SELECT kunnen als view worden opgeslagen
+
+en: Close tab
+nl: Tabblad sluiten
+
+en: Type SQL here, then press F5 or Ctrl+Return to execute it.
+nl: Typ hier SQL en druk op F5 of Ctrl+Enter om het uit te voeren.
+
+en: Save SQL File
+nl: SQL-bestand opslaan
+
+# --- Display formats (gui/format.rs) ---
+
+en: Decimal number
+nl: Decimaal getal
+
+en: Exponent notation
+nl: Exponentiële notatie
+
+en: Hex blob
+nl: Hexadecimale blob
+
+en: Hex number
+nl: Hexadecimaal getal
+
+en: Octal number
+nl: Octaal getal
+
+en: Round number
+nl: Afgerond getal
+
+en: Seconds since 2001 to date
+nl: Seconden sinds 2001 naar datum
+
+en: Milliseconds since 1970 to date
+nl: Milliseconden sinds 1970 naar datum
+
+en: Ticks (100 ns) since year 1 to date
+nl: Ticks (100 ns) sinds het jaar 1 naar datum
+
+en: Julian day number to date
+nl: Juliaans dagnummer naar datum
+
+en: Seconds since 1970 to date
+nl: Seconden sinds 1970 naar datum
+
+en: Seconds since 1970 to local time
+nl: Seconden sinds 1970 naar lokale tijd
+
+en: Days since 1899-12-30 to date
+nl: Dagen sinds 30-12-1899 naar datum
+
+en: Date as dd/mm/yyyy
+nl: Datum als dd/mm/jjjj
+
+en: Lower case
+nl: Kleine letters
+
+en: Upper case
+nl: Hoofdletters
+
+en: Please enter an SQL expression.
+nl: Voer een SQL-expressie in.
+
+en: The expression must not contain ';'.
+nl: De expressie mag geen ';' bevatten.
+
+# --- Data grid (gui/grid.rs) ---
+
+en: text: contains the text\n=value, <>value, >value, >=value, <value, <=value: compare\nlow~high: between two values\n/pattern/: matches the regular expression\n=NULL, <>NULL: is (not) NULL; =: is empty
+nl: tekst: bevat de tekst\n=waarde, <>waarde, >waarde, >=waarde, <waarde, <=waarde: vergelijken\nlaag~hoog: tussen twee waarden\n/patroon/: komt overeen met de reguliere expressie\n=NULL, <>NULL: is (niet) NULL; =: is leeg
+
+en: Error: {err}
+nl: Fout: {err}
+
+en: The rowid of each record (read-only)
+nl: De rowid van elk record (alleen-lezen)
+
+en: Filter
+nl: Filter
+
+en: Click to sort by this column, Ctrl+click to add it to the sort order
+nl: Klik om op deze kolom te sorteren, Ctrl+klik om haar aan de sorteervolgorde toe te voegen
+
+en: Display format: {format} (cells cannot be edited in the grid)
+nl: Weergaveopmaak: {format} (cellen kunnen niet in het raster worden bewerkt)
+
+en: Hide Column
+nl: Kolom verbergen
+
+en: Show All Columns
+nl: Alle kolommen tonen
+
+en: Show rowid column
+nl: Rowid-kolom tonen
+
+en: Freeze columns
+nl: Kolommen vastzetten
+
+en: Keep the columns up to this one in place when scrolling sideways
+nl: De kolommen tot en met deze vast houden bij horizontaal scrollen
+
+en: Unfreeze columns
+nl: Kolommen losmaken
+
+en: Set Encoding
+nl: Codering instellen
+
+en: Encoding of the text stored in this table
+nl: Codering van de tekst die in deze tabel is opgeslagen
+
+en: Use for all tables
+nl: Voor alle tabellen gebruiken
+
+en: Use this encoding for every table shown from now on
+nl: Deze codering gebruiken voor alle tabellen die vanaf nu worden getoond
+
+en: Edit Display Format…
+nl: Weergaveopmaak bewerken…
+
+en: Edit Conditional Formats…
+nl: Voorwaardelijke opmaak bewerken…
+
+en: Copy
+nl: Kopiëren
+
+en: Copy with Headers
+nl: Kopiëren met kopteksten
+
+en: Copy as SQL
+nl: Kopiëren als SQL
+
+en: Delete Record(s)
+nl: Record(s) verwijderen
+
+# --- Main window (gui/mod.rs) ---
+
+en: Database Structure
+nl: Databasestructuur
+
+en: Browse Data
+nl: Gegevens bekijken
+
+en: Edit Pragmas
+nl: Pragma's bewerken
+
+en: Execute SQL
+nl: SQL uitvoeren
+
+en: Created new database {path}
+nl: Nieuwe database {path} gemaakt
+
+en: Create Database
+nl: Database maken
+
+en: Could not create the database file:\n{e}
+nl: Kon het databasebestand niet maken:\n{e}
+
+en: Created a new in-memory database. Use File > Save Database As to keep it.
+nl: Nieuwe database in het geheugen gemaakt. Gebruik Bestand > Database opslaan als om haar te bewaren.
+
+en: New In-Memory Database
+nl: Nieuwe database in het geheugen
+
+en: Opened {path} (read only)
+nl: {path} geopend (alleen-lezen)
+
+en: Opened {path}
+nl: {path} geopend
+
+en: Open Database
+nl: Database openen
+
+en: Open Project
+nl: Project openen
+
+en: The database of the project could not be opened:\n{e}
+nl: De database van het project kon niet worden geopend:\n{e}
+
+en: Could not attach '{file}' as '{schema}': {e}
+nl: Kon '{file}' niet koppelen als '{schema}': {e}
+
+en: Opened project {path}
+nl: Project {path} geopend
+
+en: Save Project
+nl: Project opslaan
+
+en: A project needs a database file. Save the in-memory database with Save Database As first.
+nl: Een project heeft een databasebestand nodig. Sla de database in het geheugen eerst op met Database opslaan als.
+
+en: Project saved to {path}
+nl: Project opgeslagen in {path}
+
+en: Save All
+nl: Alles opslaan
+
+en: All changes saved.
+nl: Alle wijzigingen opgeslagen.
+
+en: Database saved as {path}
+nl: Database opgeslagen als {path}
+
+en: Save Database As
+nl: Database opslaan als
+
+en: Changes written to disk.
+nl: Wijzigingen naar schijf geschreven.
+
+en: Write Changes
+nl: Wijzigingen schrijven
+
+en: Undone: {label}
+nl: Ongedaan gemaakt: {label}
+
+en: Undo
+nl: Ongedaan maken
+
+en: All changes reverted.
+nl: Alle wijzigingen hersteld.
+
+en: Revert Changes
+nl: Wijzigingen herstellen
+
+en: Schema
+nl: Schema
+
+en: Could not read the database schema:\n{e}
+nl: Kon het databaseschema niet lezen:\n{e}
+
+en: The first {shown} of {total} rows.
+nl: De eerste {shown} van {total} rijen.
+
+en: Data
+nl: Gegevens
+
+en: Print
+nl: Afdrukken
+
+en: The page to print was opened in the web browser.
+nl: De af te drukken pagina is in de webbrowser geopend.
+
+en: (no table)
+nl: (geen tabel)
+
+en: Could not save settings: {e}
+nl: Kon de instellingen niet opslaan: {e}
+
+en: Please open a database first.
+nl: Open eerst een database.
+
+en: Execution aborted: internal error.
+nl: Uitvoering afgebroken: interne fout.
+
+en: Executing SQL…
+nl: SQL wordt uitgevoerd…
+
+en: Execution stopped.
+nl: Uitvoering gestopt.
+
+en: Execution finished in {secs} s.
+nl: Uitvoering voltooid in {secs} s.
+
+en: The SQL execution failed unexpectedly and the database was closed. Unsaved changes were lost.
+nl: De SQL-uitvoering is onverwacht mislukt en de database is gesloten. Niet-opgeslagen wijzigingen zijn verloren gegaan.
+
+en: Stopping SQL execution…
+nl: SQL-uitvoering wordt gestopt…
+
+en: Stop SQL execution
+nl: SQL-uitvoering stoppen
+
+en: The database cannot be used until the execution has finished or was stopped.
+nl: De database kan niet worden gebruikt tot de uitvoering voltooid of gestopt is.
+
+en: This is DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer does not connect to the internet by itself. The releases page, which lists the newest version, is opened in the web browser:\n{url}
+nl: Dit is DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer maakt zelf geen verbinding met internet. De releasepagina, met de nieuwste versie, wordt in de webbrowser geopend:\n{url}
+
+en: Check for Updates
+nl: Naar updates zoeken
+
+en: Choose a database file to attach
+nl: Kies een databasebestand om te koppelen
+
+en: Database '{name}' detached.
+nl: Database '{name}' ontkoppeld.
+
+en: Detach Database
+nl: Database ontkoppelen
+
+en: {kind} '{name}' deleted.
+nl: {kind} '{name}' verwijderd.
+
+en: Delete
+nl: Verwijderen
+
+en: File
+nl: Bestand
+
+en: New Database…
+nl: Nieuwe database…
+
+en: Open Database…
+nl: Database openen…
+
+en: Open Database Read Only…
+nl: Database alleen-lezen openen…
+
+en: Attach Database…
+nl: Database koppelen…
+
+en: Open another database file in addition, under a schema name
+nl: Daarnaast een ander databasebestand openen, onder een schemanaam
+
+en: Recent Files
+nl: Recente bestanden
+
+en: No recent files
+nl: Geen recente bestanden
+
+en: Save Database As…
+nl: Database opslaan als…
+
+en: Write a copy of the database to a new file and continue with it
+nl: Een kopie van de database naar een nieuw bestand schrijven en daarmee verdergaan
+
+en: Close Database
+nl: Database sluiten
+
+en: Open Project…
+nl: Project openen…
+
+en: Open a project file (.sqbpro): database, settings and SQL tabs
+nl: Een projectbestand (.sqbpro) openen: database, instellingen en SQL-tabbladen
+
+en: Save the database file name, Browse Data settings and SQL tabs as a project
+nl: De naam van het databasebestand, de instellingen van Gegevens bekijken en de SQL-tabbladen als project opslaan
+
+en: Save Project As…
+nl: Project opslaan als…
+
+en: Print…
+nl: Afdrukken…
+
+en: Write changes, save changed SQL files and the project
+nl: Wijzigingen schrijven, gewijzigde SQL-bestanden en het project opslaan
+
+en: Close Project
+nl: Project sluiten
+
+en: Close the project and its database
+nl: Het project en zijn database sluiten
+
+en: Import
+nl: Importeren
+
+en: Database from SQL file…
+nl: Database uit SQL-bestand…
+
+en: Table from CSV file…
+nl: Tabel uit CSV-bestand…
+
+en: Text files
+nl: Tekstbestanden
+
+en: Table from CSV data in Clipboard…
+nl: Tabel uit CSV-gegevens op het klembord…
+
+en: Database to SQL file…
+nl: Database naar SQL-bestand…
+
+en: Table(s) as CSV file…
+nl: Tabel(len) als CSV-bestand…
+
+en: Table(s) to JSON…
+nl: Tabel(len) naar JSON…
+
+en: Exit
+nl: Afsluiten
+
+en: Edit
+nl: Bewerken
+
+en: Undo {l}
+nl: {l} ongedaan maken
+
+en: Create Table…
+nl: Tabel maken…
+
+en: Modify Table…
+nl: Tabel wijzigen…
+
+en: Delete Table…
+nl: Tabel verwijderen…
+
+en: Create Index…
+nl: Index maken…
+
+en: Preferences…
+nl: Voorkeuren…
+
+en: Dock Positions
+nl: Paneelposities
+
+en: Reset Dock Positions
+nl: Paneelposities herstellen
+
+en: All docks on the right, as at the start
+nl: Alle panelen rechts, zoals bij het begin
+
+en: New Data Browser
+nl: Nieuwe gegevensbrowser
+
+en: Open another Browse Data tab
+nl: Nog een tabblad Gegevens bekijken openen
+
+en: Toolbars
+nl: Werkbalken
+
+en: DB Toolbar
+nl: DB-werkbalk
+
+en: Extra DB Toolbar
+nl: Extra DB-werkbalk
+
+en: Project Toolbar
+nl: Projectwerkbalk
+
+en: Format Toolbar
+nl: Opmaakwerkbalk
+
+en: The Format toolbar of the Browse Data tab
+nl: De opmaakwerkbalk van het tabblad Gegevens bekijken
+
+en: Zoom In
+nl: Inzoomen
+
+en: Zoom Out
+nl: Uitzoomen
+
+en: Reset Zoom
+nl: Zoom herstellen
+
+en: Tools
+nl: Extra
+
+en: Compact Database…
+nl: Database comprimeren…
+
+en: Integrity Check
+nl: Integriteitscontrole
+
+en: Quick Integrity Check
+nl: Snelle integriteitscontrole
+
+en: Foreign-Key Check
+nl: Controle van externe sleutels
+
+en: Optimize
+nl: Optimaliseren
+
+en: Show Row Counts
+nl: Aantal rijen tonen
+
+en: Show the number of rows of each table and view in the schema tree
+nl: Het aantal rijen van elke tabel en view in de schemaboom tonen
+
+en: Help
+nl: Help
+
+en: Open Link
+nl: Koppeling openen
+
+en: What's This?
+nl: Wat is dit?
+
+en: Show what the buttons and fields do when the mouse is over them
+nl: Tonen wat de knoppen en velden doen als de muis erboven is
+
+en: Bug Report…
+nl: Fout melden…
+
+en: Report a problem on the project page (opens the web browser)
+nl: Een probleem melden op de projectpagina (opent de webbrowser)
+
+en: Bug Report
+nl: Foutmelding
+
+en: Feature Request…
+nl: Functie aanvragen…
+
+en: Suggest a feature on the project page (opens the web browser)
+nl: Een functie voorstellen op de projectpagina (opent de webbrowser)
+
+en: Feature Request
+nl: Functieaanvraag
+
+en: Check for Updates…
+nl: Naar updates zoeken…
+
+en: About…
+nl: Over…
+
+en: Open another database file under a schema name
+nl: Een ander databasebestand openen onder een schemanaam
+
+en: Open a project file (.sqbpro)
+nl: Een projectbestand (.sqbpro) openen
+
+en: Save the project
+nl: Het project opslaan
+
+en: New Database
+nl: Nieuwe database
+
+en: Create a new database file (Ctrl+N)
+nl: Een nieuw databasebestand maken (Ctrl+N)
+
+en: Open an existing database file (Ctrl+O)
+nl: Een bestaand databasebestand openen (Ctrl+O)
+
+en: Write changes to the database file (Ctrl+S)
+nl: Wijzigingen naar het databasebestand schrijven (Ctrl+S)
+
+en: Revert the database to the last saved state
+nl: De database terugzetten naar de laatst opgeslagen toestand
+
+en: Undo the last change: {l} (Ctrl+Z)
+nl: De laatste wijziging ongedaan maken: {l} (Ctrl+Z)
+
+en: Nothing to undo
+nl: Niets om ongedaan te maken
+
+en: Switch to the light style
+nl: Overschakelen naar de lichte stijl
+
+en: Switch to the dark style
+nl: Overschakelen naar de donkere stijl
+
+en: Read only
+nl: Alleen-lezen
+
+en: Unsaved changes
+nl: Niet-opgeslagen wijzigingen
+
+en: In-Memory Database
+nl: Database in het geheugen
+
+en:  [read only]
+nl:  [alleen-lezen]
+
+en: Do you want to save the changes made to the database file?
+nl: Wilt u de wijzigingen in het databasebestand opslaan?
+
+en: Discard
+nl: Verwerpen
+
+en: The in-memory database will be lost. Do you want to save it to a file first?
+nl: De database in het geheugen gaat verloren. Wilt u haar eerst in een bestand opslaan?
+
+en: Save As…
+nl: Opslaan als…
+
+en: Are you sure you want to delete the {kind} '{name}'?\nAll data associated with it will be lost.
+nl: Weet u zeker dat u {kind} '{name}' wilt verwijderen?\nAlle bijbehorende gegevens gaan verloren.
+
+en: Yes
+nl: Ja
+
+en: No
+nl: Nee
+
+en: Compact Database
+nl: Database comprimeren
+
+en: Compacting the database rebuilds the file to reclaim unused space (VACUUM). This may take a while for large databases.
+nl: Het comprimeren van de database bouwt het bestand opnieuw op om ongebruikte ruimte terug te winnen (VACUUM). Dit kan bij grote databases even duren.
+
+en: Database compacted.
+nl: Database gecomprimeerd.
+
+en: Delete Table
+nl: Tabel verwijderen
+
+en: Delete View
+nl: View verwijderen
+
+en: Delete Index
+nl: Index verwijderen
+
+en: Delete Trigger
+nl: Trigger verwijderen
+
+en: SQLite Documentation
+nl: Documentatie van SQLite
+
+en: SQLite SQL Syntax
+nl: SQL-syntaxis van SQLite
+
+en: Refusing to open '{path}'.
+nl: Openen van '{path}' geweigerd.
+
+en: Could not start the web browser (xdg-open): {e}
+nl: Kon de webbrowser niet starten (xdg-open): {e}
+
+en: Refusing to open the link '{url}'.
+nl: Openen van de koppeling '{url}' geweigerd.
+
+en: Project files
+nl: Projectbestanden
+
+en: SQLite database files
+nl: SQLite-databasebestanden
+
+en: Move the mouse over a button or field to see what it does. Click or press Escape to leave.
+nl: Beweeg de muis over een knop of veld om te zien wat het doet. Klik of druk op Escape om te stoppen.
+
+# --- Plot dock (gui/plot.rs) ---
+
+en: None
+nl: Geen
+
+en: Line
+nl: Lijn
+
+en: Impulse
+nl: Impuls
+
+en: Plot saved to {path}
+nl: Grafiek opgeslagen in {path}
+
+en: The plot could not be saved: {e}
+nl: De grafiek kon niet worden opgeslagen: {e}
+
+en: Browse a table or run a query to plot its data.
+nl: Bekijk een tabel of voer een query uit om de gegevens ervan te tekenen.
+
+en: Column
+nl: Kolom
+
+en: Colour
+nl: Kleur
+
+en: (row number)
+nl: (rijnummer)
+
+en: Line type:
+nl: Lijntype:
+
+en: Point shape:
+nl: Puntvorm:
+
+en: Load all data
+nl: Alle gegevens laden
+
+en: Plot up to {max} rows instead of the first {first}
+nl: Tot {max} rijen tekenen in plaats van de eerste {first}
+
+en: Save current plot…
+nl: Huidige grafiek opslaan…
+
+en: PNG image
+nl: PNG-afbeelding
+
+en: Choose one or more Y columns.
+nl: Kies een of meer Y-kolommen.
+
+en: Showing the first {shown} of {total} rows.
+nl: De eerste {shown} van {total} rijen worden getoond.
+
+en: row number
+nl: rijnummer
+
+en: The plot could not be captured.
+nl: De grafiek kon niet worden vastgelegd.
+
+en: Circle
+nl: Cirkel
+
+en: Diamond
+nl: Ruit
+
+en: Square
+nl: Vierkant
+
+en: Cross
+nl: Kruis
+
+en: Plus
+nl: Plus
+
+# --- Edit Pragmas (gui/pragmas.rs) ---
+
+en: not available
+nl: niet beschikbaar
+
+en: Discard the edited values
+nl: De bewerkte waarden verwerpen
+
+en: Pragmas saved.
+nl: Pragma's opgeslagen.
+
+# --- Printing (gui/print.rs) ---
+
+en: Could not create the print file: {e}
+nl: Kon het afdrukbestand niet maken: {e}
+
+en: Could not write the print file: {e}
+nl: Kon het afdrukbestand niet schrijven: {e}
+
+# --- Database Structure (gui/structure.rs) ---
+
+en: temporary
+nl: tijdelijk
+
+en: attached
+nl: gekoppeld
+
+en: {name} ({n} rows)
+nl: {name} ({n} rijen)
+
+en: on {table}
+nl: op {table}
+
+en: Clear the filter
+nl: Het filter wissen
+
+en: Filter tables and columns
+nl: Tabellen en kolommen filteren
+
+en: Detach this database (DETACH DATABASE)
+nl: Deze database ontkoppelen (DETACH DATABASE)
+
+en: Browse Table
+nl: Tabel bekijken
+
+en: Export as CSV file…
+nl: Exporteren als CSV-bestand…
+
+en: Copy Name
+nl: Naam kopiëren
+
+en: Copy Create statement
+nl: CREATE-instructie kopiëren
+
+en: No database opened.\nUse File > New Database or File > Open Database, or drop a file here.
+nl: Geen database geopend.\nGebruik Bestand > Nieuwe database of Bestand > Database openen, of zet hier een bestand neer.
+
+# --- Import and export (import_export.rs) ---
+
+en: The CSV file does not contain any data.
+nl: Het CSV-bestand bevat geen gegevens.
+
+en: The table '{table}' has {n} columns but the CSV file has {width}.
+nl: De tabel '{table}' heeft {n} kolommen, maar het CSV-bestand heeft er {width}.
+
+# --- Project files (project.rs) ---
+
+en: The project file is not valid XML: {e}
+nl: Het projectbestand is geen geldige XML: {e}
+
+en: This is not a DB Viewer project file.
+nl: Dit is geen projectbestand van DB Viewer.
+
+en: The project names no database.
+nl: Het project noemt geen database.
+
+en: Could not save the project '{path}': {e}
+nl: Kon het project '{path}' niet opslaan: {e}
+
+en: The project file is too large.
+nl: Het projectbestand is te groot.
+
+en: Could not read '{path}': {e}
+nl: Kon '{path}' niet lezen: {e}
+
+# --- Added: texts in calls that span several lines ---
+
+en: menu|View
+nl: Beeld
+
+en: Views
+nl: Views
+
+en: Indices
+nl: Indexen
+
+en: Triggers
+nl: Triggers
+
+en: This change requires rebuilding the table, but the table is referenced by foreign keys of {tables} and Foreign Keys are enabled, so rows in those tables could be deleted.
+nl: Voor deze wijziging moet de tabel opnieuw worden opgebouwd, maar externe sleutels van {tables} verwijzen naar de tabel en externe sleutels staan aan, dus rijen in die tabellen kunnen worden verwijderd.
+
+en: {keyword} cannot be executed while there are pending changes. Please write or revert your changes first.
+nl: {keyword} kan niet worden uitgevoerd zolang er openstaande wijzigingen zijn. Schrijf of herstel eerst uw wijzigingen.
+
+en: -- The table is rebuilt: a new table is created, the data is copied and\n-- indices, triggers and views are recreated.
+nl: -- De tabel wordt opnieuw opgebouwd: er wordt een nieuwe tabel gemaakt, de gegevens worden gekopieerd en\n-- indexen, triggers en views worden opnieuw gemaakt.
+
+en: Foreign keys of {tables} refer to this table. OK first writes all pending changes to the database file, then rebuilds the table with Foreign Keys switched off and writes the result. It cannot be undone.
+nl: Externe sleutels van {tables} verwijzen naar deze tabel. OK schrijft eerst alle openstaande wijzigingen naar het databasebestand, bouwt dan de tabel opnieuw op met externe sleutels uitgeschakeld en schrijft het resultaat. Dit kan niet ongedaan worden gemaakt.
+
+en: These changes rebuild the table: a new table is created, the data is copied and indices, triggers and views are recreated. Indices on removed fields are deleted.
+nl: Deze wijzigingen bouwen de tabel opnieuw op: er wordt een nieuwe tabel gemaakt, de gegevens worden gekopieerd en indexen, triggers en views worden opnieuw gemaakt. Indexen op verwijderde velden worden verwijderd.
+
+# --- Browse Data: toolbar, find bar, column search and cell menu ---
+
+en: Between this and…
+nl: Tussen dit en…
+
+en: Case Sensitive
+nl: Hoofdlettergevoelig
+
+en: Click here to jump to the specified record
+nl: Klik hier om naar het opgegeven record te springen
+
+en: Close Find Bar
+nl: Zoekbalk sluiten
+
+en: Close column search
+nl: Kolomzoeken sluiten
+
+en: Containing
+nl: Bevat
+
+en: Cut
+nl: Knippen
+
+en: Duplicate record
+nl: Record dupliceren
+
+en: Enter column name
+nl: Voer de kolomnaam in
+
+en: Row number to go to
+nl: Rijnummer om naartoe te gaan
+
+en: Save the rows that pass the filters as CSV
+nl: De rijen die door de filters komen opslaan als CSV
+
+en: Save the rows that pass the filters as JSON
+nl: De rijen die door de filters komen opslaan als JSON
+
+en: Export to CSV
+nl: Exporteren naar CSV
+
+en: Export to JSON
+nl: Exporteren naar JSON
+
+en: Find Column
+nl: Kolom zoeken
+
+en: Find a column by its name (Ctrl+Shift+F)
+nl: Een kolom zoeken op naam (Ctrl+Shift+F)
+
+en: Find in cells (Ctrl+F)
+nl: Zoeken in cellen (Ctrl+F)
+
+en: Find in table
+nl: Zoeken in tabel
+
+en: Find next column
+nl: Volgende kolom
+
+en: Next match (Enter, F3)
+nl: Volgende treffer (Enter, F3)
+
+en: Find previous column
+nl: Vorige kolom
+
+en: Previous match (Shift+F3)
+nl: Vorige treffer (Shift+F3)
+
+en: Greater or equal
+nl: Groter of gelijk
+
+en: Greater than
+nl: Groter dan
+
+en: Add a row with the default values to the table shown
+nl: Een rij met de standaardwaarden toevoegen aan de getoonde tabel
+
+en: Interpret the search pattern as a regular expression
+nl: Het zoekpatroon als reguliere expressie interpreteren
+
+en: Invalid regular expression: {e}
+nl: Ongeldige reguliere expressie: {e}
+
+en: Less or equal
+nl: Kleiner of gelijk
+
+en: Less than
+nl: Kleiner dan
+
+en: No column found
+nl: Geen kolom gevonden
+
+en: Not containing
+nl: Bevat niet
+
+en: Not equal to
+nl: Niet gelijk aan
+
+en: Type the values of a new row in a dialog
+nl: De waarden van een nieuwe rij in een dialoogvenster typen
+
+en: Open a new data browser for another table
+nl: Een nieuwe gegevensbrowser openen voor een andere tabel
+
+en: Print currently browsed table data (Ctrl+P)
+nl: De gegevens van de bekeken tabel afdrukken (Ctrl+P)
+
+en: Refresh the data in the selected table (F5, Ctrl+R)
+nl: De gegevens van de geselecteerde tabel vernieuwen (F5, Ctrl+R)
+
+en: Regular Expression
+nl: Reguliere expressie
+
+en: Regular expression
+nl: Reguliere expressie
+
+en: Replace all
+nl: Alles vervangen
+
+en: Replace all matches
+nl: Alle overeenkomsten vervangen
+
+en: Replace next match
+nl: Volgende overeenkomst vervangen
+
+en: Replace text in cells (Ctrl+H)
+nl: Tekst in cellen vervangen (Ctrl+H)
+
+en: Replace with
+nl: Vervangen door
+
+en: Show the rows in their stored order again
+nl: De rijen weer in hun opgeslagen volgorde tonen
+
+en: Save Table As…
+nl: Tabel opslaan als…
+
+en: Save as view
+nl: Opslaan als view
+
+en: Create a view with the filters, sorting and display formats shown here
+nl: Een view maken met de hier getoonde filters, sortering en weergaveformaten
+
+en: Save the table as it is shown now
+nl: De tabel opslaan zoals hij nu wordt getoond
+
+en: Table or view whose data is shown
+nl: Tabel of view waarvan de gegevens worden getoond
+
+en: Text to search for, using the options next to it
+nl: Zoektekst, met de opties ernaast
+
+en: Replacement text
+nl: Vervangende tekst
+
+en: Upper and lower case must match
+nl: Hoofdletters en kleine letters moeten overeenkomen
+
+en: The found pattern must match the whole cell
+nl: Het gevonden patroon moet met de hele cel overeenkomen
+
+en: Filter by This Exact Value
+nl: Filteren op precies deze waarde
+
+en: Whole Cell
+nl: Hele cel
+
+# --- Browse Data: selection in the status bar ---
+
+en: . Sum: {sum}; Average: {average}; Min: {min}; Max: {max}
+nl: . Som: {sum}; Gemiddelde: {average}; Min: {min}; Max: {max}
+
+en: {rows} row(s), {columns} column(s)
+nl: {rows} rij(en), {columns} kolom(men)
+
+# --- Execute SQL: tabs, find bar, editor menu, collations ---
+
+en: -- EXECUTING ALL IN '{tab}'\n--
+nl: -- ALLES UITVOEREN IN '{tab}'\n--
+
+en: -- EXECUTING LINE IN '{tab}'\n--
+nl: -- REGEL UITVOEREN IN '{tab}'\n--
+
+en: -- EXECUTING SELECTION IN '{tab}'\n--
+nl: -- SELECTIE UITVOEREN IN '{tab}'\n--
+
+en: Close Tab
+nl: Tabblad sluiten
+
+en: Close the database file (Ctrl+F4)
+nl: Het databasebestand sluiten (Ctrl+F4)
+
+en: Do you want to save the changes made to the SQL file {file}?
+nl: Wilt u de wijzigingen in het SQL-bestand {file} opslaan?
+
+en: This SQL tab has changes. Save them in a new project file?
+nl: Dit SQL-tabblad heeft wijzigingen. Opslaan in een nieuw projectbestand?
+
+en: Do you want to save the changes made to this SQL tab in the project file '{file}'?
+nl: Wilt u de wijzigingen in dit SQL-tabblad in het projectbestand '{file}' opslaan?
+
+en: Duplicate Tab
+nl: Tabblad dupliceren
+
+en: Find and Replace…
+nl: Zoeken en vervangen…
+
+en: Find…
+nl: Zoeken…
+
+en: Rename Tab
+nl: Tabblad hernoemen
+
+en: Some SQL tabs have unsaved changes. Do you want to save them? SQL files are saved to their files, the other tabs in the project file.
+nl: Sommige SQL-tabbladen hebben niet-opgeslagen wijzigingen. Wilt u ze opslaan? SQL-bestanden worden in hun bestanden opgeslagen, de andere tabbladen in het projectbestand.
+
+en: The file "{file}" was modified by another program. Do you want to reload it?
+nl: Het bestand "{file}" is door een ander programma gewijzigd. Wilt u het opnieuw laden?
+
+en: Matches must be whole words
+nl: Treffers moeten hele woorden zijn
+
+en: Whole Words
+nl: Hele woorden
+
+en: Reloading discards your changes.
+nl: Opnieuw laden verwerpt uw wijzigingen.
+
+# --- Main window: tabs, window layout, recent files, status bar ---
+
+en: All tabs are closed. Show them again from the View menu.
+nl: Alle tabbladen zijn gesloten. Toon ze weer via het menu Beeld.
+
+en: Busy
+nl: Bezig
+
+en: Clear List
+nl: Lijst wissen
+
+en: Close Edit Pragmas and hide all docks
+nl: Pragma's bewerken sluiten en alle panelen verbergen
+
+en: Ctrl+Shift+{n}: open read-only
+nl: Ctrl+Shift+{n}: alleen-lezen openen
+
+en: Docks at the Bottom
+nl: Panelen onderaan
+
+en: Docks on the Left
+nl: Panelen links
+
+en: Docks on the Right
+nl: Panelen rechts
+
+en: Docks at the Top
+nl: Panelen bovenaan
+
+en: Reset Window Layout
+nl: Vensterindeling herstellen
+
+en: SQL is being executed
+nl: SQL wordt uitgevoerd
+
+en: Simplify Window Layout
+nl: Vensterindeling vereenvoudigen
+
+en: The database file was changed by another program; the data was refreshed.
+nl: Het databasebestand is door een ander programma gewijzigd; de gegevens zijn vernieuwd.
+
+en: The text encoding of the database
+nl: De tekstcodering van de database
+
+en: Top
+nl: Boven
+
+en: Window Layout
+nl: Vensterindeling
+
+# --- Preferences ---
+
+en: "Double quotes" (standard SQL, recommended)
+nl: "Dubbele aanhalingstekens" (standaard-SQL, aanbevolen)
+
+en: Always start in this folder
+nl: Altijd in deze map beginnen
+
+en: Ask whether to save changed SQL tabs that are not linked to a file in a project file when quitting
+nl: Bij afsluiten vragen of gewijzigde SQL-tabbladen die niet aan een bestand gekoppeld zijn, in een projectbestand moeten worden opgeslagen
+
+en: At character boundaries
+nl: Op tekengrenzen
+
+en: At whitespace boundaries
+nl: Op witruimtegrenzen
+
+en: At word boundaries
+nl: Op woordgrenzen
+
+en: Open the most recent database when DB Viewer starts
+nl: De meest recente database openen wanneer DB Viewer start
+
+en: Choose a folder
+nl: Een map kiezen
+
+en: Show a close button on each tab
+nl: Op elk tabblad een sluitknop tonen
+
+en: Code completion
+nl: Codeaanvulling
+
+en: DB file extensions:
+nl: DB-bestandsextensies:
+
+en: Data Browser
+nl: Gegevensbrowser
+
+en: Database
+nl: Database
+
+en: Database encoding
+nl: Databasecodering
+
+en: Font size of the Database Structure tab
+nl: Lettergrootte van het tabblad Databasestructuur
+
+en: Default field type
+nl: Standaardveldtype
+
+en: Default location
+nl: Standaardlocatie
+
+en: Delay time (ms)
+nl: Vertraging (ms)
+
+en: Turn off the REGEXP function
+nl: De functie REGEXP uitschakelen
+
+en: Do not provide the REGEXP function (also used by /pattern/ filters). Takes effect when a database is opened.
+nl: De functie REGEXP niet aanbieden (ook gebruikt door /patroon/-filters). Werkt bij het openen van een database.
+
+en: Error indicators
+nl: Foutindicatoren
+
+en: Escape character
+nl: Escape-teken
+
+en: Export Settings…
+nl: Instellingen exporteren…
+
+en: Extensions
+nl: Extensies
+
+en: File name patterns of the Open Database dialog, separated by spaces, e.g. *.db *.sqlite
+nl: Bestandsnaampatronen van het dialoogvenster Database openen, gescheiden door spaties, bijv. *.db *.sqlite
+
+en: Font size
+nl: Lettergrootte
+
+en: Foreign keys
+nl: Externe sleutels
+
+en: Formatted
+nl: Opgemaakt
+
+en: General
+nl: Algemeen
+
+en: Horizontal tiling
+nl: Horizontaal naast elkaar
+
+en: Import Settings…
+nl: Instellingen importeren…
+
+en: Write SQL keywords in capitals
+nl: SQL-sleutelwoorden in hoofdletters schrijven
+
+en: Loading other extensions is not supported for security reasons.
+nl: Het laden van andere extensies wordt om veiligheidsredenen niet ondersteund.
+
+en: Max Recent Files:
+nl: Max. recente bestanden:
+
+en: Most characters shown in a cell of the grid
+nl: Maximaal aantal tekens dat in een cel van het raster wordt getoond
+
+en: NULL
+nl: NULL
+
+en: Never
+nl: Nooit
+
+en: Normal size
+nl: Normale grootte
+
+en: Show just the icon
+nl: Alleen het pictogram tonen
+
+en: Show just the text
+nl: Alleen de tekst tonen
+
+en: Ask whether to keep SQL tabs in a new project file
+nl: Vragen of SQL-tabbladen in een nieuw projectbestand bewaard worden
+
+en: Quotes for identifiers
+nl: Aanhalingstekens voor namen
+
+en: Regular
+nl: Normaal
+
+en: Remember last location
+nl: Laatste locatie onthouden
+
+en: Remember last location for current session only
+nl: Laatste locatie alleen voor de huidige sessie onthouden
+
+en: Show schema statements on one line
+nl: Schema-opdrachten op één regel tonen
+
+en: Results font size
+nl: Lettergrootte van de resultaten
+
+en: SQL
+nl: SQL
+
+en: SQL run each time a database is opened
+nl: SQL die bij elke opening van een database wordt uitgevoerd
+
+en: Save these settings to a file
+nl: Deze instellingen in een bestand opslaan
+
+en: Settings exported to {path}.
+nl: Instellingen geëxporteerd naar {path}.
+
+en: Settings files
+nl: Instellingenbestanden
+
+en: Settings imported. Press OK to use them.
+nl: Instellingen geïmporteerd. Druk op OK om ze te gebruiken.
+
+en: Draw images inside cells
+nl: Afbeeldingen in cellen tekenen
+
+en: Show the data again when another program changes a database that is opened read-only
+nl: De gegevens opnieuw tonen als een ander programma een alleen-lezen geopende database wijzigt
+
+en: Show the editor and the results side by side
+nl: De editor en de resultaten naast elkaar tonen
+
+en: Most characters shown per cell
+nl: Maximaal aantal getoonde tekens per cel
+
+en: Tab size
+nl: Tabgrootte
+
+en: The file is not a DB Viewer settings file.
+nl: Het bestand is geen instellingenbestand van DB Viewer.
+
+en: The file is too large to be a settings file.
+nl: Het bestand is te groot voor een instellingenbestand.
+
+en: The image could not be read.
+nl: De afbeelding kon niet worden gelezen.
+
+en: The quotes that auto-completion writes around names that need them
+nl: De aanhalingstekens die automatisch aanvullen rond namen schrijft die ze nodig hebben
+
+en: Text to the right of the icon
+nl: Tekst rechts van het pictogram
+
+en: Text below the icon
+nl: Tekst onder het pictogram
+
+en: Row limit for auto-completion and selection totals
+nl: Rijlimiet voor automatisch aanvullen en selectietotalen
+
+en: Time after the last key press before a filter is applied
+nl: Tijd na de laatste toetsaanslag voordat een filter wordt toegepast
+
+en: Toolbar style:
+nl: Werkbalkstijl:
+
+en: Turn on foreign key checks when a database is opened
+nl: Controle van externe sleutels aanzetten bij het openen van een database
+
+en: Underline the part of the SQL that caused an error
+nl: Het deel van de SQL dat een fout veroorzaakte onderstrepen
+
+en: Use Ctrl+Shift+1 … 9 to open recent files read-only
+nl: Ctrl+Shift+1 … 9 gebruiken om recente bestanden alleen-lezen te openen
+
+en: Indent with tab characters
+nl: Inspringen met tabtekens
+
+en: When off, the Tab key inserts spaces up to the next tab stop
+nl: Uitgeschakeld voegt de Tab-toets spaties in tot de volgende tabstop
+
+en: When read-only, refresh on changed file
+nl: Bij alleen-lezen vernieuwen als het bestand verandert
+
+en: Wrap lines
+nl: Regels afbreken
+
+en: Write it before an operator character to search for that character, e.g. \\=1
+nl: Schrijf het vóór een operatorteken om naar dat teken te zoeken, bijv. \\=1
+
+en: [Square brackets]
+nl: [Vierkante haken]
+
+en: `Grave accents`
+nl: `Accent graves`
+
+en: {kind}: text / background colour
+nl: {kind}: tekst- / achtergrondkleur
+
+# --- Database Structure and DB Schema dock ---
+
+en: Browsables
+nl: Bekijkbare objecten
+
+en: Clipboard/Drop Options
+nl: Opties voor kopiëren/neerzetten
+
+en: Copy as set in Clipboard/Drop Options
+nl: Kopiëren volgens de opties voor kopiëren/neerzetten
+
+en: Edit Index {name}
+nl: Index {name} bewerken
+
+en: Edit Trigger {name}
+nl: Trigger {name} bewerken
+
+en: Edit View {name}
+nl: View {name} bewerken
+
+en: Edit the statements and execute them to change the object.
+nl: Bewerk de instructies en voer ze uit om het object te wijzigen.
+
+en: Enquoted Names
+nl: Namen tussen aanhalingstekens
+
+en: INSERT Statement
+nl: INSERT-instructie
+
+en: Just Names
+nl: Alleen namen
+
+en: Modify Index
+nl: Index wijzigen
+
+en: Modify Trigger
+nl: Trigger wijzigen
+
+en: Modify View
+nl: View wijzigen
+
+en: Print the structure of the database (Ctrl+P)
+nl: De structuur van de database afdrukken (Ctrl+P)
+
+en: Printing is available in the Database Structure, Browse Data and Execute SQL tabs.
+nl: Afdrukken is beschikbaar in de tabbladen Databasestructuur, Gegevens bekijken en SQL uitvoeren.
+
+en: Qualified Names
+nl: Gekwalificeerde namen
+
+en: Reload the database structure (F5)
+nl: De databasestructuur opnieuw laden (F5)
+
+en: SELECT Statement
+nl: SELECT-instructie
+
+en: Write names in quotes
+nl: Namen tussen aanhalingstekens schrijven
+
+en: Write names with their table (and database)
+nl: Namen met hun tabel (en database) schrijven
+
+# --- Dialogs: import, export, index, compact ---
+
+en: Abort import
+nl: Import afbreken
+
+en: Add expression column
+nl: Expressiekolom toevoegen
+
+en: Advanced
+nl: Geavanceerd
+
+en: An expression column must not contain ';'.
+nl: Een expressiekolom mag geen ';' bevatten.
+
+en: File to import
+nl: Te importeren bestand
+
+en: Name of the file to write
+nl: Naam van het te schrijven bestand
+
+en: Conflict strategy:
+nl: Strategie bij conflicten:
+
+en: Data type detection
+nl: Gegevenstypen detecteren
+
+en: Import the SQL file into a new database file?\nChoose No to run it on the database that is open now.
+nl: Het SQL-bestand importeren in een nieuw databasebestand?\nKies Nee om het uit te voeren op de database die nu open is.
+
+en: Encoding:
+nl: Codering:
+
+en: Stop when a value is missing
+nl: Stoppen als een waarde ontbreekt
+
+en: File {file} already exists. Please choose a different name.
+nl: Het bestand {file} bestaat al. Kies een andere naam.
+
+en: Ignore default values
+nl: Standaardwaarden negeren
+
+en: Ignore row
+nl: Rij negeren
+
+en: Index an SQL expression instead of a column
+nl: Een SQL-expressie indexeren in plaats van een kolom
+
+en: Missing value for the NOT NULL column '{column}' in line {line}.
+nl: Ontbrekende waarde voor de NOT NULL-kolom '{column}' op regel {line}.
+
+en: Several rows in each INSERT (VALUES lists)
+nl: Meerdere rijen in elke INSERT (VALUES-lijsten)
+
+en: Other
+nl: Overig
+
+en: Please write or revert the changes of the open database first.
+nl: Schrijf of herstel eerst de wijzigingen van de geopende database.
+
+en: Read numbers with a decimal comma, like 1 234,5
+nl: Getallen met een decimale komma lezen, zoals 1 234,5
+
+en: Remove this expression column
+nl: Deze expressiekolom verwijderen
+
+en: Replace existing row
+nl: Bestaande rij vervangen
+
+en: Replace non-alphanumeric characters in column names
+nl: Niet-alfanumerieke tekens in kolomnamen vervangen
+
+en: Select the databases to compact:
+nl: Selecteer de databases om te comprimeren:
+
+en: Stop the import at an empty field of a NOT NULL column without default value
+nl: De import stoppen bij een leeg veld van een NOT NULL-kolom zonder standaardwaarde
+
+en: The file is too large to be converted from its encoding.
+nl: Het bestand is te groot om vanuit zijn codering te worden omgezet.
+
+en: Use INTEGER and REAL for columns with numbers; when off, all columns of a new table are TEXT
+nl: INTEGER en REAL gebruiken voor kolommen met getallen; uitgeschakeld zijn alle kolommen van een nieuwe tabel TEXT
+
+en: Read numbers in the local format
+nl: Getallen in de lokale notatie lezen
+
+en: Compacting writes all pending changes to the database first.
+nl: Comprimeren schrijft eerst alle openstaande wijzigingen naar de database.
+
+en: When importing into an existing table, empty fields stay empty instead of getting the default value of the column
+nl: Bij importeren in een bestaande tabel blijven lege velden leeg in plaats van de standaardwaarde van de kolom te krijgen
+
+en: expression, e.g. lower(name)
+nl: expressie, bijv. lower(name)
+
+# --- Edit Database Cell additions ---
+
+en: Copy Hex and Characters
+nl: Hex en tekens kopiëren
+
+en: Editing row={row}, column={column}
+nl: Bewerken van rij={row}, kolom={column}
+
+en: Evaluation
+nl: Evaluatie
+
+en: Fit to window
+nl: Aan venster aanpassen
+
+en: Open in default application
+nl: Openen in de standaardtoepassing
+
+en: Original size
+nl: Oorspronkelijke grootte
+
+en: RTL Text
+nl: Tekst van rechts naar links
+
+en: Save file reference…
+nl: Bestandsverwijzing opslaan…
+
+en: Store the name of a file in this cell instead of its contents
+nl: De naam van een bestand in deze cel opslaan in plaats van de inhoud
+
+en: The cell editor contains data that has not been applied to the database yet.\nDo you want to apply the edited data to the cell it came from?
+nl: De celeditor bevat gegevens die nog niet op de database zijn toegepast.\nWilt u de bewerkte gegevens toepassen op de cel waar ze vandaan komen?
+
+en: The data is not valid. Do you really want to apply it to the cell?
+nl: De gegevens zijn niet geldig. Wilt u ze echt op de cel toepassen?
+
+en: The expression could not be evaluated: {e}
+nl: De expressie kon niet worden geëvalueerd: {e}
+
+en: The cell editor has changes that are not applied
+nl: De celeditor heeft wijzigingen die niet zijn toegepast
+
+en: Zoom
+nl: Zoom
+
+# --- Plot dock additions ---
+
+en: Automatic
+nl: Automatisch
+
+en: BMP image
+nl: BMP-afbeelding
+
+en: Bars of a label X axis are stacked instead of side by side
+nl: Staven van een X-as met labels worden gestapeld in plaats van naast elkaar
+
+en: Date/Time
+nl: Datum/tijd
+
+en: Fixed number format
+nl: Vaste getalnotatie
+
+en: JPEG image
+nl: JPEG-afbeelding
+
+en: Label
+nl: Label
+
+en: Logarithmic scale (X)
+nl: Logaritmische schaal (X)
+
+en: Logarithmic scale (Y)
+nl: Logaritmische schaal (Y)
+
+en: Numeric
+nl: Numeriek
+
+en: Open the plot as an image to print it
+nl: De grafiek als afbeelding openen om af te drukken
+
+en: Show legend
+nl: Legenda tonen
+
+en: Stacked bars
+nl: Gestapelde staven
+
+en: Write the axis numbers without abbreviations
+nl: De getallen van de assen zonder afkortingen schrijven
+
+en: X axis:
+nl: X-as:
+
+# --- Browse Data grid additions ---
+
+en: Align Left
+nl: Links uitlijnen
+
+en: Align Right
+nl: Rechts uitlijnen
+
+en: 16-byte GUID to text
+nl: GUID van 16 bytes naar tekst
+
+en: Bold (Ctrl+B)
+nl: Vet (Ctrl+B)
+
+en: Center Horizontally
+nl: Horizontaal centreren
+
+en: Remove All Conditional Formats
+nl: Alle voorwaardelijke opmaak verwijderen
+
+en: Copy column name
+nl: Kolomnaam kopiëren
+
+en: Equal to
+nl: Gelijk aan
+
+en: Hide Columns
+nl: Kolommen verbergen
+
+en: In range
+nl: In bereik
+
+en: Is NULL
+nl: Is NULL
+
+en: Is empty
+nl: Is leeg
+
+en: Is not NULL
+nl: Is niet NULL
+
+en: Is not empty
+nl: Is niet leeg
+
+en: Opening '{value}'…
+nl: '{value}' wordt geopend…
+
+en: Select column
+nl: Kolom selecteren
+
+en: Set Filter Expression
+nl: Filterexpressie instellen
+
+en: Underline (Ctrl+U)
+nl: Onderstreept (Ctrl+U)
+
+en: Base a Conditional Format on This
+nl: Voorwaardelijke opmaak hierop baseren
+
+en: Value is not a valid URL or filename: {value}
+nl: De waarde is geen geldige URL of bestandsnaam: {value}
+
+en: Microseconds since 1601 to date
+nl: Microseconden sinds 1601 naar datum
+
+en: Microseconds since 1601 to local time
+nl: Microseconden sinds 1601 naar lokale tijd
+
+# --- Foreign key values ---
+
+en: No matching value
+nl: Geen overeenkomende waarde
+
+# --- Unlock view editing ---
+
+en: Edit this view, using this column to identify the rows. The view needs INSTEAD OF triggers.
+nl: Deze view bewerken met deze kolom om de rijen te identificeren. De view heeft INSTEAD OF-triggers nodig.
+
+en: Lock view editing
+nl: Bewerken van de view vergrendelen
+
+en: The view can be edited now; rows are identified by '{key}'. Editing needs INSTEAD OF triggers on the view.
+nl: De view kan nu worden bewerkt; rijen worden geïdentificeerd door '{key}'. Bewerken vereist INSTEAD OF-triggers op de view.
+
+en: Unlock view editing
+nl: Bewerken van de view ontgrendelen
+
+# --- Find All ---
+
+en: Find All
+nl: Alles zoeken
+
+en: Mark all matches
+nl: Alle overeenkomsten markeren
+
+en: {n} found
+nl: {n} gevonden
+
+# --- Font sizes, Sort Keys, reloading SQL files ---
+
+en: Font size:
+nl: Lettergrootte:
+
+en: Ignore any external change of the file without asking
+nl: Elke externe wijziging van het bestand zonder vragen negeren
+
+en: Asking resumes once the file is changed and saved.
+nl: De vraag komt terug zodra het bestand is gewijzigd en opgeslagen.
+
+en: No to All
+nl: Nee op alles
+
+en: Reload the file on any external change without asking
+nl: Het bestand bij elke externe wijziging zonder vragen opnieuw laden
+
+en: Sort Keys
+nl: Sleutels sorteren
+
+en: Sort the keys of JSON objects when the data is formatted
+nl: De sleutels van JSON-objecten sorteren als de gegevens worden opgemaakt
+
+en: Use an own font size
+nl: Een eigen lettergrootte gebruiken
+
+en: Yes to All
+nl: Ja op alles
+
+# --- Several CSV files ---
+
+en: Each file is imported into a table named after it
+nl: Elk bestand wordt geïmporteerd in een tabel met zijn naam
+
+en: Import each file into a table named after it
+nl: Elk bestand importeren in een tabel met zijn naam
+
+en: Imported {n} rows from {files} files.
+nl: {n} rijen geïmporteerd uit {files} bestanden.
+
+en: Match Similar
+nl: Gelijkaardige selecteren
+
+en: Select the files with the same columns as the shown one
+nl: De bestanden met dezelfde kolommen als het getoonde selecteren
+
+en: Separate tables
+nl: Afzonderlijke tabellen
+
+# --- Row heights ---
+
+en: Fit row heights to contents
+nl: Rijhoogten aan de inhoud aanpassen
+
+en: Make the rows tall enough for values with several lines
+nl: De rijen hoog genoeg maken voor waarden met meerdere regels
+
+# --- Plot: Date, Time and PDF ---
+
+en: Date
+nl: Datum
+
+en: PDF document
+nl: PDF-document
+
+en: Time
+nl: Tijd
+
+# --- Edit Index ---
+
+en: Edit Index Definition
+nl: Indexdefinitie bewerken
+
+en: Index '{name}' changed.
+nl: Index '{name}' gewijzigd.
+
+en: Move down
+nl: Omlaag
+
+en: Move up
+nl: Omhoog
+
+# --- Selection only ---
+
+en: Search and replace only in the text that was selected when this was checked
+nl: Alleen zoeken en vervangen in de tekst die geselecteerd was toen dit werd aangevinkt
+
+en: Select the text to search in first.
+nl: Selecteer eerst de tekst om in te zoeken.
+
+en: Selection only
+nl: Alleen selectie
+
+# --- Printing cell images ---
+
+en: Text is printed from the web browser; images are opened in the image viewer to print them
+nl: Tekst wordt vanuit de webbrowser afgedrukt; afbeeldingen worden in de afbeeldingsviewer geopend om ze af te drukken
+
+# --- Word wrap in cells ---
+
+en: Wrap long text in cells
+nl: Lange tekst in cellen laten teruglopen
+
+en: Long text in a cell continues on the next line.
+nl: Lange tekst in een cel gaat verder op de volgende regel.
+
+# --- Wrap around in the SQL find bar ---
+
+en: Wrap around
+nl: Doorgaan aan het begin
+
+en: At the end of the text, continue searching from the other end
+nl: Aan het einde van de tekst verder zoeken vanaf het andere einde
+
+# --- CSV export: other line ends ---
+
+en: The characters written at the end of each line
+nl: De tekens die aan het einde van elke regel worden geschreven
+
+# --- Export SQL: Keep original CREATE statements ---
+
+en: Write CREATE statements as stored
+nl: CREATE-opdrachten schrijven zoals opgeslagen
+
+en: Write the statements as they were written when the objects were created (with comments) instead of in DB Viewer's layout
+nl: De instructies schrijven zoals ze bij het maken van de objecten zijn geschreven (met commentaar) in plaats van in de opmaak van DB Viewer
+
+# --- Plot: axis type per column ---
+
+en: Axis Type
+nl: Astype
+
+en: Only columns with numbers can be plotted on a Y axis
+nl: Alleen kolommen met getallen kunnen op een Y-as worden getekend
+
+# --- Custom display format checks ---
+
+en: Custom display format must contain a function call applied to {column}
+nl: Een aangepaste weergaveopmaak moet een functieaanroep op {column} bevatten
+
+en: Custom display format must return only one column but it returned {n}.
+nl: Een aangepaste weergaveopmaak mag maar één kolom teruggeven, maar gaf er {n}.
+
+en: Error in custom display format. Message from database engine:\n\n{e}
+nl: Fout in de aangepaste weergaveopmaak. Melding van de database-engine:\n\n{e}
+
+# --- Find and Replace dialog (Execute SQL) ---
+
+en: Find and Replace
+nl: Zoeken en vervangen
+
+en: Find text:
+nl: Tekst zoeken:
+
+en: Replace with:
+nl: Vervangen door:
+
+en: Match exact case
+nl: Exacte hoofdletters/kleine letters
+
+en: Whole words only
+nl: Alleen hele woorden
+
+en: Search backwards
+nl: Achteruit zoeken
+
+en: Search towards the start of the text instead of towards the end
+nl: Naar het begin van de tekst zoeken in plaats van naar het einde
+
+en: When checked, the pattern to find is searched only in the current selection.
+nl: Indien aangevinkt wordt het patroon alleen in de huidige selectie gezocht.
+
+en: Use regular expressions
+nl: Reguliere expressies gebruiken
+
+en: Find Next
+nl: Volgende zoeken
+
+en: Go to the next match after the cursor (or before it, when searching backwards)
+nl: Naar de volgende treffer na de cursor gaan (of ervoor, bij achteruit zoeken)
+
+en: Mark every match in the text
+nl: Elke treffer in de tekst markeren
+
+en: Replace every match in the text
+nl: Elke treffer in de tekst vervangen
+
+# --- Collation needed ---
+
+en: Ask before creating unknown collations
+nl: Vragen voordat onbekende collaties worden gemaakt
+
+en: A database can need a collation function that DB Viewer does not know; it can then be replaced by a simple text comparison
+nl: Een database kan een collatiefunctie nodig hebben die DB Viewer niet kent; die kan dan worden vervangen door een eenvoudige tekstvergelijking
+
+en: Collation needed! Proceed?
+nl: Collatie nodig! Doorgaan?
+
+en: A table in this database requires a special collation function '{name}' that this application can't provide without further knowledge.\nIf you choose to proceed, be aware bad things can happen to your database.\nCreate a backup!
+nl: Een tabel in deze database vereist een speciale collatiefunctie '{name}' die deze toepassing zonder verdere kennis niet kan leveren.\nAls u doorgaat, kan uw database schade oplopen.\nMaak een back-up!
+
+en: Yes, and don't ask again
+nl: Ja, en niet meer vragen
+
+en: Create unknown collations without asking (Preferences > Database)
+nl: Onbekende collaties zonder vragen maken (Voorkeuren > Database)
+
+# --- Edit Table: constraint columns ---
+
+en: Available
+nl: Beschikbaar
+
+en: Selected
+nl: Geselecteerd
+
+en: Add this column
+nl: Deze kolom toevoegen
+
+en: Remove this column
+nl: Deze kolom verwijderen
+
+# --- Toolbar styles per area ---
+
+en: Main Window
+nl: Hoofdvenster
+
+# --- Row count ---
+
+en: determining row count…
+nl: rijen tellen…
+
+en: {first} – {last} of ≥ {total}
+nl: {first} – {last} van ≥ {total}
+
+en: {first} – {last} of {total} (clipped at {limit} rows)
+nl: {first} – {last} van {total} (beperkt tot {limit} rijen)
+
+# --- Edit Database Cell: open with ---
+
+en: Open the contents of this cell in the default application; changes saved there can be applied to the cell
+nl: De inhoud van deze cel in de standaardtoepassing openen; daar opgeslagen wijzigingen kunnen op de cel worden toegepast
+
+en: Open with
+nl: Openen met
+
+en: Open the contents of this cell in an application you choose
+nl: De inhoud van deze cel openen in een toepassing naar keuze
+
+en: No application for this kind of data
+nl: Geen toepassing voor dit soort gegevens
+
+en: Other Application
+nl: Andere toepassing
+
+en: Open in application
+nl: In toepassing openen
+
+en: Open the link (http, https, ftp, mailto) or the file named in this cell
+nl: De koppeling (http, https, ftp, mailto) of het bestand dat in deze cel staat openen
+
+en: The data of this cell is open in another application. Save it there, then apply it to the cell.
+nl: De gegevens van deze cel zijn in een andere toepassing geopend. Sla ze daar op en pas ze dan op de cel toe.
+
+en: Apply Saved Data
+nl: Opgeslagen gegevens toepassen
+
+en: Store the file saved in the other application in this cell
+nl: Het in de andere toepassing opgeslagen bestand in deze cel opslaan
+
+en: Keep the cell as it is
+nl: De cel laten zoals ze is
+
+en: '{name}' has no program to start.
+nl: '{name}' heeft geen programma om te starten.
+
+en: Could not start '{name}': {e}
+nl: Kon '{name}' niet starten: {e}
+
+en: The command of '{name}' has an unclosed quote.
+nl: De opdracht van '{name}' heeft een niet-afgesloten aanhalingsteken.
+
+# --- Display format: geometry ---
+
+en: SpatiaLite geometry as an SVG picture
+nl: SpatiaLite-geometrie als SVG-afbeelding
+
+# --- Font families ---
+
+en: Font
+nl: Lettertype
+
+en: Font:
+nl: Lettertype:
+
+en: SQL editor font
+nl: Lettertype van de SQL-editor
+
+en: Finding the installed fonts…
+nl: Geïnstalleerde lettertypen zoeken…
+
+en: Rename Data Browser
+nl: Gegevensbrowser hernoemen
+
+en: Close Data Browser
+nl: Gegevensbrowser sluiten
+
+en: Set a new name for the data browser. An empty name shows the table name again.
+nl: Een nieuwe naam voor de gegevensbrowser instellen. Een lege naam toont weer de tabelnaam.
+
+en: The clipboard holds more cells than are selected.\nPaste all of them anyway?
+nl: Het klembord bevat meer cellen dan er geselecteerd zijn.\nToch alle cellen plakken?
+
+en: Add to Filter
+nl: Aan filter toevoegen
+
+en: Set to NULL
+nl: Op NULL zetten
+
+en: Copy the CREATE statement and, for a table, INSERT statements with its data
+nl: De CREATE-opdracht kopiëren en, voor een tabel, INSERT-opdrachten met de gegevens
+
+en: Add New Record
+nl: Nieuw record toevoegen
+
+en: Replace all the values you typed with the defaults?
+nl: Alle getypte waarden vervangen door de standaardwaarden?
+
+en: Auto-increment
+nl: Automatisch ophogen
+
+en: Type the values of the new row. Bold fields must have a value.
+nl: Typ de waarden van de nieuwe rij. Vetgedrukte velden moeten een waarde hebben.
+
+en: Error adding record. Message from database engine:\n\n{e}
+nl: Fout bij het toevoegen van het record. Melding van de database-engine:\n\n{e}
+
+en: Unique constraint
+nl: Uniciteitsbeperking
+
+en: The values of the new row. Default values that are left unchanged are filled in by the database.
+nl: De waarden van de nieuwe rij. Ongewijzigde standaardwaarden vult de database in.
+
+en: Check constraint: {check}
+nl: CHECK-beperking: {check}
+
+en: Default value: {default}
+nl: Standaardwaarde: {default}
+
+en: Foreign key: {fk}
+nl: Vreemde sleutel: {fk}
+
+en: A table with the name '{table}' already exists in schema '{schema}'.
+nl: Er bestaat al een tabel met de naam '{table}' in schema '{schema}'.
+
+en: Choose another database to move the table there, with its indices and triggers
+nl: Kies een andere database om de tabel daarheen te verplaatsen, met haar indexen en triggers
+
+en: The database the table is created in
+nl: De database waarin de tabel wordt gemaakt
+
+en: Import CSV file(s)…
+nl: CSV-bestand(en) importeren…
+
+en: Open a Database or Project
+nl: Een database of project openen
+
+en: Select the action to apply to the dropped file(s).\nNote: only 'Import' will process more than one file.
+nl: Kies de actie voor de neergezette bestand(en).\nLet op: alleen 'Importeren' verwerkt meer dan één bestand.
+
+en: Opened '{name}' from recent file list
+nl: '{name}' geopend uit de lijst met recente bestanden
+
+en: Opened '{name}' in read-only mode from recent file list
+nl: '{name}' alleen-lezen geopend uit de lijst met recente bestanden
+
+en: StepLeft
+nl: Trap links
+
+en: StepRight
+nl: Trap rechts
+
+en: StepCenter
+nl: Trap midden
+
+en: Disc
+nl: Schijf
+
+en: Star
+nl: Ster
+
+en: Triangle
+nl: Driehoek
+
+en: TriangleInverted
+nl: Omgekeerde driehoek
+
+en: CrossSquare
+nl: Kruis in vierkant
+
+en: PlusSquare
+nl: Plus in vierkant
+
+en: CrossCircle
+nl: Kruis in cirkel
+
+en: PlusCircle
+nl: Plus in cirkel
+
+en: Peace
+nl: Vredesteken
+
+en: Other (code)
+nl: Ander (code)
+
+en: Other (printable)
+nl: Ander (afdrukbaar)
+
+en: The Unicode code of the character, e.g. 9 for a tab
+nl: De Unicode-code van het teken, bijv. 9 voor een tab
+
+en: The data contains too many control characters to read it with this separator or quote character.
+nl: De gegevens bevatten te veel stuurtekens om ze met dit scheidingsteken of aanhalingsteken te lezen.
+
+# --- Syntax highlighting and INI settings files ---
+
+en: Syntax highlighting
+nl: Syntaxisaccentuering
+
+en: Context
+nl: Context
+
+en: Keyword
+nl: Sleutelwoord
+
+en: Function
+nl: Functie
+
+en: Comment
+nl: Commentaar
+
+en: Identifier
+nl: Identificator
+
+en: String
+nl: Tekenreeks
+
+en: Current line
+nl: Huidige regel
+
+en: Foreground
+nl: Voorgrond
+
+en: Selection background
+nl: Achtergrond van selectie
+
+en: Selection foreground
+nl: Voorgrond van selectie
+
+en: Highlight
+nl: Accentuering
+
+en: Use the colour of the application style
+nl: De kleur van de toepassingsstijl gebruiken
+
+en: Initialization File (*.ini)
+nl: Initialisatiebestand (*.ini)
+
+en: Read settings from a file written by Export Settings or from an INI settings file
+nl: Instellingen lezen uit een bestand dat met Instellingen exporteren is geschreven of uit een INI-instellingenbestand
+
+en: Nothing was changed: the column(s) {columns} only take numbers (type INTEGER or REAL), but the new value is not a number.
+nl: Er is niets gewijzigd: de kolom(men) {columns} accepteren alleen getallen (type INTEGER of REAL), maar de nieuwe waarde is geen getal.
+
+en: Changing pragmas or compacting first writes all pending changes to the database.\nContinue?
+nl: Pragma's wijzigen of comprimeren schrijft eerst alle openstaande wijzigingen naar de database.\nDoorgaan?
+
+en: Execution stopped by the user
+nl: Uitvoering gestopt door de gebruiker
+
+en: The content of the clipboard is smaller than the range selected.\nDo you want to insert it anyway?
+nl: De inhoud van het klembord is kleiner dan het geselecteerde bereik.\nWilt u het toch invoegen?
+
+en: The field '{name}' cannot be removed while it is used by: {sql}\nChange or remove that constraint first.
+nl: Het veld '{name}' kan niet worden verwijderd zolang het wordt gebruikt door: {sql}\nWijzig of verwijder eerst die beperking.
+
+en: The field '{name}' is NOT NULL, but {n} row(s) have no value for it. Give it a default value, or fill in these rows first.
+nl: Het veld '{name}' is NOT NULL, maar {n} rij(en) hebben er geen waarde voor. Geef het een standaardwaarde, of vul eerst deze rijen in.
+
+en: The database '{path}' of the project was not found. Where is it?
+nl: De database '{path}' van het project is niet gevonden. Waar staat deze?
+
+en: The database '{path}' of the project was not found. Only the SQL tabs of the project were opened.
+nl: De database '{path}' van het project is niet gevonden. Alleen de SQL-tabbladen van het project zijn geopend.
+
+en: Page Size: SQLite kept the old value. The page size cannot be changed while the journal mode is WAL.
+nl: Paginagrootte: SQLite heeft de oude waarde behouden. De paginagrootte kan niet worden gewijzigd zolang de journaalmodus WAL is.
+
+en: -- EXECUTING FILE '{file}'\n--
+nl: -- BESTAND '{file}' UITVOEREN\n--
+
+en: Line {line}: {e}
+nl: Regel {line}: {e}
+
+en: The table '{table}' does not exist.
+nl: De tabel '{table}' bestaat niet.
+
+en: The database file was replaced by another program; it was opened again.
+nl: Het databasebestand is door een ander programma vervangen; het is opnieuw geopend.
+
+en: Nothing was changed: the column(s) {columns} are NOT NULL and need a value; an empty value is not allowed there.
+nl: Er is niets gewijzigd: de kolom(men) {columns} zijn NOT NULL en hebben een waarde nodig; een lege waarde is daar niet toegestaan.
+
+en: The field '{name}' is NOT NULL, so it needs a default value: rows added without a value for it would be refused. Enter a default value, e.g. {example}.
+nl: Het veld '{name}' is NOT NULL en heeft daarom een standaardwaarde nodig: rijen die zonder waarde ervoor worden toegevoegd, zouden worden geweigerd. Voer een standaardwaarde in, bijv. {example}.
+
+en: This is one of SQLite's own tables, which SQLite manages and does not let you change or delete. sqlite_sequence keeps the largest AUTOINCREMENT value of each table, so that values are never used twice; it is created when a table has AUTOINCREMENT. Its rows can be edited to reset a counter.
+nl: Dit is een van de eigen tabellen van SQLite, die SQLite beheert en die u niet mag wijzigen of verwijderen. sqlite_sequence bewaart de hoogste AUTOINCREMENT-waarde van elke tabel, zodat waarden nooit twee keer worden gebruikt; ze wordt aangemaakt wanneer een tabel AUTOINCREMENT heeft. De rijen ervan kunnen worden bewerkt om een teller terug te zetten.
+
+en: Clear the search
+nl: Zoekopdracht wissen

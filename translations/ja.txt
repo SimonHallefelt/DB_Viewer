@@ -1,0 +1,3425 @@
+# Japanese translation of DB Viewer.
+#
+# Format: pairs of lines, "en: <English text>" followed by "ja: <Japanese
+# text>". In the texts, \n is a line break and \\ a backslash. Names in
+# braces, such as {path}, are filled in by the program and must be kept.
+# See README.md in this folder.
+
+# --- JSON and XML checks (cell_format.rs) ---
+
+en: {message} (line {line}, column {column})
+ja: {message}（{line} 行目、{column} 列目）
+
+en: Expected '{c}'
+ja: '{c}' が必要です
+
+en: Too deeply nested
+ja: 入れ子が深すぎます
+
+en: Expected a string as object key
+ja: オブジェクトのキーには文字列が必要です
+
+en: Expected ',' or '}'
+ja: ',' または '}' が必要です
+
+en: Expected ',' or ']'
+ja: ',' または ']' が必要です
+
+en: Expected a JSON value
+ja: JSON の値が必要です
+
+en: Unexpected end of the text
+ja: テキストが途中で終わっています
+
+en: Unterminated string
+ja: 文字列が閉じられていません
+
+en: Invalid \\u escape
+ja: 無効な \\u エスケープです
+
+en: Invalid escape sequence
+ja: 無効なエスケープシーケンスです
+
+en: Control character in string
+ja: 文字列に制御文字があります
+
+en: Invalid number
+ja: 無効な数値です
+
+en: '&' must start a reference such as &amp;
+ja: '&' は &amp; のような参照を始める必要があります
+
+en: Unknown reference '&{name};'
+ja: 不明な参照 '&{name};'
+
+en: Attributes must be separated by white space
+ja: 属性は空白で区切る必要があります
+
+en: Invalid attribute name
+ja: 無効な属性名です
+
+en: Duplicate attribute '{name}'
+ja: 属性 '{name}' が重複しています
+
+en: Attribute '{name}' needs a value
+ja: 属性 '{name}' には値が必要です
+
+en: Attribute values must be quoted
+ja: 属性値は引用符で囲む必要があります
+
+en: '<' is not allowed in attribute values
+ja: 属性値に '<' は使えません
+
+en: Unterminated attribute value
+ja: 属性値が閉じられていません
+
+en: ']]>' is not allowed in text
+ja: テキストに ']]>' は使えません
+
+en: '<' inside a tag
+ja: タグの中に '<' があります
+
+en: Unterminated markup
+ja: マークアップが閉じられていません
+
+en: Invalid end tag
+ja: 無効な終了タグです
+
+en: Invalid element name
+ja: 無効な要素名です
+
+en: '--' is not allowed inside a comment
+ja: コメント内に '--' は使えません
+
+en: There must be exactly one root element
+ja: ルート要素はちょうど 1 つである必要があります
+
+en: Expected </{open}>
+ja: </{open}> が必要です
+
+en: Text outside the root element
+ja: ルート要素の外にテキストがあります
+
+en: CDATA outside the root element
+ja: ルート要素の外に CDATA があります
+
+en: There is no root element
+ja: ルート要素がありません
+
+en: The data is not a supported image (PNG, JPEG, GIF, BMP or ICO).
+ja: データは対応している画像（PNG、JPEG、GIF、BMP、ICO）ではありません。
+
+en: The image could not be read: {e}
+ja: 画像を読み込めませんでした: {e}
+
+en: Each byte needs two hex digits
+ja: 各バイトには 16 進数 2 桁が必要です
+
+# --- Settings (config.rs) ---
+
+en: Follow desktop style
+ja: デスクトップのスタイルに従う
+
+en: Light style
+ja: ライトスタイル
+
+en: Dark style
+ja: ダークスタイル
+
+en: Edit Database Cell
+ja: データベースのセルを編集
+
+en: SQL Log
+ja: SQL ログ
+
+en: DB Schema
+ja: DB スキーマ
+
+en: Plot
+ja: プロット
+
+en: Right
+ja: 右
+
+en: Left
+ja: 左
+
+en: Bottom
+ja: 下
+
+en: Floating window
+ja: フローティングウィンドウ
+
+# --- Database (db.rs) ---
+
+en: Table
+ja: テーブル
+
+en: View
+ja: ビュー
+
+en: Index
+ja: インデックス
+
+en: Trigger
+ja: トリガー
+
+en: Analysis Limit
+ja: 解析の上限
+
+en: Auto Vacuum
+ja: Auto Vacuum
+
+en: Automatic Index
+ja: 自動インデックス
+
+en: Case Sensitive Like
+ja: 大文字小文字を区別する Like
+
+en: Checkpoint Full FSYNC
+ja: Checkpoint Full FSYNC
+
+en: Foreign Keys
+ja: 外部キー
+
+en: Full FSYNC
+ja: Full FSYNC
+
+en: Ignore Check Constraints
+ja: CHECK 制約を無視
+
+en: Journal Mode
+ja: ジャーナルモード
+
+en: Journal Size Limit
+ja: ジャーナルサイズの上限
+
+en: Locking Mode
+ja: ロックモード
+
+en: Max Page Count
+ja: 最大ページ数
+
+en: Page Size
+ja: ページサイズ
+
+en: Query Only
+ja: クエリのみ (Query Only)
+
+en: Recursive Triggers
+ja: 再帰トリガー
+
+en: Secure Delete
+ja: 安全な削除
+
+en: Synchronous
+ja: 同期
+
+en: Temp Store
+ja: 一時ストア
+
+en: User Version
+ja: ユーザーバージョン
+
+en: WAL Auto Checkpoint
+ja: WAL 自動チェックポイント
+
+en: The file '{path}' does not exist.
+ja: ファイル '{path}' は存在しません。
+
+en: Could not open '{path}': {e}
+ja: '{path}' を開けませんでした: {e}
+
+en: The database is opened read-only.
+ja: データベースは読み取り専用で開かれています。
+
+en: There is nothing to undo.
+ja: 元に戻す操作はありません。
+
+en: The change can no longer be undone: {e}
+ja: この変更はもう元に戻せません: {e}
+
+en: The change was not made: afterwards, {n} row(s) would break foreign keys (e.g. a row of '{table}' that refers to '{parent}').
+ja: 変更は行われませんでした: 変更後に {n} 行が外部キーに違反します（例: '{parent}' を参照する '{table}' の行）。
+
+en: Please enter a schema name for the attached database.
+ja: アタッチするデータベースのスキーマ名を入力してください。
+
+en: Please write or revert the pending changes first: SQLite cannot attach a database inside a transaction.
+ja: 保留中の変更を先に書き込むか元に戻してください: SQLite はトランザクション中にデータベースをアタッチできません。
+
+en: The file name is not valid UTF-8.
+ja: ファイル名が正しい UTF-8 ではありません。
+
+en: Please write or revert the pending changes first: SQLite cannot detach a database inside a transaction.
+ja: 保留中の変更を先に書き込むか元に戻してください: SQLite はトランザクション中にデータベースをデタッチできません。
+
+en: The row could not be found. It may have been changed or deleted.
+ja: 行が見つかりません。変更または削除された可能性があります。
+
+en: Invalid value '{value}' for {pragma}
+ja: {pragma} に無効な値 '{value}' が指定されました
+
+en: Pragmas cannot be changed while there are pending changes. Please write or revert your changes first.
+ja: 保留中の変更がある間はプラグマを変更できません。先に変更を書き込むか元に戻してください。
+
+en: Please write or revert pending changes first.
+ja: 保留中の変更を先に書き込むか元に戻してください。
+
+en: Please choose a different file than the current database.
+ja: 現在のデータベースとは別のファイルを選んでください。
+
+en: Please write or revert pending changes before compacting the database.
+ja: データベースを最適化する前に保留中の変更を書き込むか元に戻してください。
+
+# --- Browse Data (gui/browse.rs) ---
+
+en: Not found in the next {limit} cells
+ja: 次の {limit} 個のセルには見つかりません
+
+en: Not found
+ja: 見つかりません
+
+en: Replace
+ja: 置換
+
+en: Replace All
+ja: すべて置換
+
+en: {n} replaced (stopped after {max} cells)
+ja: {n} 件置換しました（{max} セルで停止）
+
+en: {n} replaced
+ja: {n} 件置換しました
+
+en: Close
+ja: 閉じる
+
+en: Edit Cell
+ja: セルを編集
+
+en: Set as NULL
+ja: NULL にする
+
+en: Text encoding for all tables: {encoding}
+ja: すべてのテーブルの文字エンコーディング: {encoding}
+
+en: Paste
+ja: 貼り付け
+
+en: {n} cell(s) pasted.
+ja: {n} 個のセルを貼り付けました。
+
+en: No cells were changed: an empty value is not valid in the number columns {columns}. Leave these columns out of the selection, or use Set as NULL (Alt+Delete) if they allow NULL.
+ja: セルは変更されませんでした: 数値列 {columns} では空の値は無効です。これらの列を選択から外すか、NULL が許可されている場合は「NULL にする」(Alt+Delete) を使用してください。
+
+en: The foreign key is NULL; there is no referenced record.
+ja: 外部キーが NULL です。参照先のレコードはありません。
+
+en: Jump to referenced record
+ja: 参照先のレコードへ移動
+
+en: The table '{target}' has no primary key to look up.
+ja: テーブル '{target}' には検索に使える主キーがありません。
+
+en: The referenced table '{target}' does not exist.
+ja: 参照先のテーブル '{target}' は存在しません。
+
+en: Showing the record of '{target}' referenced by '{column}'.
+ja: '{column}' が参照する '{target}' のレコードを表示しています。
+
+en: Duplicate Record
+ja: レコードを複製
+
+en: Record duplicated.
+ja: レコードを複製しました。
+
+en: Delete Record
+ja: レコードを削除
+
+en: {n} record(s) deleted.
+ja: {n} 件のレコードを削除しました。
+
+en: New Record
+ja: 新しいレコード
+
+en: New record inserted.
+ja: 新しいレコードを挿入しました。
+
+en: New record inserted. The filters were cleared to show it.
+ja: 新しいレコードを挿入しました。表示するためにフィルターを解除しました。
+
+en: Could not insert a new record:\n{e}\n\nA CHECK, UNIQUE or foreign key constraint may require values that cannot be chosen automatically. Use Execute SQL to insert the record.
+ja: 新しいレコードを挿入できませんでした:\n{e}\n\nCHECK、UNIQUE、外部キーの制約が自動では選べない値を必要としている可能性があります。「SQL 実行」でレコードを挿入してください。
+
+en: No database opened.
+ja: データベースが開かれていません。
+
+en: Table:
+ja: テーブル:
+
+en: Clear Filters
+ja: フィルターを解除
+
+en: Clear all filters
+ja: すべてのフィルターを解除
+
+en: Clear Sorting
+ja: 並べ替えを解除
+
+en: Filter on every column
+ja: すべての列で絞り込む
+
+en: Show only rows where any column matches:
+ja: いずれかの列が一致する行だけを表示:
+
+en: Add a row to the table shown
+ja: 表示中のテーブルに行を追加
+
+en: Insert Values…
+ja: 値を挿入…
+
+en: Delete the selected record(s)
+ja: 選択したレコードを削除
+
+en: Export…
+ja: エクスポート…
+
+en: Format
+ja: 書式
+
+en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
+ja: 書式ツールバーを表示: 選択した列のフォント、色、配置、表示形式、条件付き書式
+
+en: (read only)
+ja: （読み取り専用）
+
+en: Scroll to the beginning
+ja: 先頭へスクロール
+
+en: Go up one page
+ja: 1 ページ上へ
+
+en: 0 – 0 of 0
+ja: 0 – 0 / 0
+
+en: {first} – {last} of {total}
+ja: {first} – {last} / {total}
+
+en: Go down one page
+ja: 1 ページ下へ
+
+en: Go to the last row
+ja: 最後の行へ
+
+en: Go to:
+ja: 移動:
+
+en: The database does not contain any tables or views.
+ja: データベースにテーブルもビューもありません。
+
+en: B
+ja: B
+
+en: Bold
+ja: 太字
+
+en: I
+ja: I
+
+en: Italic
+ja: 斜体
+
+en: U
+ja: U
+
+en: Underline
+ja: 下線
+
+en: Text colour:
+ja: 文字色:
+
+en: Background:
+ja: 背景:
+
+en: Clear Format
+ja: 書式をクリア
+
+en: Remove the style, display format and conditional formats of the selected columns
+ja: 選択した列のスタイル、表示形式、条件付き書式を削除
+
+en: Display Format…
+ja: 表示形式…
+
+en: Conditional Formats…
+ja: 条件付き書式…
+
+en: Select cells to format their columns.
+ja: 書式を設定する列のセルを選択してください。
+
+en: The character '{c}' cannot be stored in the encoding {encoding}.
+ja: 文字 '{c}' はエンコーディング {encoding} で保存できません。
+
+en: Close this data browser
+ja: このデータブラウザーを閉じる
+
+# --- Dialogs (gui/dialogs.rs) ---
+
+en: Cancel
+ja: キャンセル
+
+en: Other type:
+ja: その他の型:
+
+en: e.g. VARCHAR(255)
+ja: 例: VARCHAR(255)
+
+en: (none)
+ja: （なし）
+
+en: Choose the columns
+ja: 列を選択
+
+en: must not contain ';'
+ja: ';' を含めることはできません
+
+en: is empty
+ja: が空です
+
+en: has no columns
+ja: に列がありません
+
+en: has no referenced table
+ja: に参照先テーブルがありません
+
+en: has no condition
+ja: に条件がありません
+
+en: Index Constraints
+ja: インデックス制約
+
+en: Check Constraints
+ja: CHECK 制約
+
+en: {tab}: constraint {n} {problem}.
+ja: {tab}: 制約 {n} {problem}。
+
+en: Unknown conflict algorithm.
+ja: 不明な競合アルゴリズムです。
+
+en: Please enter a name for the table.
+ja: テーブル名を入力してください。
+
+en: Table names starting with 'sqlite_' are reserved for internal use.
+ja: 'sqlite_' で始まるテーブル名は内部用に予約されています。
+
+en: The table needs at least one field.
+ja: テーブルには少なくとも 1 つのフィールドが必要です。
+
+en: Field {n} has no name.
+ja: フィールド {n} に名前がありません。
+
+en: There is more than one field named '{name}'.
+ja: '{name}' という名前のフィールドが複数あります。
+
+en: The type of field '{name}' contains invalid characters.
+ja: フィールド '{name}' の型に無効な文字が含まれています。
+
+en: The collation of field '{name}' is not a valid name.
+ja: フィールド '{name}' の照合順序は有効な名前ではありません。
+
+en: Default value, check constraint and foreign key of field '{name}' must not contain ';'.
+ja: フィールド '{name}' の既定値、CHECK 制約、外部キーに ';' を含めることはできません。
+
+en: A table can have only one primary key: use either the PK column of the fields or one primary key constraint.
+ja: テーブルの主キーは 1 つだけです: フィールドの PK 列か、主キー制約のどちらか一方を使ってください。
+
+en: On Conflict needs a primary key field.
+ja: On Conflict には主キーのフィールドが必要です。
+
+en: AUTOINCREMENT is only allowed for a single INTEGER primary key field.
+ja: AUTOINCREMENT は単一の INTEGER 主キーフィールドでのみ使えます。
+
+en: AUTOINCREMENT cannot be used in WITHOUT ROWID tables.
+ja: AUTOINCREMENT は WITHOUT ROWID テーブルでは使えません。
+
+en: WITHOUT ROWID tables need a primary key.
+ja: WITHOUT ROWID テーブルには主キーが必要です。
+
+en: The definition of this table could not be read, so only renaming the table and renaming, adding and removing fields are possible.
+ja: このテーブルの定義を読み込めなかったため、テーブル名の変更と、フィールド名の変更・追加・削除だけが可能です。
+
+en: -- No changes
+ja: -- 変更なし
+
+en: The table could not be found.
+ja: テーブルが見つかりません。
+
+en: The table definition could not be read.
+ja: テーブルの定義を読み込めませんでした。
+
+en: Modify Table
+ja: テーブルを変更
+
+en: Create Table
+ja: テーブルを作成
+
+en: Table '{name}' saved.
+ja: テーブル '{name}' を保存しました。
+
+en: Table '{name}' saved. Indices on removed fields were deleted: {indices}
+ja: テーブル '{name}' を保存しました。削除したフィールドのインデックスを削除しました: {indices}
+
+en: ➕ Add
+ja: ➕ 追加
+
+en: ➖ Remove
+ja: ➖ 削除
+
+en: ⏫ Move to top
+ja: ⏫ 一番上へ
+
+en: ⏶ Move up
+ja: ⏶ 上へ
+
+en: ⏷ Move down
+ja: ⏷ 下へ
+
+en: ⏬ Move to bottom
+ja: ⏬ 一番下へ
+
+en: Name
+ja: 名前
+
+en: Field name
+ja: フィールド名
+
+en: Type
+ja: 型
+
+en: Field type
+ja: フィールドの型
+
+en: Not null
+ja: NOT NULL
+
+en: Primary key
+ja: 主キー
+
+en: Autoincrement
+ja: 自動インクリメント
+
+en: Unique
+ja: 一意
+
+en: Default
+ja: 既定
+
+en: Default value
+ja: 既定値
+
+en: Check
+ja: Check
+
+en: Check constraint
+ja: CHECK 制約
+
+en: Collation
+ja: 照合順序
+
+en: Foreign Key
+ja: 外部キー
+
+en: Referenced table and column, e.g. customers(id), optionally with actions such as ON DELETE CASCADE
+ja: 参照先のテーブルと列。例: customers(id)。ON DELETE CASCADE などの動作も指定できます
+
+en: table(column)
+ja: テーブル(列)
+
+en: Remove this constraint
+ja: この制約を削除
+
+en: Primary keys and unique constraints over one or more fields. A primary key of whole fields can also be set with the PK column of the Fields tab.
+ja: 1 つ以上のフィールドに対する主キーと一意制約。フィールド全体からなる主キーは「フィールド」タブの PK 列でも設定できます。
+
+en: Add Primary Key
+ja: 主キーを追加
+
+en: Add Unique
+ja: Unique を追加
+
+en: Columns
+ja: 列
+
+en: The fields of the constraint, e.g. a, b DESC
+ja: 制約のフィールド。例: a, b DESC
+
+en: Optional constraint name
+ja: 制約名（省略可）
+
+en: On Conflict
+ja: On Conflict
+
+en: Conflict algorithm
+ja: 競合アルゴリズム
+
+en: Primary Key
+ja: 主キー
+
+en: Foreign keys over one or more fields. A foreign key of a single field can also be set in the Foreign Key column of the Fields tab.
+ja: 1 つ以上のフィールドに対する外部キー。1 つのフィールドの外部キーは「フィールド」タブの外部キー列でも設定できます。
+
+en: Add Foreign Key
+ja: 外部キーを追加
+
+en: The fields of this table
+ja: このテーブルのフィールド
+
+en: Referenced Table
+ja: 参照先テーブル
+
+en: Referenced Columns
+ja: 参照先の列
+
+en: Empty: the primary key of the referenced table
+ja: 空欄: 参照先テーブルの主キー
+
+en: Clause
+ja: 句
+
+en: e.g. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+ja: 例: ON DELETE CASCADE、ON UPDATE SET NULL、DEFERRABLE INITIALLY DEFERRED
+
+en: Conditions that every row must meet, e.g. a < b.
+ja: すべての行が満たす必要がある条件。例: a < b。
+
+en: Add Check
+ja: CHECK を追加
+
+en: The condition
+ja: 条件
+
+en: This constraint is edited as SQL text
+ja: この制約は SQL テキストとして編集されます
+
+en: Edit table definition
+ja: テーブル定義を編集
+
+en: Table name
+ja: テーブル名
+
+en: Schema:
+ja: スキーマ:
+
+en: Fields ({n})
+ja: フィールド ({n})
+
+en: Index Constraints ({n})
+ja: インデックス制約 ({n})
+
+en: Foreign Keys ({n})
+ja: 外部キー ({n})
+
+en: Check Constraints ({n})
+ja: CHECK 制約 ({n})
+
+en: Without Rowid
+ja: rowid なし
+
+en: Make this a 'WITHOUT ROWID' table
+ja: このテーブルを 'WITHOUT ROWID' テーブルにする
+
+en: Strict
+ja: Strict
+
+en: Make this a 'STRICT' table: values must match the column types (INT, INTEGER, REAL, TEXT, BLOB or ANY)
+ja: このテーブルを 'STRICT' テーブルにする: 値は列の型（INT、INTEGER、REAL、TEXT、BLOB、ANY）に一致する必要があります
+
+en: On Conflict:
+ja: On Conflict:
+
+en: What happens when an insert or update would give two rows the same primary key
+ja: 挿入または更新で 2 つの行が同じ主キーになる場合の動作
+
+en: SQL statement:
+ja: SQL 文:
+
+en: OK
+ja: OK
+
+en: Attach Database
+ja: データベースをアタッチ
+
+en: Please specify the database name under which you want to access the attached database:
+ja: アタッチしたデータベースにアクセスする名前を指定してください:
+
+en: Database '{path}' attached as '{name}'.
+ja: データベース '{path}' を '{name}' としてアタッチしました。
+
+en: Display format
+ja: 表示形式
+
+en: Choose a display format for the column '{column}'. It is applied to each value before it is shown; the stored data does not change.
+ja: 列 '{column}' の表示形式を選んでください。表示前に各値に適用されます。保存されているデータは変わりません。
+
+en: Custom
+ja: カスタム
+
+en: SQL expression (refer to the column by its name):
+ja: SQL 式（列は名前で参照します）:
+
+en: Cells of a column with a display format cannot be edited in the grid.
+ja: 表示形式が設定された列のセルはグリッドで編集できません。
+
+en: Conditional formats
+ja: 条件付き書式
+
+en: Formats for the cells of the column '{column}' whose value meets a condition. The first matching condition applies. Conditions use the filter syntax, e.g. >100, =0, /^A/ or a text that must be contained.
+ja: 列 '{column}' のうち、値が条件を満たすセルの書式。最初に一致した条件が適用されます。条件はフィルターの構文を使います。例: >100、=0、/^A/、含まれるべきテキスト。
+
+en: Condition
+ja: 条件
+
+en: Text colour
+ja: 文字色
+
+en: Background
+ja: 背景
+
+en: Alignment
+ja: 配置
+
+en: e.g. >100
+ja: 例: >100
+
+en: Condition {n} is empty.
+ja: 条件 {n} が空です。
+
+en: Center
+ja: 中央揃え
+
+en: Justify
+ja: 両端揃え
+
+en: Please enter a name for the index.
+ja: インデックス名を入力してください。
+
+en: Please select at least one column.
+ja: 少なくとも 1 つの列を選択してください。
+
+en: The partial index condition must not contain ';'.
+ja: 部分インデックスの条件に ';' を含めることはできません。
+
+en: Create New Index
+ja: 新しいインデックスを作成
+
+en: Index name:
+ja: インデックス名:
+
+en: Unique:
+ja: 一意:
+
+en: Index columns
+ja: インデックスの列
+
+en: Partial index clause (WHERE):
+ja: 部分インデックス句 (WHERE):
+
+en: optional
+ja: 省略可
+
+en: Create Index
+ja: インデックスを作成
+
+en: Index '{name}' created.
+ja: インデックス '{name}' を作成しました。
+
+en: Tab
+ja: タブ
+
+en: Import CSV file
+ja: CSV ファイルをインポート
+
+en: Import CSV data from the clipboard
+ja: クリップボードの CSV データをインポート
+
+en: Paste the CSV data here (Ctrl+V):
+ja: ここに CSV データを貼り付けてください (Ctrl+V):
+
+en: The pasted data is too large and was cut off; import it from a file instead.
+ja: 貼り付けたデータが大きすぎるため切り詰めました。ファイルからインポートしてください。
+
+en: Table name:
+ja: テーブル名:
+
+en: Column names in first line:
+ja: 1 行目を列名にする:
+
+en: Field separator:
+ja: フィールド区切り文字:
+
+en: Quote character:
+ja: 引用符:
+
+en: Trim fields:
+ja: フィールドの空白を除去:
+
+en: A table named '{name}' already exists. The data will be appended to it.
+ja: '{name}' という名前のテーブルはすでに存在します。データはそのテーブルに追加されます。
+
+en: Import CSV
+ja: CSV をインポート
+
+en: Imported {n} rows into '{table}'.
+ja: '{table}' に {n} 行をインポートしました。
+
+en: {format} files
+ja: {format} ファイル
+
+en: All files
+ja: すべてのファイル
+
+en: Exported {n} rows to {path}.
+ja: {path} に {n} 行をエクスポートしました。
+
+en: Database exported to {path}.
+ja: データベースを {path} にエクスポートしました。
+
+en: Exported {n} tables to {dir}.
+ja: {dir} に {n} 個のテーブルをエクスポートしました。
+
+en: Export results
+ja: 結果をエクスポート
+
+en: Save the data in a CSV file
+ja: データを CSV ファイルに保存
+
+en: Save the data in a JSON file
+ja: データを JSON ファイルに保存
+
+en: Export SQL
+ja: SQL をエクスポート
+
+en: Format:
+ja: 形式:
+
+en: Tables
+ja: テーブル
+
+en: Select All
+ja: すべて選択
+
+en: Deselect All
+ja: すべて解除
+
+en: New line characters:
+ja: 改行文字:
+
+en: Pretty print
+ja: 整形して出力
+
+en: Name the columns in each INSERT
+ja: 各 INSERT に列名を書く
+
+en: Export
+ja: エクスポート
+
+en: Everything
+ja: すべて
+
+en: Schema only
+ja: スキーマのみ
+
+en: Data only
+ja: データのみ
+
+en: Leave existing tables in place (CREATE TABLE IF NOT EXISTS)
+ja: 既存のテーブルを残す (CREATE TABLE IF NOT EXISTS)
+
+en: Replace existing tables (DROP TABLE before CREATE TABLE)
+ja: 既存のテーブルを置き換える (CREATE TABLE の前に DROP TABLE)
+
+en: Save
+ja: 保存
+
+en: Value
+ja: 値
+
+en: Insert Values
+ja: 値を挿入
+
+en: Record inserted.
+ja: レコードを挿入しました。
+
+en: Save as View
+ja: ビューとして保存
+
+en: View name:
+ja: ビュー名:
+
+en: Please enter a name for the view.
+ja: ビューの名前を入力してください。
+
+en: An object named '{name}' already exists.
+ja: '{name}' という名前のオブジェクトはすでに存在します。
+
+en: View '{name}' created.
+ja: ビュー '{name}' を作成しました。
+
+en: Preferences
+ja: 設定
+
+en: Application style:
+ja: アプリケーションのスタイル:
+
+en: Language:
+ja: 言語:
+
+en: System
+ja: システム
+
+en: Zoom:
+ja: ズーム:
+
+en: Text for NULL values:
+ja: NULL 値の表示テキスト:
+
+en: Prefetch block size:
+ja: 先読みブロックのサイズ:
+
+en: SQL editor font size:
+ja: SQL エディターのフォントサイズ:
+
+en: Restore Defaults
+ja: 既定値に戻す
+
+en: Clear recent files list
+ja: 最近使ったファイルの一覧を消去
+
+en: Version {version}
+ja: バージョン {version}
+
+en: View, create and edit SQLite databases.
+ja: SQLite データベースの表示、作成、編集。
+
+en: Written in Rust.
+ja: Rust で書かれています。
+
+en: SQLite version {version}
+ja: SQLite バージョン {version}
+
+en: Built with egui/eframe and rusqlite.
+ja: egui/eframe と rusqlite で作成。
+
+en: Licensed under the MIT license.
+ja: MIT ライセンスで提供。
+
+# --- Docks (gui/docks.rs) ---
+
+en: Text
+ja: テキスト
+
+en: Binary
+ja: バイナリ
+
+en: Image
+ja: 画像
+
+en: Binary data cannot be shown as text. Use the Binary or Image mode.
+ja: バイナリデータはテキストとして表示できません。バイナリまたは画像モードを使ってください。
+
+en: … ({n} more bytes)
+ja: …（残り {n} バイト）
+
+en: Values larger than {n} MiB cannot be edited as hex. Use Import and Export.
+ja: {n} MiB を超える値は 16 進で編集できません。インポートとエクスポートを使ってください。
+
+en: Invalid JSON: {e}
+ja: 無効な JSON: {e}
+
+en: Invalid XML: {e}
+ja: 無効な XML: {e}
+
+en: Invalid hex data: {e}
+ja: 無効な 16 進データ: {e}
+
+en: Image: {w} × {h} pixels
+ja: 画像: {w} × {h} ピクセル
+
+en: Type of data currently in cell: NULL
+ja: セルのデータ型: NULL
+
+en: Type of data currently in cell: Numeric\n{n} characters
+ja: セルのデータ型: 数値\n{n} 文字
+
+en: Type of data currently in cell: Text / Numeric\n{n} characters
+ja: セルのデータ型: テキスト / 数値\n{n} 文字
+
+en: Type of data currently in cell: Binary\n{n} bytes
+ja: セルのデータ型: バイナリ\n{n} バイト
+
+en: Select a cell in Browse Data or in the results of Execute SQL.
+ja: 「データ閲覧」または「SQL 実行」の結果でセルを選択してください。
+
+en: Mode:
+ja: モード:
+
+en: Correct it or undo the edit before switching the mode.
+ja: モードを切り替える前に修正するか、編集を元に戻してください。
+
+en: Auto-switch
+ja: 自動切り替え
+
+en: Choose the mode that fits the data of each cell (text, binary, image, JSON or XML)
+ja: 各セルのデータに合うモードを選ぶ（テキスト、バイナリ、画像、JSON、XML）
+
+en: Auto-format
+ja: 自動整形
+
+en: Indent the data when it is loaded and remove the indentation when it is saved
+ja: 読み込み時にデータをインデントし、保存時にインデントを取り除く
+
+en: Import…
+ja: インポート…
+
+en: Import a file into this cell
+ja: このセルにファイルをインポート
+
+en: Images
+ja: 画像
+
+en: The file is too large to be imported into a cell.
+ja: ファイルが大きすぎてセルにインポートできません。
+
+en: Export the contents of this cell to a file
+ja: このセルの内容をファイルにエクスポート
+
+en: Word wrap
+ja: 折り返し
+
+en: The cell does not contain an image.
+ja: セルには画像が含まれていません。
+
+en: Apply
+ja: 適用
+
+en: Apply the changes to the cell (Ctrl+Return)
+ja: 変更をセルに適用 (Ctrl+Enter)
+
+en: Submitted by:
+ja: 送信元:
+
+en: All
+ja: すべて
+
+en: User
+ja: ユーザー
+
+en: Application
+ja: アプリケーション
+
+en: Clear
+ja: クリア
+
+en: -- User
+ja: -- ユーザー
+
+en: -- Application
+ja: -- アプリケーション
+
+en: Move to: {place}
+ja: 移動先: {place}
+
+en: Hide
+ja: 隠す
+
+en: Move or hide these docks
+ja: これらのドックを移動または非表示
+
+en: Floating dock
+ja: フローティングドック
+
+# --- Execute SQL (gui/execute.rs) ---
+
+en: Could not save '{file}': {e}
+ja: '{file}' を保存できませんでした: {e}
+
+en: SQL files
+ja: SQL ファイル
+
+en: Open SQL File
+ja: SQL ファイルを開く
+
+en: The file is too large to be opened in the editor ({n} MiB).
+ja: ファイルが大きすぎてエディターで開けません（{n} MiB）。
+
+en: Could not read '{path}':\n{e}
+ja: '{path}' を読み込めませんでした:\n{e}
+
+en: Could not write '{path}':\n{e}
+ja: '{path}' に書き込めませんでした:\n{e}
+
+en: No SQL statement to execute.
+ja: 実行する SQL 文がありません。
+
+en: Executing…
+ja: 実行中…
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms, {n} rows affected\nAt line {line}:\n{sql}
+ja: 実行はエラーなく終了しました。\n結果: クエリは正常に実行されました。所要時間 {ms} ミリ秒、{n} 行に影響\n{line} 行目:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned (truncated) in {ms}ms\nAt line {line}:\n{sql}
+ja: 実行はエラーなく終了しました。\n結果: {ms} ミリ秒で {n} 行を返しました（切り詰め）\n{line} 行目:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned in {ms}ms\nAt line {line}:\n{sql}
+ja: 実行はエラーなく終了しました。\n結果: {ms} ミリ秒で {n} 行を返しました\n{line} 行目:\n{sql}
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms\nAt line {line}:\n{sql}
+ja: 実行はエラーなく終了しました。\n結果: クエリは正常に実行されました。所要時間 {ms} ミリ秒\n{line} 行目:\n{sql}
+
+en: (line {line}, column {col})
+ja: （{line} 行目、{col} 列目）
+
+en: Execution aborted by errors.\nResult: {e}{position}\nAt line {line}:\n{sql}
+ja: エラーにより実行を中止しました。\n結果: {e}{position}\n{line} 行目:\n{sql}
+
+en: {count} statements executed in {ms}ms.
+ja: {ms} ミリ秒で {count} 個の文を実行しました。
+
+en: Open tab (Ctrl+T)
+ja: タブを開く (Ctrl+T)
+
+en: Open SQL file(s)
+ja: SQL ファイルを開く
+
+en: Open one or more SQL files in new tabs (Ctrl+Shift+T)
+ja: 1 つ以上の SQL ファイルを新しいタブで開く (Ctrl+Shift+T)
+
+en: Save SQL file
+ja: SQL ファイルを保存
+
+en: Save SQL file as…
+ja: SQL ファイルに名前を付けて保存…
+
+en: Execute all
+ja: すべて実行
+
+en: Execute all/selected SQL (F5, Ctrl+Return)
+ja: すべて/選択した SQL を実行 (F5, Ctrl+Enter)
+
+en: Execute current line
+ja: 現在の行を実行
+
+en: Execute the statement under the cursor (Shift+F5)
+ja: カーソル位置の文を実行 (Shift+F5)
+
+en: Un/comment
+ja: コメント化/解除
+
+en: Comment or uncomment the selected lines (Ctrl+/)
+ja: 選択した行をコメント化またはコメント解除 (Ctrl+/)
+
+en: Find
+ja: 検索
+
+en: Find text in the SQL editor (Ctrl+F)
+ja: SQL エディターでテキストを検索 (Ctrl+F)
+
+en: Find or replace text in the SQL editor (Ctrl+H)
+ja: SQL エディターでテキストを検索または置換 (Ctrl+H)
+
+en: Save these results
+ja: この結果を保存
+
+en: Export to CSV or JSON…
+ja: CSV または JSON にエクスポート…
+
+en: Save as view…
+ja: ビューとして保存…
+
+en: Only SELECT results can be saved as a view
+ja: ビューとして保存できるのは SELECT の結果だけです
+
+en: Close tab
+ja: タブを閉じる
+
+en: Type SQL here, then press F5 or Ctrl+Return to execute it.
+ja: ここに SQL を入力し、F5 または Ctrl+Enter で実行します。
+
+en: Save SQL File
+ja: SQL ファイルを保存
+
+# --- Display formats (gui/format.rs) ---
+
+en: Decimal number
+ja: 10 進数
+
+en: Exponent notation
+ja: 指数表記
+
+en: Hex blob
+ja: 16 進 blob
+
+en: Hex number
+ja: 16 進数
+
+en: Octal number
+ja: 8 進数
+
+en: Round number
+ja: 丸めた数値
+
+en: Seconds since 2001 to date
+ja: 2001 年からの秒数を日付に
+
+en: Milliseconds since 1970 to date
+ja: 1970 年からのミリ秒数を日付に
+
+en: Ticks (100 ns) since year 1 to date
+ja: 1 年からのティック数 (100 ns) を日付に
+
+en: Julian day number to date
+ja: ユリウス通日を日付に
+
+en: Seconds since 1970 to date
+ja: 1970 年からの秒数を日付に
+
+en: Seconds since 1970 to local time
+ja: 1970 年からの秒数をローカル時刻に
+
+en: Days since 1899-12-30 to date
+ja: 1899-12-30 からの日数を日付に
+
+en: Date as dd/mm/yyyy
+ja: dd/mm/yyyy 形式の日付
+
+en: Lower case
+ja: 小文字
+
+en: Upper case
+ja: 大文字
+
+en: Please enter an SQL expression.
+ja: SQL 式を入力してください。
+
+en: The expression must not contain ';'.
+ja: 式に ';' を含めることはできません。
+
+# --- Data grid (gui/grid.rs) ---
+
+en: text: contains the text\n=value, <>value, >value, >=value, <value, <=value: compare\nlow~high: between two values\n/pattern/: matches the regular expression\n=NULL, <>NULL: is (not) NULL; =: is empty
+ja: テキスト: そのテキストを含む\n=値, <>値, >値, >=値, <値, <=値: 比較\n下限~上限: 2 つの値の間\n/パターン/: 正規表現に一致\n=NULL, <>NULL: NULL である（ない）; =: 空
+
+en: Error: {err}
+ja: エラー: {err}
+
+en: The rowid of each record (read-only)
+ja: 各レコードの rowid（読み取り専用）
+
+en: Filter
+ja: フィルター
+
+en: Click to sort by this column, Ctrl+click to add it to the sort order
+ja: クリックでこの列で並べ替え、Ctrl+クリックで並べ替え順に追加
+
+en: Display format: {format} (cells cannot be edited in the grid)
+ja: 表示形式: {format}（グリッドではセルを編集できません）
+
+en: Hide Column
+ja: 列を隠す
+
+en: Show All Columns
+ja: すべての列を表示
+
+en: Show rowid column
+ja: rowid 列を表示
+
+en: Freeze columns
+ja: 列を固定
+
+en: Keep the columns up to this one in place when scrolling sideways
+ja: 横スクロール時にこの列までを固定する
+
+en: Unfreeze columns
+ja: 列の固定を解除
+
+en: Set Encoding
+ja: エンコーディングを設定
+
+en: Encoding of the text stored in this table
+ja: このテーブルに保存されているテキストのエンコーディング
+
+en: Use for all tables
+ja: すべてのテーブルに使う
+
+en: Use this encoding for every table shown from now on
+ja: 今後表示するすべてのテーブルにこのエンコーディングを使う
+
+en: Edit Display Format…
+ja: 表示形式を編集…
+
+en: Edit Conditional Formats…
+ja: 条件付き書式を編集…
+
+en: Copy
+ja: コピー
+
+en: Copy with Headers
+ja: 見出し付きでコピー
+
+en: Copy as SQL
+ja: SQL としてコピー
+
+en: Delete Record(s)
+ja: レコードを削除
+
+# --- Main window (gui/mod.rs) ---
+
+en: Database Structure
+ja: データベース構造
+
+en: Browse Data
+ja: データ閲覧
+
+en: Edit Pragmas
+ja: プラグマ編集
+
+en: Execute SQL
+ja: SQL 実行
+
+en: Created new database {path}
+ja: 新しいデータベース {path} を作成しました
+
+en: Create Database
+ja: データベースを作成
+
+en: Could not create the database file:\n{e}
+ja: データベースファイルを作成できませんでした:\n{e}
+
+en: Created a new in-memory database. Use File > Save Database As to keep it.
+ja: 新しいインメモリデータベースを作成しました。保持するには「ファイル > データベースに名前を付けて保存」を使ってください。
+
+en: New In-Memory Database
+ja: 新しいインメモリデータベース
+
+en: Opened {path} (read only)
+ja: {path} を開きました（読み取り専用）
+
+en: Opened {path}
+ja: {path} を開きました
+
+en: Open Database
+ja: データベースを開く
+
+en: Open Project
+ja: プロジェクトを開く
+
+en: The database of the project could not be opened:\n{e}
+ja: プロジェクトのデータベースを開けませんでした:\n{e}
+
+en: Could not attach '{file}' as '{schema}': {e}
+ja: '{file}' を '{schema}' としてアタッチできませんでした: {e}
+
+en: Opened project {path}
+ja: プロジェクト {path} を開きました
+
+en: Save Project
+ja: プロジェクトを保存
+
+en: A project needs a database file. Save the in-memory database with Save Database As first.
+ja: プロジェクトにはデータベースファイルが必要です。先に「データベースに名前を付けて保存」でインメモリデータベースを保存してください。
+
+en: Project saved to {path}
+ja: プロジェクトを {path} に保存しました
+
+en: Save All
+ja: すべて保存
+
+en: All changes saved.
+ja: すべての変更を保存しました。
+
+en: Database saved as {path}
+ja: データベースを {path} として保存しました
+
+en: Save Database As
+ja: データベースに名前を付けて保存
+
+en: Changes written to disk.
+ja: 変更をディスクに書き込みました。
+
+en: Write Changes
+ja: 変更を書き込む
+
+en: Undone: {label}
+ja: 元に戻しました: {label}
+
+en: Undo
+ja: 元に戻す
+
+en: All changes reverted.
+ja: すべての変更を取り消しました。
+
+en: Revert Changes
+ja: 変更を取り消す
+
+en: Schema
+ja: スキーマ
+
+en: Could not read the database schema:\n{e}
+ja: データベースのスキーマを読み込めませんでした:\n{e}
+
+en: The first {shown} of {total} rows.
+ja: {total} 行のうち最初の {shown} 行。
+
+en: Data
+ja: データ
+
+en: Print
+ja: 印刷
+
+en: The page to print was opened in the web browser.
+ja: 印刷するページを Web ブラウザーで開きました。
+
+en: (no table)
+ja: （テーブルなし）
+
+en: Could not save settings: {e}
+ja: 設定を保存できませんでした: {e}
+
+en: Please open a database first.
+ja: 先にデータベースを開いてください。
+
+en: Execution aborted: internal error.
+ja: 実行を中止しました: 内部エラー。
+
+en: Executing SQL…
+ja: SQL を実行中…
+
+en: Execution stopped.
+ja: 実行を停止しました。
+
+en: Execution finished in {secs} s.
+ja: 実行は {secs} 秒で終了しました。
+
+en: The SQL execution failed unexpectedly and the database was closed. Unsaved changes were lost.
+ja: SQL の実行が予期せず失敗し、データベースを閉じました。保存されていない変更は失われました。
+
+en: Stopping SQL execution…
+ja: SQL の実行を停止中…
+
+en: Stop SQL execution
+ja: SQL の実行を停止
+
+en: The database cannot be used until the execution has finished or was stopped.
+ja: 実行が終了するか停止されるまでデータベースは使えません。
+
+en: This is DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer does not connect to the internet by itself. The releases page, which lists the newest version, is opened in the web browser:\n{url}
+ja: これは DB Viewer {version}（SQLite {sqlite}）です。\n\nDB Viewer は自分からインターネットに接続しません。最新版が載っているリリースページを Web ブラウザーで開きます:\n{url}
+
+en: Check for Updates
+ja: 更新を確認
+
+en: Choose a database file to attach
+ja: アタッチするデータベースファイルを選択
+
+en: Database '{name}' detached.
+ja: データベース '{name}' をデタッチしました。
+
+en: Detach Database
+ja: データベースをデタッチ
+
+en: {kind} '{name}' deleted.
+ja: {kind} '{name}' を削除しました。
+
+en: Delete
+ja: 削除
+
+en: File
+ja: ファイル
+
+en: New Database…
+ja: 新しいデータベース…
+
+en: Open Database…
+ja: データベースを開く…
+
+en: Open Database Read Only…
+ja: データベースを読み取り専用で開く…
+
+en: Attach Database…
+ja: データベースをアタッチ…
+
+en: Open another database file in addition, under a schema name
+ja: 別のデータベースファイルをスキーマ名で追加で開く
+
+en: Recent Files
+ja: 最近使ったファイル
+
+en: No recent files
+ja: 最近使ったファイルはありません
+
+en: Save Database As…
+ja: データベースに名前を付けて保存…
+
+en: Write a copy of the database to a new file and continue with it
+ja: データベースのコピーを新しいファイルに書き込み、そのファイルで作業を続ける
+
+en: Close Database
+ja: データベースを閉じる
+
+en: Open Project…
+ja: プロジェクトを開く…
+
+en: Open a project file (.sqbpro): database, settings and SQL tabs
+ja: プロジェクトファイル (.sqbpro) を開く: データベース、設定、SQL タブ
+
+en: Save the database file name, Browse Data settings and SQL tabs as a project
+ja: データベースのファイル名、データ閲覧の設定、SQL タブをプロジェクトとして保存
+
+en: Save Project As…
+ja: プロジェクトに名前を付けて保存…
+
+en: Print…
+ja: 印刷…
+
+en: Write changes, save changed SQL files and the project
+ja: 変更を書き込み、変更された SQL ファイルとプロジェクトを保存
+
+en: Close Project
+ja: プロジェクトを閉じる
+
+en: Close the project and its database
+ja: プロジェクトとそのデータベースを閉じる
+
+en: Import
+ja: インポート
+
+en: Database from SQL file…
+ja: SQL ファイルからデータベース…
+
+en: Table from CSV file…
+ja: CSV ファイルからテーブル…
+
+en: Text files
+ja: テキストファイル
+
+en: Table from CSV data in Clipboard…
+ja: クリップボードの CSV データからテーブル…
+
+en: Database to SQL file…
+ja: データベースを SQL ファイルへ…
+
+en: Table(s) as CSV file…
+ja: テーブルを CSV ファイルとして…
+
+en: Table(s) to JSON…
+ja: テーブルを JSON へ…
+
+en: Exit
+ja: 終了
+
+en: Edit
+ja: 編集
+
+en: Undo {l}
+ja: 元に戻す: {l}
+
+en: Create Table…
+ja: テーブルを作成…
+
+en: Modify Table…
+ja: テーブルを変更…
+
+en: Delete Table…
+ja: テーブルを削除…
+
+en: Create Index…
+ja: インデックスを作成…
+
+en: Preferences…
+ja: 設定…
+
+en: Dock Positions
+ja: ドックの位置
+
+en: Reset Dock Positions
+ja: ドックの位置をリセット
+
+en: All docks on the right, as at the start
+ja: 起動時と同じく、すべてのドックを右側に
+
+en: New Data Browser
+ja: 新しいデータブラウザー
+
+en: Open another Browse Data tab
+ja: 「データ閲覧」タブをもう 1 つ開く
+
+en: Toolbars
+ja: ツールバー
+
+en: DB Toolbar
+ja: DB ツールバー
+
+en: Extra DB Toolbar
+ja: 追加 DB ツールバー
+
+en: Project Toolbar
+ja: プロジェクトツールバー
+
+en: Format Toolbar
+ja: 書式ツールバー
+
+en: The Format toolbar of the Browse Data tab
+ja: 「データ閲覧」タブの書式ツールバー
+
+en: Zoom In
+ja: 拡大
+
+en: Zoom Out
+ja: 縮小
+
+en: Reset Zoom
+ja: ズームをリセット
+
+en: Tools
+ja: ツール
+
+en: Compact Database…
+ja: データベースを最適化…
+
+en: Integrity Check
+ja: 整合性チェック
+
+en: Quick Integrity Check
+ja: 簡易整合性チェック
+
+en: Foreign-Key Check
+ja: 外部キーのチェック
+
+en: Optimize
+ja: 最適化
+
+en: Show Row Counts
+ja: 行数を表示
+
+en: Show the number of rows of each table and view in the schema tree
+ja: スキーマツリーで各テーブルとビューの行数を表示
+
+en: Help
+ja: ヘルプ
+
+en: Open Link
+ja: リンクを開く
+
+en: What's This?
+ja: これは何？
+
+en: Show what the buttons and fields do when the mouse is over them
+ja: マウスを乗せたときにボタンや入力欄の役割を表示
+
+en: Bug Report…
+ja: バグを報告…
+
+en: Report a problem on the project page (opens the web browser)
+ja: プロジェクトページで問題を報告（Web ブラウザーを開きます）
+
+en: Bug Report
+ja: バグ報告
+
+en: Feature Request…
+ja: 機能を要望…
+
+en: Suggest a feature on the project page (opens the web browser)
+ja: プロジェクトページで機能を提案（Web ブラウザーを開きます）
+
+en: Feature Request
+ja: 機能の要望
+
+en: Check for Updates…
+ja: 更新を確認…
+
+en: About…
+ja: バージョン情報…
+
+en: Open another database file under a schema name
+ja: 別のデータベースファイルをスキーマ名で開く
+
+en: Open a project file (.sqbpro)
+ja: プロジェクトファイル (.sqbpro) を開く
+
+en: Save the project
+ja: プロジェクトを保存
+
+en: New Database
+ja: 新しいデータベース
+
+en: Create a new database file (Ctrl+N)
+ja: 新しいデータベースファイルを作成 (Ctrl+N)
+
+en: Open an existing database file (Ctrl+O)
+ja: 既存のデータベースファイルを開く (Ctrl+O)
+
+en: Write changes to the database file (Ctrl+S)
+ja: 変更をデータベースファイルに書き込む (Ctrl+S)
+
+en: Revert the database to the last saved state
+ja: データベースを最後に保存した状態に戻す
+
+en: Undo the last change: {l} (Ctrl+Z)
+ja: 最後の変更を元に戻す: {l} (Ctrl+Z)
+
+en: Nothing to undo
+ja: 元に戻す操作はありません
+
+en: Switch to the light style
+ja: ライトスタイルに切り替え
+
+en: Switch to the dark style
+ja: ダークスタイルに切り替え
+
+en: Read only
+ja: 読み取り専用
+
+en: Unsaved changes
+ja: 保存されていない変更
+
+en: In-Memory Database
+ja: インメモリデータベース
+
+en:  [read only]
+ja:  [読み取り専用]
+
+en: Do you want to save the changes made to the database file?
+ja: データベースファイルへの変更を保存しますか？
+
+en: Discard
+ja: 破棄
+
+en: The in-memory database will be lost. Do you want to save it to a file first?
+ja: インメモリデータベースは失われます。先にファイルに保存しますか？
+
+en: Save As…
+ja: 名前を付けて保存…
+
+en: Are you sure you want to delete the {kind} '{name}'?\nAll data associated with it will be lost.
+ja: {kind} '{name}' を削除してもよろしいですか？\n関連するすべてのデータが失われます。
+
+en: Yes
+ja: はい
+
+en: No
+ja: いいえ
+
+en: Compact Database
+ja: データベースを最適化
+
+en: Compacting the database rebuilds the file to reclaim unused space (VACUUM). This may take a while for large databases.
+ja: データベースを最適化すると、ファイルを再構築して未使用の領域を回収します (VACUUM)。大きなデータベースでは時間がかかることがあります。
+
+en: Database compacted.
+ja: データベースを最適化しました。
+
+en: Delete Table
+ja: テーブルを削除
+
+en: Delete View
+ja: ビューを削除
+
+en: Delete Index
+ja: インデックスを削除
+
+en: Delete Trigger
+ja: トリガーを削除
+
+en: SQLite Documentation
+ja: SQLite のドキュメント
+
+en: SQLite SQL Syntax
+ja: SQLite の SQL 構文
+
+en: Refusing to open '{path}'.
+ja: '{path}' を開くことを拒否しました。
+
+en: Could not start the web browser (xdg-open): {e}
+ja: Web ブラウザーを起動できませんでした (xdg-open): {e}
+
+en: Refusing to open the link '{url}'.
+ja: リンク '{url}' を開くことを拒否しました。
+
+en: Project files
+ja: プロジェクトファイル
+
+en: SQLite database files
+ja: SQLite データベースファイル
+
+en: Move the mouse over a button or field to see what it does. Click or press Escape to leave.
+ja: ボタンや入力欄にマウスを乗せると役割が表示されます。クリックするか Esc キーで終了します。
+
+# --- Plot dock (gui/plot.rs) ---
+
+en: None
+ja: なし
+
+en: Line
+ja: 線
+
+en: Impulse
+ja: インパルス
+
+en: Plot saved to {path}
+ja: プロットを {path} に保存しました
+
+en: The plot could not be saved: {e}
+ja: プロットを保存できませんでした: {e}
+
+en: Browse a table or run a query to plot its data.
+ja: テーブルを閲覧するかクエリを実行すると、そのデータをプロットできます。
+
+en: Column
+ja: 列
+
+en: Colour
+ja: 色
+
+en: (row number)
+ja: （行番号）
+
+en: Line type:
+ja: 線の種類:
+
+en: Point shape:
+ja: 点の形:
+
+en: Load all data
+ja: すべてのデータを読み込む
+
+en: Plot up to {max} rows instead of the first {first}
+ja: 最初の {first} 行ではなく最大 {max} 行をプロット
+
+en: Save current plot…
+ja: 現在のプロットを保存…
+
+en: PNG image
+ja: PNG 画像
+
+en: Choose one or more Y columns.
+ja: Y 列を 1 つ以上選択してください。
+
+en: Showing the first {shown} of {total} rows.
+ja: {total} 行のうち最初の {shown} 行を表示しています。
+
+en: row number
+ja: 行番号
+
+en: The plot could not be captured.
+ja: プロットを取得できませんでした。
+
+en: Circle
+ja: 円
+
+en: Diamond
+ja: ひし形
+
+en: Square
+ja: 四角
+
+en: Cross
+ja: ×
+
+en: Plus
+ja: ＋
+
+# --- Edit Pragmas (gui/pragmas.rs) ---
+
+en: not available
+ja: 利用できません
+
+en: Discard the edited values
+ja: 編集した値を破棄
+
+en: Pragmas saved.
+ja: プラグマを保存しました。
+
+# --- Printing (gui/print.rs) ---
+
+en: Could not create the print file: {e}
+ja: 印刷用ファイルを作成できませんでした: {e}
+
+en: Could not write the print file: {e}
+ja: 印刷用ファイルに書き込めませんでした: {e}
+
+# --- Database Structure (gui/structure.rs) ---
+
+en: temporary
+ja: 一時
+
+en: attached
+ja: アタッチ
+
+en: {name} ({n} rows)
+ja: {name}（{n} 行）
+
+en: on {table}
+ja: {table} 上
+
+en: Clear the filter
+ja: フィルターをクリア
+
+en: Filter tables and columns
+ja: テーブルと列で絞り込み
+
+en: Detach this database (DETACH DATABASE)
+ja: このデータベースをデタッチ (DETACH DATABASE)
+
+en: Browse Table
+ja: テーブルを閲覧
+
+en: Export as CSV file…
+ja: CSV ファイルとしてエクスポート…
+
+en: Copy Name
+ja: 名前をコピー
+
+en: Copy Create statement
+ja: CREATE 文をコピー
+
+en: No database opened.\nUse File > New Database or File > Open Database, or drop a file here.
+ja: データベースが開かれていません。\n「ファイル > 新しいデータベース」または「ファイル > データベースを開く」を使うか、ここにファイルをドロップしてください。
+
+# --- Import and export (import_export.rs) ---
+
+en: The CSV file does not contain any data.
+ja: CSV ファイルにデータがありません。
+
+en: The table '{table}' has {n} columns but the CSV file has {width}.
+ja: テーブル '{table}' の列は {n} 個ですが、CSV ファイルは {width} 個です。
+
+# --- Project files (project.rs) ---
+
+en: The project file is not valid XML: {e}
+ja: プロジェクトファイルが正しい XML ではありません: {e}
+
+en: This is not a DB Viewer project file.
+ja: これは DB Viewer のプロジェクトファイルではありません。
+
+en: The project names no database.
+ja: プロジェクトにデータベースが指定されていません。
+
+en: Could not save the project '{path}': {e}
+ja: プロジェクト '{path}' を保存できませんでした: {e}
+
+en: The project file is too large.
+ja: プロジェクトファイルが大きすぎます。
+
+en: Could not read '{path}': {e}
+ja: '{path}' を読み込めませんでした: {e}
+
+# --- Added: texts in calls that span several lines ---
+
+en: menu|View
+ja: 表示
+
+en: Views
+ja: ビュー
+
+en: Indices
+ja: インデックス
+
+en: Triggers
+ja: トリガー
+
+en: This change requires rebuilding the table, but the table is referenced by foreign keys of {tables} and Foreign Keys are enabled, so rows in those tables could be deleted.
+ja: この変更にはテーブルの再構築が必要ですが、このテーブルは {tables} の外部キーから参照されており外部キーが有効なため、それらのテーブルの行が削除される可能性があります。
+
+en: {keyword} cannot be executed while there are pending changes. Please write or revert your changes first.
+ja: 保留中の変更がある間は {keyword} を実行できません。先に変更を書き込むか元に戻してください。
+
+en: -- The table is rebuilt: a new table is created, the data is copied and\n-- indices, triggers and views are recreated.
+ja: -- テーブルを再構築します: 新しいテーブルを作成し、データをコピーして、\n-- インデックス、トリガー、ビューを作り直します。
+
+en: Foreign keys of {tables} refer to this table. OK first writes all pending changes to the database file, then rebuilds the table with Foreign Keys switched off and writes the result. It cannot be undone.
+ja: {tables} の外部キーがこのテーブルを参照しています。OK を押すと保留中の変更をすべてデータベースファイルに書き込み、外部キーを無効にしてテーブルを再構築し、結果を書き込みます。元に戻すことはできません。
+
+en: These changes rebuild the table: a new table is created, the data is copied and indices, triggers and views are recreated. Indices on removed fields are deleted.
+ja: これらの変更はテーブルを再構築します: 新しいテーブルを作成し、データをコピーして、インデックス、トリガー、ビューを作り直します。削除したフィールドのインデックスは削除されます。
+
+# --- Browse Data: toolbar, find bar, column search and cell menu ---
+
+en: Between this and…
+ja: この値と…の間
+
+en: Case Sensitive
+ja: 大文字小文字を区別
+
+en: Click here to jump to the specified record
+ja: クリックすると指定したレコードへ移動します
+
+en: Close Find Bar
+ja: 検索バーを閉じる
+
+en: Close column search
+ja: 列の検索を閉じる
+
+en: Containing
+ja: 含む
+
+en: Cut
+ja: 切り取り
+
+en: Duplicate record
+ja: レコードを複製
+
+en: Enter column name
+ja: 列名を入力
+
+en: Row number to go to
+ja: 移動先の行番号
+
+en: Save the rows that pass the filters as CSV
+ja: フィルターを通過した行を CSV として保存
+
+en: Save the rows that pass the filters as JSON
+ja: フィルターを通過した行を JSON として保存
+
+en: Export to CSV
+ja: CSV にエクスポート
+
+en: Export to JSON
+ja: JSON にエクスポート
+
+en: Find Column
+ja: 列を検索
+
+en: Find a column by its name (Ctrl+Shift+F)
+ja: 名前で列を検索 (Ctrl+Shift+F)
+
+en: Find in cells (Ctrl+F)
+ja: セル内を検索 (Ctrl+F)
+
+en: Find in table
+ja: テーブル内を検索
+
+en: Find next column
+ja: 次の列
+
+en: Next match (Enter, F3)
+ja: 次の一致 (Enter、F3)
+
+en: Find previous column
+ja: 前の列
+
+en: Previous match (Shift+F3)
+ja: 前の一致 (Shift+F3)
+
+en: Greater or equal
+ja: 以上
+
+en: Greater than
+ja: より大きい
+
+en: Add a row with the default values to the table shown
+ja: 表示中のテーブルに既定値の行を追加
+
+en: Interpret the search pattern as a regular expression
+ja: 検索パターンを正規表現として解釈
+
+en: Invalid regular expression: {e}
+ja: 無効な正規表現: {e}
+
+en: Less or equal
+ja: 以下
+
+en: Less than
+ja: より小さい
+
+en: No column found
+ja: 列が見つかりません
+
+en: Not containing
+ja: 含まない
+
+en: Not equal to
+ja: 等しくない
+
+en: Type the values of a new row in a dialog
+ja: 新しい行の値をダイアログで入力
+
+en: Open a new data browser for another table
+ja: 別のテーブル用に新しいデータブラウザーを開く
+
+en: Print currently browsed table data (Ctrl+P)
+ja: 閲覧中のテーブルのデータを印刷 (Ctrl+P)
+
+en: Refresh the data in the selected table (F5, Ctrl+R)
+ja: 選択したテーブルのデータを更新 (F5, Ctrl+R)
+
+en: Regular Expression
+ja: 正規表現
+
+en: Regular expression
+ja: 正規表現
+
+en: Replace all
+ja: すべて置換
+
+en: Replace all matches
+ja: 一致をすべて置換
+
+en: Replace next match
+ja: 次の一致を置換
+
+en: Replace text in cells (Ctrl+H)
+ja: セル内のテキストを置換 (Ctrl+H)
+
+en: Replace with
+ja: 置換後
+
+en: Show the rows in their stored order again
+ja: 行を保存されている順序で再表示
+
+en: Save Table As…
+ja: テーブルに名前を付けて保存…
+
+en: Save as view
+ja: ビューとして保存
+
+en: Create a view with the filters, sorting and display formats shown here
+ja: ここに表示されているフィルター、並べ替え、表示形式でビューを作成
+
+en: Save the table as it is shown now
+ja: テーブルを現在の表示どおりに保存
+
+en: Table or view whose data is shown
+ja: データを表示するテーブルまたはビュー
+
+en: Text to search for, using the options next to it
+ja: 検索するテキスト (横のオプションを使用)
+
+en: Replacement text
+ja: 置換後のテキスト
+
+en: Upper and lower case must match
+ja: 大文字と小文字を一致させる
+
+en: The found pattern must match the whole cell
+ja: 見つかったパターンはセル全体に一致する必要があります
+
+en: Filter by This Exact Value
+ja: この値と完全に一致するもので絞り込む
+
+en: Whole Cell
+ja: セル全体
+
+# --- Browse Data: selection in the status bar ---
+
+en: . Sum: {sum}; Average: {average}; Min: {min}; Max: {max}
+ja: 。合計: {sum}、平均: {average}、最小: {min}、最大: {max}
+
+en: {rows} row(s), {columns} column(s)
+ja: {rows} 行、{columns} 列
+
+# --- Execute SQL: tabs, find bar, editor menu, collations ---
+
+en: -- EXECUTING ALL IN '{tab}'\n--
+ja: -- '{tab}' ですべて実行\n--
+
+en: -- EXECUTING LINE IN '{tab}'\n--
+ja: -- '{tab}' で行を実行\n--
+
+en: -- EXECUTING SELECTION IN '{tab}'\n--
+ja: -- '{tab}' で選択範囲を実行\n--
+
+en: Close Tab
+ja: タブを閉じる
+
+en: Close the database file (Ctrl+F4)
+ja: データベースファイルを閉じる (Ctrl+F4)
+
+en: Do you want to save the changes made to the SQL file {file}?
+ja: SQL ファイル {file} への変更を保存しますか？
+
+en: This SQL tab has changes. Save them in a new project file?
+ja: この SQL タブには変更があります。新しいプロジェクト ファイルに保存しますか?
+
+en: Do you want to save the changes made to this SQL tab in the project file '{file}'?
+ja: この SQL タブの変更をプロジェクトファイル '{file}' に保存しますか？
+
+en: Duplicate Tab
+ja: タブを複製
+
+en: Find and Replace…
+ja: 検索と置換…
+
+en: Find…
+ja: 検索…
+
+en: Rename Tab
+ja: タブの名前を変更
+
+en: Some SQL tabs have unsaved changes. Do you want to save them? SQL files are saved to their files, the other tabs in the project file.
+ja: 一部の SQL タブに保存されていない変更があります。保存しますか？ SQL ファイルはそれぞれのファイルに、その他のタブはプロジェクトファイルに保存されます。
+
+en: The file "{file}" was modified by another program. Do you want to reload it?
+ja: ファイル「{file}」が別のプログラムで変更されました。再読み込みしますか？
+
+en: Matches must be whole words
+ja: 一致は単語全体であること
+
+en: Whole Words
+ja: 単語単位
+
+en: Reloading discards your changes.
+ja: 再読み込みすると変更は破棄されます。
+
+# --- Main window: tabs, window layout, recent files, status bar ---
+
+en: All tabs are closed. Show them again from the View menu.
+ja: すべてのタブが閉じています。「表示」メニューから再表示できます。
+
+en: Busy
+ja: 処理中
+
+en: Clear List
+ja: 一覧を消去
+
+en: Close Edit Pragmas and hide all docks
+ja: 「プラグマ編集」を閉じ、すべてのドックを隠す
+
+en: Ctrl+Shift+{n}: open read-only
+ja: Ctrl+Shift+{n}: 読み取り専用で開く
+
+en: Docks at the Bottom
+ja: ドックを下に
+
+en: Docks on the Left
+ja: ドックを左に
+
+en: Docks on the Right
+ja: ドックを右に
+
+en: Docks at the Top
+ja: ドックを上に
+
+en: Reset Window Layout
+ja: ウィンドウのレイアウトをリセット
+
+en: SQL is being executed
+ja: SQL を実行中です
+
+en: Simplify Window Layout
+ja: ウィンドウのレイアウトを簡素化
+
+en: The database file was changed by another program; the data was refreshed.
+ja: データベースファイルが別のプログラムで変更されたため、データを更新しました。
+
+en: The text encoding of the database
+ja: データベースの文字エンコーディング
+
+en: Top
+ja: 上
+
+en: Window Layout
+ja: ウィンドウのレイアウト
+
+# --- Preferences ---
+
+en: "Double quotes" (standard SQL, recommended)
+ja: "二重引用符" (標準 SQL、推奨)
+
+en: Always start in this folder
+ja: 常にこのフォルダーから始める
+
+en: Ask whether to save changed SQL tabs that are not linked to a file in a project file when quitting
+ja: 終了時に、ファイルに関連付けられていない変更済みの SQL タブをプロジェクトファイルに保存するか確認する
+
+en: At character boundaries
+ja: 文字の境界で
+
+en: At whitespace boundaries
+ja: 空白の境界で
+
+en: At word boundaries
+ja: 単語の境界で
+
+en: Open the most recent database when DB Viewer starts
+ja: DB Viewer の起動時に最近のデータベースを開く
+
+en: Choose a folder
+ja: フォルダーを選択
+
+en: Show a close button on each tab
+ja: 各タブに閉じるボタンを表示
+
+en: Code completion
+ja: コード補完
+
+en: DB file extensions:
+ja: DB ファイルの拡張子:
+
+en: Data Browser
+ja: データブラウザー
+
+en: Database
+ja: データベース
+
+en: Database encoding
+ja: データベースのエンコーディング
+
+en: Font size of the Database Structure tab
+ja: データベース構造タブのフォント サイズ
+
+en: Default field type
+ja: 既定のフィールド型
+
+en: Default location
+ja: 既定の場所
+
+en: Delay time (ms)
+ja: 遅延（ミリ秒）
+
+en: Turn off the REGEXP function
+ja: REGEXP 関数を無効にする
+
+en: Do not provide the REGEXP function (also used by /pattern/ filters). Takes effect when a database is opened.
+ja: REGEXP 関数を提供しない（/パターン/ フィルターでも使われます）。データベースを開いたときに反映されます。
+
+en: Error indicators
+ja: エラー表示
+
+en: Escape character
+ja: エスケープ文字
+
+en: Export Settings…
+ja: 設定をエクスポート…
+
+en: Extensions
+ja: 拡張機能
+
+en: File name patterns of the Open Database dialog, separated by spaces, e.g. *.db *.sqlite
+ja: 「データベースを開く」ダイアログのファイル名パターン（空白区切り）。例: *.db *.sqlite
+
+en: Font size
+ja: フォントサイズ
+
+en: Foreign keys
+ja: 外部キー
+
+en: Formatted
+ja: 書式付き
+
+en: General
+ja: 全般
+
+en: Horizontal tiling
+ja: 左右に並べる
+
+en: Import Settings…
+ja: 設定をインポート…
+
+en: Write SQL keywords in capitals
+ja: SQL キーワードを大文字で書く
+
+en: Loading other extensions is not supported for security reasons.
+ja: セキュリティ上の理由から、その他の拡張機能の読み込みには対応していません。
+
+en: Max Recent Files:
+ja: 最近使ったファイルの最大数:
+
+en: Most characters shown in a cell of the grid
+ja: グリッドのセルに表示する最大文字数
+
+en: NULL
+ja: NULL
+
+en: Never
+ja: しない
+
+en: Normal size
+ja: 標準サイズ
+
+en: Show just the icon
+ja: アイコンだけを表示
+
+en: Show just the text
+ja: テキストだけを表示
+
+en: Ask whether to keep SQL tabs in a new project file
+ja: SQL タブを新しいプロジェクト ファイルに残すか確認する
+
+en: Quotes for identifiers
+ja: 識別子の引用符
+
+en: Regular
+ja: 通常
+
+en: Remember last location
+ja: 最後の場所を記憶
+
+en: Remember last location for current session only
+ja: 現在のセッション中だけ最後の場所を記憶
+
+en: Show schema statements on one line
+ja: スキーマ文を 1 行で表示
+
+en: Results font size
+ja: 結果のフォントサイズ
+
+en: SQL
+ja: SQL
+
+en: SQL run each time a database is opened
+ja: データベースを開くたびに実行する SQL
+
+en: Save these settings to a file
+ja: これらの設定をファイルに保存
+
+en: Settings exported to {path}.
+ja: 設定を {path} にエクスポートしました。
+
+en: Settings files
+ja: 設定ファイル
+
+en: Settings imported. Press OK to use them.
+ja: 設定をインポートしました。OK を押すと使われます。
+
+en: Draw images inside cells
+ja: セル内に画像を描画
+
+en: Show the data again when another program changes a database that is opened read-only
+ja: 読み取り専用で開いたデータベースが別のプログラムで変更されたときにデータを表示し直す
+
+en: Show the editor and the results side by side
+ja: エディターと結果を左右に並べて表示
+
+en: Most characters shown per cell
+ja: セルごとに表示する最大文字数
+
+en: Tab size
+ja: タブ幅
+
+en: The file is not a DB Viewer settings file.
+ja: このファイルは DB Viewer の設定ファイルではありません。
+
+en: The file is too large to be a settings file.
+ja: ファイルが大きすぎて設定ファイルとは考えられません。
+
+en: The image could not be read.
+ja: 画像を読み込めませんでした。
+
+en: The quotes that auto-completion writes around names that need them
+ja: 自動補完が引用符を必要とする名前の前後に書く引用符
+
+en: Text to the right of the icon
+ja: アイコンの右にテキスト
+
+en: Text below the icon
+ja: アイコンの下にテキスト
+
+en: Row limit for auto-completion and selection totals
+ja: 自動補完と選択範囲の合計の行数上限
+
+en: Time after the last key press before a filter is applied
+ja: 最後のキー入力からフィルターを適用するまでの時間
+
+en: Toolbar style:
+ja: ツールバーのスタイル:
+
+en: Turn on foreign key checks when a database is opened
+ja: データベースを開くときに外部キーのチェックを有効にする
+
+en: Underline the part of the SQL that caused an error
+ja: エラーの原因となった SQL の部分に下線を引く
+
+en: Use Ctrl+Shift+1 … 9 to open recent files read-only
+ja: Ctrl+Shift+1 … 9 で最近使ったファイルを読み取り専用で開く
+
+en: Indent with tab characters
+ja: タブ文字でインデント
+
+en: When off, the Tab key inserts spaces up to the next tab stop
+ja: 無効の場合、Tab キーは次のタブ位置までスペースを挿入します
+
+en: When read-only, refresh on changed file
+ja: 読み取り専用のとき、ファイルが変わったら更新する
+
+en: Wrap lines
+ja: 行の折り返し
+
+en: Write it before an operator character to search for that character, e.g. \\=1
+ja: 演算子の文字を検索するにはその前に書きます。例: \\=1
+
+en: [Square brackets]
+ja: [角かっこ]
+
+en: `Grave accents`
+ja: `バッククォート`
+
+en: {kind}: text / background colour
+ja: {kind}: 文字色 / 背景色
+
+# --- Database Structure and DB Schema dock ---
+
+en: Browsables
+ja: 閲覧可能
+
+en: Clipboard/Drop Options
+ja: コピー/ドロップのオプション
+
+en: Copy as set in Clipboard/Drop Options
+ja: コピー/ドロップのオプションに従ってコピー
+
+en: Edit Index {name}
+ja: インデックス {name} を編集
+
+en: Edit Trigger {name}
+ja: トリガー {name} を編集
+
+en: Edit View {name}
+ja: ビュー {name} を編集
+
+en: Edit the statements and execute them to change the object.
+ja: 文を編集して実行すると、オブジェクトが変更されます。
+
+en: Enquoted Names
+ja: 引用符付きの名前
+
+en: INSERT Statement
+ja: INSERT 文
+
+en: Just Names
+ja: 名前のみ
+
+en: Modify Index
+ja: インデックスを変更
+
+en: Modify Trigger
+ja: トリガーを変更
+
+en: Modify View
+ja: ビューを変更
+
+en: Print the structure of the database (Ctrl+P)
+ja: データベースの構造を印刷 (Ctrl+P)
+
+en: Printing is available in the Database Structure, Browse Data and Execute SQL tabs.
+ja: 印刷は「データベース構造」「データ閲覧」「SQL 実行」タブで使えます。
+
+en: Qualified Names
+ja: 修飾名
+
+en: Reload the database structure (F5)
+ja: データベース構造を再読み込み (F5)
+
+en: SELECT Statement
+ja: SELECT 文
+
+en: Write names in quotes
+ja: 名前を引用符で囲む
+
+en: Write names with their table (and database)
+ja: 名前をテーブル（とデータベース）付きで書く
+
+# --- Dialogs: import, export, index, compact ---
+
+en: Abort import
+ja: インポートを中止
+
+en: Add expression column
+ja: 式の列を追加
+
+en: Advanced
+ja: 詳細
+
+en: An expression column must not contain ';'.
+ja: 式の列に ';' を含めることはできません。
+
+en: File to import
+ja: インポートするファイル
+
+en: Name of the file to write
+ja: 書き込むファイルの名前
+
+en: Conflict strategy:
+ja: 競合時の動作:
+
+en: Data type detection
+ja: データ型を検出
+
+en: Import the SQL file into a new database file?\nChoose No to run it on the database that is open now.
+ja: SQL ファイルを新しいデータベース ファイルにインポートしますか?\n現在開いているデータベースで実行するには [いいえ] を選びます。
+
+en: Encoding:
+ja: エンコーディング:
+
+en: Stop when a value is missing
+ja: 値が欠けているときは停止
+
+en: File {file} already exists. Please choose a different name.
+ja: ファイル {file} はすでに存在します。別の名前を選んでください。
+
+en: Ignore default values
+ja: 既定値を無視
+
+en: Ignore row
+ja: 行を無視
+
+en: Index an SQL expression instead of a column
+ja: 列の代わりに SQL 式をインデックスにする
+
+en: Missing value for the NOT NULL column '{column}' in line {line}.
+ja: {line} 行目で NOT NULL 列 '{column}' の値がありません。
+
+en: Several rows in each INSERT (VALUES lists)
+ja: 各 INSERT に複数行 (VALUES リスト)
+
+en: Other
+ja: その他
+
+en: Please write or revert the changes of the open database first.
+ja: 開いているデータベースの変更を先に書き込むか元に戻してください。
+
+en: Read numbers with a decimal comma, like 1 234,5
+ja: 小数点にコンマを使う数値を読み取る（例: 1 234,5）
+
+en: Remove this expression column
+ja: この式の列を削除
+
+en: Replace existing row
+ja: 既存の行を置き換える
+
+en: Replace non-alphanumeric characters in column names
+ja: 列名の英数字以外の文字を置き換える
+
+en: Select the databases to compact:
+ja: 最適化するデータベースを選択してください:
+
+en: Stop the import at an empty field of a NOT NULL column without default value
+ja: 既定値のない NOT NULL 列の空欄でインポートを止める
+
+en: The file is too large to be converted from its encoding.
+ja: ファイルが大きすぎて、そのエンコーディングから変換できません。
+
+en: Use INTEGER and REAL for columns with numbers; when off, all columns of a new table are TEXT
+ja: 数値の列に INTEGER と REAL を使う。無効の場合、新しいテーブルの列はすべて TEXT になります
+
+en: Read numbers in the local format
+ja: 数値をローカルの形式で読む
+
+en: Compacting writes all pending changes to the database first.
+ja: 最適化では、まず保留中の変更がすべてデータベースに書き込まれます。
+
+en: When importing into an existing table, empty fields stay empty instead of getting the default value of the column
+ja: 既存のテーブルにインポートするとき、空欄は列の既定値にせず空のままにする
+
+en: expression, e.g. lower(name)
+ja: 式。例: lower(name)
+
+# --- Edit Database Cell additions ---
+
+en: Copy Hex and Characters
+ja: 16 進と文字をコピー
+
+en: Editing row={row}, column={column}
+ja: 編集中: 行={row}、列={column}
+
+en: Evaluation
+ja: 評価
+
+en: Fit to window
+ja: ウィンドウに合わせる
+
+en: Open in default application
+ja: 既定のアプリケーションで開く
+
+en: Original size
+ja: 元のサイズ
+
+en: RTL Text
+ja: 右から左のテキスト
+
+en: Save file reference…
+ja: ファイル参照を保存…
+
+en: Store the name of a file in this cell instead of its contents
+ja: このセルに内容ではなくファイル名を保存
+
+en: The cell editor contains data that has not been applied to the database yet.\nDo you want to apply the edited data to the cell it came from?
+ja: セルエディターに、まだデータベースに適用されていないデータがあります。\n編集したデータを元のセルに適用しますか？
+
+en: The data is not valid. Do you really want to apply it to the cell?
+ja: データが正しくありません。本当にセルに適用しますか？
+
+en: The expression could not be evaluated: {e}
+ja: 式を評価できませんでした: {e}
+
+en: The cell editor has changes that are not applied
+ja: セル エディターに未適用の変更があります
+
+en: Zoom
+ja: ズーム
+
+# --- Plot dock additions ---
+
+en: Automatic
+ja: 自動
+
+en: BMP image
+ja: BMP 画像
+
+en: Bars of a label X axis are stacked instead of side by side
+ja: ラベル X 軸の棒を横に並べず積み上げる
+
+en: Date/Time
+ja: 日付/時刻
+
+en: Fixed number format
+ja: 固定小数点形式
+
+en: JPEG image
+ja: JPEG 画像
+
+en: Label
+ja: ラベル
+
+en: Logarithmic scale (X)
+ja: 対数目盛 (X)
+
+en: Logarithmic scale (Y)
+ja: 対数目盛 (Y)
+
+en: Numeric
+ja: 数値
+
+en: Open the plot as an image to print it
+ja: 印刷用にプロットを画像として開く
+
+en: Show legend
+ja: 凡例を表示
+
+en: Stacked bars
+ja: 積み上げ棒
+
+en: Write the axis numbers without abbreviations
+ja: 軸の数値を省略せずに書く
+
+en: X axis:
+ja: X 軸:
+
+# --- Browse Data grid additions ---
+
+en: Align Left
+ja: 左揃え
+
+en: Align Right
+ja: 右揃え
+
+en: 16-byte GUID to text
+ja: 16 バイトの GUID をテキストに
+
+en: Bold (Ctrl+B)
+ja: 太字 (Ctrl+B)
+
+en: Center Horizontally
+ja: 水平方向に中央揃え
+
+en: Remove All Conditional Formats
+ja: 条件付き書式をすべて削除
+
+en: Copy column name
+ja: 列名をコピー
+
+en: Equal to
+ja: 等しい
+
+en: Hide Columns
+ja: 列を隠す
+
+en: In range
+ja: 範囲内
+
+en: Is NULL
+ja: NULL である
+
+en: Is empty
+ja: 空である
+
+en: Is not NULL
+ja: NULL でない
+
+en: Is not empty
+ja: 空でない
+
+en: Opening '{value}'…
+ja: '{value}' を開いています…
+
+en: Select column
+ja: 列を選択
+
+en: Set Filter Expression
+ja: フィルター式を設定
+
+en: Underline (Ctrl+U)
+ja: 下線 (Ctrl+U)
+
+en: Base a Conditional Format on This
+ja: これを基に条件付き書式を作成
+
+en: Value is not a valid URL or filename: {value}
+ja: 値は正しい URL またはファイル名ではありません: {value}
+
+en: Microseconds since 1601 to date
+ja: 1601 年からのマイクロ秒数を日付に
+
+en: Microseconds since 1601 to local time
+ja: 1601 年からのマイクロ秒数をローカル時刻に
+
+# --- Foreign key values ---
+
+en: No matching value
+ja: 一致する値がありません
+
+# --- Unlock view editing ---
+
+en: Edit this view, using this column to identify the rows. The view needs INSTEAD OF triggers.
+ja: この列で行を識別してこのビューを編集します。ビューには INSTEAD OF トリガーが必要です。
+
+en: Lock view editing
+ja: ビューの編集をロック
+
+en: The view can be edited now; rows are identified by '{key}'. Editing needs INSTEAD OF triggers on the view.
+ja: ビューを編集できるようになりました。行は '{key}' で識別されます。編集にはビューの INSTEAD OF トリガーが必要です。
+
+en: Unlock view editing
+ja: ビューの編集のロックを解除
+
+# --- Find All ---
+
+en: Find All
+ja: すべて検索
+
+en: Mark all matches
+ja: 一致をすべてマーク
+
+en: {n} found
+ja: {n} 件見つかりました
+
+# --- Font sizes, Sort Keys, reloading SQL files ---
+
+en: Font size:
+ja: フォントサイズ:
+
+en: Ignore any external change of the file without asking
+ja: ファイルの外部変更を確認せずにすべて無視する
+
+en: Asking resumes once the file is changed and saved.
+ja: ファイルが変更されて保存されると、再び確認されます。
+
+en: No to All
+ja: すべていいえ
+
+en: Reload the file on any external change without asking
+ja: 外部で変更されるたびに確認せずにファイルを再読み込みする
+
+en: Sort Keys
+ja: キーを並べ替え
+
+en: Sort the keys of JSON objects when the data is formatted
+ja: データの整形時に JSON オブジェクトのキーを並べ替える
+
+en: Use an own font size
+ja: 独自のフォントサイズを使う
+
+en: Yes to All
+ja: すべてはい
+
+# --- Several CSV files ---
+
+en: Each file is imported into a table named after it
+ja: 各ファイルはその名前のテーブルにインポートされます
+
+en: Import each file into a table named after it
+ja: 各ファイルをその名前のテーブルにインポート
+
+en: Imported {n} rows from {files} files.
+ja: {files} 個のファイルから {n} 行をインポートしました。
+
+en: Match Similar
+ja: 似たものを選択
+
+en: Select the files with the same columns as the shown one
+ja: 表示中のファイルと同じ列を持つファイルを選択
+
+en: Separate tables
+ja: 個別のテーブル
+
+# --- Row heights ---
+
+en: Fit row heights to contents
+ja: 行の高さを内容に合わせる
+
+en: Make the rows tall enough for values with several lines
+ja: 複数行の値に合わせて行を高くする
+
+# --- Plot: Date, Time and PDF ---
+
+en: Date
+ja: 日付
+
+en: PDF document
+ja: PDF ドキュメント
+
+en: Time
+ja: 時刻
+
+# --- Edit Index ---
+
+en: Edit Index Definition
+ja: インデックス定義を編集
+
+en: Index '{name}' changed.
+ja: インデックス '{name}' を変更しました。
+
+en: Move down
+ja: 下へ移動
+
+en: Move up
+ja: 上へ移動
+
+# --- Selection only ---
+
+en: Search and replace only in the text that was selected when this was checked
+ja: このオプションをオンにしたときに選択されていたテキストの中だけで検索・置換する
+
+en: Select the text to search in first.
+ja: 先に検索するテキストを選択してください。
+
+en: Selection only
+ja: 選択範囲のみ
+
+# --- Printing cell images ---
+
+en: Text is printed from the web browser; images are opened in the image viewer to print them
+ja: テキストは Web ブラウザーから印刷します。画像は画像ビューアーで開いて印刷します
+
+# --- Word wrap in cells ---
+
+en: Wrap long text in cells
+ja: セル内の長いテキストを折り返す
+
+en: Long text in a cell continues on the next line.
+ja: セル内の長いテキストは次の行に続きます。
+
+# --- Wrap around in the SQL find bar ---
+
+en: Wrap around
+ja: 折り返して検索
+
+en: At the end of the text, continue searching from the other end
+ja: テキストの端に達したら反対側から検索を続ける
+
+# --- CSV export: other line ends ---
+
+en: The characters written at the end of each line
+ja: 各行の末尾に書き込む文字
+
+# --- Export SQL: Keep original CREATE statements ---
+
+en: Write CREATE statements as stored
+ja: CREATE 文を保存されているとおりに書く
+
+en: Write the statements as they were written when the objects were created (with comments) instead of in DB Viewer's layout
+ja: DB Viewer のレイアウトではなく、オブジェクト作成時に書かれたとおり（コメント付き）に文を書き出す
+
+# --- Plot: axis type per column ---
+
+en: Axis Type
+ja: 軸の種類
+
+en: Only columns with numbers can be plotted on a Y axis
+ja: Y 軸にプロットできるのは数値の列だけです
+
+# --- Custom display format checks ---
+
+en: Custom display format must contain a function call applied to {column}
+ja: カスタム表示形式には {column} に適用する関数呼び出しが必要です
+
+en: Custom display format must return only one column but it returned {n}.
+ja: カスタム表示形式は 1 つの列だけを返す必要がありますが、{n} 列を返しました。
+
+en: Error in custom display format. Message from database engine:\n\n{e}
+ja: カスタム表示形式のエラー。データベースエンジンからのメッセージ:\n\n{e}
+
+# --- Find and Replace dialog (Execute SQL) ---
+
+en: Find and Replace
+ja: 検索と置換
+
+en: Find text:
+ja: 検索する文字列:
+
+en: Replace with:
+ja: 置換後の文字列:
+
+en: Match exact case
+ja: 大文字と小文字を区別
+
+en: Whole words only
+ja: 単語全体のみ
+
+en: Search backwards
+ja: 後方へ検索
+
+en: Search towards the start of the text instead of towards the end
+ja: テキストの末尾ではなく先頭に向かって検索
+
+en: When checked, the pattern to find is searched only in the current selection.
+ja: チェックすると、現在の選択範囲内だけでパターンを検索します。
+
+en: Use regular expressions
+ja: 正規表現を使う
+
+en: Find Next
+ja: 次を検索
+
+en: Go to the next match after the cursor (or before it, when searching backwards)
+ja: カーソルの後の次の一致へ移動 (逆方向検索ではカーソルの前)
+
+en: Mark every match in the text
+ja: テキスト内のすべての一致に印を付ける
+
+en: Replace every match in the text
+ja: テキスト内のすべての一致を置換
+
+# --- Collation needed ---
+
+en: Ask before creating unknown collations
+ja: 不明な照合順序を作成する前に確認する
+
+en: A database can need a collation function that DB Viewer does not know; it can then be replaced by a simple text comparison
+ja: データベースが DB Viewer の知らない照合順序関数を必要とすることがあります。その場合は単純な文字列比較で代用できます
+
+en: Collation needed! Proceed?
+ja: 照合順序が必要です！続行しますか？
+
+en: A table in this database requires a special collation function '{name}' that this application can't provide without further knowledge.\nIf you choose to proceed, be aware bad things can happen to your database.\nCreate a backup!
+ja: このデータベースのテーブルは特別な照合順序関数 '{name}' を必要としますが、このアプリケーションは追加情報なしには提供できません。\n続行すると、データベースに問題が起きる可能性があります。\nバックアップを作成してください！
+
+en: Yes, and don't ask again
+ja: はい、今後は確認しない
+
+en: Create unknown collations without asking (Preferences > Database)
+ja: 不明な照合順序を確認せずに作成する（設定 > データベース）
+
+# --- Edit Table: constraint columns ---
+
+en: Available
+ja: 利用可能
+
+en: Selected
+ja: 選択済み
+
+en: Add this column
+ja: この列を追加
+
+en: Remove this column
+ja: この列を削除
+
+# --- Toolbar styles per area ---
+
+en: Main Window
+ja: メインウィンドウ
+
+# --- Row count ---
+
+en: determining row count…
+ja: 行数を数えています…
+
+en: {first} – {last} of ≥ {total}
+ja: {first} – {last} / {total} 以上
+
+en: {first} – {last} of {total} (clipped at {limit} rows)
+ja: {first} – {last} / {total}（{limit} 行に制限）
+
+# --- Edit Database Cell: open with ---
+
+en: Open the contents of this cell in the default application; changes saved there can be applied to the cell
+ja: このセルの内容を既定のアプリケーションで開く。そこで保存した変更はセルに適用できます
+
+en: Open with
+ja: プログラムから開く
+
+en: Open the contents of this cell in an application you choose
+ja: このセルの内容を選んだアプリケーションで開く
+
+en: No application for this kind of data
+ja: この種類のデータに対応するアプリケーションがありません
+
+en: Other Application
+ja: その他のアプリケーション
+
+en: Open in application
+ja: アプリケーションで開く
+
+en: Open the link (http, https, ftp, mailto) or the file named in this cell
+ja: このセルに書かれたリンク（http、https、ftp、mailto）またはファイルを開く
+
+en: The data of this cell is open in another application. Save it there, then apply it to the cell.
+ja: このセルのデータは別のアプリケーションで開かれています。そこで保存してからセルに適用してください。
+
+en: Apply Saved Data
+ja: 保存したデータを適用
+
+en: Store the file saved in the other application in this cell
+ja: 別のアプリケーションで保存したファイルをこのセルに格納
+
+en: Keep the cell as it is
+ja: セルをそのままにする
+
+en: '{name}' has no program to start.
+ja: '{name}' には起動するプログラムがありません。
+
+en: Could not start '{name}': {e}
+ja: '{name}' を起動できませんでした: {e}
+
+en: The command of '{name}' has an unclosed quote.
+ja: '{name}' のコマンドに閉じていない引用符があります。
+
+# --- Display format: geometry ---
+
+en: SpatiaLite geometry as an SVG picture
+ja: SpatiaLite ジオメトリを SVG 画像として
+
+# --- Font families ---
+
+en: Font
+ja: フォント
+
+en: Font:
+ja: フォント:
+
+en: SQL editor font
+ja: SQL エディターのフォント
+
+en: Finding the installed fonts…
+ja: インストールされているフォントを探しています…
+
+en: Rename Data Browser
+ja: データブラウザーの名前を変更
+
+en: Close Data Browser
+ja: データブラウザーを閉じる
+
+en: Set a new name for the data browser. An empty name shows the table name again.
+ja: データブラウザーの新しい名前を設定します。名前を空にするとテーブル名が再び表示されます。
+
+en: The clipboard holds more cells than are selected.\nPaste all of them anyway?
+ja: クリップボードには選択範囲より多くのセルがあります。\nそれでもすべて貼り付けますか?
+
+en: Add to Filter
+ja: フィルターに追加
+
+en: Set to NULL
+ja: NULL に設定
+
+en: Copy the CREATE statement and, for a table, INSERT statements with its data
+ja: CREATE 文と、テーブルの場合はそのデータの INSERT 文をコピー
+
+en: Add New Record
+ja: 新しいレコードを追加
+
+en: Replace all the values you typed with the defaults?
+ja: 入力したすべての値を既定値に置き換えますか?
+
+en: Auto-increment
+ja: 自動インクリメント
+
+en: Type the values of the new row. Bold fields must have a value.
+ja: 新しい行の値を入力します。太字のフィールドには値が必要です。
+
+en: Error adding record. Message from database engine:\n\n{e}
+ja: レコードの追加中にエラーが発生しました。データベースエンジンからのメッセージ:\n\n{e}
+
+en: Unique constraint
+ja: 一意制約
+
+en: The values of the new row. Default values that are left unchanged are filled in by the database.
+ja: 新しい行の値。変更しなかった既定値はデータベースが入力します。
+
+en: Check constraint: {check}
+ja: CHECK 制約: {check}
+
+en: Default value: {default}
+ja: 既定値: {default}
+
+en: Foreign key: {fk}
+ja: 外部キー: {fk}
+
+en: A table with the name '{table}' already exists in schema '{schema}'.
+ja: スキーマ '{schema}' には '{table}' という名前のテーブルが既にあります。
+
+en: Choose another database to move the table there, with its indices and triggers
+ja: 別のデータベースを選ぶと、テーブルをインデックスとトリガーごとそこへ移動します
+
+en: The database the table is created in
+ja: テーブルを作成するデータベース
+
+en: Import CSV file(s)…
+ja: CSV ファイルをインポート…
+
+en: Open a Database or Project
+ja: データベースまたはプロジェクトを開く
+
+en: Select the action to apply to the dropped file(s).\nNote: only 'Import' will process more than one file.
+ja: ドロップしたファイルに対する操作を選んでください。\n注意: 複数のファイルを処理するのは「インポート」だけです。
+
+en: Opened '{name}' from recent file list
+ja: 最近使ったファイルの一覧から '{name}' を開きました
+
+en: Opened '{name}' in read-only mode from recent file list
+ja: 最近使ったファイルの一覧から '{name}' を読み取り専用で開きました
+
+en: StepLeft
+ja: 左ステップ
+
+en: StepRight
+ja: 右ステップ
+
+en: StepCenter
+ja: 中央ステップ
+
+en: Disc
+ja: 塗りつぶし円
+
+en: Star
+ja: 星
+
+en: Triangle
+ja: 三角形
+
+en: TriangleInverted
+ja: 逆三角形
+
+en: CrossSquare
+ja: 四角に×
+
+en: PlusSquare
+ja: 四角に＋
+
+en: CrossCircle
+ja: 円に×
+
+en: PlusCircle
+ja: 円に＋
+
+en: Peace
+ja: ピースマーク
+
+en: Other (code)
+ja: その他（コード）
+
+en: Other (printable)
+ja: その他（印字可能）
+
+en: The Unicode code of the character, e.g. 9 for a tab
+ja: 文字の Unicode コード（例: タブは 9）
+
+en: The data contains too many control characters to read it with this separator or quote character.
+ja: データに制御文字が多すぎるため、この区切り文字または引用符では読み込めません。
+
+# --- Syntax highlighting and INI settings files ---
+
+en: Syntax highlighting
+ja: 構文の強調表示
+
+en: Context
+ja: コンテキスト
+
+en: Keyword
+ja: キーワード
+
+en: Function
+ja: 関数
+
+en: Comment
+ja: コメント
+
+en: Identifier
+ja: 識別子
+
+en: String
+ja: 文字列
+
+en: Current line
+ja: 現在の行
+
+en: Foreground
+ja: 前景
+
+en: Selection background
+ja: 選択範囲の背景
+
+en: Selection foreground
+ja: 選択範囲の前景
+
+en: Highlight
+ja: 強調
+
+en: Use the colour of the application style
+ja: アプリケーションのスタイルの色を使う
+
+en: Initialization File (*.ini)
+ja: 初期化ファイル (*.ini)
+
+en: Read settings from a file written by Export Settings or from an INI settings file
+ja: 「設定をエクスポート」で書き出したファイルまたは INI 設定ファイルから設定を読み込む
+
+en: Nothing was changed: the column(s) {columns} only take numbers (type INTEGER or REAL), but the new value is not a number.
+ja: 何も変更されていません: 列 {columns} には数値 (INTEGER または REAL 型) しか入りませんが、新しい値は数値ではありません。
+
+en: Changing pragmas or compacting first writes all pending changes to the database.\nContinue?
+ja: プラグマの変更や最適化では、まず保留中の変更がすべてデータベースに書き込まれます。\n続行しますか?
+
+en: Execution stopped by the user
+ja: ユーザーが実行を停止しました
+
+en: The content of the clipboard is smaller than the range selected.\nDo you want to insert it anyway?
+ja: クリップボードの内容が選択範囲より小さいです。\nそれでも挿入しますか？
+
+en: The field '{name}' cannot be removed while it is used by: {sql}\nChange or remove that constraint first.
+ja: フィールド '{name}' は次で使われているため削除できません: {sql}\n先にその制約を変更または削除してください。
+
+en: The field '{name}' is NOT NULL, but {n} row(s) have no value for it. Give it a default value, or fill in these rows first.
+ja: フィールド '{name}' は NOT NULL ですが、{n} 行に値がありません。既定値を指定するか、先にそれらの行を埋めてください。
+
+en: The database '{path}' of the project was not found. Where is it?
+ja: プロジェクトのデータベース '{path}' が見つかりません。どこにありますか?
+
+en: The database '{path}' of the project was not found. Only the SQL tabs of the project were opened.
+ja: プロジェクトのデータベース '{path}' が見つかりません。プロジェクトの SQL タブだけを開きました。
+
+en: Page Size: SQLite kept the old value. The page size cannot be changed while the journal mode is WAL.
+ja: ページサイズ: SQLite は古い値のままにしました。ジャーナルモードが WAL の間はページサイズを変更できません。
+
+en: -- EXECUTING FILE '{file}'\n--
+ja: -- ファイル '{file}' を実行\n--
+
+en: Line {line}: {e}
+ja: {line} 行目: {e}
+
+en: The table '{table}' does not exist.
+ja: テーブル '{table}' は存在しません。
+
+en: The database file was replaced by another program; it was opened again.
+ja: データベースファイルが別のプログラムによって置き換えられたため、開き直しました。
+
+en: Nothing was changed: the column(s) {columns} are NOT NULL and need a value; an empty value is not allowed there.
+ja: 何も変更されませんでした: 列 {columns} は NOT NULL のため値が必要です。空の値は使えません。
+
+en: The field '{name}' is NOT NULL, so it needs a default value: rows added without a value for it would be refused. Enter a default value, e.g. {example}.
+ja: フィールド '{name}' は NOT NULL のため既定値が必要です。値なしで追加された行は拒否されます。既定値を入力してください (例: {example})。
+
+en: This is one of SQLite's own tables, which SQLite manages and does not let you change or delete. sqlite_sequence keeps the largest AUTOINCREMENT value of each table, so that values are never used twice; it is created when a table has AUTOINCREMENT. Its rows can be edited to reset a counter.
+ja: これは SQLite 自身のテーブルで、SQLite が管理しており変更や削除はできません。sqlite_sequence は各テーブルの AUTOINCREMENT の最大値を記録し、値が二度使われないようにします。AUTOINCREMENT を持つテーブルがあると作成されます。カウンターをリセットするために行を編集できます。
+
+en: Clear the search
+ja: 検索を消去

@@ -1,0 +1,7 @@
+# Build settings of DB Viewer.
+
+[env]
+# Compile options of the SQLite that rusqlite builds (feature "bundled").
+# SQLITE_ENABLE_MATH_FUNCTIONS adds ceil(), floor(), mod(), pi(), power(),
+# sqrt(), ln(), log(), sin() and the other mathematical functions.
+LIBSQLITE3_FLAGS = "-DSQLITE_ENABLE_MATH_FUNCTIONS"

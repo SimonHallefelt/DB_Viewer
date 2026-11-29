@@ -1,0 +1,61 @@
+[package]
+name = "db_viewer"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.95"
+description = "DB Viewer - a graphical program for viewing and editing SQLite databases"
+license = "MIT"
+readme = "README.md"
+
+[dependencies]
+# Command line parsing.
+clap = { version = "4.5", features = ["derive"] }
+# Native GUI (immediate mode). Default features are trimmed: OpenGL (glow)
+# renderer instead of wgpu, Wayland + X11 backends and clipboard.
+# The "accesskit" (screen reader) feature is disabled for now because it
+# pulls in zvariant/zbus_names, which are flagged as unmaintained
+# (RUSTSEC-2026-0370/0371/0372). Re-enable it once accesskit has moved on.
+eframe = { version = "=0.37.0", default-features = false, features = [
+    "clipboard",
+    "default_fonts",
+    "glow",
+    "wayland",
+    "x11",
+] }
+# Same egui as eframe; only enables the bundled monochrome emoji/icon font
+# used for toolbar icons (no additional crates).
+egui = { version = "=0.37.0", default-features = false, features = ["monochrome_emoji_fonts"] }
+egui_extras = { version = "=0.37.0", default-features = false }
+# Plot dock. From the egui authors, made for egui 0.37; adds no other crates
+# (ahash is already used by egui). Needs Rust 1.95.
+egui_plot = { version = "=0.38.0", default-features = false }
+# SQLite bindings; "bundled" compiles a vetted, current SQLite into the binary
+# so behaviour does not depend on the system library version. "functions"
+# allows registering REGEXP and "collation" the UTF16/UTF16CI collations and
+# a fallback for unknown collations (neither adds crates).
+rusqlite = { version = "0.43", features = ["bundled", "collation", "column_decltype", "functions"] }
+# REGEXP for filters and SQL. From the
+# Rust project; linear-time matching. The "perf" feature (aho-corasick) is
+# left out, so only regex-automata and regex-syntax are added.
+regex = { version = "1.13", default-features = false, features = ["std", "unicode"] }
+# Native file dialogs through the XDG desktop portal (no GTK needed).
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal", "wayland"] }
+# CSV import/export.
+csv = "1.4"
+# Text encodings beyond UTF-8/16, Latin-1/9 and Windows-1252 for Import CSV
+# and Set Encoding (ISO-8859-x, Windows-125x, KOI8, Shift_JIS, GBK, Big5,
+# EUC-KR, …). An implementation of the WHATWG Encoding Standard. Adds
+# core_detect and multiversion_no_op (tiny crates by the
+# same author); its other dependencies were already used. Checked against
+# OSV on 2026-11-14 (no advisories).
+encoding_rs = "0.8.44"
+# Image decoding: the toolbar icons (PNG) and the Image mode of the Edit
+# Database Cell dock (PNG, JPEG, GIF, BMP, ICO). eframe already depends on
+# this exact version. JPEG adds zune-jpeg/zune-core, GIF adds gif,
+# color_quant and weezl (all pure Rust, checked against OSV).
+image = { version = "=0.25.10", default-features = false, features = ["png", "jpeg", "gif", "bmp", "ico"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

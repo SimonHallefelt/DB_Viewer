@@ -1,0 +1,3425 @@
+# Indonesian translation of DB Viewer.
+#
+# Format: pairs of lines, "en: <English text>" followed by "id: <Indonesian
+# text>". In the texts, \n is a line break and \\ a backslash. Names in
+# braces, such as {path}, are filled in by the program and must be kept.
+# See README.md in this folder.
+
+# --- JSON and XML checks (cell_format.rs) ---
+
+en: {message} (line {line}, column {column})
+id: {message} (baris {line}, kolom {column})
+
+en: Expected '{c}'
+id: Diharapkan '{c}'
+
+en: Too deeply nested
+id: Penyarangan terlalu dalam
+
+en: Expected a string as object key
+id: Diharapkan string sebagai kunci objek
+
+en: Expected ',' or '}'
+id: Diharapkan ',' atau '}'
+
+en: Expected ',' or ']'
+id: Diharapkan ',' atau ']'
+
+en: Expected a JSON value
+id: Diharapkan nilai JSON
+
+en: Unexpected end of the text
+id: Akhir teks tidak terduga
+
+en: Unterminated string
+id: String tidak diakhiri
+
+en: Invalid \\u escape
+id: Escape \\u tidak valid
+
+en: Invalid escape sequence
+id: Urutan escape tidak valid
+
+en: Control character in string
+id: Karakter kontrol dalam string
+
+en: Invalid number
+id: Angka tidak valid
+
+en: '&' must start a reference such as &amp;
+id: '&' harus memulai referensi seperti &amp;
+
+en: Unknown reference '&{name};'
+id: Referensi tidak dikenal '&{name};'
+
+en: Attributes must be separated by white space
+id: Atribut harus dipisahkan dengan spasi
+
+en: Invalid attribute name
+id: Nama atribut tidak valid
+
+en: Duplicate attribute '{name}'
+id: Atribut '{name}' ganda
+
+en: Attribute '{name}' needs a value
+id: Atribut '{name}' memerlukan nilai
+
+en: Attribute values must be quoted
+id: Nilai atribut harus diberi tanda kutip
+
+en: '<' is not allowed in attribute values
+id: '<' tidak diizinkan dalam nilai atribut
+
+en: Unterminated attribute value
+id: Nilai atribut tidak diakhiri
+
+en: ']]>' is not allowed in text
+id: ']]>' tidak diizinkan dalam teks
+
+en: '<' inside a tag
+id: '<' di dalam tag
+
+en: Unterminated markup
+id: Markup tidak diakhiri
+
+en: Invalid end tag
+id: Tag penutup tidak valid
+
+en: Invalid element name
+id: Nama elemen tidak valid
+
+en: '--' is not allowed inside a comment
+id: '--' tidak diizinkan di dalam komentar
+
+en: There must be exactly one root element
+id: Harus ada tepat satu elemen akar
+
+en: Expected </{open}>
+id: Diharapkan </{open}>
+
+en: Text outside the root element
+id: Teks di luar elemen akar
+
+en: CDATA outside the root element
+id: CDATA di luar elemen akar
+
+en: There is no root element
+id: Tidak ada elemen akar
+
+en: The data is not a supported image (PNG, JPEG, GIF, BMP or ICO).
+id: Data bukan gambar yang didukung (PNG, JPEG, GIF, BMP, atau ICO).
+
+en: The image could not be read: {e}
+id: Gambar tidak dapat dibaca: {e}
+
+en: Each byte needs two hex digits
+id: Setiap byte memerlukan dua digit heksadesimal
+
+# --- Settings (config.rs) ---
+
+en: Follow desktop style
+id: Ikuti gaya desktop
+
+en: Light style
+id: Gaya terang
+
+en: Dark style
+id: Gaya gelap
+
+en: Edit Database Cell
+id: Sunting Sel Basis Data
+
+en: SQL Log
+id: Log SQL
+
+en: DB Schema
+id: Skema BD
+
+en: Plot
+id: Plot
+
+en: Right
+id: Kanan
+
+en: Left
+id: Kiri
+
+en: Bottom
+id: Bawah
+
+en: Floating window
+id: Jendela mengambang
+
+# --- Database (db.rs) ---
+
+en: Table
+id: Tabel
+
+en: View
+id: View
+
+en: Index
+id: Indeks
+
+en: Trigger
+id: Trigger
+
+en: Analysis Limit
+id: Batas analisis
+
+en: Auto Vacuum
+id: Auto Vacuum
+
+en: Automatic Index
+id: Indeks otomatis
+
+en: Case Sensitive Like
+id: Like peka huruf besar/kecil
+
+en: Checkpoint Full FSYNC
+id: Checkpoint Full FSYNC
+
+en: Foreign Keys
+id: Kunci asing
+
+en: Full FSYNC
+id: Full FSYNC
+
+en: Ignore Check Constraints
+id: Abaikan batasan CHECK
+
+en: Journal Mode
+id: Mode jurnal
+
+en: Journal Size Limit
+id: Batas ukuran jurnal
+
+en: Locking Mode
+id: Mode penguncian
+
+en: Max Page Count
+id: Jumlah halaman maksimum
+
+en: Page Size
+id: Ukuran halaman
+
+en: Query Only
+id: Hanya kueri (Query Only)
+
+en: Recursive Triggers
+id: Trigger rekursif
+
+en: Secure Delete
+id: Penghapusan aman
+
+en: Synchronous
+id: Sinkronisasi
+
+en: Temp Store
+id: Penyimpanan sementara
+
+en: User Version
+id: Versi pengguna
+
+en: WAL Auto Checkpoint
+id: Checkpoint otomatis WAL
+
+en: The file '{path}' does not exist.
+id: Berkas '{path}' tidak ada.
+
+en: Could not open '{path}': {e}
+id: Tidak dapat membuka '{path}': {e}
+
+en: The database is opened read-only.
+id: Basis data dibuka hanya-baca.
+
+en: There is nothing to undo.
+id: Tidak ada yang dapat dibatalkan.
+
+en: The change can no longer be undone: {e}
+id: Perubahan tidak dapat dibatalkan lagi: {e}
+
+en: The change was not made: afterwards, {n} row(s) would break foreign keys (e.g. a row of '{table}' that refers to '{parent}').
+id: Perubahan tidak dilakukan: setelahnya, {n} baris akan melanggar kunci asing (mis. baris '{table}' yang merujuk ke '{parent}').
+
+en: Please enter a schema name for the attached database.
+id: Masukkan nama skema untuk basis data yang dilampirkan.
+
+en: Please write or revert the pending changes first: SQLite cannot attach a database inside a transaction.
+id: Tulis atau batalkan dulu perubahan yang tertunda: SQLite tidak dapat melampirkan basis data di dalam transaksi.
+
+en: The file name is not valid UTF-8.
+id: Nama berkas bukan UTF-8 yang valid.
+
+en: Please write or revert the pending changes first: SQLite cannot detach a database inside a transaction.
+id: Tulis atau batalkan dulu perubahan yang tertunda: SQLite tidak dapat melepas basis data di dalam transaksi.
+
+en: The row could not be found. It may have been changed or deleted.
+id: Baris tidak ditemukan. Mungkin sudah diubah atau dihapus.
+
+en: Invalid value '{value}' for {pragma}
+id: Nilai '{value}' tidak valid untuk {pragma}
+
+en: Pragmas cannot be changed while there are pending changes. Please write or revert your changes first.
+id: Pragma tidak dapat diubah selama ada perubahan tertunda. Tulis atau batalkan dulu perubahan Anda.
+
+en: Please write or revert pending changes first.
+id: Tulis atau batalkan dulu perubahan yang tertunda.
+
+en: Please choose a different file than the current database.
+id: Pilih berkas yang berbeda dari basis data saat ini.
+
+en: Please write or revert pending changes before compacting the database.
+id: Tulis atau batalkan perubahan tertunda sebelum memadatkan basis data.
+
+# --- Browse Data (gui/browse.rs) ---
+
+en: Not found in the next {limit} cells
+id: Tidak ditemukan dalam {limit} sel berikutnya
+
+en: Not found
+id: Tidak ditemukan
+
+en: Replace
+id: Ganti
+
+en: Replace All
+id: Ganti semua
+
+en: {n} replaced (stopped after {max} cells)
+id: {n} diganti (berhenti setelah {max} sel)
+
+en: {n} replaced
+id: {n} diganti
+
+en: Close
+id: Tutup
+
+en: Edit Cell
+id: Sunting sel
+
+en: Set as NULL
+id: Jadikan NULL
+
+en: Text encoding for all tables: {encoding}
+id: Pengodean teks untuk semua tabel: {encoding}
+
+en: Paste
+id: Tempel
+
+en: {n} cell(s) pasted.
+id: {n} sel ditempel.
+
+en: No cells were changed: an empty value is not valid in the number columns {columns}. Leave these columns out of the selection, or use Set as NULL (Alt+Delete) if they allow NULL.
+id: Tidak ada sel yang diubah: nilai kosong tidak valid di kolom angka {columns}. Keluarkan kolom ini dari pilihan, atau gunakan Jadikan NULL (Alt+Delete) jika kolom tersebut mengizinkan NULL.
+
+en: The foreign key is NULL; there is no referenced record.
+id: Kunci asing bernilai NULL; tidak ada rekaman yang dirujuk.
+
+en: Jump to referenced record
+id: Lompat ke rekaman yang dirujuk
+
+en: The table '{target}' has no primary key to look up.
+id: Tabel '{target}' tidak punya kunci primer untuk dicari.
+
+en: The referenced table '{target}' does not exist.
+id: Tabel yang dirujuk '{target}' tidak ada.
+
+en: Showing the record of '{target}' referenced by '{column}'.
+id: Menampilkan rekaman '{target}' yang dirujuk oleh '{column}'.
+
+en: Duplicate Record
+id: Gandakan rekaman
+
+en: Record duplicated.
+id: Rekaman digandakan.
+
+en: Delete Record
+id: Hapus rekaman
+
+en: {n} record(s) deleted.
+id: {n} rekaman dihapus.
+
+en: New Record
+id: Rekaman baru
+
+en: New record inserted.
+id: Rekaman baru disisipkan.
+
+en: New record inserted. The filters were cleared to show it.
+id: Rekaman baru disisipkan. Filter dibersihkan agar terlihat.
+
+en: Could not insert a new record:\n{e}\n\nA CHECK, UNIQUE or foreign key constraint may require values that cannot be chosen automatically. Use Execute SQL to insert the record.
+id: Tidak dapat menyisipkan rekaman baru:\n{e}\n\nBatasan CHECK, UNIQUE, atau kunci asing mungkin memerlukan nilai yang tidak dapat dipilih otomatis. Gunakan Eksekusi SQL untuk menyisipkan rekaman.
+
+en: No database opened.
+id: Tidak ada basis data yang dibuka.
+
+en: Table:
+id: Tabel:
+
+en: Clear Filters
+id: Bersihkan filter
+
+en: Clear all filters
+id: Bersihkan semua filter
+
+en: Clear Sorting
+id: Bersihkan pengurutan
+
+en: Filter on every column
+id: Filter di semua kolom
+
+en: Show only rows where any column matches:
+id: Tampilkan hanya baris yang cocok di kolom mana pun:
+
+en: Add a row to the table shown
+id: Tambahkan baris ke tabel yang ditampilkan
+
+en: Insert Values…
+id: Sisipkan nilai…
+
+en: Delete the selected record(s)
+id: Hapus rekaman yang dipilih
+
+en: Export…
+id: Ekspor…
+
+en: Format
+id: Format
+
+en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
+id: Tampilkan bilah format: fon, warna, dan perataan kolom terpilih, format tampilan dan format bersyarat
+
+en: (read only)
+id: (hanya-baca)
+
+en: Scroll to the beginning
+id: Gulir ke awal
+
+en: Go up one page
+id: Naik satu halaman
+
+en: 0 – 0 of 0
+id: 0 – 0 dari 0
+
+en: {first} – {last} of {total}
+id: {first} – {last} dari {total}
+
+en: Go down one page
+id: Turun satu halaman
+
+en: Go to the last row
+id: Ke baris terakhir
+
+en: Go to:
+id: Ke:
+
+en: The database does not contain any tables or views.
+id: Basis data tidak berisi tabel atau view.
+
+en: B
+id: T
+
+en: Bold
+id: Tebal
+
+en: I
+id: M
+
+en: Italic
+id: Miring
+
+en: U
+id: G
+
+en: Underline
+id: Garis bawah
+
+en: Text colour:
+id: Warna teks:
+
+en: Background:
+id: Latar:
+
+en: Clear Format
+id: Bersihkan format
+
+en: Remove the style, display format and conditional formats of the selected columns
+id: Hapus gaya, format tampilan, dan format bersyarat kolom terpilih
+
+en: Display Format…
+id: Format tampilan…
+
+en: Conditional Formats…
+id: Format bersyarat…
+
+en: Select cells to format their columns.
+id: Pilih sel untuk memformat kolomnya.
+
+en: The character '{c}' cannot be stored in the encoding {encoding}.
+id: Karakter '{c}' tidak dapat disimpan dalam pengodean {encoding}.
+
+en: Close this data browser
+id: Tutup peramban data ini
+
+# --- Dialogs (gui/dialogs.rs) ---
+
+en: Cancel
+id: Batal
+
+en: Other type:
+id: Tipe lain:
+
+en: e.g. VARCHAR(255)
+id: mis. VARCHAR(255)
+
+en: (none)
+id: (tidak ada)
+
+en: Choose the columns
+id: Pilih kolom
+
+en: must not contain ';'
+id: tidak boleh berisi ';'
+
+en: is empty
+id: kosong
+
+en: has no columns
+id: tidak memiliki kolom
+
+en: has no referenced table
+id: tidak memiliki tabel rujukan
+
+en: has no condition
+id: tidak memiliki syarat
+
+en: Index Constraints
+id: Batasan indeks
+
+en: Check Constraints
+id: Batasan CHECK
+
+en: {tab}: constraint {n} {problem}.
+id: {tab}: batasan {n} {problem}.
+
+en: Unknown conflict algorithm.
+id: Algoritme konflik tidak dikenal.
+
+en: Please enter a name for the table.
+id: Masukkan nama untuk tabel.
+
+en: Table names starting with 'sqlite_' are reserved for internal use.
+id: Nama tabel yang diawali 'sqlite_' dicadangkan untuk penggunaan internal.
+
+en: The table needs at least one field.
+id: Tabel memerlukan setidaknya satu bidang.
+
+en: Field {n} has no name.
+id: Bidang {n} tidak memiliki nama.
+
+en: There is more than one field named '{name}'.
+id: Ada lebih dari satu bidang bernama '{name}'.
+
+en: The type of field '{name}' contains invalid characters.
+id: Tipe bidang '{name}' berisi karakter tidak valid.
+
+en: The collation of field '{name}' is not a valid name.
+id: Kolasi bidang '{name}' bukan nama yang valid.
+
+en: Default value, check constraint and foreign key of field '{name}' must not contain ';'.
+id: Nilai bawaan, batasan CHECK, dan kunci asing bidang '{name}' tidak boleh berisi ';'.
+
+en: A table can have only one primary key: use either the PK column of the fields or one primary key constraint.
+id: Tabel hanya boleh punya satu kunci primer: gunakan kolom KP pada bidang atau satu batasan kunci primer.
+
+en: On Conflict needs a primary key field.
+id: On Conflict memerlukan bidang kunci primer.
+
+en: AUTOINCREMENT is only allowed for a single INTEGER primary key field.
+id: AUTOINCREMENT hanya diizinkan untuk satu bidang kunci primer INTEGER.
+
+en: AUTOINCREMENT cannot be used in WITHOUT ROWID tables.
+id: AUTOINCREMENT tidak dapat digunakan di tabel WITHOUT ROWID.
+
+en: WITHOUT ROWID tables need a primary key.
+id: Tabel WITHOUT ROWID memerlukan kunci primer.
+
+en: The definition of this table could not be read, so only renaming the table and renaming, adding and removing fields are possible.
+id: Definisi tabel ini tidak dapat dibaca, jadi hanya penggantian nama tabel serta penggantian nama, penambahan, dan penghapusan bidang yang dapat dilakukan.
+
+en: -- No changes
+id: -- Tidak ada perubahan
+
+en: The table could not be found.
+id: Tabel tidak ditemukan.
+
+en: The table definition could not be read.
+id: Definisi tabel tidak dapat dibaca.
+
+en: Modify Table
+id: Ubah tabel
+
+en: Create Table
+id: Buat tabel
+
+en: Table '{name}' saved.
+id: Tabel '{name}' disimpan.
+
+en: Table '{name}' saved. Indices on removed fields were deleted: {indices}
+id: Tabel '{name}' disimpan. Indeks pada bidang yang dihapus telah dihapus: {indices}
+
+en: ➕ Add
+id: ➕ Tambah
+
+en: ➖ Remove
+id: ➖ Hapus
+
+en: ⏫ Move to top
+id: ⏫ Ke paling atas
+
+en: ⏶ Move up
+id: ⏶ Naik
+
+en: ⏷ Move down
+id: ⏷ Turun
+
+en: ⏬ Move to bottom
+id: ⏬ Ke paling bawah
+
+en: Name
+id: Nama
+
+en: Field name
+id: Nama bidang
+
+en: Type
+id: Tipe
+
+en: Field type
+id: Tipe bidang
+
+en: Not null
+id: Bukan null
+
+en: Primary key
+id: Kunci primer
+
+en: Autoincrement
+id: Autoincrement
+
+en: Unique
+id: Unik
+
+en: Default
+id: Bawaan
+
+en: Default value
+id: Nilai bawaan
+
+en: Check
+id: Check
+
+en: Check constraint
+id: Batasan CHECK
+
+en: Collation
+id: Kolasi
+
+en: Foreign Key
+id: Kunci asing
+
+en: Referenced table and column, e.g. customers(id), optionally with actions such as ON DELETE CASCADE
+id: Tabel dan kolom yang dirujuk, mis. customers(id), opsional dengan aksi seperti ON DELETE CASCADE
+
+en: table(column)
+id: tabel(kolom)
+
+en: Remove this constraint
+id: Hapus batasan ini
+
+en: Primary keys and unique constraints over one or more fields. A primary key of whole fields can also be set with the PK column of the Fields tab.
+id: Kunci primer dan batasan unik pada satu atau beberapa bidang. Kunci primer dari bidang utuh juga dapat diatur dengan kolom KP di tab Bidang.
+
+en: Add Primary Key
+id: Tambah kunci primer
+
+en: Add Unique
+id: Tambah Unique
+
+en: Columns
+id: Kolom
+
+en: The fields of the constraint, e.g. a, b DESC
+id: Bidang batasan, mis. a, b DESC
+
+en: Optional constraint name
+id: Nama batasan opsional
+
+en: On Conflict
+id: On Conflict
+
+en: Conflict algorithm
+id: Algoritme konflik
+
+en: Primary Key
+id: Kunci primer
+
+en: Foreign keys over one or more fields. A foreign key of a single field can also be set in the Foreign Key column of the Fields tab.
+id: Kunci asing pada satu atau beberapa bidang. Kunci asing satu bidang juga dapat diatur di kolom Kunci asing pada tab Bidang.
+
+en: Add Foreign Key
+id: Tambah kunci asing
+
+en: The fields of this table
+id: Bidang tabel ini
+
+en: Referenced Table
+id: Tabel rujukan
+
+en: Referenced Columns
+id: Kolom rujukan
+
+en: Empty: the primary key of the referenced table
+id: Kosong: kunci primer tabel rujukan
+
+en: Clause
+id: Klausa
+
+en: e.g. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+id: mis. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+
+en: Conditions that every row must meet, e.g. a < b.
+id: Syarat yang harus dipenuhi setiap baris, mis. a < b.
+
+en: Add Check
+id: Tambah CHECK
+
+en: The condition
+id: Syarat
+
+en: This constraint is edited as SQL text
+id: Batasan ini disunting sebagai teks SQL
+
+en: Edit table definition
+id: Sunting definisi tabel
+
+en: Table name
+id: Nama tabel
+
+en: Schema:
+id: Skema:
+
+en: Fields ({n})
+id: Bidang ({n})
+
+en: Index Constraints ({n})
+id: Batasan indeks ({n})
+
+en: Foreign Keys ({n})
+id: Kunci asing ({n})
+
+en: Check Constraints ({n})
+id: Batasan CHECK ({n})
+
+en: Without Rowid
+id: Tanpa rowid
+
+en: Make this a 'WITHOUT ROWID' table
+id: Jadikan tabel ini tabel 'WITHOUT ROWID'
+
+en: Strict
+id: Strict
+
+en: Make this a 'STRICT' table: values must match the column types (INT, INTEGER, REAL, TEXT, BLOB or ANY)
+id: Jadikan tabel ini tabel 'STRICT': nilai harus sesuai dengan tipe kolom (INT, INTEGER, REAL, TEXT, BLOB, atau ANY)
+
+en: On Conflict:
+id: On Conflict:
+
+en: What happens when an insert or update would give two rows the same primary key
+id: Apa yang terjadi bila sisipan atau pembaruan akan memberi dua baris kunci primer yang sama
+
+en: SQL statement:
+id: Pernyataan SQL:
+
+en: OK
+id: OK
+
+en: Attach Database
+id: Lampirkan basis data
+
+en: Please specify the database name under which you want to access the attached database:
+id: Tentukan nama yang ingin Anda gunakan untuk mengakses basis data yang dilampirkan:
+
+en: Database '{path}' attached as '{name}'.
+id: Basis data '{path}' dilampirkan sebagai '{name}'.
+
+en: Display format
+id: Format tampilan
+
+en: Choose a display format for the column '{column}'. It is applied to each value before it is shown; the stored data does not change.
+id: Pilih format tampilan untuk kolom '{column}'. Format diterapkan pada setiap nilai sebelum ditampilkan; data yang tersimpan tidak berubah.
+
+en: Custom
+id: Kustom
+
+en: SQL expression (refer to the column by its name):
+id: Ekspresi SQL (rujuk kolom dengan namanya):
+
+en: Cells of a column with a display format cannot be edited in the grid.
+id: Sel kolom yang memiliki format tampilan tidak dapat disunting di kisi.
+
+en: Conditional formats
+id: Format bersyarat
+
+en: Formats for the cells of the column '{column}' whose value meets a condition. The first matching condition applies. Conditions use the filter syntax, e.g. >100, =0, /^A/ or a text that must be contained.
+id: Format untuk sel kolom '{column}' yang nilainya memenuhi syarat. Syarat pertama yang terpenuhi yang berlaku. Syarat memakai sintaks filter, mis. >100, =0, /^A/ atau teks yang harus terkandung.
+
+en: Condition
+id: Syarat
+
+en: Text colour
+id: Warna teks
+
+en: Background
+id: Latar
+
+en: Alignment
+id: Perataan
+
+en: e.g. >100
+id: mis. >100
+
+en: Condition {n} is empty.
+id: Syarat {n} kosong.
+
+en: Center
+id: Tengah
+
+en: Justify
+id: Rata kanan-kiri
+
+en: Please enter a name for the index.
+id: Masukkan nama untuk indeks.
+
+en: Please select at least one column.
+id: Pilih setidaknya satu kolom.
+
+en: The partial index condition must not contain ';'.
+id: Syarat indeks parsial tidak boleh berisi ';'.
+
+en: Create New Index
+id: Buat indeks baru
+
+en: Index name:
+id: Nama indeks:
+
+en: Unique:
+id: Unik:
+
+en: Index columns
+id: Kolom indeks
+
+en: Partial index clause (WHERE):
+id: Klausa indeks parsial (WHERE):
+
+en: optional
+id: opsional
+
+en: Create Index
+id: Buat indeks
+
+en: Index '{name}' created.
+id: Indeks '{name}' dibuat.
+
+en: Tab
+id: Tab
+
+en: Import CSV file
+id: Impor berkas CSV
+
+en: Import CSV data from the clipboard
+id: Impor data CSV dari papan klip
+
+en: Paste the CSV data here (Ctrl+V):
+id: Tempel data CSV di sini (Ctrl+V):
+
+en: The pasted data is too large and was cut off; import it from a file instead.
+id: Data yang ditempel terlalu besar dan dipotong; impor dari berkas saja.
+
+en: Table name:
+id: Nama tabel:
+
+en: Column names in first line:
+id: Nama kolom di baris pertama:
+
+en: Field separator:
+id: Pemisah bidang:
+
+en: Quote character:
+id: Karakter kutip:
+
+en: Trim fields:
+id: Pangkas bidang:
+
+en: A table named '{name}' already exists. The data will be appended to it.
+id: Tabel bernama '{name}' sudah ada. Data akan ditambahkan ke tabel itu.
+
+en: Import CSV
+id: Impor CSV
+
+en: Imported {n} rows into '{table}'.
+id: {n} baris diimpor ke '{table}'.
+
+en: {format} files
+id: Berkas {format}
+
+en: All files
+id: Semua berkas
+
+en: Exported {n} rows to {path}.
+id: {n} baris diekspor ke {path}.
+
+en: Database exported to {path}.
+id: Basis data diekspor ke {path}.
+
+en: Exported {n} tables to {dir}.
+id: {n} tabel diekspor ke {dir}.
+
+en: Export results
+id: Ekspor hasil
+
+en: Save the data in a CSV file
+id: Simpan data dalam berkas CSV
+
+en: Save the data in a JSON file
+id: Simpan data dalam berkas JSON
+
+en: Export SQL
+id: Ekspor SQL
+
+en: Format:
+id: Format:
+
+en: Tables
+id: Tabel
+
+en: Select All
+id: Pilih semua
+
+en: Deselect All
+id: Batalkan semua pilihan
+
+en: New line characters:
+id: Karakter baris baru:
+
+en: Pretty print
+id: Cetak rapi
+
+en: Name the columns in each INSERT
+id: Beri nama kolom di setiap INSERT
+
+en: Export
+id: Ekspor
+
+en: Everything
+id: Semuanya
+
+en: Schema only
+id: Hanya skema
+
+en: Data only
+id: Hanya data
+
+en: Leave existing tables in place (CREATE TABLE IF NOT EXISTS)
+id: Biarkan tabel yang ada (CREATE TABLE IF NOT EXISTS)
+
+en: Replace existing tables (DROP TABLE before CREATE TABLE)
+id: Ganti tabel yang ada (DROP TABLE sebelum CREATE TABLE)
+
+en: Save
+id: Simpan
+
+en: Value
+id: Nilai
+
+en: Insert Values
+id: Sisipkan nilai
+
+en: Record inserted.
+id: Rekaman disisipkan.
+
+en: Save as View
+id: Simpan sebagai view
+
+en: View name:
+id: Nama view:
+
+en: Please enter a name for the view.
+id: Masukkan nama untuk view.
+
+en: An object named '{name}' already exists.
+id: Objek bernama '{name}' sudah ada.
+
+en: View '{name}' created.
+id: View '{name}' dibuat.
+
+en: Preferences
+id: Preferensi
+
+en: Application style:
+id: Gaya aplikasi:
+
+en: Language:
+id: Bahasa:
+
+en: System
+id: Sistem
+
+en: Zoom:
+id: Perbesaran:
+
+en: Text for NULL values:
+id: Teks untuk nilai NULL:
+
+en: Prefetch block size:
+id: Ukuran blok praambil:
+
+en: SQL editor font size:
+id: Ukuran fon penyunting SQL:
+
+en: Restore Defaults
+id: Pulihkan bawaan
+
+en: Clear recent files list
+id: Bersihkan daftar berkas terbaru
+
+en: Version {version}
+id: Versi {version}
+
+en: View, create and edit SQLite databases.
+id: Lihat, buat, dan sunting basis data SQLite.
+
+en: Written in Rust.
+id: Ditulis dalam Rust.
+
+en: SQLite version {version}
+id: SQLite versi {version}
+
+en: Built with egui/eframe and rusqlite.
+id: Dibuat dengan egui/eframe dan rusqlite.
+
+en: Licensed under the MIT license.
+id: Dilisensikan di bawah lisensi MIT.
+
+# --- Docks (gui/docks.rs) ---
+
+en: Text
+id: Teks
+
+en: Binary
+id: Biner
+
+en: Image
+id: Gambar
+
+en: Binary data cannot be shown as text. Use the Binary or Image mode.
+id: Data biner tidak dapat ditampilkan sebagai teks. Gunakan mode Biner atau Gambar.
+
+en: … ({n} more bytes)
+id: … ({n} byte lagi)
+
+en: Values larger than {n} MiB cannot be edited as hex. Use Import and Export.
+id: Nilai yang lebih besar dari {n} MiB tidak dapat disunting sebagai heksadesimal. Gunakan Impor dan Ekspor.
+
+en: Invalid JSON: {e}
+id: JSON tidak valid: {e}
+
+en: Invalid XML: {e}
+id: XML tidak valid: {e}
+
+en: Invalid hex data: {e}
+id: Data heksadesimal tidak valid: {e}
+
+en: Image: {w} × {h} pixels
+id: Gambar: {w} × {h} piksel
+
+en: Type of data currently in cell: NULL
+id: Tipe data di sel: NULL
+
+en: Type of data currently in cell: Numeric\n{n} characters
+id: Tipe data di sel: Numerik\n{n} karakter
+
+en: Type of data currently in cell: Text / Numeric\n{n} characters
+id: Tipe data di sel: Teks / Numerik\n{n} karakter
+
+en: Type of data currently in cell: Binary\n{n} bytes
+id: Tipe data di sel: Biner\n{n} byte
+
+en: Select a cell in Browse Data or in the results of Execute SQL.
+id: Pilih sel di Jelajahi Data atau di hasil Eksekusi SQL.
+
+en: Mode:
+id: Mode:
+
+en: Correct it or undo the edit before switching the mode.
+id: Perbaiki atau batalkan suntingan sebelum mengganti mode.
+
+en: Auto-switch
+id: Ganti otomatis
+
+en: Choose the mode that fits the data of each cell (text, binary, image, JSON or XML)
+id: Pilih mode yang cocok dengan data setiap sel (teks, biner, gambar, JSON, atau XML)
+
+en: Auto-format
+id: Format otomatis
+
+en: Indent the data when it is loaded and remove the indentation when it is saved
+id: Indentasi data saat dimuat dan hapus indentasi saat disimpan
+
+en: Import…
+id: Impor…
+
+en: Import a file into this cell
+id: Impor berkas ke sel ini
+
+en: Images
+id: Gambar
+
+en: The file is too large to be imported into a cell.
+id: Berkas terlalu besar untuk diimpor ke sel.
+
+en: Export the contents of this cell to a file
+id: Ekspor isi sel ini ke berkas
+
+en: Word wrap
+id: Bungkus kata
+
+en: The cell does not contain an image.
+id: Sel tidak berisi gambar.
+
+en: Apply
+id: Terapkan
+
+en: Apply the changes to the cell (Ctrl+Return)
+id: Terapkan perubahan ke sel (Ctrl+Enter)
+
+en: Submitted by:
+id: Dikirim oleh:
+
+en: All
+id: Semua
+
+en: User
+id: Pengguna
+
+en: Application
+id: Aplikasi
+
+en: Clear
+id: Bersihkan
+
+en: -- User
+id: -- Pengguna
+
+en: -- Application
+id: -- Aplikasi
+
+en: Move to: {place}
+id: Pindah ke: {place}
+
+en: Hide
+id: Sembunyikan
+
+en: Move or hide these docks
+id: Pindahkan atau sembunyikan dok ini
+
+en: Floating dock
+id: Dok mengambang
+
+# --- Execute SQL (gui/execute.rs) ---
+
+en: Could not save '{file}': {e}
+id: Tidak dapat menyimpan '{file}': {e}
+
+en: SQL files
+id: Berkas SQL
+
+en: Open SQL File
+id: Buka berkas SQL
+
+en: The file is too large to be opened in the editor ({n} MiB).
+id: Berkas terlalu besar untuk dibuka di penyunting ({n} MiB).
+
+en: Could not read '{path}':\n{e}
+id: Tidak dapat membaca '{path}':\n{e}
+
+en: Could not write '{path}':\n{e}
+id: Tidak dapat menulis '{path}':\n{e}
+
+en: No SQL statement to execute.
+id: Tidak ada pernyataan SQL untuk dieksekusi.
+
+en: Executing…
+id: Mengeksekusi…
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms, {n} rows affected\nAt line {line}:\n{sql}
+id: Eksekusi selesai tanpa galat.\nHasil: kueri berhasil dieksekusi. Butuh {ms} md, {n} baris terpengaruh\nPada baris {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned (truncated) in {ms}ms\nAt line {line}:\n{sql}
+id: Eksekusi selesai tanpa galat.\nHasil: {n} baris dikembalikan (dipotong) dalam {ms} md\nPada baris {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned in {ms}ms\nAt line {line}:\n{sql}
+id: Eksekusi selesai tanpa galat.\nHasil: {n} baris dikembalikan dalam {ms} md\nPada baris {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms\nAt line {line}:\n{sql}
+id: Eksekusi selesai tanpa galat.\nHasil: kueri berhasil dieksekusi. Butuh {ms} md\nPada baris {line}:\n{sql}
+
+en: (line {line}, column {col})
+id: (baris {line}, kolom {col})
+
+en: Execution aborted by errors.\nResult: {e}{position}\nAt line {line}:\n{sql}
+id: Eksekusi dihentikan karena galat.\nHasil: {e}{position}\nPada baris {line}:\n{sql}
+
+en: {count} statements executed in {ms}ms.
+id: {count} pernyataan dieksekusi dalam {ms} md.
+
+en: Open tab (Ctrl+T)
+id: Buka tab (Ctrl+T)
+
+en: Open SQL file(s)
+id: Buka berkas SQL
+
+en: Open one or more SQL files in new tabs (Ctrl+Shift+T)
+id: Buka satu atau beberapa berkas SQL di tab baru (Ctrl+Shift+T)
+
+en: Save SQL file
+id: Simpan berkas SQL
+
+en: Save SQL file as…
+id: Simpan berkas SQL sebagai…
+
+en: Execute all
+id: Eksekusi semua
+
+en: Execute all/selected SQL (F5, Ctrl+Return)
+id: Eksekusi semua/terpilih SQL (F5, Ctrl+Enter)
+
+en: Execute current line
+id: Eksekusi baris saat ini
+
+en: Execute the statement under the cursor (Shift+F5)
+id: Eksekusi pernyataan di bawah kursor (Shift+F5)
+
+en: Un/comment
+id: Komentar/batal komentar
+
+en: Comment or uncomment the selected lines (Ctrl+/)
+id: Jadikan komentar atau batalkan komentar baris terpilih (Ctrl+/)
+
+en: Find
+id: Cari
+
+en: Find text in the SQL editor (Ctrl+F)
+id: Cari teks di penyunting SQL (Ctrl+F)
+
+en: Find or replace text in the SQL editor (Ctrl+H)
+id: Cari atau ganti teks di penyunting SQL (Ctrl+H)
+
+en: Save these results
+id: Simpan hasil ini
+
+en: Export to CSV or JSON…
+id: Ekspor ke CSV atau JSON…
+
+en: Save as view…
+id: Simpan sebagai view…
+
+en: Only SELECT results can be saved as a view
+id: Hanya hasil SELECT yang dapat disimpan sebagai view
+
+en: Close tab
+id: Tutup tab
+
+en: Type SQL here, then press F5 or Ctrl+Return to execute it.
+id: Ketik SQL di sini, lalu tekan F5 atau Ctrl+Enter untuk mengeksekusinya.
+
+en: Save SQL File
+id: Simpan berkas SQL
+
+# --- Display formats (gui/format.rs) ---
+
+en: Decimal number
+id: Bilangan desimal
+
+en: Exponent notation
+id: Notasi eksponen
+
+en: Hex blob
+id: Blob heksadesimal
+
+en: Hex number
+id: Bilangan heksadesimal
+
+en: Octal number
+id: Bilangan oktal
+
+en: Round number
+id: Bilangan dibulatkan
+
+en: Seconds since 2001 to date
+id: Detik sejak 2001 ke tanggal
+
+en: Milliseconds since 1970 to date
+id: Milidetik sejak 1970 ke tanggal
+
+en: Ticks (100 ns) since year 1 to date
+id: Tick (100 ns) sejak tahun 1 ke tanggal
+
+en: Julian day number to date
+id: Nomor hari Julian ke tanggal
+
+en: Seconds since 1970 to date
+id: Detik sejak 1970 ke tanggal
+
+en: Seconds since 1970 to local time
+id: Detik sejak 1970 ke waktu lokal
+
+en: Days since 1899-12-30 to date
+id: Hari sejak 1899-12-30 ke tanggal
+
+en: Date as dd/mm/yyyy
+id: Tanggal sebagai dd/mm/yyyy
+
+en: Lower case
+id: Huruf kecil
+
+en: Upper case
+id: Huruf besar
+
+en: Please enter an SQL expression.
+id: Masukkan ekspresi SQL.
+
+en: The expression must not contain ';'.
+id: Ekspresi tidak boleh berisi ';'.
+
+# --- Data grid (gui/grid.rs) ---
+
+en: text: contains the text\n=value, <>value, >value, >=value, <value, <=value: compare\nlow~high: between two values\n/pattern/: matches the regular expression\n=NULL, <>NULL: is (not) NULL; =: is empty
+id: teks: berisi teks tersebut\n=nilai, <>nilai, >nilai, >=nilai, <nilai, <=nilai: bandingkan\nrendah~tinggi: di antara dua nilai\n/pola/: cocok dengan ekspresi reguler\n=NULL, <>NULL: (bukan) NULL; =: kosong
+
+en: Error: {err}
+id: Galat: {err}
+
+en: The rowid of each record (read-only)
+id: rowid setiap rekaman (hanya-baca)
+
+en: Filter
+id: Filter
+
+en: Click to sort by this column, Ctrl+click to add it to the sort order
+id: Klik untuk mengurutkan menurut kolom ini, Ctrl+klik untuk menambahkannya ke urutan
+
+en: Display format: {format} (cells cannot be edited in the grid)
+id: Format tampilan: {format} (sel tidak dapat disunting di kisi)
+
+en: Hide Column
+id: Sembunyikan kolom
+
+en: Show All Columns
+id: Tampilkan semua kolom
+
+en: Show rowid column
+id: Tampilkan kolom rowid
+
+en: Freeze columns
+id: Bekukan kolom
+
+en: Keep the columns up to this one in place when scrolling sideways
+id: Tahan kolom hingga kolom ini saat menggulir ke samping
+
+en: Unfreeze columns
+id: Cairkan kolom
+
+en: Set Encoding
+id: Atur pengodean
+
+en: Encoding of the text stored in this table
+id: Pengodean teks yang tersimpan di tabel ini
+
+en: Use for all tables
+id: Gunakan untuk semua tabel
+
+en: Use this encoding for every table shown from now on
+id: Gunakan pengodean ini untuk setiap tabel yang ditampilkan mulai sekarang
+
+en: Edit Display Format…
+id: Sunting format tampilan…
+
+en: Edit Conditional Formats…
+id: Sunting format bersyarat…
+
+en: Copy
+id: Salin
+
+en: Copy with Headers
+id: Salin dengan judul
+
+en: Copy as SQL
+id: Salin sebagai SQL
+
+en: Delete Record(s)
+id: Hapus rekaman
+
+# --- Main window (gui/mod.rs) ---
+
+en: Database Structure
+id: Struktur Basis Data
+
+en: Browse Data
+id: Jelajahi Data
+
+en: Edit Pragmas
+id: Sunting Pragma
+
+en: Execute SQL
+id: Eksekusi SQL
+
+en: Created new database {path}
+id: Basis data baru {path} dibuat
+
+en: Create Database
+id: Buat basis data
+
+en: Could not create the database file:\n{e}
+id: Tidak dapat membuat berkas basis data:\n{e}
+
+en: Created a new in-memory database. Use File > Save Database As to keep it.
+id: Basis data dalam memori baru dibuat. Gunakan Berkas > Simpan Basis Data Sebagai untuk menyimpannya.
+
+en: New In-Memory Database
+id: Basis data dalam memori baru
+
+en: Opened {path} (read only)
+id: {path} dibuka (hanya-baca)
+
+en: Opened {path}
+id: {path} dibuka
+
+en: Open Database
+id: Buka basis data
+
+en: Open Project
+id: Buka proyek
+
+en: The database of the project could not be opened:\n{e}
+id: Basis data proyek tidak dapat dibuka:\n{e}
+
+en: Could not attach '{file}' as '{schema}': {e}
+id: Tidak dapat melampirkan '{file}' sebagai '{schema}': {e}
+
+en: Opened project {path}
+id: Proyek {path} dibuka
+
+en: Save Project
+id: Simpan proyek
+
+en: A project needs a database file. Save the in-memory database with Save Database As first.
+id: Proyek memerlukan berkas basis data. Simpan dulu basis data dalam memori dengan Simpan Basis Data Sebagai.
+
+en: Project saved to {path}
+id: Proyek disimpan ke {path}
+
+en: Save All
+id: Simpan semua
+
+en: All changes saved.
+id: Semua perubahan disimpan.
+
+en: Database saved as {path}
+id: Basis data disimpan sebagai {path}
+
+en: Save Database As
+id: Simpan basis data sebagai
+
+en: Changes written to disk.
+id: Perubahan ditulis ke disk.
+
+en: Write Changes
+id: Tulis perubahan
+
+en: Undone: {label}
+id: Dibatalkan: {label}
+
+en: Undo
+id: Batalkan
+
+en: All changes reverted.
+id: Semua perubahan dikembalikan.
+
+en: Revert Changes
+id: Kembalikan perubahan
+
+en: Schema
+id: Skema
+
+en: Could not read the database schema:\n{e}
+id: Tidak dapat membaca skema basis data:\n{e}
+
+en: The first {shown} of {total} rows.
+id: {shown} baris pertama dari {total}.
+
+en: Data
+id: Data
+
+en: Print
+id: Cetak
+
+en: The page to print was opened in the web browser.
+id: Halaman untuk dicetak dibuka di peramban web.
+
+en: (no table)
+id: (tidak ada tabel)
+
+en: Could not save settings: {e}
+id: Tidak dapat menyimpan pengaturan: {e}
+
+en: Please open a database first.
+id: Buka basis data terlebih dahulu.
+
+en: Execution aborted: internal error.
+id: Eksekusi dihentikan: galat internal.
+
+en: Executing SQL…
+id: Mengeksekusi SQL…
+
+en: Execution stopped.
+id: Eksekusi dihentikan.
+
+en: Execution finished in {secs} s.
+id: Eksekusi selesai dalam {secs} dtk.
+
+en: The SQL execution failed unexpectedly and the database was closed. Unsaved changes were lost.
+id: Eksekusi SQL gagal secara tak terduga dan basis data ditutup. Perubahan yang belum disimpan hilang.
+
+en: Stopping SQL execution…
+id: Menghentikan eksekusi SQL…
+
+en: Stop SQL execution
+id: Hentikan eksekusi SQL
+
+en: The database cannot be used until the execution has finished or was stopped.
+id: Basis data tidak dapat digunakan sampai eksekusi selesai atau dihentikan.
+
+en: This is DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer does not connect to the internet by itself. The releases page, which lists the newest version, is opened in the web browser:\n{url}
+id: Ini adalah DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer tidak terhubung ke internet dengan sendirinya. Halaman rilis, yang menampilkan versi terbaru, dibuka di peramban web:\n{url}
+
+en: Check for Updates
+id: Periksa pembaruan
+
+en: Choose a database file to attach
+id: Pilih berkas basis data untuk dilampirkan
+
+en: Database '{name}' detached.
+id: Basis data '{name}' dilepas.
+
+en: Detach Database
+id: Lepas basis data
+
+en: {kind} '{name}' deleted.
+id: {kind} '{name}' dihapus.
+
+en: Delete
+id: Hapus
+
+en: File
+id: Berkas
+
+en: New Database…
+id: Basis data baru…
+
+en: Open Database…
+id: Buka basis data…
+
+en: Open Database Read Only…
+id: Buka basis data hanya-baca…
+
+en: Attach Database…
+id: Lampirkan basis data…
+
+en: Open another database file in addition, under a schema name
+id: Buka juga berkas basis data lain, dengan nama skema
+
+en: Recent Files
+id: Berkas terbaru
+
+en: No recent files
+id: Tidak ada berkas terbaru
+
+en: Save Database As…
+id: Simpan basis data sebagai…
+
+en: Write a copy of the database to a new file and continue with it
+id: Tulis salinan basis data ke berkas baru dan lanjutkan dengannya
+
+en: Close Database
+id: Tutup basis data
+
+en: Open Project…
+id: Buka proyek…
+
+en: Open a project file (.sqbpro): database, settings and SQL tabs
+id: Buka berkas proyek (.sqbpro): basis data, pengaturan, dan tab SQL
+
+en: Save the database file name, Browse Data settings and SQL tabs as a project
+id: Simpan nama berkas basis data, pengaturan Jelajahi Data, dan tab SQL sebagai proyek
+
+en: Save Project As…
+id: Simpan proyek sebagai…
+
+en: Print…
+id: Cetak…
+
+en: Write changes, save changed SQL files and the project
+id: Tulis perubahan, simpan berkas SQL yang berubah dan proyek
+
+en: Close Project
+id: Tutup proyek
+
+en: Close the project and its database
+id: Tutup proyek dan basis datanya
+
+en: Import
+id: Impor
+
+en: Database from SQL file…
+id: Basis data dari berkas SQL…
+
+en: Table from CSV file…
+id: Tabel dari berkas CSV…
+
+en: Text files
+id: Berkas teks
+
+en: Table from CSV data in Clipboard…
+id: Tabel dari data CSV di papan klip…
+
+en: Database to SQL file…
+id: Basis data ke berkas SQL…
+
+en: Table(s) as CSV file…
+id: Tabel sebagai berkas CSV…
+
+en: Table(s) to JSON…
+id: Tabel ke JSON…
+
+en: Exit
+id: Keluar
+
+en: Edit
+id: Sunting
+
+en: Undo {l}
+id: Batalkan {l}
+
+en: Create Table…
+id: Buat tabel…
+
+en: Modify Table…
+id: Ubah tabel…
+
+en: Delete Table…
+id: Hapus tabel…
+
+en: Create Index…
+id: Buat indeks…
+
+en: Preferences…
+id: Preferensi…
+
+en: Dock Positions
+id: Posisi dok
+
+en: Reset Dock Positions
+id: Atur ulang posisi dok
+
+en: All docks on the right, as at the start
+id: Semua dok di kanan, seperti di awal
+
+en: New Data Browser
+id: Peramban data baru
+
+en: Open another Browse Data tab
+id: Buka tab Jelajahi Data lainnya
+
+en: Toolbars
+id: Bilah alat
+
+en: DB Toolbar
+id: Bilah alat BD
+
+en: Extra DB Toolbar
+id: Bilah alat BD tambahan
+
+en: Project Toolbar
+id: Bilah alat proyek
+
+en: Format Toolbar
+id: Bilah alat format
+
+en: The Format toolbar of the Browse Data tab
+id: Bilah alat format pada tab Jelajahi Data
+
+en: Zoom In
+id: Perbesar
+
+en: Zoom Out
+id: Perkecil
+
+en: Reset Zoom
+id: Atur ulang perbesaran
+
+en: Tools
+id: Alat
+
+en: Compact Database…
+id: Padatkan basis data…
+
+en: Integrity Check
+id: Pemeriksaan integritas
+
+en: Quick Integrity Check
+id: Pemeriksaan integritas cepat
+
+en: Foreign-Key Check
+id: Pemeriksaan kunci asing
+
+en: Optimize
+id: Optimalkan
+
+en: Show Row Counts
+id: Tampilkan jumlah baris
+
+en: Show the number of rows of each table and view in the schema tree
+id: Tampilkan jumlah baris setiap tabel dan view di pohon skema
+
+en: Help
+id: Bantuan
+
+en: Open Link
+id: Buka tautan
+
+en: What's This?
+id: Apa ini?
+
+en: Show what the buttons and fields do when the mouse is over them
+id: Tampilkan fungsi tombol dan bidang saat tetikus berada di atasnya
+
+en: Bug Report…
+id: Laporkan bug…
+
+en: Report a problem on the project page (opens the web browser)
+id: Laporkan masalah di halaman proyek (membuka peramban web)
+
+en: Bug Report
+id: Laporan bug
+
+en: Feature Request…
+id: Minta fitur…
+
+en: Suggest a feature on the project page (opens the web browser)
+id: Usulkan fitur di halaman proyek (membuka peramban web)
+
+en: Feature Request
+id: Permintaan fitur
+
+en: Check for Updates…
+id: Periksa pembaruan…
+
+en: About…
+id: Tentang…
+
+en: Open another database file under a schema name
+id: Buka berkas basis data lain dengan nama skema
+
+en: Open a project file (.sqbpro)
+id: Buka berkas proyek (.sqbpro)
+
+en: Save the project
+id: Simpan proyek
+
+en: New Database
+id: Basis data baru
+
+en: Create a new database file (Ctrl+N)
+id: Buat berkas basis data baru (Ctrl+N)
+
+en: Open an existing database file (Ctrl+O)
+id: Buka berkas basis data yang ada (Ctrl+O)
+
+en: Write changes to the database file (Ctrl+S)
+id: Tulis perubahan ke berkas basis data (Ctrl+S)
+
+en: Revert the database to the last saved state
+id: Kembalikan basis data ke keadaan terakhir disimpan
+
+en: Undo the last change: {l} (Ctrl+Z)
+id: Batalkan perubahan terakhir: {l} (Ctrl+Z)
+
+en: Nothing to undo
+id: Tidak ada yang dapat dibatalkan
+
+en: Switch to the light style
+id: Beralih ke gaya terang
+
+en: Switch to the dark style
+id: Beralih ke gaya gelap
+
+en: Read only
+id: Hanya-baca
+
+en: Unsaved changes
+id: Perubahan belum disimpan
+
+en: In-Memory Database
+id: Basis data dalam memori
+
+en:  [read only]
+id:  [hanya-baca]
+
+en: Do you want to save the changes made to the database file?
+id: Simpan perubahan yang dibuat pada berkas basis data?
+
+en: Discard
+id: Buang
+
+en: The in-memory database will be lost. Do you want to save it to a file first?
+id: Basis data dalam memori akan hilang. Simpan dulu ke berkas?
+
+en: Save As…
+id: Simpan sebagai…
+
+en: Are you sure you want to delete the {kind} '{name}'?\nAll data associated with it will be lost.
+id: Yakin ingin menghapus {kind} '{name}'?\nSemua data terkait akan hilang.
+
+en: Yes
+id: Ya
+
+en: No
+id: Tidak
+
+en: Compact Database
+id: Padatkan basis data
+
+en: Compacting the database rebuilds the file to reclaim unused space (VACUUM). This may take a while for large databases.
+id: Memadatkan basis data membangun ulang berkas untuk mengambil kembali ruang yang tidak terpakai (VACUUM). Ini dapat memakan waktu pada basis data besar.
+
+en: Database compacted.
+id: Basis data dipadatkan.
+
+en: Delete Table
+id: Hapus tabel
+
+en: Delete View
+id: Hapus view
+
+en: Delete Index
+id: Hapus indeks
+
+en: Delete Trigger
+id: Hapus trigger
+
+en: SQLite Documentation
+id: Dokumentasi SQLite
+
+en: SQLite SQL Syntax
+id: Sintaks SQL SQLite
+
+en: Refusing to open '{path}'.
+id: Menolak membuka '{path}'.
+
+en: Could not start the web browser (xdg-open): {e}
+id: Tidak dapat menjalankan peramban web (xdg-open): {e}
+
+en: Refusing to open the link '{url}'.
+id: Menolak membuka tautan '{url}'.
+
+en: Project files
+id: Berkas proyek
+
+en: SQLite database files
+id: Berkas basis data SQLite
+
+en: Move the mouse over a button or field to see what it does. Click or press Escape to leave.
+id: Arahkan tetikus ke tombol atau bidang untuk melihat fungsinya. Klik atau tekan Escape untuk keluar.
+
+# --- Plot dock (gui/plot.rs) ---
+
+en: None
+id: Tidak ada
+
+en: Line
+id: Garis
+
+en: Impulse
+id: Impuls
+
+en: Plot saved to {path}
+id: Plot disimpan ke {path}
+
+en: The plot could not be saved: {e}
+id: Plot tidak dapat disimpan: {e}
+
+en: Browse a table or run a query to plot its data.
+id: Jelajahi tabel atau jalankan kueri untuk memplot datanya.
+
+en: Column
+id: Kolom
+
+en: Colour
+id: Warna
+
+en: (row number)
+id: (nomor baris)
+
+en: Line type:
+id: Jenis garis:
+
+en: Point shape:
+id: Bentuk titik:
+
+en: Load all data
+id: Muat semua data
+
+en: Plot up to {max} rows instead of the first {first}
+id: Plot hingga {max} baris, bukan {first} pertama
+
+en: Save current plot…
+id: Simpan plot saat ini…
+
+en: PNG image
+id: Gambar PNG
+
+en: Choose one or more Y columns.
+id: Pilih satu atau beberapa kolom Y.
+
+en: Showing the first {shown} of {total} rows.
+id: Menampilkan {shown} baris pertama dari {total}.
+
+en: row number
+id: nomor baris
+
+en: The plot could not be captured.
+id: Plot tidak dapat ditangkap.
+
+en: Circle
+id: Lingkaran
+
+en: Diamond
+id: Belah ketupat
+
+en: Square
+id: Persegi
+
+en: Cross
+id: Silang
+
+en: Plus
+id: Plus
+
+# --- Edit Pragmas (gui/pragmas.rs) ---
+
+en: not available
+id: tidak tersedia
+
+en: Discard the edited values
+id: Buang nilai yang disunting
+
+en: Pragmas saved.
+id: Pragma disimpan.
+
+# --- Printing (gui/print.rs) ---
+
+en: Could not create the print file: {e}
+id: Tidak dapat membuat berkas cetak: {e}
+
+en: Could not write the print file: {e}
+id: Tidak dapat menulis berkas cetak: {e}
+
+# --- Database Structure (gui/structure.rs) ---
+
+en: temporary
+id: sementara
+
+en: attached
+id: terlampir
+
+en: {name} ({n} rows)
+id: {name} ({n} baris)
+
+en: on {table}
+id: pada {table}
+
+en: Clear the filter
+id: Bersihkan filter
+
+en: Filter tables and columns
+id: Filter tabel dan kolom
+
+en: Detach this database (DETACH DATABASE)
+id: Lepas basis data ini (DETACH DATABASE)
+
+en: Browse Table
+id: Jelajahi tabel
+
+en: Export as CSV file…
+id: Ekspor sebagai berkas CSV…
+
+en: Copy Name
+id: Salin nama
+
+en: Copy Create statement
+id: Salin pernyataan CREATE
+
+en: No database opened.\nUse File > New Database or File > Open Database, or drop a file here.
+id: Tidak ada basis data yang dibuka.\nGunakan Berkas > Basis data baru atau Berkas > Buka basis data, atau jatuhkan berkas di sini.
+
+# --- Import and export (import_export.rs) ---
+
+en: The CSV file does not contain any data.
+id: Berkas CSV tidak berisi data.
+
+en: The table '{table}' has {n} columns but the CSV file has {width}.
+id: Tabel '{table}' memiliki {n} kolom tetapi berkas CSV memiliki {width}.
+
+# --- Project files (project.rs) ---
+
+en: The project file is not valid XML: {e}
+id: Berkas proyek bukan XML yang valid: {e}
+
+en: This is not a DB Viewer project file.
+id: Ini bukan berkas proyek DB Viewer.
+
+en: The project names no database.
+id: Proyek tidak menyebutkan basis data.
+
+en: Could not save the project '{path}': {e}
+id: Tidak dapat menyimpan proyek '{path}': {e}
+
+en: The project file is too large.
+id: Berkas proyek terlalu besar.
+
+en: Could not read '{path}': {e}
+id: Tidak dapat membaca '{path}': {e}
+
+# --- Added: texts in calls that span several lines ---
+
+en: menu|View
+id: Tampilan
+
+en: Views
+id: View
+
+en: Indices
+id: Indeks
+
+en: Triggers
+id: Trigger
+
+en: This change requires rebuilding the table, but the table is referenced by foreign keys of {tables} and Foreign Keys are enabled, so rows in those tables could be deleted.
+id: Perubahan ini memerlukan pembangunan ulang tabel, tetapi tabel dirujuk oleh kunci asing dari {tables} dan kunci asing aktif, sehingga baris di tabel tersebut dapat terhapus.
+
+en: {keyword} cannot be executed while there are pending changes. Please write or revert your changes first.
+id: {keyword} tidak dapat dieksekusi selama ada perubahan tertunda. Tulis atau batalkan dulu perubahan Anda.
+
+en: -- The table is rebuilt: a new table is created, the data is copied and\n-- indices, triggers and views are recreated.
+id: -- Tabel dibangun ulang: tabel baru dibuat, data disalin, dan\n-- indeks, trigger, serta view dibuat ulang.
+
+en: Foreign keys of {tables} refer to this table. OK first writes all pending changes to the database file, then rebuilds the table with Foreign Keys switched off and writes the result. It cannot be undone.
+id: Kunci asing dari {tables} merujuk ke tabel ini. OK menulis dulu semua perubahan tertunda ke berkas basis data, lalu membangun ulang tabel dengan kunci asing dimatikan dan menulis hasilnya. Ini tidak dapat dibatalkan.
+
+en: These changes rebuild the table: a new table is created, the data is copied and indices, triggers and views are recreated. Indices on removed fields are deleted.
+id: Perubahan ini membangun ulang tabel: tabel baru dibuat, data disalin, dan indeks, trigger, serta view dibuat ulang. Indeks pada bidang yang dihapus akan dihapus.
+
+# --- Browse Data: toolbar, find bar, column search and cell menu ---
+
+en: Between this and…
+id: Di antara ini dan…
+
+en: Case Sensitive
+id: Peka huruf besar/kecil
+
+en: Click here to jump to the specified record
+id: Klik di sini untuk melompat ke rekaman yang ditentukan
+
+en: Close Find Bar
+id: Tutup bilah pencarian
+
+en: Close column search
+id: Tutup pencarian kolom
+
+en: Containing
+id: Berisi
+
+en: Cut
+id: Potong
+
+en: Duplicate record
+id: Gandakan rekaman
+
+en: Enter column name
+id: Masukkan nama kolom
+
+en: Row number to go to
+id: Nomor baris yang dituju
+
+en: Save the rows that pass the filters as CSV
+id: Simpan baris yang lolos filter sebagai CSV
+
+en: Save the rows that pass the filters as JSON
+id: Simpan baris yang lolos filter sebagai JSON
+
+en: Export to CSV
+id: Ekspor ke CSV
+
+en: Export to JSON
+id: Ekspor ke JSON
+
+en: Find Column
+id: Cari kolom
+
+en: Find a column by its name (Ctrl+Shift+F)
+id: Cari kolom berdasarkan namanya (Ctrl+Shift+F)
+
+en: Find in cells (Ctrl+F)
+id: Cari di sel (Ctrl+F)
+
+en: Find in table
+id: Cari di tabel
+
+en: Find next column
+id: Kolom berikutnya
+
+en: Next match (Enter, F3)
+id: Kecocokan berikutnya (Enter, F3)
+
+en: Find previous column
+id: Kolom sebelumnya
+
+en: Previous match (Shift+F3)
+id: Kecocokan sebelumnya (Shift+F3)
+
+en: Greater or equal
+id: Lebih besar atau sama
+
+en: Greater than
+id: Lebih besar dari
+
+en: Add a row with the default values to the table shown
+id: Tambahkan baris dengan nilai bawaan ke tabel yang ditampilkan
+
+en: Interpret the search pattern as a regular expression
+id: Tafsirkan pola pencarian sebagai ekspresi reguler
+
+en: Invalid regular expression: {e}
+id: Ekspresi reguler tidak valid: {e}
+
+en: Less or equal
+id: Lebih kecil atau sama
+
+en: Less than
+id: Lebih kecil dari
+
+en: No column found
+id: Tidak ada kolom ditemukan
+
+en: Not containing
+id: Tidak berisi
+
+en: Not equal to
+id: Tidak sama dengan
+
+en: Type the values of a new row in a dialog
+id: Ketik nilai baris baru dalam dialog
+
+en: Open a new data browser for another table
+id: Buka peramban data baru untuk tabel lain
+
+en: Print currently browsed table data (Ctrl+P)
+id: Cetak data tabel yang sedang dijelajahi (Ctrl+P)
+
+en: Refresh the data in the selected table (F5, Ctrl+R)
+id: Segarkan data di tabel terpilih (F5, Ctrl+R)
+
+en: Regular Expression
+id: Ekspresi reguler
+
+en: Regular expression
+id: Ekspresi reguler
+
+en: Replace all
+id: Ganti semua
+
+en: Replace all matches
+id: Ganti semua kecocokan
+
+en: Replace next match
+id: Ganti kecocokan berikutnya
+
+en: Replace text in cells (Ctrl+H)
+id: Ganti teks di sel (Ctrl+H)
+
+en: Replace with
+id: Ganti dengan
+
+en: Show the rows in their stored order again
+id: Tampilkan lagi baris dalam urutan tersimpan
+
+en: Save Table As…
+id: Simpan tabel sebagai…
+
+en: Save as view
+id: Simpan sebagai view
+
+en: Create a view with the filters, sorting and display formats shown here
+id: Buat view dengan filter, urutan, dan format tampilan yang terlihat di sini
+
+en: Save the table as it is shown now
+id: Simpan tabel seperti yang ditampilkan sekarang
+
+en: Table or view whose data is shown
+id: Tabel atau view yang datanya ditampilkan
+
+en: Text to search for, using the options next to it
+id: Teks yang dicari, dengan opsi di sebelahnya
+
+en: Replacement text
+id: Teks pengganti
+
+en: Upper and lower case must match
+id: Huruf besar dan kecil harus cocok
+
+en: The found pattern must match the whole cell
+id: Pola yang ditemukan harus cocok dengan seluruh sel
+
+en: Filter by This Exact Value
+id: Filter menurut nilai persis ini
+
+en: Whole Cell
+id: Seluruh sel
+
+# --- Browse Data: selection in the status bar ---
+
+en: . Sum: {sum}; Average: {average}; Min: {min}; Max: {max}
+id: . Jumlah: {sum}; Rata-rata: {average}; Min: {min}; Maks: {max}
+
+en: {rows} row(s), {columns} column(s)
+id: {rows} baris, {columns} kolom
+
+# --- Execute SQL: tabs, find bar, editor menu, collations ---
+
+en: -- EXECUTING ALL IN '{tab}'\n--
+id: -- MENGEKSEKUSI SEMUA DI '{tab}'\n--
+
+en: -- EXECUTING LINE IN '{tab}'\n--
+id: -- MENGEKSEKUSI BARIS DI '{tab}'\n--
+
+en: -- EXECUTING SELECTION IN '{tab}'\n--
+id: -- MENGEKSEKUSI PILIHAN DI '{tab}'\n--
+
+en: Close Tab
+id: Tutup tab
+
+en: Close the database file (Ctrl+F4)
+id: Tutup berkas basis data (Ctrl+F4)
+
+en: Do you want to save the changes made to the SQL file {file}?
+id: Simpan perubahan pada berkas SQL {file}?
+
+en: This SQL tab has changes. Save them in a new project file?
+id: Tab SQL ini memiliki perubahan. Simpan dalam berkas proyek baru?
+
+en: Do you want to save the changes made to this SQL tab in the project file '{file}'?
+id: Simpan perubahan tab SQL ini di berkas proyek '{file}'?
+
+en: Duplicate Tab
+id: Gandakan tab
+
+en: Find and Replace…
+id: Cari dan ganti…
+
+en: Find…
+id: Cari…
+
+en: Rename Tab
+id: Ganti nama tab
+
+en: Some SQL tabs have unsaved changes. Do you want to save them? SQL files are saved to their files, the other tabs in the project file.
+id: Beberapa tab SQL memiliki perubahan yang belum disimpan. Simpan? Berkas SQL disimpan ke berkasnya, tab lain ke berkas proyek.
+
+en: The file "{file}" was modified by another program. Do you want to reload it?
+id: Berkas "{file}" diubah oleh program lain. Muat ulang?
+
+en: Matches must be whole words
+id: Kecocokan harus berupa kata utuh
+
+en: Whole Words
+id: Kata utuh
+
+en: Reloading discards your changes.
+id: Memuat ulang membuang perubahan Anda.
+
+# --- Main window: tabs, window layout, recent files, status bar ---
+
+en: All tabs are closed. Show them again from the View menu.
+id: Semua tab ditutup. Tampilkan lagi dari menu Tampilan.
+
+en: Busy
+id: Sibuk
+
+en: Clear List
+id: Bersihkan daftar
+
+en: Close Edit Pragmas and hide all docks
+id: Tutup Sunting Pragma dan sembunyikan semua dok
+
+en: Ctrl+Shift+{n}: open read-only
+id: Ctrl+Shift+{n}: buka hanya-baca
+
+en: Docks at the Bottom
+id: Panel di bawah
+
+en: Docks on the Left
+id: Panel di kiri
+
+en: Docks on the Right
+id: Panel di kanan
+
+en: Docks at the Top
+id: Panel di atas
+
+en: Reset Window Layout
+id: Atur ulang tata letak jendela
+
+en: SQL is being executed
+id: SQL sedang dieksekusi
+
+en: Simplify Window Layout
+id: Sederhanakan tata letak jendela
+
+en: The database file was changed by another program; the data was refreshed.
+id: Berkas basis data diubah oleh program lain; data telah disegarkan.
+
+en: The text encoding of the database
+id: Pengodean teks basis data
+
+en: Top
+id: Atas
+
+en: Window Layout
+id: Tata letak jendela
+
+# --- Preferences ---
+
+en: "Double quotes" (standard SQL, recommended)
+id: "Kutip ganda" (SQL standar, disarankan)
+
+en: Always start in this folder
+id: Selalu mulai di folder ini
+
+en: Ask whether to save changed SQL tabs that are not linked to a file in a project file when quitting
+id: Tanyakan saat keluar apakah tab SQL yang berubah dan tidak terkait berkas disimpan ke berkas proyek
+
+en: At character boundaries
+id: Di batas karakter
+
+en: At whitespace boundaries
+id: Di batas spasi
+
+en: At word boundaries
+id: Di batas kata
+
+en: Open the most recent database when DB Viewer starts
+id: Buka basis data terbaru saat DB Viewer dimulai
+
+en: Choose a folder
+id: Pilih folder
+
+en: Show a close button on each tab
+id: Tampilkan tombol tutup di setiap tab
+
+en: Code completion
+id: Pelengkapan kode
+
+en: DB file extensions:
+id: Ekstensi berkas BD:
+
+en: Data Browser
+id: Peramban data
+
+en: Database
+id: Basis data
+
+en: Database encoding
+id: Pengodean basis data
+
+en: Font size of the Database Structure tab
+id: Ukuran fon tab Struktur Basis Data
+
+en: Default field type
+id: Tipe bidang bawaan
+
+en: Default location
+id: Lokasi bawaan
+
+en: Delay time (ms)
+id: Waktu tunda (md)
+
+en: Turn off the REGEXP function
+id: Matikan fungsi REGEXP
+
+en: Do not provide the REGEXP function (also used by /pattern/ filters). Takes effect when a database is opened.
+id: Jangan sediakan fungsi REGEXP (juga dipakai filter /pola/). Berlaku saat basis data dibuka.
+
+en: Error indicators
+id: Indikator galat
+
+en: Escape character
+id: Karakter escape
+
+en: Export Settings…
+id: Ekspor pengaturan…
+
+en: Extensions
+id: Ekstensi
+
+en: File name patterns of the Open Database dialog, separated by spaces, e.g. *.db *.sqlite
+id: Pola nama berkas pada dialog Buka basis data, dipisahkan spasi, mis. *.db *.sqlite
+
+en: Font size
+id: Ukuran fon
+
+en: Foreign keys
+id: Kunci asing
+
+en: Formatted
+id: Berformat
+
+en: General
+id: Umum
+
+en: Horizontal tiling
+id: Susun berdampingan
+
+en: Import Settings…
+id: Impor pengaturan…
+
+en: Write SQL keywords in capitals
+id: Tulis kata kunci SQL dengan huruf kapital
+
+en: Loading other extensions is not supported for security reasons.
+id: Memuat ekstensi lain tidak didukung karena alasan keamanan.
+
+en: Max Recent Files:
+id: Maks. berkas terbaru:
+
+en: Most characters shown in a cell of the grid
+id: Jumlah karakter terbanyak yang ditampilkan di sel kisi
+
+en: NULL
+id: NULL
+
+en: Never
+id: Tidak pernah
+
+en: Normal size
+id: Ukuran normal
+
+en: Show just the icon
+id: Tampilkan ikon saja
+
+en: Show just the text
+id: Tampilkan teks saja
+
+en: Ask whether to keep SQL tabs in a new project file
+id: Tanyakan apakah tab SQL disimpan dalam berkas proyek baru
+
+en: Quotes for identifiers
+id: Kutip untuk pengenal
+
+en: Regular
+id: Biasa
+
+en: Remember last location
+id: Ingat lokasi terakhir
+
+en: Remember last location for current session only
+id: Ingat lokasi terakhir hanya untuk sesi saat ini
+
+en: Show schema statements on one line
+id: Tampilkan pernyataan skema dalam satu baris
+
+en: Results font size
+id: Ukuran fon hasil
+
+en: SQL
+id: SQL
+
+en: SQL run each time a database is opened
+id: SQL yang dijalankan setiap kali basis data dibuka
+
+en: Save these settings to a file
+id: Simpan pengaturan ini ke berkas
+
+en: Settings exported to {path}.
+id: Pengaturan diekspor ke {path}.
+
+en: Settings files
+id: Berkas pengaturan
+
+en: Settings imported. Press OK to use them.
+id: Pengaturan diimpor. Tekan OK untuk menggunakannya.
+
+en: Draw images inside cells
+id: Gambar citra di dalam sel
+
+en: Show the data again when another program changes a database that is opened read-only
+id: Tampilkan data lagi saat program lain mengubah basis data yang dibuka hanya-baca
+
+en: Show the editor and the results side by side
+id: Tampilkan penyunting dan hasil berdampingan
+
+en: Most characters shown per cell
+id: Karakter terbanyak yang ditampilkan per sel
+
+en: Tab size
+id: Ukuran tab
+
+en: The file is not a DB Viewer settings file.
+id: Berkas bukan berkas pengaturan DB Viewer.
+
+en: The file is too large to be a settings file.
+id: Berkas terlalu besar untuk menjadi berkas pengaturan.
+
+en: The image could not be read.
+id: Gambar tidak dapat dibaca.
+
+en: The quotes that auto-completion writes around names that need them
+id: Tanda kutip yang ditulis pelengkapan otomatis di sekitar nama yang memerlukannya
+
+en: Text to the right of the icon
+id: Teks di kanan ikon
+
+en: Text below the icon
+id: Teks di bawah ikon
+
+en: Row limit for auto-completion and selection totals
+id: Batas baris untuk pelengkapan otomatis dan total pilihan
+
+en: Time after the last key press before a filter is applied
+id: Waktu setelah tombol terakhir ditekan sebelum filter diterapkan
+
+en: Toolbar style:
+id: Gaya bilah alat:
+
+en: Turn on foreign key checks when a database is opened
+id: Aktifkan pemeriksaan kunci asing saat basis data dibuka
+
+en: Underline the part of the SQL that caused an error
+id: Garis bawahi bagian SQL yang menyebabkan galat
+
+en: Use Ctrl+Shift+1 … 9 to open recent files read-only
+id: Gunakan Ctrl+Shift+1 … 9 untuk membuka berkas terbaru hanya-baca
+
+en: Indent with tab characters
+id: Indentasi dengan karakter tab
+
+en: When off, the Tab key inserts spaces up to the next tab stop
+id: Saat nonaktif, tombol Tab menyisipkan spasi hingga titik tab berikutnya
+
+en: When read-only, refresh on changed file
+id: Saat hanya-baca, segarkan bila berkas berubah
+
+en: Wrap lines
+id: Bungkus baris
+
+en: Write it before an operator character to search for that character, e.g. \\=1
+id: Tulis sebelum karakter operator untuk mencari karakter itu, mis. \\=1
+
+en: [Square brackets]
+id: [Kurung siku]
+
+en: `Grave accents`
+id: `Aksen grave`
+
+en: {kind}: text / background colour
+id: {kind}: warna teks / latar
+
+# --- Database Structure and DB Schema dock ---
+
+en: Browsables
+id: Dapat dijelajahi
+
+en: Clipboard/Drop Options
+id: Opsi salin/jatuhkan
+
+en: Copy as set in Clipboard/Drop Options
+id: Salin sesuai opsi salin/jatuhkan
+
+en: Edit Index {name}
+id: Sunting indeks {name}
+
+en: Edit Trigger {name}
+id: Sunting trigger {name}
+
+en: Edit View {name}
+id: Sunting view {name}
+
+en: Edit the statements and execute them to change the object.
+id: Sunting pernyataan lalu eksekusi untuk mengubah objek.
+
+en: Enquoted Names
+id: Nama dalam kutip
+
+en: INSERT Statement
+id: Pernyataan INSERT
+
+en: Just Names
+id: Hanya nama
+
+en: Modify Index
+id: Ubah indeks
+
+en: Modify Trigger
+id: Ubah trigger
+
+en: Modify View
+id: Ubah view
+
+en: Print the structure of the database (Ctrl+P)
+id: Cetak struktur basis data (Ctrl+P)
+
+en: Printing is available in the Database Structure, Browse Data and Execute SQL tabs.
+id: Pencetakan tersedia di tab Struktur Basis Data, Jelajahi Data, dan Eksekusi SQL.
+
+en: Qualified Names
+id: Nama lengkap
+
+en: Reload the database structure (F5)
+id: Muat ulang struktur basis data (F5)
+
+en: SELECT Statement
+id: Pernyataan SELECT
+
+en: Write names in quotes
+id: Tulis nama dalam kutip
+
+en: Write names with their table (and database)
+id: Tulis nama beserta tabelnya (dan basis datanya)
+
+# --- Dialogs: import, export, index, compact ---
+
+en: Abort import
+id: Batalkan impor
+
+en: Add expression column
+id: Tambah kolom ekspresi
+
+en: Advanced
+id: Lanjutan
+
+en: An expression column must not contain ';'.
+id: Kolom ekspresi tidak boleh berisi ';'.
+
+en: File to import
+id: Berkas yang diimpor
+
+en: Name of the file to write
+id: Nama berkas yang ditulis
+
+en: Conflict strategy:
+id: Strategi konflik:
+
+en: Data type detection
+id: Deteksi tipe data
+
+en: Import the SQL file into a new database file?\nChoose No to run it on the database that is open now.
+id: Impor berkas SQL ke berkas basis data baru?\nPilih Tidak untuk menjalankannya pada basis data yang terbuka sekarang.
+
+en: Encoding:
+id: Pengodean:
+
+en: Stop when a value is missing
+id: Berhenti jika ada nilai yang hilang
+
+en: File {file} already exists. Please choose a different name.
+id: Berkas {file} sudah ada. Pilih nama lain.
+
+en: Ignore default values
+id: Abaikan nilai bawaan
+
+en: Ignore row
+id: Abaikan baris
+
+en: Index an SQL expression instead of a column
+id: Indeks ekspresi SQL, bukan kolom
+
+en: Missing value for the NOT NULL column '{column}' in line {line}.
+id: Nilai hilang untuk kolom NOT NULL '{column}' pada baris {line}.
+
+en: Several rows in each INSERT (VALUES lists)
+id: Beberapa baris di setiap INSERT (daftar VALUES)
+
+en: Other
+id: Lainnya
+
+en: Please write or revert the changes of the open database first.
+id: Tulis atau batalkan dulu perubahan basis data yang dibuka.
+
+en: Read numbers with a decimal comma, like 1 234,5
+id: Baca angka dengan koma desimal, seperti 1 234,5
+
+en: Remove this expression column
+id: Hapus kolom ekspresi ini
+
+en: Replace existing row
+id: Ganti baris yang ada
+
+en: Replace non-alphanumeric characters in column names
+id: Ganti karakter non-alfanumerik di nama kolom
+
+en: Select the databases to compact:
+id: Pilih basis data yang akan dipadatkan:
+
+en: Stop the import at an empty field of a NOT NULL column without default value
+id: Hentikan impor pada bidang kosong kolom NOT NULL tanpa nilai bawaan
+
+en: The file is too large to be converted from its encoding.
+id: Berkas terlalu besar untuk dikonversi dari pengodeannya.
+
+en: Use INTEGER and REAL for columns with numbers; when off, all columns of a new table are TEXT
+id: Gunakan INTEGER dan REAL untuk kolom berisi angka; bila nonaktif, semua kolom tabel baru bertipe TEXT
+
+en: Read numbers in the local format
+id: Baca angka dalam format lokal
+
+en: Compacting writes all pending changes to the database first.
+id: Pemadatan terlebih dahulu menulis semua perubahan tertunda ke basis data.
+
+en: When importing into an existing table, empty fields stay empty instead of getting the default value of the column
+id: Saat mengimpor ke tabel yang ada, bidang kosong tetap kosong alih-alih mendapat nilai bawaan kolom
+
+en: expression, e.g. lower(name)
+id: ekspresi, mis. lower(name)
+
+# --- Edit Database Cell additions ---
+
+en: Copy Hex and Characters
+id: Salin hex dan karakter
+
+en: Editing row={row}, column={column}
+id: Menyunting baris={row}, kolom={column}
+
+en: Evaluation
+id: Evaluasi
+
+en: Fit to window
+id: Sesuaikan dengan jendela
+
+en: Open in default application
+id: Buka di aplikasi bawaan
+
+en: Original size
+id: Ukuran asli
+
+en: RTL Text
+id: Teks kanan-ke-kiri
+
+en: Save file reference…
+id: Simpan referensi berkas…
+
+en: Store the name of a file in this cell instead of its contents
+id: Simpan nama berkas di sel ini, bukan isinya
+
+en: The cell editor contains data that has not been applied to the database yet.\nDo you want to apply the edited data to the cell it came from?
+id: Penyunting sel berisi data yang belum diterapkan ke basis data.\nTerapkan data yang disunting ke sel asalnya?
+
+en: The data is not valid. Do you really want to apply it to the cell?
+id: Data tidak valid. Yakin ingin menerapkannya ke sel?
+
+en: The expression could not be evaluated: {e}
+id: Ekspresi tidak dapat dievaluasi: {e}
+
+en: The cell editor has changes that are not applied
+id: Editor sel memiliki perubahan yang belum diterapkan
+
+en: Zoom
+id: Perbesaran
+
+# --- Plot dock additions ---
+
+en: Automatic
+id: Otomatis
+
+en: BMP image
+id: Gambar BMP
+
+en: Bars of a label X axis are stacked instead of side by side
+id: Batang pada sumbu X berlabel ditumpuk, bukan berdampingan
+
+en: Date/Time
+id: Tanggal/Waktu
+
+en: Fixed number format
+id: Format angka tetap
+
+en: JPEG image
+id: Gambar JPEG
+
+en: Label
+id: Label
+
+en: Logarithmic scale (X)
+id: Skala logaritmik (X)
+
+en: Logarithmic scale (Y)
+id: Skala logaritmik (Y)
+
+en: Numeric
+id: Numerik
+
+en: Open the plot as an image to print it
+id: Buka plot sebagai gambar untuk dicetak
+
+en: Show legend
+id: Tampilkan legenda
+
+en: Stacked bars
+id: Batang bertumpuk
+
+en: Write the axis numbers without abbreviations
+id: Tulis angka sumbu tanpa singkatan
+
+en: X axis:
+id: Sumbu X:
+
+# --- Browse Data grid additions ---
+
+en: Align Left
+id: Rata kiri
+
+en: Align Right
+id: Rata kanan
+
+en: 16-byte GUID to text
+id: GUID 16 bita ke teks
+
+en: Bold (Ctrl+B)
+id: Tebal (Ctrl+B)
+
+en: Center Horizontally
+id: Tengahkan secara horizontal
+
+en: Remove All Conditional Formats
+id: Hapus semua format bersyarat
+
+en: Copy column name
+id: Salin nama kolom
+
+en: Equal to
+id: Sama dengan
+
+en: Hide Columns
+id: Sembunyikan kolom
+
+en: In range
+id: Dalam rentang
+
+en: Is NULL
+id: NULL
+
+en: Is empty
+id: Kosong
+
+en: Is not NULL
+id: Bukan NULL
+
+en: Is not empty
+id: Tidak kosong
+
+en: Opening '{value}'…
+id: Membuka '{value}'…
+
+en: Select column
+id: Pilih kolom
+
+en: Set Filter Expression
+id: Atur ekspresi filter
+
+en: Underline (Ctrl+U)
+id: Garis bawah (Ctrl+U)
+
+en: Base a Conditional Format on This
+id: Buat format bersyarat berdasarkan ini
+
+en: Value is not a valid URL or filename: {value}
+id: Nilai bukan URL atau nama berkas yang valid: {value}
+
+en: Microseconds since 1601 to date
+id: Mikrodetik sejak 1601 ke tanggal
+
+en: Microseconds since 1601 to local time
+id: Mikrodetik sejak 1601 ke waktu lokal
+
+# --- Foreign key values ---
+
+en: No matching value
+id: Tidak ada nilai yang cocok
+
+# --- Unlock view editing ---
+
+en: Edit this view, using this column to identify the rows. The view needs INSTEAD OF triggers.
+id: Sunting view ini dengan kolom ini untuk mengenali baris. View memerlukan trigger INSTEAD OF.
+
+en: Lock view editing
+id: Kunci penyuntingan view
+
+en: The view can be edited now; rows are identified by '{key}'. Editing needs INSTEAD OF triggers on the view.
+id: View kini dapat disunting; baris dikenali dengan '{key}'. Penyuntingan memerlukan trigger INSTEAD OF pada view.
+
+en: Unlock view editing
+id: Buka kunci penyuntingan view
+
+# --- Find All ---
+
+en: Find All
+id: Cari semua
+
+en: Mark all matches
+id: Tandai semua kecocokan
+
+en: {n} found
+id: {n} ditemukan
+
+# --- Font sizes, Sort Keys, reloading SQL files ---
+
+en: Font size:
+id: Ukuran fon:
+
+en: Ignore any external change of the file without asking
+id: Abaikan setiap perubahan eksternal pada berkas tanpa bertanya
+
+en: Asking resumes once the file is changed and saved.
+id: Pertanyaan muncul lagi setelah berkas diubah dan disimpan.
+
+en: No to All
+id: Tidak untuk semua
+
+en: Reload the file on any external change without asking
+id: Muat ulang berkas setiap ada perubahan eksternal tanpa bertanya
+
+en: Sort Keys
+id: Urutkan kunci
+
+en: Sort the keys of JSON objects when the data is formatted
+id: Urutkan kunci objek JSON saat data diformat
+
+en: Use an own font size
+id: Gunakan ukuran fon sendiri
+
+en: Yes to All
+id: Ya untuk semua
+
+# --- Several CSV files ---
+
+en: Each file is imported into a table named after it
+id: Setiap berkas diimpor ke tabel yang dinamai menurut berkas itu
+
+en: Import each file into a table named after it
+id: Impor setiap berkas ke tabel yang dinamai menurut berkas itu
+
+en: Imported {n} rows from {files} files.
+id: {n} baris diimpor dari {files} berkas.
+
+en: Match Similar
+id: Pilih yang serupa
+
+en: Select the files with the same columns as the shown one
+id: Pilih berkas dengan kolom yang sama seperti yang ditampilkan
+
+en: Separate tables
+id: Tabel terpisah
+
+# --- Row heights ---
+
+en: Fit row heights to contents
+id: Sesuaikan tinggi baris dengan isi
+
+en: Make the rows tall enough for values with several lines
+id: Buat baris cukup tinggi untuk nilai beberapa baris
+
+# --- Plot: Date, Time and PDF ---
+
+en: Date
+id: Tanggal
+
+en: PDF document
+id: Dokumen PDF
+
+en: Time
+id: Waktu
+
+# --- Edit Index ---
+
+en: Edit Index Definition
+id: Sunting definisi indeks
+
+en: Index '{name}' changed.
+id: Indeks '{name}' diubah.
+
+en: Move down
+id: Pindah ke bawah
+
+en: Move up
+id: Pindah ke atas
+
+# --- Selection only ---
+
+en: Search and replace only in the text that was selected when this was checked
+id: Cari dan ganti hanya di teks yang terpilih saat opsi ini dicentang
+
+en: Select the text to search in first.
+id: Pilih dulu teks yang akan dicari.
+
+en: Selection only
+id: Hanya pilihan
+
+# --- Printing cell images ---
+
+en: Text is printed from the web browser; images are opened in the image viewer to print them
+id: Teks dicetak dari peramban web; gambar dibuka di penampil gambar untuk dicetak
+
+# --- Word wrap in cells ---
+
+en: Wrap long text in cells
+id: Bungkus teks panjang di sel
+
+en: Long text in a cell continues on the next line.
+id: Teks panjang dalam sel berlanjut di baris berikutnya.
+
+# --- Wrap around in the SQL find bar ---
+
+en: Wrap around
+id: Ulangi dari awal
+
+en: At the end of the text, continue searching from the other end
+id: Di akhir teks, lanjutkan pencarian dari ujung lainnya
+
+# --- CSV export: other line ends ---
+
+en: The characters written at the end of each line
+id: Karakter yang ditulis di akhir setiap baris
+
+# --- Export SQL: Keep original CREATE statements ---
+
+en: Write CREATE statements as stored
+id: Tulis pernyataan CREATE seperti tersimpan
+
+en: Write the statements as they were written when the objects were created (with comments) instead of in DB Viewer's layout
+id: Tulis pernyataan seperti saat objek dibuat (dengan komentar), bukan dalam tata letak DB Viewer
+
+# --- Plot: axis type per column ---
+
+en: Axis Type
+id: Tipe sumbu
+
+en: Only columns with numbers can be plotted on a Y axis
+id: Hanya kolom berisi angka yang dapat diplot di sumbu Y
+
+# --- Custom display format checks ---
+
+en: Custom display format must contain a function call applied to {column}
+id: Format tampilan kustom harus berisi panggilan fungsi yang diterapkan pada {column}
+
+en: Custom display format must return only one column but it returned {n}.
+id: Format tampilan kustom hanya boleh mengembalikan satu kolom, tetapi mengembalikan {n}.
+
+en: Error in custom display format. Message from database engine:\n\n{e}
+id: Galat pada format tampilan kustom. Pesan dari mesin basis data:\n\n{e}
+
+# --- Find and Replace dialog (Execute SQL) ---
+
+en: Find and Replace
+id: Cari dan ganti
+
+en: Find text:
+id: Teks dicari:
+
+en: Replace with:
+id: Ganti dengan:
+
+en: Match exact case
+id: Cocokkan huruf besar/kecil
+
+en: Whole words only
+id: Hanya kata utuh
+
+en: Search backwards
+id: Cari mundur
+
+en: Search towards the start of the text instead of towards the end
+id: Cari ke arah awal teks, bukan ke arah akhir
+
+en: When checked, the pattern to find is searched only in the current selection.
+id: Bila dicentang, pola hanya dicari di pilihan saat ini.
+
+en: Use regular expressions
+id: Gunakan ekspresi reguler
+
+en: Find Next
+id: Cari berikutnya
+
+en: Go to the next match after the cursor (or before it, when searching backwards)
+id: Ke kecocokan berikutnya setelah kursor (atau sebelumnya, saat mencari mundur)
+
+en: Mark every match in the text
+id: Tandai setiap kecocokan dalam teks
+
+en: Replace every match in the text
+id: Ganti setiap kecocokan dalam teks
+
+# --- Collation needed ---
+
+en: Ask before creating unknown collations
+id: Tanyakan sebelum membuat kolasi yang tidak dikenal
+
+en: A database can need a collation function that DB Viewer does not know; it can then be replaced by a simple text comparison
+id: Basis data mungkin memerlukan fungsi kolasi yang tidak dikenal DB Viewer; fungsi itu dapat diganti dengan perbandingan teks sederhana
+
+en: Collation needed! Proceed?
+id: Kolasi diperlukan! Lanjutkan?
+
+en: A table in this database requires a special collation function '{name}' that this application can't provide without further knowledge.\nIf you choose to proceed, be aware bad things can happen to your database.\nCreate a backup!
+id: Sebuah tabel di basis data ini memerlukan fungsi kolasi khusus '{name}' yang tidak dapat disediakan aplikasi ini tanpa pengetahuan lebih lanjut.\nJika Anda melanjutkan, ketahuilah bahwa hal buruk dapat terjadi pada basis data Anda.\nBuat cadangan!
+
+en: Yes, and don't ask again
+id: Ya, dan jangan tanya lagi
+
+en: Create unknown collations without asking (Preferences > Database)
+id: Buat kolasi yang tidak dikenal tanpa bertanya (Preferensi > Basis data)
+
+# --- Edit Table: constraint columns ---
+
+en: Available
+id: Tersedia
+
+en: Selected
+id: Terpilih
+
+en: Add this column
+id: Tambahkan kolom ini
+
+en: Remove this column
+id: Hapus kolom ini
+
+# --- Toolbar styles per area ---
+
+en: Main Window
+id: Jendela utama
+
+# --- Row count ---
+
+en: determining row count…
+id: menghitung baris…
+
+en: {first} – {last} of ≥ {total}
+id: {first} – {last} dari ≥ {total}
+
+en: {first} – {last} of {total} (clipped at {limit} rows)
+id: {first} – {last} dari {total} (dibatasi {limit} baris)
+
+# --- Edit Database Cell: open with ---
+
+en: Open the contents of this cell in the default application; changes saved there can be applied to the cell
+id: Buka isi sel ini di aplikasi bawaan; perubahan yang disimpan di sana dapat diterapkan ke sel
+
+en: Open with
+id: Buka dengan
+
+en: Open the contents of this cell in an application you choose
+id: Buka isi sel ini di aplikasi pilihan Anda
+
+en: No application for this kind of data
+id: Tidak ada aplikasi untuk jenis data ini
+
+en: Other Application
+id: Aplikasi lain
+
+en: Open in application
+id: Buka di aplikasi
+
+en: Open the link (http, https, ftp, mailto) or the file named in this cell
+id: Buka tautan (http, https, ftp, mailto) atau berkas yang disebut di sel ini
+
+en: The data of this cell is open in another application. Save it there, then apply it to the cell.
+id: Data sel ini terbuka di aplikasi lain. Simpan di sana, lalu terapkan ke sel.
+
+en: Apply Saved Data
+id: Terapkan data tersimpan
+
+en: Store the file saved in the other application in this cell
+id: Simpan di sel ini berkas yang disimpan di aplikasi lain
+
+en: Keep the cell as it is
+id: Biarkan sel apa adanya
+
+en: '{name}' has no program to start.
+id: '{name}' tidak memiliki program untuk dijalankan.
+
+en: Could not start '{name}': {e}
+id: Tidak dapat menjalankan '{name}': {e}
+
+en: The command of '{name}' has an unclosed quote.
+id: Perintah '{name}' memiliki tanda kutip yang tidak ditutup.
+
+# --- Display format: geometry ---
+
+en: SpatiaLite geometry as an SVG picture
+id: Geometri SpatiaLite sebagai gambar SVG
+
+# --- Font families ---
+
+en: Font
+id: Fon
+
+en: Font:
+id: Fon:
+
+en: SQL editor font
+id: Fon penyunting SQL
+
+en: Finding the installed fonts…
+id: Mencari fon yang terpasang…
+
+en: Rename Data Browser
+id: Ganti nama penjelajah data
+
+en: Close Data Browser
+id: Tutup penjelajah data
+
+en: Set a new name for the data browser. An empty name shows the table name again.
+id: Tetapkan nama baru untuk penjelajah data. Nama kosong menampilkan nama tabel lagi.
+
+en: The clipboard holds more cells than are selected.\nPaste all of them anyway?
+id: Papan klip berisi lebih banyak sel daripada yang dipilih.\nTetap tempel semuanya?
+
+en: Add to Filter
+id: Tambahkan ke filter
+
+en: Set to NULL
+id: Atur ke NULL
+
+en: Copy the CREATE statement and, for a table, INSERT statements with its data
+id: Salin pernyataan CREATE dan, untuk tabel, pernyataan INSERT dengan datanya
+
+en: Add New Record
+id: Tambah rekaman baru
+
+en: Replace all the values you typed with the defaults?
+id: Ganti semua nilai yang Anda ketik dengan nilai bawaan?
+
+en: Auto-increment
+id: Penambahan otomatis
+
+en: Type the values of the new row. Bold fields must have a value.
+id: Ketik nilai baris baru. Bidang tebal harus memiliki nilai.
+
+en: Error adding record. Message from database engine:\n\n{e}
+id: Galat saat menambahkan rekaman. Pesan dari mesin basis data:\n\n{e}
+
+en: Unique constraint
+id: Batasan unik
+
+en: The values of the new row. Default values that are left unchanged are filled in by the database.
+id: Nilai baris baru. Nilai bawaan yang tidak diubah diisi oleh basis data.
+
+en: Check constraint: {check}
+id: Batasan CHECK: {check}
+
+en: Default value: {default}
+id: Nilai bawaan: {default}
+
+en: Foreign key: {fk}
+id: Kunci asing: {fk}
+
+en: A table with the name '{table}' already exists in schema '{schema}'.
+id: Tabel bernama '{table}' sudah ada di skema '{schema}'.
+
+en: Choose another database to move the table there, with its indices and triggers
+id: Pilih basis data lain untuk memindahkan tabel ke sana, beserta indeks dan pemicunya
+
+en: The database the table is created in
+id: Basis data tempat tabel dibuat
+
+en: Import CSV file(s)…
+id: Impor berkas CSV…
+
+en: Open a Database or Project
+id: Buka basis data atau proyek
+
+en: Select the action to apply to the dropped file(s).\nNote: only 'Import' will process more than one file.
+id: Pilih tindakan untuk berkas yang dijatuhkan.\nCatatan: hanya 'Impor' yang memproses lebih dari satu berkas.
+
+en: Opened '{name}' from recent file list
+id: '{name}' dibuka dari daftar berkas terbaru
+
+en: Opened '{name}' in read-only mode from recent file list
+id: '{name}' dibuka dalam mode hanya-baca dari daftar berkas terbaru
+
+en: StepLeft
+id: Tangga kiri
+
+en: StepRight
+id: Tangga kanan
+
+en: StepCenter
+id: Tangga tengah
+
+en: Disc
+id: Cakram
+
+en: Star
+id: Bintang
+
+en: Triangle
+id: Segitiga
+
+en: TriangleInverted
+id: Segitiga terbalik
+
+en: CrossSquare
+id: Silang dalam persegi
+
+en: PlusSquare
+id: Plus dalam persegi
+
+en: CrossCircle
+id: Silang dalam lingkaran
+
+en: PlusCircle
+id: Plus dalam lingkaran
+
+en: Peace
+id: Simbol perdamaian
+
+en: Other (code)
+id: Lainnya (kode)
+
+en: Other (printable)
+id: Lainnya (dapat dicetak)
+
+en: The Unicode code of the character, e.g. 9 for a tab
+id: Kode Unicode karakter, mis. 9 untuk tab
+
+en: The data contains too many control characters to read it with this separator or quote character.
+id: Data berisi terlalu banyak karakter kontrol untuk dibaca dengan pemisah atau karakter kutip ini.
+
+# --- Syntax highlighting and INI settings files ---
+
+en: Syntax highlighting
+id: Penyorotan sintaksis
+
+en: Context
+id: Konteks
+
+en: Keyword
+id: Kata kunci
+
+en: Function
+id: Fungsi
+
+en: Comment
+id: Komentar
+
+en: Identifier
+id: Pengenal
+
+en: String
+id: String
+
+en: Current line
+id: Baris saat ini
+
+en: Foreground
+id: Latar depan
+
+en: Selection background
+id: Latar belakang pilihan
+
+en: Selection foreground
+id: Latar depan pilihan
+
+en: Highlight
+id: Sorotan
+
+en: Use the colour of the application style
+id: Gunakan warna gaya aplikasi
+
+en: Initialization File (*.ini)
+id: Berkas Inisialisasi (*.ini)
+
+en: Read settings from a file written by Export Settings or from an INI settings file
+id: Baca pengaturan dari berkas yang ditulis oleh Ekspor pengaturan atau dari berkas pengaturan INI
+
+en: Nothing was changed: the column(s) {columns} only take numbers (type INTEGER or REAL), but the new value is not a number.
+id: Tidak ada yang diubah: kolom {columns} hanya menerima angka (tipe INTEGER atau REAL), tetapi nilai baru bukan angka.
+
+en: Changing pragmas or compacting first writes all pending changes to the database.\nContinue?
+id: Mengubah pragma atau memadatkan terlebih dahulu menulis semua perubahan tertunda ke basis data.\nLanjutkan?
+
+en: Execution stopped by the user
+id: Eksekusi dihentikan oleh pengguna
+
+en: The content of the clipboard is smaller than the range selected.\nDo you want to insert it anyway?
+id: Isi papan klip lebih kecil daripada rentang yang dipilih.\nTetap sisipkan?
+
+en: The field '{name}' cannot be removed while it is used by: {sql}\nChange or remove that constraint first.
+id: Bidang '{name}' tidak dapat dihapus selama digunakan oleh: {sql}\nUbah atau hapus batasan itu terlebih dahulu.
+
+en: The field '{name}' is NOT NULL, but {n} row(s) have no value for it. Give it a default value, or fill in these rows first.
+id: Bidang '{name}' NOT NULL, tetapi {n} baris tidak memiliki nilai untuknya. Beri nilai bawaan, atau isi baris-baris itu terlebih dahulu.
+
+en: The database '{path}' of the project was not found. Where is it?
+id: Basis data '{path}' dari proyek tidak ditemukan. Di mana letaknya?
+
+en: The database '{path}' of the project was not found. Only the SQL tabs of the project were opened.
+id: Basis data '{path}' dari proyek tidak ditemukan. Hanya tab SQL proyek yang dibuka.
+
+en: Page Size: SQLite kept the old value. The page size cannot be changed while the journal mode is WAL.
+id: Ukuran Halaman: SQLite mempertahankan nilai lama. Ukuran halaman tidak dapat diubah selama mode jurnal adalah WAL.
+
+en: -- EXECUTING FILE '{file}'\n--
+id: -- MENGEKSEKUSI BERKAS '{file}'\n--
+
+en: Line {line}: {e}
+id: Baris {line}: {e}
+
+en: The table '{table}' does not exist.
+id: Tabel '{table}' tidak ada.
+
+en: The database file was replaced by another program; it was opened again.
+id: Berkas basis data diganti oleh program lain; berkas dibuka kembali.
+
+en: Nothing was changed: the column(s) {columns} are NOT NULL and need a value; an empty value is not allowed there.
+id: Tidak ada yang diubah: kolom {columns} bersifat NOT NULL dan memerlukan nilai; nilai kosong tidak diizinkan di sana.
+
+en: The field '{name}' is NOT NULL, so it needs a default value: rows added without a value for it would be refused. Enter a default value, e.g. {example}.
+id: Bidang '{name}' bersifat NOT NULL, sehingga memerlukan nilai bawaan: baris yang ditambahkan tanpa nilai untuknya akan ditolak. Masukkan nilai bawaan, mis. {example}.
+
+en: This is one of SQLite's own tables, which SQLite manages and does not let you change or delete. sqlite_sequence keeps the largest AUTOINCREMENT value of each table, so that values are never used twice; it is created when a table has AUTOINCREMENT. Its rows can be edited to reset a counter.
+id: Ini adalah salah satu tabel milik SQLite sendiri, yang dikelola SQLite dan tidak boleh diubah atau dihapus. sqlite_sequence menyimpan nilai AUTOINCREMENT terbesar dari setiap tabel, agar nilai tidak pernah dipakai dua kali; tabel ini dibuat saat sebuah tabel memiliki AUTOINCREMENT. Barisnya dapat disunting untuk mengatur ulang penghitung.
+
+en: Clear the search
+id: Hapus pencarian

@@ -1,0 +1,3425 @@
+# French translation of DB Viewer.
+#
+# Format: pairs of lines, "en: <English text>" followed by "fr: <French
+# text>". In the texts, \n is a line break and \\ a backslash. Names in
+# braces, such as {path}, are filled in by the program and must be kept.
+# See README.md in this folder.
+
+# --- JSON and XML checks (cell_format.rs) ---
+
+en: {message} (line {line}, column {column})
+fr: {message} (ligne {line}, colonne {column})
+
+en: Expected '{c}'
+fr: '{c}' attendu
+
+en: Too deeply nested
+fr: Imbrication trop profonde
+
+en: Expected a string as object key
+fr: Une chaîne est attendue comme clé d'objet
+
+en: Expected ',' or '}'
+fr: ',' ou '}' attendu
+
+en: Expected ',' or ']'
+fr: ',' ou ']' attendu
+
+en: Expected a JSON value
+fr: Une valeur JSON est attendue
+
+en: Unexpected end of the text
+fr: Fin inattendue du texte
+
+en: Unterminated string
+fr: Chaîne non terminée
+
+en: Invalid \\u escape
+fr: Échappement \\u non valide
+
+en: Invalid escape sequence
+fr: Séquence d'échappement non valide
+
+en: Control character in string
+fr: Caractère de contrôle dans une chaîne
+
+en: Invalid number
+fr: Nombre non valide
+
+en: '&' must start a reference such as &amp;
+fr: '&' doit commencer une référence telle que &amp;
+
+en: Unknown reference '&{name};'
+fr: Référence inconnue '&{name};'
+
+en: Attributes must be separated by white space
+fr: Les attributs doivent être séparés par des espaces
+
+en: Invalid attribute name
+fr: Nom d'attribut non valide
+
+en: Duplicate attribute '{name}'
+fr: Attribut '{name}' en double
+
+en: Attribute '{name}' needs a value
+fr: L'attribut '{name}' nécessite une valeur
+
+en: Attribute values must be quoted
+fr: Les valeurs d'attribut doivent être entre guillemets
+
+en: '<' is not allowed in attribute values
+fr: '<' n'est pas autorisé dans les valeurs d'attribut
+
+en: Unterminated attribute value
+fr: Valeur d'attribut non terminée
+
+en: ']]>' is not allowed in text
+fr: ']]>' n'est pas autorisé dans le texte
+
+en: '<' inside a tag
+fr: '<' à l'intérieur d'une balise
+
+en: Unterminated markup
+fr: Balisage non terminé
+
+en: Invalid end tag
+fr: Balise de fin non valide
+
+en: Invalid element name
+fr: Nom d'élément non valide
+
+en: '--' is not allowed inside a comment
+fr: '--' n'est pas autorisé dans un commentaire
+
+en: There must be exactly one root element
+fr: Il doit y avoir exactement un élément racine
+
+en: Expected </{open}>
+fr: </{open}> attendu
+
+en: Text outside the root element
+fr: Texte en dehors de l'élément racine
+
+en: CDATA outside the root element
+fr: CDATA en dehors de l'élément racine
+
+en: There is no root element
+fr: Il n'y a pas d'élément racine
+
+en: The data is not a supported image (PNG, JPEG, GIF, BMP or ICO).
+fr: Les données ne sont pas une image prise en charge (PNG, JPEG, GIF, BMP ou ICO).
+
+en: The image could not be read: {e}
+fr: L'image n'a pas pu être lue : {e}
+
+en: Each byte needs two hex digits
+fr: Chaque octet nécessite deux chiffres hexadécimaux
+
+# --- Settings (config.rs) ---
+
+en: Follow desktop style
+fr: Suivre le style du bureau
+
+en: Light style
+fr: Style clair
+
+en: Dark style
+fr: Style sombre
+
+en: Edit Database Cell
+fr: Éditer la cellule
+
+en: SQL Log
+fr: Journal SQL
+
+en: DB Schema
+fr: Schéma de la base
+
+en: Plot
+fr: Graphique
+
+en: Right
+fr: Droite
+
+en: Left
+fr: Gauche
+
+en: Bottom
+fr: Bas
+
+en: Floating window
+fr: Fenêtre flottante
+
+# --- Database (db.rs) ---
+
+en: Table
+fr: Table
+
+en: View
+fr: Vue
+
+en: Index
+fr: Index
+
+en: Trigger
+fr: Déclencheur
+
+en: Analysis Limit
+fr: Limite d'analyse
+
+en: Auto Vacuum
+fr: Auto Vacuum
+
+en: Automatic Index
+fr: Index automatique
+
+en: Case Sensitive Like
+fr: Like sensible à la casse
+
+en: Checkpoint Full FSYNC
+fr: Checkpoint Full FSYNC
+
+en: Foreign Keys
+fr: Clés étrangères
+
+en: Full FSYNC
+fr: Full FSYNC
+
+en: Ignore Check Constraints
+fr: Ignorer les contraintes CHECK
+
+en: Journal Mode
+fr: Mode de journal
+
+en: Journal Size Limit
+fr: Taille maximale du journal
+
+en: Locking Mode
+fr: Mode de verrouillage
+
+en: Max Page Count
+fr: Nombre maximal de pages
+
+en: Page Size
+fr: Taille de page
+
+en: Query Only
+fr: Lecture seule (Query Only)
+
+en: Recursive Triggers
+fr: Déclencheurs récursifs
+
+en: Secure Delete
+fr: Suppression sécurisée
+
+en: Synchronous
+fr: Synchronisation
+
+en: Temp Store
+fr: Stockage temporaire
+
+en: User Version
+fr: Version utilisateur
+
+en: WAL Auto Checkpoint
+fr: Checkpoint automatique WAL
+
+en: The file '{path}' does not exist.
+fr: Le fichier '{path}' n'existe pas.
+
+en: Could not open '{path}': {e}
+fr: Impossible d'ouvrir '{path}' : {e}
+
+en: The database is opened read-only.
+fr: La base de données est ouverte en lecture seule.
+
+en: There is nothing to undo.
+fr: Il n'y a rien à annuler.
+
+en: The change can no longer be undone: {e}
+fr: La modification ne peut plus être annulée : {e}
+
+en: The change was not made: afterwards, {n} row(s) would break foreign keys (e.g. a row of '{table}' that refers to '{parent}').
+fr: La modification n'a pas été effectuée : ensuite, {n} ligne(s) violeraient des clés étrangères (p. ex. une ligne de '{table}' qui fait référence à '{parent}').
+
+en: Please enter a schema name for the attached database.
+fr: Veuillez saisir un nom de schéma pour la base de données attachée.
+
+en: Please write or revert the pending changes first: SQLite cannot attach a database inside a transaction.
+fr: Veuillez d'abord écrire ou annuler les modifications en attente : SQLite ne peut pas attacher une base de données dans une transaction.
+
+en: The file name is not valid UTF-8.
+fr: Le nom de fichier n'est pas en UTF-8 valide.
+
+en: Please write or revert the pending changes first: SQLite cannot detach a database inside a transaction.
+fr: Veuillez d'abord écrire ou annuler les modifications en attente : SQLite ne peut pas détacher une base de données dans une transaction.
+
+en: The row could not be found. It may have been changed or deleted.
+fr: La ligne est introuvable. Elle a peut-être été modifiée ou supprimée.
+
+en: Invalid value '{value}' for {pragma}
+fr: Valeur '{value}' non valide pour {pragma}
+
+en: Pragmas cannot be changed while there are pending changes. Please write or revert your changes first.
+fr: Les pragmas ne peuvent pas être modifiés tant que des modifications sont en attente. Veuillez d'abord écrire ou annuler vos modifications.
+
+en: Please write or revert pending changes first.
+fr: Veuillez d'abord écrire ou annuler les modifications en attente.
+
+en: Please choose a different file than the current database.
+fr: Veuillez choisir un autre fichier que la base de données actuelle.
+
+en: Please write or revert pending changes before compacting the database.
+fr: Veuillez écrire ou annuler les modifications en attente avant de compacter la base de données.
+
+# --- Browse Data (gui/browse.rs) ---
+
+en: Not found in the next {limit} cells
+fr: Introuvable dans les {limit} cellules suivantes
+
+en: Not found
+fr: Introuvable
+
+en: Replace
+fr: Remplacer
+
+en: Replace All
+fr: Tout remplacer
+
+en: {n} replaced (stopped after {max} cells)
+fr: {n} remplacé(s) (arrêté après {max} cellules)
+
+en: {n} replaced
+fr: {n} remplacé(s)
+
+en: Close
+fr: Fermer
+
+en: Edit Cell
+fr: Éditer la cellule
+
+en: Set as NULL
+fr: Définir à NULL
+
+en: Text encoding for all tables: {encoding}
+fr: Encodage du texte pour toutes les tables : {encoding}
+
+en: Paste
+fr: Coller
+
+en: {n} cell(s) pasted.
+fr: {n} cellule(s) collée(s).
+
+en: No cells were changed: an empty value is not valid in the number columns {columns}. Leave these columns out of the selection, or use Set as NULL (Alt+Delete) if they allow NULL.
+fr: Aucune cellule n'a été modifiée : une valeur vide n'est pas valide dans les colonnes numériques {columns}. Excluez ces colonnes de la sélection, ou utilisez Définir à NULL (Alt+Suppr) si elles acceptent NULL.
+
+en: The foreign key is NULL; there is no referenced record.
+fr: La clé étrangère est NULL ; il n'y a pas d'enregistrement référencé.
+
+en: Jump to referenced record
+fr: Aller à l'enregistrement référencé
+
+en: The table '{target}' has no primary key to look up.
+fr: La table '{target}' n'a pas de clé primaire à rechercher.
+
+en: The referenced table '{target}' does not exist.
+fr: La table référencée '{target}' n'existe pas.
+
+en: Showing the record of '{target}' referenced by '{column}'.
+fr: Affichage de l'enregistrement de '{target}' référencé par '{column}'.
+
+en: Duplicate Record
+fr: Dupliquer l'enregistrement
+
+en: Record duplicated.
+fr: Enregistrement dupliqué.
+
+en: Delete Record
+fr: Supprimer l'enregistrement
+
+en: {n} record(s) deleted.
+fr: {n} enregistrement(s) supprimé(s).
+
+en: New Record
+fr: Nouvel enregistrement
+
+en: New record inserted.
+fr: Nouvel enregistrement inséré.
+
+en: New record inserted. The filters were cleared to show it.
+fr: Nouvel enregistrement inséré. Les filtres ont été effacés pour l'afficher.
+
+en: Could not insert a new record:\n{e}\n\nA CHECK, UNIQUE or foreign key constraint may require values that cannot be chosen automatically. Use Execute SQL to insert the record.
+fr: Impossible d'insérer un nouvel enregistrement :\n{e}\n\nUne contrainte CHECK, UNIQUE ou de clé étrangère peut exiger des valeurs qui ne peuvent pas être choisies automatiquement. Utilisez Exécuter le SQL pour insérer l'enregistrement.
+
+en: No database opened.
+fr: Aucune base de données ouverte.
+
+en: Table:
+fr: Table :
+
+en: Clear Filters
+fr: Effacer les filtres
+
+en: Clear all filters
+fr: Effacer tous les filtres
+
+en: Clear Sorting
+fr: Effacer le tri
+
+en: Filter on every column
+fr: Filtrer sur toutes les colonnes
+
+en: Show only rows where any column matches:
+fr: Afficher seulement les lignes dont une colonne correspond :
+
+en: Add a row to the table shown
+fr: Ajouter une ligne à la table affichée
+
+en: Insert Values…
+fr: Insérer des valeurs…
+
+en: Delete the selected record(s)
+fr: Supprimer le ou les enregistrements sélectionnés
+
+en: Export…
+fr: Exporter…
+
+en: Format
+fr: Format
+
+en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
+fr: Afficher la barre de mise en forme : police, couleurs et alignement des colonnes sélectionnées, formats d'affichage et formats conditionnels
+
+en: (read only)
+fr: (lecture seule)
+
+en: Scroll to the beginning
+fr: Défiler jusqu'au début
+
+en: Go up one page
+fr: Remonter d'une page
+
+en: 0 – 0 of 0
+fr: 0 – 0 sur 0
+
+en: {first} – {last} of {total}
+fr: {first} – {last} sur {total}
+
+en: Go down one page
+fr: Descendre d'une page
+
+en: Go to the last row
+fr: Aller à la dernière ligne
+
+en: Go to:
+fr: Aller à :
+
+en: The database does not contain any tables or views.
+fr: La base de données ne contient aucune table ni vue.
+
+en: B
+fr: G
+
+en: Bold
+fr: Gras
+
+en: I
+fr: I
+
+en: Italic
+fr: Italique
+
+en: U
+fr: S
+
+en: Underline
+fr: Souligné
+
+en: Text colour:
+fr: Couleur du texte :
+
+en: Background:
+fr: Arrière-plan :
+
+en: Clear Format
+fr: Effacer la mise en forme
+
+en: Remove the style, display format and conditional formats of the selected columns
+fr: Supprimer le style, le format d'affichage et les formats conditionnels des colonnes sélectionnées
+
+en: Display Format…
+fr: Format d'affichage…
+
+en: Conditional Formats…
+fr: Formats conditionnels…
+
+en: Select cells to format their columns.
+fr: Sélectionnez des cellules pour mettre en forme leurs colonnes.
+
+en: The character '{c}' cannot be stored in the encoding {encoding}.
+fr: Le caractère '{c}' ne peut pas être enregistré dans l'encodage {encoding}.
+
+en: Close this data browser
+fr: Fermer ce navigateur de données
+
+# --- Dialogs (gui/dialogs.rs) ---
+
+en: Cancel
+fr: Annuler
+
+en: Other type:
+fr: Autre type :
+
+en: e.g. VARCHAR(255)
+fr: p. ex. VARCHAR(255)
+
+en: (none)
+fr: (aucun)
+
+en: Choose the columns
+fr: Choisir les colonnes
+
+en: must not contain ';'
+fr: ne doit pas contenir ';'
+
+en: is empty
+fr: est vide
+
+en: has no columns
+fr: n'a pas de colonnes
+
+en: has no referenced table
+fr: n'a pas de table référencée
+
+en: has no condition
+fr: n'a pas de condition
+
+en: Index Constraints
+fr: Contraintes d'index
+
+en: Check Constraints
+fr: Contraintes CHECK
+
+en: {tab}: constraint {n} {problem}.
+fr: {tab} : la contrainte {n} {problem}.
+
+en: Unknown conflict algorithm.
+fr: Algorithme de conflit inconnu.
+
+en: Please enter a name for the table.
+fr: Veuillez saisir un nom pour la table.
+
+en: Table names starting with 'sqlite_' are reserved for internal use.
+fr: Les noms de table commençant par 'sqlite_' sont réservés à un usage interne.
+
+en: The table needs at least one field.
+fr: La table doit avoir au moins un champ.
+
+en: Field {n} has no name.
+fr: Le champ {n} n'a pas de nom.
+
+en: There is more than one field named '{name}'.
+fr: Il y a plusieurs champs nommés '{name}'.
+
+en: The type of field '{name}' contains invalid characters.
+fr: Le type du champ '{name}' contient des caractères non valides.
+
+en: The collation of field '{name}' is not a valid name.
+fr: La collation du champ '{name}' n'est pas un nom valide.
+
+en: Default value, check constraint and foreign key of field '{name}' must not contain ';'.
+fr: La valeur par défaut, la contrainte CHECK et la clé étrangère du champ '{name}' ne doivent pas contenir ';'.
+
+en: A table can have only one primary key: use either the PK column of the fields or one primary key constraint.
+fr: Une table ne peut avoir qu'une seule clé primaire : utilisez soit la colonne CP des champs, soit une contrainte de clé primaire.
+
+en: On Conflict needs a primary key field.
+fr: On Conflict nécessite un champ de clé primaire.
+
+en: AUTOINCREMENT is only allowed for a single INTEGER primary key field.
+fr: AUTOINCREMENT n'est autorisé que pour un unique champ de clé primaire INTEGER.
+
+en: AUTOINCREMENT cannot be used in WITHOUT ROWID tables.
+fr: AUTOINCREMENT ne peut pas être utilisé dans les tables WITHOUT ROWID.
+
+en: WITHOUT ROWID tables need a primary key.
+fr: Les tables WITHOUT ROWID nécessitent une clé primaire.
+
+en: The definition of this table could not be read, so only renaming the table and renaming, adding and removing fields are possible.
+fr: La définition de cette table n'a pas pu être lue ; seuls le renommage de la table et le renommage, l'ajout et la suppression de champs sont possibles.
+
+en: -- No changes
+fr: -- Aucune modification
+
+en: The table could not be found.
+fr: La table est introuvable.
+
+en: The table definition could not be read.
+fr: La définition de la table n'a pas pu être lue.
+
+en: Modify Table
+fr: Modifier la table
+
+en: Create Table
+fr: Créer une table
+
+en: Table '{name}' saved.
+fr: Table '{name}' enregistrée.
+
+en: Table '{name}' saved. Indices on removed fields were deleted: {indices}
+fr: Table '{name}' enregistrée. Les index sur les champs supprimés ont été supprimés : {indices}
+
+en: ➕ Add
+fr: ➕ Ajouter
+
+en: ➖ Remove
+fr: ➖ Supprimer
+
+en: ⏫ Move to top
+fr: ⏫ Tout en haut
+
+en: ⏶ Move up
+fr: ⏶ Monter
+
+en: ⏷ Move down
+fr: ⏷ Descendre
+
+en: ⏬ Move to bottom
+fr: ⏬ Tout en bas
+
+en: Name
+fr: Nom
+
+en: Field name
+fr: Nom du champ
+
+en: Type
+fr: Type
+
+en: Field type
+fr: Type du champ
+
+en: Not null
+fr: Non nul
+
+en: Primary key
+fr: Clé primaire
+
+en: Autoincrement
+fr: Auto-incrément
+
+en: Unique
+fr: Unique
+
+en: Default
+fr: Défaut
+
+en: Default value
+fr: Valeur par défaut
+
+en: Check
+fr: Check
+
+en: Check constraint
+fr: Contrainte CHECK
+
+en: Collation
+fr: Collation
+
+en: Foreign Key
+fr: Clé étrangère
+
+en: Referenced table and column, e.g. customers(id), optionally with actions such as ON DELETE CASCADE
+fr: Table et colonne référencées, p. ex. customers(id), éventuellement avec des actions comme ON DELETE CASCADE
+
+en: table(column)
+fr: table(colonne)
+
+en: Remove this constraint
+fr: Supprimer cette contrainte
+
+en: Primary keys and unique constraints over one or more fields. A primary key of whole fields can also be set with the PK column of the Fields tab.
+fr: Clés primaires et contraintes d'unicité sur un ou plusieurs champs. Une clé primaire de champs entiers peut aussi être définie avec la colonne CP de l'onglet Champs.
+
+en: Add Primary Key
+fr: Ajouter une clé primaire
+
+en: Add Unique
+fr: Ajouter Unique
+
+en: Columns
+fr: Colonnes
+
+en: The fields of the constraint, e.g. a, b DESC
+fr: Les champs de la contrainte, p. ex. a, b DESC
+
+en: Optional constraint name
+fr: Nom de contrainte facultatif
+
+en: On Conflict
+fr: On Conflict
+
+en: Conflict algorithm
+fr: Algorithme de conflit
+
+en: Primary Key
+fr: Clé primaire
+
+en: Foreign keys over one or more fields. A foreign key of a single field can also be set in the Foreign Key column of the Fields tab.
+fr: Clés étrangères sur un ou plusieurs champs. Une clé étrangère d'un seul champ peut aussi être définie dans la colonne Clé étrangère de l'onglet Champs.
+
+en: Add Foreign Key
+fr: Ajouter une clé étrangère
+
+en: The fields of this table
+fr: Les champs de cette table
+
+en: Referenced Table
+fr: Table référencée
+
+en: Referenced Columns
+fr: Colonnes référencées
+
+en: Empty: the primary key of the referenced table
+fr: Vide : la clé primaire de la table référencée
+
+en: Clause
+fr: Clause
+
+en: e.g. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+fr: p. ex. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+
+en: Conditions that every row must meet, e.g. a < b.
+fr: Conditions que chaque ligne doit remplir, p. ex. a < b.
+
+en: Add Check
+fr: Ajouter un CHECK
+
+en: The condition
+fr: La condition
+
+en: This constraint is edited as SQL text
+fr: Cette contrainte est éditée en texte SQL
+
+en: Edit table definition
+fr: Éditer la définition de la table
+
+en: Table name
+fr: Nom de la table
+
+en: Schema:
+fr: Schéma :
+
+en: Fields ({n})
+fr: Champs ({n})
+
+en: Index Constraints ({n})
+fr: Contraintes d'index ({n})
+
+en: Foreign Keys ({n})
+fr: Clés étrangères ({n})
+
+en: Check Constraints ({n})
+fr: Contraintes CHECK ({n})
+
+en: Without Rowid
+fr: Sans rowid
+
+en: Make this a 'WITHOUT ROWID' table
+fr: Faire de cette table une table 'WITHOUT ROWID'
+
+en: Strict
+fr: Strict
+
+en: Make this a 'STRICT' table: values must match the column types (INT, INTEGER, REAL, TEXT, BLOB or ANY)
+fr: Faire de cette table une table 'STRICT' : les valeurs doivent correspondre aux types des colonnes (INT, INTEGER, REAL, TEXT, BLOB ou ANY)
+
+en: On Conflict:
+fr: On Conflict :
+
+en: What happens when an insert or update would give two rows the same primary key
+fr: Ce qui se passe quand une insertion ou une mise à jour donnerait la même clé primaire à deux lignes
+
+en: SQL statement:
+fr: Instruction SQL :
+
+en: OK
+fr: OK
+
+en: Attach Database
+fr: Attacher une base de données
+
+en: Please specify the database name under which you want to access the attached database:
+fr: Veuillez indiquer le nom sous lequel vous voulez accéder à la base de données attachée :
+
+en: Database '{path}' attached as '{name}'.
+fr: Base de données '{path}' attachée sous le nom '{name}'.
+
+en: Display format
+fr: Format d'affichage
+
+en: Choose a display format for the column '{column}'. It is applied to each value before it is shown; the stored data does not change.
+fr: Choisissez un format d'affichage pour la colonne '{column}'. Il est appliqué à chaque valeur avant son affichage ; les données enregistrées ne changent pas.
+
+en: Custom
+fr: Personnalisé
+
+en: SQL expression (refer to the column by its name):
+fr: Expression SQL (désignez la colonne par son nom) :
+
+en: Cells of a column with a display format cannot be edited in the grid.
+fr: Les cellules d'une colonne ayant un format d'affichage ne peuvent pas être éditées dans la grille.
+
+en: Conditional formats
+fr: Formats conditionnels
+
+en: Formats for the cells of the column '{column}' whose value meets a condition. The first matching condition applies. Conditions use the filter syntax, e.g. >100, =0, /^A/ or a text that must be contained.
+fr: Formats pour les cellules de la colonne '{column}' dont la valeur remplit une condition. La première condition remplie s'applique. Les conditions utilisent la syntaxe des filtres, p. ex. >100, =0, /^A/ ou un texte qui doit être contenu.
+
+en: Condition
+fr: Condition
+
+en: Text colour
+fr: Couleur du texte
+
+en: Background
+fr: Arrière-plan
+
+en: Alignment
+fr: Alignement
+
+en: e.g. >100
+fr: p. ex. >100
+
+en: Condition {n} is empty.
+fr: La condition {n} est vide.
+
+en: Center
+fr: Centré
+
+en: Justify
+fr: Justifié
+
+en: Please enter a name for the index.
+fr: Veuillez saisir un nom pour l'index.
+
+en: Please select at least one column.
+fr: Veuillez sélectionner au moins une colonne.
+
+en: The partial index condition must not contain ';'.
+fr: La condition de l'index partiel ne doit pas contenir ';'.
+
+en: Create New Index
+fr: Créer un nouvel index
+
+en: Index name:
+fr: Nom de l'index :
+
+en: Unique:
+fr: Unique :
+
+en: Index columns
+fr: Colonnes de l'index
+
+en: Partial index clause (WHERE):
+fr: Clause d'index partiel (WHERE) :
+
+en: optional
+fr: facultatif
+
+en: Create Index
+fr: Créer un index
+
+en: Index '{name}' created.
+fr: Index '{name}' créé.
+
+en: Tab
+fr: Tabulation
+
+en: Import CSV file
+fr: Importer un fichier CSV
+
+en: Import CSV data from the clipboard
+fr: Importer des données CSV depuis le presse-papiers
+
+en: Paste the CSV data here (Ctrl+V):
+fr: Collez les données CSV ici (Ctrl+V) :
+
+en: The pasted data is too large and was cut off; import it from a file instead.
+fr: Les données collées sont trop volumineuses et ont été tronquées ; importez-les plutôt depuis un fichier.
+
+en: Table name:
+fr: Nom de la table :
+
+en: Column names in first line:
+fr: Noms des colonnes en première ligne :
+
+en: Field separator:
+fr: Séparateur de champs :
+
+en: Quote character:
+fr: Caractère de citation :
+
+en: Trim fields:
+fr: Supprimer les espaces des champs :
+
+en: A table named '{name}' already exists. The data will be appended to it.
+fr: Une table nommée '{name}' existe déjà. Les données y seront ajoutées.
+
+en: Import CSV
+fr: Importer un CSV
+
+en: Imported {n} rows into '{table}'.
+fr: {n} lignes importées dans '{table}'.
+
+en: {format} files
+fr: Fichiers {format}
+
+en: All files
+fr: Tous les fichiers
+
+en: Exported {n} rows to {path}.
+fr: {n} lignes exportées vers {path}.
+
+en: Database exported to {path}.
+fr: Base de données exportée vers {path}.
+
+en: Exported {n} tables to {dir}.
+fr: {n} tables exportées vers {dir}.
+
+en: Export results
+fr: Exporter les résultats
+
+en: Save the data in a CSV file
+fr: Enregistrer les données dans un fichier CSV
+
+en: Save the data in a JSON file
+fr: Enregistrer les données dans un fichier JSON
+
+en: Export SQL
+fr: Exporter en SQL
+
+en: Format:
+fr: Format :
+
+en: Tables
+fr: Tables
+
+en: Select All
+fr: Tout sélectionner
+
+en: Deselect All
+fr: Tout désélectionner
+
+en: New line characters:
+fr: Caractères de nouvelle ligne :
+
+en: Pretty print
+fr: Mise en forme lisible
+
+en: Name the columns in each INSERT
+fr: Nommer les colonnes dans chaque INSERT
+
+en: Export
+fr: Exporter
+
+en: Everything
+fr: Tout
+
+en: Schema only
+fr: Schéma seulement
+
+en: Data only
+fr: Données seulement
+
+en: Leave existing tables in place (CREATE TABLE IF NOT EXISTS)
+fr: Laisser les tables existantes en place (CREATE TABLE IF NOT EXISTS)
+
+en: Replace existing tables (DROP TABLE before CREATE TABLE)
+fr: Remplacer les tables existantes (DROP TABLE avant CREATE TABLE)
+
+en: Save
+fr: Enregistrer
+
+en: Value
+fr: Valeur
+
+en: Insert Values
+fr: Insérer des valeurs
+
+en: Record inserted.
+fr: Enregistrement inséré.
+
+en: Save as View
+fr: Enregistrer comme vue
+
+en: View name:
+fr: Nom de la vue :
+
+en: Please enter a name for the view.
+fr: Veuillez saisir un nom pour la vue.
+
+en: An object named '{name}' already exists.
+fr: Un objet nommé '{name}' existe déjà.
+
+en: View '{name}' created.
+fr: Vue '{name}' créée.
+
+en: Preferences
+fr: Préférences
+
+en: Application style:
+fr: Style de l'application :
+
+en: Language:
+fr: Langue :
+
+en: System
+fr: Système
+
+en: Zoom:
+fr: Zoom :
+
+en: Text for NULL values:
+fr: Texte pour les valeurs NULL :
+
+en: Prefetch block size:
+fr: Taille des blocs de préchargement :
+
+en: SQL editor font size:
+fr: Taille de police de l'éditeur SQL :
+
+en: Restore Defaults
+fr: Rétablir les valeurs par défaut
+
+en: Clear recent files list
+fr: Effacer la liste des fichiers récents
+
+en: Version {version}
+fr: Version {version}
+
+en: View, create and edit SQLite databases.
+fr: Afficher, créer et modifier des bases de données SQLite.
+
+en: Written in Rust.
+fr: Écrit en Rust.
+
+en: SQLite version {version}
+fr: SQLite version {version}
+
+en: Built with egui/eframe and rusqlite.
+fr: Construit avec egui/eframe et rusqlite.
+
+en: Licensed under the MIT license.
+fr: Distribué sous la licence MIT.
+
+# --- Docks (gui/docks.rs) ---
+
+en: Text
+fr: Texte
+
+en: Binary
+fr: Binaire
+
+en: Image
+fr: Image
+
+en: Binary data cannot be shown as text. Use the Binary or Image mode.
+fr: Les données binaires ne peuvent pas être affichées comme texte. Utilisez le mode Binaire ou Image.
+
+en: … ({n} more bytes)
+fr: … ({n} octets de plus)
+
+en: Values larger than {n} MiB cannot be edited as hex. Use Import and Export.
+fr: Les valeurs de plus de {n} Mio ne peuvent pas être éditées en hexadécimal. Utilisez Importer et Exporter.
+
+en: Invalid JSON: {e}
+fr: JSON non valide : {e}
+
+en: Invalid XML: {e}
+fr: XML non valide : {e}
+
+en: Invalid hex data: {e}
+fr: Données hexadécimales non valides : {e}
+
+en: Image: {w} × {h} pixels
+fr: Image : {w} × {h} pixels
+
+en: Type of data currently in cell: NULL
+fr: Type de données actuellement dans la cellule : NULL
+
+en: Type of data currently in cell: Numeric\n{n} characters
+fr: Type de données actuellement dans la cellule : numérique\n{n} caractères
+
+en: Type of data currently in cell: Text / Numeric\n{n} characters
+fr: Type de données actuellement dans la cellule : texte / numérique\n{n} caractères
+
+en: Type of data currently in cell: Binary\n{n} bytes
+fr: Type de données actuellement dans la cellule : binaire\n{n} octets
+
+en: Select a cell in Browse Data or in the results of Execute SQL.
+fr: Sélectionnez une cellule dans Parcourir les données ou dans les résultats d'Exécuter le SQL.
+
+en: Mode:
+fr: Mode :
+
+en: Correct it or undo the edit before switching the mode.
+fr: Corrigez-la ou annulez la modification avant de changer de mode.
+
+en: Auto-switch
+fr: Changement automatique
+
+en: Choose the mode that fits the data of each cell (text, binary, image, JSON or XML)
+fr: Choisir le mode adapté aux données de chaque cellule (texte, binaire, image, JSON ou XML)
+
+en: Auto-format
+fr: Mise en forme automatique
+
+en: Indent the data when it is loaded and remove the indentation when it is saved
+fr: Indenter les données à leur chargement et retirer l'indentation à l'enregistrement
+
+en: Import…
+fr: Importer…
+
+en: Import a file into this cell
+fr: Importer un fichier dans cette cellule
+
+en: Images
+fr: Images
+
+en: The file is too large to be imported into a cell.
+fr: Le fichier est trop volumineux pour être importé dans une cellule.
+
+en: Export the contents of this cell to a file
+fr: Exporter le contenu de cette cellule vers un fichier
+
+en: Word wrap
+fr: Retour à la ligne
+
+en: The cell does not contain an image.
+fr: La cellule ne contient pas d'image.
+
+en: Apply
+fr: Appliquer
+
+en: Apply the changes to the cell (Ctrl+Return)
+fr: Appliquer les modifications à la cellule (Ctrl+Entrée)
+
+en: Submitted by:
+fr: Soumis par :
+
+en: All
+fr: Tous
+
+en: User
+fr: Utilisateur
+
+en: Application
+fr: Application
+
+en: Clear
+fr: Effacer
+
+en: -- User
+fr: -- Utilisateur
+
+en: -- Application
+fr: -- Application
+
+en: Move to: {place}
+fr: Déplacer vers : {place}
+
+en: Hide
+fr: Masquer
+
+en: Move or hide these docks
+fr: Déplacer ou masquer ces panneaux
+
+en: Floating dock
+fr: Panneau flottant
+
+# --- Execute SQL (gui/execute.rs) ---
+
+en: Could not save '{file}': {e}
+fr: Impossible d'enregistrer '{file}' : {e}
+
+en: SQL files
+fr: Fichiers SQL
+
+en: Open SQL File
+fr: Ouvrir un fichier SQL
+
+en: The file is too large to be opened in the editor ({n} MiB).
+fr: Le fichier est trop volumineux pour être ouvert dans l'éditeur ({n} Mio).
+
+en: Could not read '{path}':\n{e}
+fr: Impossible de lire '{path}' :\n{e}
+
+en: Could not write '{path}':\n{e}
+fr: Impossible d'écrire '{path}' :\n{e}
+
+en: No SQL statement to execute.
+fr: Aucune instruction SQL à exécuter.
+
+en: Executing…
+fr: Exécution…
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms, {n} rows affected\nAt line {line}:\n{sql}
+fr: Exécution terminée sans erreur.\nRésultat : requête exécutée avec succès. Durée {ms} ms, {n} lignes affectées\nÀ la ligne {line} :\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned (truncated) in {ms}ms\nAt line {line}:\n{sql}
+fr: Exécution terminée sans erreur.\nRésultat : {n} lignes renvoyées (tronquées) en {ms} ms\nÀ la ligne {line} :\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned in {ms}ms\nAt line {line}:\n{sql}
+fr: Exécution terminée sans erreur.\nRésultat : {n} lignes renvoyées en {ms} ms\nÀ la ligne {line} :\n{sql}
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms\nAt line {line}:\n{sql}
+fr: Exécution terminée sans erreur.\nRésultat : requête exécutée avec succès. Durée {ms} ms\nÀ la ligne {line} :\n{sql}
+
+en: (line {line}, column {col})
+fr: (ligne {line}, colonne {col})
+
+en: Execution aborted by errors.\nResult: {e}{position}\nAt line {line}:\n{sql}
+fr: Exécution interrompue par des erreurs.\nRésultat : {e}{position}\nÀ la ligne {line} :\n{sql}
+
+en: {count} statements executed in {ms}ms.
+fr: {count} instructions exécutées en {ms} ms.
+
+en: Open tab (Ctrl+T)
+fr: Ouvrir un onglet (Ctrl+T)
+
+en: Open SQL file(s)
+fr: Ouvrir des fichiers SQL
+
+en: Open one or more SQL files in new tabs (Ctrl+Shift+T)
+fr: Ouvrir un ou plusieurs fichiers SQL dans de nouveaux onglets (Ctrl+Maj+T)
+
+en: Save SQL file
+fr: Enregistrer le fichier SQL
+
+en: Save SQL file as…
+fr: Enregistrer le fichier SQL sous…
+
+en: Execute all
+fr: Tout exécuter
+
+en: Execute all/selected SQL (F5, Ctrl+Return)
+fr: Exécuter tout le SQL ou la sélection (F5, Ctrl+Entrée)
+
+en: Execute current line
+fr: Exécuter la ligne actuelle
+
+en: Execute the statement under the cursor (Shift+F5)
+fr: Exécuter l'instruction sous le curseur (Maj+F5)
+
+en: Un/comment
+fr: Commenter/décommenter
+
+en: Comment or uncomment the selected lines (Ctrl+/)
+fr: Commenter ou décommenter les lignes sélectionnées (Ctrl+/)
+
+en: Find
+fr: Rechercher
+
+en: Find text in the SQL editor (Ctrl+F)
+fr: Rechercher du texte dans l'éditeur SQL (Ctrl+F)
+
+en: Find or replace text in the SQL editor (Ctrl+H)
+fr: Rechercher ou remplacer du texte dans l'éditeur SQL (Ctrl+H)
+
+en: Save these results
+fr: Enregistrer ces résultats
+
+en: Export to CSV or JSON…
+fr: Exporter en CSV ou JSON…
+
+en: Save as view…
+fr: Enregistrer comme vue…
+
+en: Only SELECT results can be saved as a view
+fr: Seuls les résultats d'un SELECT peuvent être enregistrés comme vue
+
+en: Close tab
+fr: Fermer l'onglet
+
+en: Type SQL here, then press F5 or Ctrl+Return to execute it.
+fr: Saisissez du SQL ici, puis appuyez sur F5 ou Ctrl+Entrée pour l'exécuter.
+
+en: Save SQL File
+fr: Enregistrer le fichier SQL
+
+# --- Display formats (gui/format.rs) ---
+
+en: Decimal number
+fr: Nombre décimal
+
+en: Exponent notation
+fr: Notation exponentielle
+
+en: Hex blob
+fr: Blob hexadécimal
+
+en: Hex number
+fr: Nombre hexadécimal
+
+en: Octal number
+fr: Nombre octal
+
+en: Round number
+fr: Nombre arrondi
+
+en: Seconds since 2001 to date
+fr: Secondes depuis 2001 en date
+
+en: Milliseconds since 1970 to date
+fr: Millisecondes depuis 1970 en date
+
+en: Ticks (100 ns) since year 1 to date
+fr: Ticks (100 ns) depuis l'an 1 en date
+
+en: Julian day number to date
+fr: Numéro de jour julien en date
+
+en: Seconds since 1970 to date
+fr: Secondes depuis 1970 en date
+
+en: Seconds since 1970 to local time
+fr: Secondes depuis 1970 en heure locale
+
+en: Days since 1899-12-30 to date
+fr: Jours depuis le 30/12/1899 en date
+
+en: Date as dd/mm/yyyy
+fr: Date au format jj/mm/aaaa
+
+en: Lower case
+fr: Minuscules
+
+en: Upper case
+fr: Majuscules
+
+en: Please enter an SQL expression.
+fr: Veuillez saisir une expression SQL.
+
+en: The expression must not contain ';'.
+fr: L'expression ne doit pas contenir ';'.
+
+# --- Data grid (gui/grid.rs) ---
+
+en: text: contains the text\n=value, <>value, >value, >=value, <value, <=value: compare\nlow~high: between two values\n/pattern/: matches the regular expression\n=NULL, <>NULL: is (not) NULL; =: is empty
+fr: texte : contient le texte\n=valeur, <>valeur, >valeur, >=valeur, <valeur, <=valeur : comparer\nbas~haut : entre deux valeurs\n/motif/ : correspond à l'expression régulière\n=NULL, <>NULL : est (n'est pas) NULL ; = : est vide
+
+en: Error: {err}
+fr: Erreur : {err}
+
+en: The rowid of each record (read-only)
+fr: Le rowid de chaque enregistrement (lecture seule)
+
+en: Filter
+fr: Filtre
+
+en: Click to sort by this column, Ctrl+click to add it to the sort order
+fr: Cliquez pour trier par cette colonne, Ctrl+clic pour l'ajouter à l'ordre de tri
+
+en: Display format: {format} (cells cannot be edited in the grid)
+fr: Format d'affichage : {format} (les cellules ne peuvent pas être éditées dans la grille)
+
+en: Hide Column
+fr: Masquer la colonne
+
+en: Show All Columns
+fr: Afficher toutes les colonnes
+
+en: Show rowid column
+fr: Afficher la colonne rowid
+
+en: Freeze columns
+fr: Figer les colonnes
+
+en: Keep the columns up to this one in place when scrolling sideways
+fr: Garder les colonnes jusqu'à celle-ci en place lors du défilement horizontal
+
+en: Unfreeze columns
+fr: Libérer les colonnes
+
+en: Set Encoding
+fr: Définir l'encodage
+
+en: Encoding of the text stored in this table
+fr: Encodage du texte enregistré dans cette table
+
+en: Use for all tables
+fr: Utiliser pour toutes les tables
+
+en: Use this encoding for every table shown from now on
+fr: Utiliser cet encodage pour toutes les tables affichées dorénavant
+
+en: Edit Display Format…
+fr: Éditer le format d'affichage…
+
+en: Edit Conditional Formats…
+fr: Éditer les formats conditionnels…
+
+en: Copy
+fr: Copier
+
+en: Copy with Headers
+fr: Copier avec les en-têtes
+
+en: Copy as SQL
+fr: Copier en SQL
+
+en: Delete Record(s)
+fr: Supprimer le ou les enregistrements
+
+# --- Main window (gui/mod.rs) ---
+
+en: Database Structure
+fr: Structure de la base de données
+
+en: Browse Data
+fr: Parcourir les données
+
+en: Edit Pragmas
+fr: Éditer les pragmas
+
+en: Execute SQL
+fr: Exécuter le SQL
+
+en: Created new database {path}
+fr: Nouvelle base de données {path} créée
+
+en: Create Database
+fr: Créer une base de données
+
+en: Could not create the database file:\n{e}
+fr: Impossible de créer le fichier de base de données :\n{e}
+
+en: Created a new in-memory database. Use File > Save Database As to keep it.
+fr: Nouvelle base de données en mémoire créée. Utilisez Fichier > Enregistrer la base de données sous pour la conserver.
+
+en: New In-Memory Database
+fr: Nouvelle base de données en mémoire
+
+en: Opened {path} (read only)
+fr: {path} ouvert (lecture seule)
+
+en: Opened {path}
+fr: {path} ouvert
+
+en: Open Database
+fr: Ouvrir une base de données
+
+en: Open Project
+fr: Ouvrir un projet
+
+en: The database of the project could not be opened:\n{e}
+fr: La base de données du projet n'a pas pu être ouverte :\n{e}
+
+en: Could not attach '{file}' as '{schema}': {e}
+fr: Impossible d'attacher '{file}' sous le nom '{schema}' : {e}
+
+en: Opened project {path}
+fr: Projet {path} ouvert
+
+en: Save Project
+fr: Enregistrer le projet
+
+en: A project needs a database file. Save the in-memory database with Save Database As first.
+fr: Un projet nécessite un fichier de base de données. Enregistrez d'abord la base de données en mémoire avec Enregistrer la base de données sous.
+
+en: Project saved to {path}
+fr: Projet enregistré dans {path}
+
+en: Save All
+fr: Tout enregistrer
+
+en: All changes saved.
+fr: Toutes les modifications ont été enregistrées.
+
+en: Database saved as {path}
+fr: Base de données enregistrée sous {path}
+
+en: Save Database As
+fr: Enregistrer la base de données sous
+
+en: Changes written to disk.
+fr: Modifications écrites sur le disque.
+
+en: Write Changes
+fr: Écrire les modifications
+
+en: Undone: {label}
+fr: Annulé : {label}
+
+en: Undo
+fr: Annuler
+
+en: All changes reverted.
+fr: Toutes les modifications ont été annulées.
+
+en: Revert Changes
+fr: Annuler les modifications
+
+en: Schema
+fr: Schéma
+
+en: Could not read the database schema:\n{e}
+fr: Impossible de lire le schéma de la base de données :\n{e}
+
+en: The first {shown} of {total} rows.
+fr: Les {shown} premières lignes sur {total}.
+
+en: Data
+fr: Données
+
+en: Print
+fr: Imprimer
+
+en: The page to print was opened in the web browser.
+fr: La page à imprimer a été ouverte dans le navigateur web.
+
+en: (no table)
+fr: (aucune table)
+
+en: Could not save settings: {e}
+fr: Impossible d'enregistrer les réglages : {e}
+
+en: Please open a database first.
+fr: Veuillez d'abord ouvrir une base de données.
+
+en: Execution aborted: internal error.
+fr: Exécution interrompue : erreur interne.
+
+en: Executing SQL…
+fr: Exécution du SQL…
+
+en: Execution stopped.
+fr: Exécution arrêtée.
+
+en: Execution finished in {secs} s.
+fr: Exécution terminée en {secs} s.
+
+en: The SQL execution failed unexpectedly and the database was closed. Unsaved changes were lost.
+fr: L'exécution du SQL a échoué de manière inattendue et la base de données a été fermée. Les modifications non enregistrées ont été perdues.
+
+en: Stopping SQL execution…
+fr: Arrêt de l'exécution du SQL…
+
+en: Stop SQL execution
+fr: Arrêter l'exécution du SQL
+
+en: The database cannot be used until the execution has finished or was stopped.
+fr: La base de données ne peut pas être utilisée tant que l'exécution n'est pas terminée ou arrêtée.
+
+en: This is DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer does not connect to the internet by itself. The releases page, which lists the newest version, is opened in the web browser:\n{url}
+fr: Ceci est DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer ne se connecte pas à Internet de lui-même. La page des versions, qui indique la version la plus récente, est ouverte dans le navigateur web :\n{url}
+
+en: Check for Updates
+fr: Rechercher des mises à jour
+
+en: Choose a database file to attach
+fr: Choisir un fichier de base de données à attacher
+
+en: Database '{name}' detached.
+fr: Base de données '{name}' détachée.
+
+en: Detach Database
+fr: Détacher la base de données
+
+en: {kind} '{name}' deleted.
+fr: {kind} '{name}' supprimé(e).
+
+en: Delete
+fr: Supprimer
+
+en: File
+fr: Fichier
+
+en: New Database…
+fr: Nouvelle base de données…
+
+en: Open Database…
+fr: Ouvrir une base de données…
+
+en: Open Database Read Only…
+fr: Ouvrir une base de données en lecture seule…
+
+en: Attach Database…
+fr: Attacher une base de données…
+
+en: Open another database file in addition, under a schema name
+fr: Ouvrir en plus un autre fichier de base de données, sous un nom de schéma
+
+en: Recent Files
+fr: Fichiers récents
+
+en: No recent files
+fr: Aucun fichier récent
+
+en: Save Database As…
+fr: Enregistrer la base de données sous…
+
+en: Write a copy of the database to a new file and continue with it
+fr: Écrire une copie de la base de données dans un nouveau fichier et continuer avec celle-ci
+
+en: Close Database
+fr: Fermer la base de données
+
+en: Open Project…
+fr: Ouvrir un projet…
+
+en: Open a project file (.sqbpro): database, settings and SQL tabs
+fr: Ouvrir un fichier de projet (.sqbpro) : base de données, réglages et onglets SQL
+
+en: Save the database file name, Browse Data settings and SQL tabs as a project
+fr: Enregistrer le nom du fichier de base de données, les réglages de Parcourir les données et les onglets SQL comme projet
+
+en: Save Project As…
+fr: Enregistrer le projet sous…
+
+en: Print…
+fr: Imprimer…
+
+en: Write changes, save changed SQL files and the project
+fr: Écrire les modifications, enregistrer les fichiers SQL modifiés et le projet
+
+en: Close Project
+fr: Fermer le projet
+
+en: Close the project and its database
+fr: Fermer le projet et sa base de données
+
+en: Import
+fr: Importer
+
+en: Database from SQL file…
+fr: Base de données depuis un fichier SQL…
+
+en: Table from CSV file…
+fr: Table depuis un fichier CSV…
+
+en: Text files
+fr: Fichiers texte
+
+en: Table from CSV data in Clipboard…
+fr: Table depuis des données CSV du presse-papiers…
+
+en: Database to SQL file…
+fr: Base de données vers un fichier SQL…
+
+en: Table(s) as CSV file…
+fr: Table(s) en fichier CSV…
+
+en: Table(s) to JSON…
+fr: Table(s) en JSON…
+
+en: Exit
+fr: Quitter
+
+en: Edit
+fr: Édition
+
+en: Undo {l}
+fr: Annuler {l}
+
+en: Create Table…
+fr: Créer une table…
+
+en: Modify Table…
+fr: Modifier la table…
+
+en: Delete Table…
+fr: Supprimer la table…
+
+en: Create Index…
+fr: Créer un index…
+
+en: Preferences…
+fr: Préférences…
+
+en: Dock Positions
+fr: Positions des panneaux
+
+en: Reset Dock Positions
+fr: Rétablir les positions des panneaux
+
+en: All docks on the right, as at the start
+fr: Tous les panneaux à droite, comme au départ
+
+en: New Data Browser
+fr: Nouveau navigateur de données
+
+en: Open another Browse Data tab
+fr: Ouvrir un autre onglet Parcourir les données
+
+en: Toolbars
+fr: Barres d'outils
+
+en: DB Toolbar
+fr: Barre d'outils BD
+
+en: Extra DB Toolbar
+fr: Barre d'outils BD supplémentaire
+
+en: Project Toolbar
+fr: Barre d'outils Projet
+
+en: Format Toolbar
+fr: Barre d'outils Mise en forme
+
+en: The Format toolbar of the Browse Data tab
+fr: La barre d'outils Mise en forme de l'onglet Parcourir les données
+
+en: Zoom In
+fr: Zoom avant
+
+en: Zoom Out
+fr: Zoom arrière
+
+en: Reset Zoom
+fr: Réinitialiser le zoom
+
+en: Tools
+fr: Outils
+
+en: Compact Database…
+fr: Compacter la base de données…
+
+en: Integrity Check
+fr: Vérification d'intégrité
+
+en: Quick Integrity Check
+fr: Vérification d'intégrité rapide
+
+en: Foreign-Key Check
+fr: Vérification des clés étrangères
+
+en: Optimize
+fr: Optimiser
+
+en: Show Row Counts
+fr: Afficher le nombre de lignes
+
+en: Show the number of rows of each table and view in the schema tree
+fr: Afficher le nombre de lignes de chaque table et vue dans l'arborescence du schéma
+
+en: Help
+fr: Aide
+
+en: Open Link
+fr: Ouvrir le lien
+
+en: What's This?
+fr: Qu'est-ce que c'est ?
+
+en: Show what the buttons and fields do when the mouse is over them
+fr: Montrer ce que font les boutons et les champs quand la souris est dessus
+
+en: Bug Report…
+fr: Signaler un bogue…
+
+en: Report a problem on the project page (opens the web browser)
+fr: Signaler un problème sur la page du projet (ouvre le navigateur web)
+
+en: Bug Report
+fr: Signaler un bogue
+
+en: Feature Request…
+fr: Demander une fonctionnalité…
+
+en: Suggest a feature on the project page (opens the web browser)
+fr: Proposer une fonctionnalité sur la page du projet (ouvre le navigateur web)
+
+en: Feature Request
+fr: Demande de fonctionnalité
+
+en: Check for Updates…
+fr: Rechercher des mises à jour…
+
+en: About…
+fr: À propos…
+
+en: Open another database file under a schema name
+fr: Ouvrir un autre fichier de base de données sous un nom de schéma
+
+en: Open a project file (.sqbpro)
+fr: Ouvrir un fichier de projet (.sqbpro)
+
+en: Save the project
+fr: Enregistrer le projet
+
+en: New Database
+fr: Nouvelle base de données
+
+en: Create a new database file (Ctrl+N)
+fr: Créer un nouveau fichier de base de données (Ctrl+N)
+
+en: Open an existing database file (Ctrl+O)
+fr: Ouvrir un fichier de base de données existant (Ctrl+O)
+
+en: Write changes to the database file (Ctrl+S)
+fr: Écrire les modifications dans le fichier de base de données (Ctrl+S)
+
+en: Revert the database to the last saved state
+fr: Ramener la base de données au dernier état enregistré
+
+en: Undo the last change: {l} (Ctrl+Z)
+fr: Annuler la dernière modification : {l} (Ctrl+Z)
+
+en: Nothing to undo
+fr: Rien à annuler
+
+en: Switch to the light style
+fr: Passer au style clair
+
+en: Switch to the dark style
+fr: Passer au style sombre
+
+en: Read only
+fr: Lecture seule
+
+en: Unsaved changes
+fr: Modifications non enregistrées
+
+en: In-Memory Database
+fr: Base de données en mémoire
+
+en:  [read only]
+fr:  [lecture seule]
+
+en: Do you want to save the changes made to the database file?
+fr: Voulez-vous enregistrer les modifications apportées au fichier de base de données ?
+
+en: Discard
+fr: Ignorer
+
+en: The in-memory database will be lost. Do you want to save it to a file first?
+fr: La base de données en mémoire sera perdue. Voulez-vous d'abord l'enregistrer dans un fichier ?
+
+en: Save As…
+fr: Enregistrer sous…
+
+en: Are you sure you want to delete the {kind} '{name}'?\nAll data associated with it will be lost.
+fr: Voulez-vous vraiment supprimer {kind} '{name}' ?\nToutes les données associées seront perdues.
+
+en: Yes
+fr: Oui
+
+en: No
+fr: Non
+
+en: Compact Database
+fr: Compacter la base de données
+
+en: Compacting the database rebuilds the file to reclaim unused space (VACUUM). This may take a while for large databases.
+fr: Compacter la base de données reconstruit le fichier pour récupérer l'espace inutilisé (VACUUM). Cela peut prendre un moment pour les grandes bases de données.
+
+en: Database compacted.
+fr: Base de données compactée.
+
+en: Delete Table
+fr: Supprimer la table
+
+en: Delete View
+fr: Supprimer la vue
+
+en: Delete Index
+fr: Supprimer l'index
+
+en: Delete Trigger
+fr: Supprimer le déclencheur
+
+en: SQLite Documentation
+fr: Documentation de SQLite
+
+en: SQLite SQL Syntax
+fr: Syntaxe SQL de SQLite
+
+en: Refusing to open '{path}'.
+fr: Refus d'ouvrir '{path}'.
+
+en: Could not start the web browser (xdg-open): {e}
+fr: Impossible de lancer le navigateur web (xdg-open) : {e}
+
+en: Refusing to open the link '{url}'.
+fr: Refus d'ouvrir le lien '{url}'.
+
+en: Project files
+fr: Fichiers de projet
+
+en: SQLite database files
+fr: Fichiers de base de données SQLite
+
+en: Move the mouse over a button or field to see what it does. Click or press Escape to leave.
+fr: Placez la souris sur un bouton ou un champ pour voir ce qu'il fait. Cliquez ou appuyez sur Échap pour quitter.
+
+# --- Plot dock (gui/plot.rs) ---
+
+en: None
+fr: Aucun
+
+en: Line
+fr: Ligne
+
+en: Impulse
+fr: Impulsion
+
+en: Plot saved to {path}
+fr: Graphique enregistré dans {path}
+
+en: The plot could not be saved: {e}
+fr: Le graphique n'a pas pu être enregistré : {e}
+
+en: Browse a table or run a query to plot its data.
+fr: Parcourez une table ou exécutez une requête pour tracer ses données.
+
+en: Column
+fr: Colonne
+
+en: Colour
+fr: Couleur
+
+en: (row number)
+fr: (numéro de ligne)
+
+en: Line type:
+fr: Type de ligne :
+
+en: Point shape:
+fr: Forme des points :
+
+en: Load all data
+fr: Charger toutes les données
+
+en: Plot up to {max} rows instead of the first {first}
+fr: Tracer jusqu'à {max} lignes au lieu des {first} premières
+
+en: Save current plot…
+fr: Enregistrer le graphique actuel…
+
+en: PNG image
+fr: Image PNG
+
+en: Choose one or more Y columns.
+fr: Choisissez une ou plusieurs colonnes Y.
+
+en: Showing the first {shown} of {total} rows.
+fr: Affichage des {shown} premières lignes sur {total}.
+
+en: row number
+fr: numéro de ligne
+
+en: The plot could not be captured.
+fr: Le graphique n'a pas pu être capturé.
+
+en: Circle
+fr: Cercle
+
+en: Diamond
+fr: Losange
+
+en: Square
+fr: Carré
+
+en: Cross
+fr: Croix
+
+en: Plus
+fr: Plus
+
+# --- Edit Pragmas (gui/pragmas.rs) ---
+
+en: not available
+fr: non disponible
+
+en: Discard the edited values
+fr: Abandonner les valeurs modifiées
+
+en: Pragmas saved.
+fr: Pragmas enregistrés.
+
+# --- Printing (gui/print.rs) ---
+
+en: Could not create the print file: {e}
+fr: Impossible de créer le fichier d'impression : {e}
+
+en: Could not write the print file: {e}
+fr: Impossible d'écrire le fichier d'impression : {e}
+
+# --- Database Structure (gui/structure.rs) ---
+
+en: temporary
+fr: temporaire
+
+en: attached
+fr: attachée
+
+en: {name} ({n} rows)
+fr: {name} ({n} lignes)
+
+en: on {table}
+fr: sur {table}
+
+en: Clear the filter
+fr: Effacer le filtre
+
+en: Filter tables and columns
+fr: Filtrer les tables et les colonnes
+
+en: Detach this database (DETACH DATABASE)
+fr: Détacher cette base de données (DETACH DATABASE)
+
+en: Browse Table
+fr: Parcourir la table
+
+en: Export as CSV file…
+fr: Exporter en fichier CSV…
+
+en: Copy Name
+fr: Copier le nom
+
+en: Copy Create statement
+fr: Copier l'instruction CREATE
+
+en: No database opened.\nUse File > New Database or File > Open Database, or drop a file here.
+fr: Aucune base de données ouverte.\nUtilisez Fichier > Nouvelle base de données ou Fichier > Ouvrir une base de données, ou déposez un fichier ici.
+
+# --- Import and export (import_export.rs) ---
+
+en: The CSV file does not contain any data.
+fr: Le fichier CSV ne contient aucune donnée.
+
+en: The table '{table}' has {n} columns but the CSV file has {width}.
+fr: La table '{table}' a {n} colonnes mais le fichier CSV en a {width}.
+
+# --- Project files (project.rs) ---
+
+en: The project file is not valid XML: {e}
+fr: Le fichier de projet n'est pas du XML valide : {e}
+
+en: This is not a DB Viewer project file.
+fr: Ce n'est pas un fichier de projet de DB Viewer.
+
+en: The project names no database.
+fr: Le projet ne désigne aucune base de données.
+
+en: Could not save the project '{path}': {e}
+fr: Impossible d'enregistrer le projet '{path}' : {e}
+
+en: The project file is too large.
+fr: Le fichier de projet est trop volumineux.
+
+en: Could not read '{path}': {e}
+fr: Impossible de lire '{path}' : {e}
+
+# --- Added: texts in calls that span several lines ---
+
+en: menu|View
+fr: Affichage
+
+en: Views
+fr: Vues
+
+en: Indices
+fr: Index
+
+en: Triggers
+fr: Déclencheurs
+
+en: This change requires rebuilding the table, but the table is referenced by foreign keys of {tables} and Foreign Keys are enabled, so rows in those tables could be deleted.
+fr: Cette modification nécessite de reconstruire la table, mais la table est référencée par des clés étrangères de {tables} et les clés étrangères sont activées ; des lignes de ces tables pourraient donc être supprimées.
+
+en: {keyword} cannot be executed while there are pending changes. Please write or revert your changes first.
+fr: {keyword} ne peut pas être exécuté tant que des modifications sont en attente. Veuillez d'abord écrire ou annuler vos modifications.
+
+en: -- The table is rebuilt: a new table is created, the data is copied and\n-- indices, triggers and views are recreated.
+fr: -- La table est reconstruite : une nouvelle table est créée, les données sont copiées et\n-- les index, déclencheurs et vues sont recréés.
+
+en: Foreign keys of {tables} refer to this table. OK first writes all pending changes to the database file, then rebuilds the table with Foreign Keys switched off and writes the result. It cannot be undone.
+fr: Des clés étrangères de {tables} font référence à cette table. OK écrit d'abord toutes les modifications en attente dans le fichier de base de données, puis reconstruit la table avec les clés étrangères désactivées et écrit le résultat. Cela ne peut pas être annulé.
+
+en: These changes rebuild the table: a new table is created, the data is copied and indices, triggers and views are recreated. Indices on removed fields are deleted.
+fr: Ces modifications reconstruisent la table : une nouvelle table est créée, les données sont copiées et les index, déclencheurs et vues sont recréés. Les index sur les champs supprimés sont supprimés.
+
+# --- Browse Data: toolbar, find bar, column search and cell menu ---
+
+en: Between this and…
+fr: Entre ceci et…
+
+en: Case Sensitive
+fr: Sensible à la casse
+
+en: Click here to jump to the specified record
+fr: Cliquez ici pour aller à l'enregistrement indiqué
+
+en: Close Find Bar
+fr: Fermer la barre de recherche
+
+en: Close column search
+fr: Fermer la recherche de colonne
+
+en: Containing
+fr: Contenant
+
+en: Cut
+fr: Couper
+
+en: Duplicate record
+fr: Dupliquer l'enregistrement
+
+en: Enter column name
+fr: Saisissez le nom de la colonne
+
+en: Row number to go to
+fr: Numéro de ligne à atteindre
+
+en: Save the rows that pass the filters as CSV
+fr: Enregistrer en CSV les lignes qui passent les filtres
+
+en: Save the rows that pass the filters as JSON
+fr: Enregistrer en JSON les lignes qui passent les filtres
+
+en: Export to CSV
+fr: Exporter en CSV
+
+en: Export to JSON
+fr: Exporter en JSON
+
+en: Find Column
+fr: Rechercher une colonne
+
+en: Find a column by its name (Ctrl+Shift+F)
+fr: Rechercher une colonne par son nom (Ctrl+Maj+F)
+
+en: Find in cells (Ctrl+F)
+fr: Rechercher dans les cellules (Ctrl+F)
+
+en: Find in table
+fr: Rechercher dans la table
+
+en: Find next column
+fr: Colonne suivante
+
+en: Next match (Enter, F3)
+fr: Occurrence suivante (Entrée, F3)
+
+en: Find previous column
+fr: Colonne précédente
+
+en: Previous match (Shift+F3)
+fr: Occurrence précédente (Maj+F3)
+
+en: Greater or equal
+fr: Supérieur ou égal
+
+en: Greater than
+fr: Supérieur à
+
+en: Add a row with the default values to the table shown
+fr: Ajouter une ligne avec les valeurs par défaut à la table affichée
+
+en: Interpret the search pattern as a regular expression
+fr: Interpréter le motif de recherche comme une expression régulière
+
+en: Invalid regular expression: {e}
+fr: Expression régulière non valide : {e}
+
+en: Less or equal
+fr: Inférieur ou égal
+
+en: Less than
+fr: Inférieur à
+
+en: No column found
+fr: Aucune colonne trouvée
+
+en: Not containing
+fr: Ne contenant pas
+
+en: Not equal to
+fr: Différent de
+
+en: Type the values of a new row in a dialog
+fr: Saisir les valeurs d'une nouvelle ligne dans une boîte de dialogue
+
+en: Open a new data browser for another table
+fr: Ouvrir un nouveau navigateur de données pour une autre table
+
+en: Print currently browsed table data (Ctrl+P)
+fr: Imprimer les données de la table parcourue (Ctrl+P)
+
+en: Refresh the data in the selected table (F5, Ctrl+R)
+fr: Actualiser les données de la table sélectionnée (F5, Ctrl+R)
+
+en: Regular Expression
+fr: Expression régulière
+
+en: Regular expression
+fr: Expression régulière
+
+en: Replace all
+fr: Tout remplacer
+
+en: Replace all matches
+fr: Remplacer toutes les correspondances
+
+en: Replace next match
+fr: Remplacer la correspondance suivante
+
+en: Replace text in cells (Ctrl+H)
+fr: Remplacer du texte dans les cellules (Ctrl+H)
+
+en: Replace with
+fr: Remplacer par
+
+en: Show the rows in their stored order again
+fr: Afficher de nouveau les lignes dans leur ordre enregistré
+
+en: Save Table As…
+fr: Enregistrer la table sous…
+
+en: Save as view
+fr: Enregistrer comme vue
+
+en: Create a view with the filters, sorting and display formats shown here
+fr: Créer une vue avec les filtres, le tri et les formats d'affichage visibles ici
+
+en: Save the table as it is shown now
+fr: Enregistrer la table telle qu'elle est affichée
+
+en: Table or view whose data is shown
+fr: Table ou vue dont les données sont affichées
+
+en: Text to search for, using the options next to it
+fr: Texte à chercher, avec les options à côté
+
+en: Replacement text
+fr: Texte de remplacement
+
+en: Upper and lower case must match
+fr: Les majuscules et minuscules doivent correspondre
+
+en: The found pattern must match the whole cell
+fr: Le motif trouvé doit correspondre à toute la cellule
+
+en: Filter by This Exact Value
+fr: Filtrer sur cette valeur exacte
+
+en: Whole Cell
+fr: Cellule entière
+
+# --- Browse Data: selection in the status bar ---
+
+en: . Sum: {sum}; Average: {average}; Min: {min}; Max: {max}
+fr: . Somme : {sum} ; Moyenne : {average} ; Min : {min} ; Max : {max}
+
+en: {rows} row(s), {columns} column(s)
+fr: {rows} ligne(s), {columns} colonne(s)
+
+# --- Execute SQL: tabs, find bar, editor menu, collations ---
+
+en: -- EXECUTING ALL IN '{tab}'\n--
+fr: -- EXÉCUTION DE TOUT DANS '{tab}'\n--
+
+en: -- EXECUTING LINE IN '{tab}'\n--
+fr: -- EXÉCUTION DE LA LIGNE DANS '{tab}'\n--
+
+en: -- EXECUTING SELECTION IN '{tab}'\n--
+fr: -- EXÉCUTION DE LA SÉLECTION DANS '{tab}'\n--
+
+en: Close Tab
+fr: Fermer l'onglet
+
+en: Close the database file (Ctrl+F4)
+fr: Fermer le fichier de base de données (Ctrl+F4)
+
+en: Do you want to save the changes made to the SQL file {file}?
+fr: Voulez-vous enregistrer les modifications apportées au fichier SQL {file} ?
+
+en: This SQL tab has changes. Save them in a new project file?
+fr: Cet onglet SQL a des modifications. Les enregistrer dans un nouveau fichier de projet ?
+
+en: Do you want to save the changes made to this SQL tab in the project file '{file}'?
+fr: Voulez-vous enregistrer les modifications de cet onglet SQL dans le fichier de projet '{file}' ?
+
+en: Duplicate Tab
+fr: Dupliquer l'onglet
+
+en: Find and Replace…
+fr: Rechercher et remplacer…
+
+en: Find…
+fr: Rechercher…
+
+en: Rename Tab
+fr: Renommer l'onglet
+
+en: Some SQL tabs have unsaved changes. Do you want to save them? SQL files are saved to their files, the other tabs in the project file.
+fr: Certains onglets SQL ont des modifications non enregistrées. Voulez-vous les enregistrer ? Les fichiers SQL sont enregistrés dans leurs fichiers, les autres onglets dans le fichier de projet.
+
+en: The file "{file}" was modified by another program. Do you want to reload it?
+fr: Le fichier « {file} » a été modifié par un autre programme. Voulez-vous le recharger ?
+
+en: Matches must be whole words
+fr: Les occurrences doivent être des mots entiers
+
+en: Whole Words
+fr: Mots entiers
+
+en: Reloading discards your changes.
+fr: Recharger abandonne vos modifications.
+
+# --- Main window: tabs, window layout, recent files, status bar ---
+
+en: All tabs are closed. Show them again from the View menu.
+fr: Tous les onglets sont fermés. Affichez-les à nouveau depuis le menu Affichage.
+
+en: Busy
+fr: Occupé
+
+en: Clear List
+fr: Effacer la liste
+
+en: Close Edit Pragmas and hide all docks
+fr: Fermer Éditer les pragmas et masquer tous les panneaux
+
+en: Ctrl+Shift+{n}: open read-only
+fr: Ctrl+Maj+{n} : ouvrir en lecture seule
+
+en: Docks at the Bottom
+fr: Docks en bas
+
+en: Docks on the Left
+fr: Docks à gauche
+
+en: Docks on the Right
+fr: Docks à droite
+
+en: Docks at the Top
+fr: Docks en haut
+
+en: Reset Window Layout
+fr: Rétablir la disposition des fenêtres
+
+en: SQL is being executed
+fr: Du SQL est en cours d'exécution
+
+en: Simplify Window Layout
+fr: Simplifier la disposition des fenêtres
+
+en: The database file was changed by another program; the data was refreshed.
+fr: Le fichier de base de données a été modifié par un autre programme ; les données ont été actualisées.
+
+en: The text encoding of the database
+fr: L'encodage du texte de la base de données
+
+en: Top
+fr: Haut
+
+en: Window Layout
+fr: Disposition des fenêtres
+
+# --- Preferences ---
+
+en: "Double quotes" (standard SQL, recommended)
+fr: "Guillemets doubles" (SQL standard, recommandé)
+
+en: Always start in this folder
+fr: Toujours commencer dans ce dossier
+
+en: Ask whether to save changed SQL tabs that are not linked to a file in a project file when quitting
+fr: Demander, en quittant, s'il faut enregistrer dans un fichier de projet les onglets SQL modifiés qui ne sont liés à aucun fichier
+
+en: At character boundaries
+fr: Aux limites de caractères
+
+en: At whitespace boundaries
+fr: Aux limites d'espaces
+
+en: At word boundaries
+fr: Aux limites de mots
+
+en: Open the most recent database when DB Viewer starts
+fr: Ouvrir la base de données la plus récente au démarrage de DB Viewer
+
+en: Choose a folder
+fr: Choisir un dossier
+
+en: Show a close button on each tab
+fr: Afficher un bouton de fermeture sur chaque onglet
+
+en: Code completion
+fr: Complétion du code
+
+en: DB file extensions:
+fr: Extensions des fichiers de base de données :
+
+en: Data Browser
+fr: Navigateur de données
+
+en: Database
+fr: Base de données
+
+en: Database encoding
+fr: Encodage de la base de données
+
+en: Font size of the Database Structure tab
+fr: Taille de police de l'onglet Structure de la base
+
+en: Default field type
+fr: Type de champ par défaut
+
+en: Default location
+fr: Emplacement par défaut
+
+en: Delay time (ms)
+fr: Délai (ms)
+
+en: Turn off the REGEXP function
+fr: Désactiver la fonction REGEXP
+
+en: Do not provide the REGEXP function (also used by /pattern/ filters). Takes effect when a database is opened.
+fr: Ne pas fournir la fonction REGEXP (aussi utilisée par les filtres /motif/). Prend effet à l'ouverture d'une base de données.
+
+en: Error indicators
+fr: Indicateurs d'erreur
+
+en: Escape character
+fr: Caractère d'échappement
+
+en: Export Settings…
+fr: Exporter les réglages…
+
+en: Extensions
+fr: Extensions
+
+en: File name patterns of the Open Database dialog, separated by spaces, e.g. *.db *.sqlite
+fr: Motifs de noms de fichier de la boîte de dialogue Ouvrir une base de données, séparés par des espaces, p. ex. *.db *.sqlite
+
+en: Font size
+fr: Taille de police
+
+en: Foreign keys
+fr: Clés étrangères
+
+en: Formatted
+fr: Formaté
+
+en: General
+fr: Général
+
+en: Horizontal tiling
+fr: Disposition côte à côte
+
+en: Import Settings…
+fr: Importer les réglages…
+
+en: Write SQL keywords in capitals
+fr: Écrire les mots-clés SQL en majuscules
+
+en: Loading other extensions is not supported for security reasons.
+fr: Le chargement d'autres extensions n'est pas pris en charge pour des raisons de sécurité.
+
+en: Max Recent Files:
+fr: Nombre max. de fichiers récents :
+
+en: Most characters shown in a cell of the grid
+fr: Nombre maximal de caractères affichés dans une cellule de la grille
+
+en: NULL
+fr: NULL
+
+en: Never
+fr: Jamais
+
+en: Normal size
+fr: Taille normale
+
+en: Show just the icon
+fr: Afficher seulement l'icône
+
+en: Show just the text
+fr: Afficher seulement le texte
+
+en: Ask whether to keep SQL tabs in a new project file
+fr: Demander s'il faut garder les onglets SQL dans un nouveau fichier de projet
+
+en: Quotes for identifiers
+fr: Guillemets des identifiants
+
+en: Regular
+fr: Normal
+
+en: Remember last location
+fr: Mémoriser le dernier emplacement
+
+en: Remember last location for current session only
+fr: Mémoriser le dernier emplacement pour la session actuelle seulement
+
+en: Show schema statements on one line
+fr: Afficher les instructions du schéma sur une ligne
+
+en: Results font size
+fr: Taille de police des résultats
+
+en: SQL
+fr: SQL
+
+en: SQL run each time a database is opened
+fr: SQL exécuté à chaque ouverture d'une base de données
+
+en: Save these settings to a file
+fr: Enregistrer ces réglages dans un fichier
+
+en: Settings exported to {path}.
+fr: Réglages exportés vers {path}.
+
+en: Settings files
+fr: Fichiers de réglages
+
+en: Settings imported. Press OK to use them.
+fr: Réglages importés. Appuyez sur OK pour les utiliser.
+
+en: Draw images inside cells
+fr: Dessiner les images dans les cellules
+
+en: Show the data again when another program changes a database that is opened read-only
+fr: Afficher à nouveau les données quand un autre programme modifie une base de données ouverte en lecture seule
+
+en: Show the editor and the results side by side
+fr: Afficher l'éditeur et les résultats côte à côte
+
+en: Most characters shown per cell
+fr: Nombre maximal de caractères affichés par cellule
+
+en: Tab size
+fr: Taille de tabulation
+
+en: The file is not a DB Viewer settings file.
+fr: Le fichier n'est pas un fichier de réglages de DB Viewer.
+
+en: The file is too large to be a settings file.
+fr: Le fichier est trop volumineux pour être un fichier de réglages.
+
+en: The image could not be read.
+fr: L'image n'a pas pu être lue.
+
+en: The quotes that auto-completion writes around names that need them
+fr: Les guillemets que la complétion automatique place autour des noms qui en ont besoin
+
+en: Text to the right of the icon
+fr: Texte à droite de l'icône
+
+en: Text below the icon
+fr: Texte sous l'icône
+
+en: Row limit for auto-completion and selection totals
+fr: Limite de lignes pour l'autocomplétion et les totaux de la sélection
+
+en: Time after the last key press before a filter is applied
+fr: Délai après la dernière frappe avant qu'un filtre ne soit appliqué
+
+en: Toolbar style:
+fr: Style de barre d'outils :
+
+en: Turn on foreign key checks when a database is opened
+fr: Activer la vérification des clés étrangères à l'ouverture d'une base de données
+
+en: Underline the part of the SQL that caused an error
+fr: Souligner la partie du SQL qui a causé une erreur
+
+en: Use Ctrl+Shift+1 … 9 to open recent files read-only
+fr: Utiliser Ctrl+Maj+1 … 9 pour ouvrir les fichiers récents en lecture seule
+
+en: Indent with tab characters
+fr: Indenter avec des tabulations
+
+en: When off, the Tab key inserts spaces up to the next tab stop
+fr: Si désactivé, la touche Tab insère des espaces jusqu'à la tabulation suivante
+
+en: When read-only, refresh on changed file
+fr: En lecture seule, actualiser quand le fichier change
+
+en: Wrap lines
+fr: Retour à la ligne
+
+en: Write it before an operator character to search for that character, e.g. \\=1
+fr: Écrivez-le avant un caractère d'opérateur pour rechercher ce caractère, p. ex. \\=1
+
+en: [Square brackets]
+fr: [Crochets]
+
+en: `Grave accents`
+fr: `Accents graves`
+
+en: {kind}: text / background colour
+fr: {kind} : couleur du texte / de l'arrière-plan
+
+# --- Database Structure and DB Schema dock ---
+
+en: Browsables
+fr: Consultables
+
+en: Clipboard/Drop Options
+fr: Options de copie/dépôt
+
+en: Copy as set in Clipboard/Drop Options
+fr: Copier selon les options de copie/dépôt
+
+en: Edit Index {name}
+fr: Éditer l'index {name}
+
+en: Edit Trigger {name}
+fr: Éditer le déclencheur {name}
+
+en: Edit View {name}
+fr: Éditer la vue {name}
+
+en: Edit the statements and execute them to change the object.
+fr: Modifiez les instructions et exécutez-les pour changer l'objet.
+
+en: Enquoted Names
+fr: Noms entre guillemets
+
+en: INSERT Statement
+fr: Instruction INSERT
+
+en: Just Names
+fr: Noms seuls
+
+en: Modify Index
+fr: Modifier l'index
+
+en: Modify Trigger
+fr: Modifier le déclencheur
+
+en: Modify View
+fr: Modifier la vue
+
+en: Print the structure of the database (Ctrl+P)
+fr: Imprimer la structure de la base de données (Ctrl+P)
+
+en: Printing is available in the Database Structure, Browse Data and Execute SQL tabs.
+fr: L'impression est disponible dans les onglets Structure de la base de données, Parcourir les données et Exécuter le SQL.
+
+en: Qualified Names
+fr: Noms qualifiés
+
+en: Reload the database structure (F5)
+fr: Recharger la structure de la base de données (F5)
+
+en: SELECT Statement
+fr: Instruction SELECT
+
+en: Write names in quotes
+fr: Écrire les noms entre guillemets
+
+en: Write names with their table (and database)
+fr: Écrire les noms avec leur table (et leur base de données)
+
+# --- Dialogs: import, export, index, compact ---
+
+en: Abort import
+fr: Abandonner l'importation
+
+en: Add expression column
+fr: Ajouter une colonne d'expression
+
+en: Advanced
+fr: Avancé
+
+en: An expression column must not contain ';'.
+fr: Une colonne d'expression ne doit pas contenir ';'.
+
+en: File to import
+fr: Fichier à importer
+
+en: Name of the file to write
+fr: Nom du fichier à écrire
+
+en: Conflict strategy:
+fr: Stratégie en cas de conflit :
+
+en: Data type detection
+fr: Détection du type de données
+
+en: Import the SQL file into a new database file?\nChoose No to run it on the database that is open now.
+fr: Importer le fichier SQL dans un nouveau fichier de base de données ?\nChoisissez Non pour l'exécuter sur la base de données ouverte.
+
+en: Encoding:
+fr: Encodage :
+
+en: Stop when a value is missing
+fr: Arrêter quand une valeur manque
+
+en: File {file} already exists. Please choose a different name.
+fr: Le fichier {file} existe déjà. Veuillez choisir un autre nom.
+
+en: Ignore default values
+fr: Ignorer les valeurs par défaut
+
+en: Ignore row
+fr: Ignorer la ligne
+
+en: Index an SQL expression instead of a column
+fr: Indexer une expression SQL au lieu d'une colonne
+
+en: Missing value for the NOT NULL column '{column}' in line {line}.
+fr: Valeur manquante pour la colonne NOT NULL '{column}' à la ligne {line}.
+
+en: Several rows in each INSERT (VALUES lists)
+fr: Plusieurs lignes dans chaque INSERT (listes VALUES)
+
+en: Other
+fr: Autre
+
+en: Please write or revert the changes of the open database first.
+fr: Veuillez d'abord écrire ou annuler les modifications de la base de données ouverte.
+
+en: Read numbers with a decimal comma, like 1 234,5
+fr: Lire les nombres avec une virgule décimale, comme 1 234,5
+
+en: Remove this expression column
+fr: Supprimer cette colonne d'expression
+
+en: Replace existing row
+fr: Remplacer la ligne existante
+
+en: Replace non-alphanumeric characters in column names
+fr: Remplacer les caractères non alphanumériques dans les noms de colonnes
+
+en: Select the databases to compact:
+fr: Sélectionnez les bases de données à compacter :
+
+en: Stop the import at an empty field of a NOT NULL column without default value
+fr: Arrêter l'importation sur un champ vide d'une colonne NOT NULL sans valeur par défaut
+
+en: The file is too large to be converted from its encoding.
+fr: Le fichier est trop volumineux pour être converti depuis son encodage.
+
+en: Use INTEGER and REAL for columns with numbers; when off, all columns of a new table are TEXT
+fr: Utiliser INTEGER et REAL pour les colonnes contenant des nombres ; si désactivé, toutes les colonnes d'une nouvelle table sont TEXT
+
+en: Read numbers in the local format
+fr: Lire les nombres au format local
+
+en: Compacting writes all pending changes to the database first.
+fr: Le compactage écrit d'abord toutes les modifications en attente dans la base.
+
+en: When importing into an existing table, empty fields stay empty instead of getting the default value of the column
+fr: Lors d'une importation dans une table existante, les champs vides restent vides au lieu de recevoir la valeur par défaut de la colonne
+
+en: expression, e.g. lower(name)
+fr: expression, p. ex. lower(name)
+
+# --- Edit Database Cell additions ---
+
+en: Copy Hex and Characters
+fr: Copier l'hexadécimal et les caractères
+
+en: Editing row={row}, column={column}
+fr: Édition de ligne={row}, colonne={column}
+
+en: Evaluation
+fr: Évaluation
+
+en: Fit to window
+fr: Ajuster à la fenêtre
+
+en: Open in default application
+fr: Ouvrir dans l'application par défaut
+
+en: Original size
+fr: Taille d'origine
+
+en: RTL Text
+fr: Texte de droite à gauche
+
+en: Save file reference…
+fr: Enregistrer une référence de fichier…
+
+en: Store the name of a file in this cell instead of its contents
+fr: Enregistrer dans cette cellule le nom d'un fichier au lieu de son contenu
+
+en: The cell editor contains data that has not been applied to the database yet.\nDo you want to apply the edited data to the cell it came from?
+fr: L'éditeur de cellule contient des données qui n'ont pas encore été appliquées à la base de données.\nVoulez-vous appliquer les données modifiées à la cellule d'où elles proviennent ?
+
+en: The data is not valid. Do you really want to apply it to the cell?
+fr: Les données ne sont pas valides. Voulez-vous vraiment les appliquer à la cellule ?
+
+en: The expression could not be evaluated: {e}
+fr: L'expression n'a pas pu être évaluée : {e}
+
+en: The cell editor has changes that are not applied
+fr: L'éditeur de cellule a des modifications non appliquées
+
+en: Zoom
+fr: Zoom
+
+# --- Plot dock additions ---
+
+en: Automatic
+fr: Automatique
+
+en: BMP image
+fr: Image BMP
+
+en: Bars of a label X axis are stacked instead of side by side
+fr: Les barres d'un axe X à étiquettes sont empilées au lieu d'être côte à côte
+
+en: Date/Time
+fr: Date/Heure
+
+en: Fixed number format
+fr: Format de nombre fixe
+
+en: JPEG image
+fr: Image JPEG
+
+en: Label
+fr: Étiquette
+
+en: Logarithmic scale (X)
+fr: Échelle logarithmique (X)
+
+en: Logarithmic scale (Y)
+fr: Échelle logarithmique (Y)
+
+en: Numeric
+fr: Numérique
+
+en: Open the plot as an image to print it
+fr: Ouvrir le graphique comme image pour l'imprimer
+
+en: Show legend
+fr: Afficher la légende
+
+en: Stacked bars
+fr: Barres empilées
+
+en: Write the axis numbers without abbreviations
+fr: Écrire les nombres des axes sans abréviations
+
+en: X axis:
+fr: Axe X :
+
+# --- Browse Data grid additions ---
+
+en: Align Left
+fr: Aligner à gauche
+
+en: Align Right
+fr: Aligner à droite
+
+en: 16-byte GUID to text
+fr: GUID de 16 octets en texte
+
+en: Bold (Ctrl+B)
+fr: Gras (Ctrl+B)
+
+en: Center Horizontally
+fr: Centrer horizontalement
+
+en: Remove All Conditional Formats
+fr: Supprimer tous les formats conditionnels
+
+en: Copy column name
+fr: Copier le nom de la colonne
+
+en: Equal to
+fr: Égal à
+
+en: Hide Columns
+fr: Masquer les colonnes
+
+en: In range
+fr: Dans l'intervalle
+
+en: Is NULL
+fr: Est NULL
+
+en: Is empty
+fr: Est vide
+
+en: Is not NULL
+fr: N'est pas NULL
+
+en: Is not empty
+fr: N'est pas vide
+
+en: Opening '{value}'…
+fr: Ouverture de '{value}'…
+
+en: Select column
+fr: Sélectionner la colonne
+
+en: Set Filter Expression
+fr: Définir l'expression de filtre
+
+en: Underline (Ctrl+U)
+fr: Souligné (Ctrl+U)
+
+en: Base a Conditional Format on This
+fr: Créer un format conditionnel à partir de ceci
+
+en: Value is not a valid URL or filename: {value}
+fr: La valeur n'est pas une URL ou un nom de fichier valide : {value}
+
+en: Microseconds since 1601 to date
+fr: Microsecondes depuis 1601 en date
+
+en: Microseconds since 1601 to local time
+fr: Microsecondes depuis 1601 en heure locale
+
+# --- Foreign key values ---
+
+en: No matching value
+fr: Aucune valeur correspondante
+
+# --- Unlock view editing ---
+
+en: Edit this view, using this column to identify the rows. The view needs INSTEAD OF triggers.
+fr: Éditer cette vue en utilisant cette colonne pour identifier les lignes. La vue nécessite des déclencheurs INSTEAD OF.
+
+en: Lock view editing
+fr: Verrouiller l'édition de la vue
+
+en: The view can be edited now; rows are identified by '{key}'. Editing needs INSTEAD OF triggers on the view.
+fr: La vue peut maintenant être éditée ; les lignes sont identifiées par '{key}'. L'édition nécessite des déclencheurs INSTEAD OF sur la vue.
+
+en: Unlock view editing
+fr: Déverrouiller l'édition de la vue
+
+# --- Find All ---
+
+en: Find All
+fr: Tout rechercher
+
+en: Mark all matches
+fr: Marquer toutes les correspondances
+
+en: {n} found
+fr: {n} trouvé(s)
+
+# --- Font sizes, Sort Keys, reloading SQL files ---
+
+en: Font size:
+fr: Taille de police :
+
+en: Ignore any external change of the file without asking
+fr: Ignorer toute modification externe du fichier sans demander
+
+en: Asking resumes once the file is changed and saved.
+fr: La question reviendra quand le fichier aura été modifié et enregistré.
+
+en: No to All
+fr: Non à tout
+
+en: Reload the file on any external change without asking
+fr: Recharger le fichier à chaque modification externe sans demander
+
+en: Sort Keys
+fr: Trier les clés
+
+en: Sort the keys of JSON objects when the data is formatted
+fr: Trier les clés des objets JSON quand les données sont mises en forme
+
+en: Use an own font size
+fr: Utiliser une taille de police propre
+
+en: Yes to All
+fr: Oui à tout
+
+# --- Several CSV files ---
+
+en: Each file is imported into a table named after it
+fr: Chaque fichier est importé dans une table portant son nom
+
+en: Import each file into a table named after it
+fr: Importer chaque fichier dans une table portant son nom
+
+en: Imported {n} rows from {files} files.
+fr: {n} lignes importées depuis {files} fichiers.
+
+en: Match Similar
+fr: Sélectionner les similaires
+
+en: Select the files with the same columns as the shown one
+fr: Sélectionner les fichiers ayant les mêmes colonnes que celui affiché
+
+en: Separate tables
+fr: Tables séparées
+
+# --- Row heights ---
+
+en: Fit row heights to contents
+fr: Ajuster la hauteur des lignes au contenu
+
+en: Make the rows tall enough for values with several lines
+fr: Rendre les lignes assez hautes pour les valeurs sur plusieurs lignes
+
+# --- Plot: Date, Time and PDF ---
+
+en: Date
+fr: Date
+
+en: PDF document
+fr: Document PDF
+
+en: Time
+fr: Heure
+
+# --- Edit Index ---
+
+en: Edit Index Definition
+fr: Éditer la définition de l'index
+
+en: Index '{name}' changed.
+fr: Index '{name}' modifié.
+
+en: Move down
+fr: Descendre
+
+en: Move up
+fr: Monter
+
+# --- Selection only ---
+
+en: Search and replace only in the text that was selected when this was checked
+fr: Rechercher et remplacer seulement dans le texte qui était sélectionné quand cette option a été cochée
+
+en: Select the text to search in first.
+fr: Sélectionnez d'abord le texte dans lequel rechercher.
+
+en: Selection only
+fr: Sélection seulement
+
+# --- Printing cell images ---
+
+en: Text is printed from the web browser; images are opened in the image viewer to print them
+fr: Le texte est imprimé depuis le navigateur web ; les images sont ouvertes dans la visionneuse d'images pour être imprimées
+
+# --- Word wrap in cells ---
+
+en: Wrap long text in cells
+fr: Couper le texte long dans les cellules
+
+en: Long text in a cell continues on the next line.
+fr: Le texte long d'une cellule continue sur la ligne suivante.
+
+# --- Wrap around in the SQL find bar ---
+
+en: Wrap around
+fr: Recommencer au début
+
+en: At the end of the text, continue searching from the other end
+fr: À la fin du texte, continuer la recherche depuis l'autre extrémité
+
+# --- CSV export: other line ends ---
+
+en: The characters written at the end of each line
+fr: Les caractères écrits à la fin de chaque ligne
+
+# --- Export SQL: Keep original CREATE statements ---
+
+en: Write CREATE statements as stored
+fr: Écrire les instructions CREATE telles qu'enregistrées
+
+en: Write the statements as they were written when the objects were created (with comments) instead of in DB Viewer's layout
+fr: Écrire les instructions telles qu'elles ont été écrites à la création des objets (avec les commentaires) au lieu de la mise en page de DB Viewer
+
+# --- Plot: axis type per column ---
+
+en: Axis Type
+fr: Type d'axe
+
+en: Only columns with numbers can be plotted on a Y axis
+fr: Seules les colonnes contenant des nombres peuvent être tracées sur un axe Y
+
+# --- Custom display format checks ---
+
+en: Custom display format must contain a function call applied to {column}
+fr: Un format d'affichage personnalisé doit contenir un appel de fonction appliqué à {column}
+
+en: Custom display format must return only one column but it returned {n}.
+fr: Un format d'affichage personnalisé ne doit renvoyer qu'une seule colonne, mais il en a renvoyé {n}.
+
+en: Error in custom display format. Message from database engine:\n\n{e}
+fr: Erreur dans le format d'affichage personnalisé. Message du moteur de base de données :\n\n{e}
+
+# --- Find and Replace dialog (Execute SQL) ---
+
+en: Find and Replace
+fr: Rechercher et remplacer
+
+en: Find text:
+fr: Rechercher le texte :
+
+en: Replace with:
+fr: Remplacer par :
+
+en: Match exact case
+fr: Respecter la casse
+
+en: Whole words only
+fr: Mots entiers seulement
+
+en: Search backwards
+fr: Rechercher vers l'arrière
+
+en: Search towards the start of the text instead of towards the end
+fr: Chercher vers le début du texte au lieu de la fin
+
+en: When checked, the pattern to find is searched only in the current selection.
+fr: Si coché, le motif est recherché seulement dans la sélection actuelle.
+
+en: Use regular expressions
+fr: Utiliser des expressions régulières
+
+en: Find Next
+fr: Suivant
+
+en: Go to the next match after the cursor (or before it, when searching backwards)
+fr: Aller à l'occurrence suivant le curseur (ou le précédant, en recherche arrière)
+
+en: Mark every match in the text
+fr: Marquer chaque occurrence dans le texte
+
+en: Replace every match in the text
+fr: Remplacer chaque occurrence dans le texte
+
+# --- Collation needed ---
+
+en: Ask before creating unknown collations
+fr: Demander avant de créer des collations inconnues
+
+en: A database can need a collation function that DB Viewer does not know; it can then be replaced by a simple text comparison
+fr: Une base de données peut nécessiter une fonction de collation que DB Viewer ne connaît pas ; elle peut alors être remplacée par une simple comparaison de texte
+
+en: Collation needed! Proceed?
+fr: Collation nécessaire ! Continuer ?
+
+en: A table in this database requires a special collation function '{name}' that this application can't provide without further knowledge.\nIf you choose to proceed, be aware bad things can happen to your database.\nCreate a backup!
+fr: Une table de cette base de données nécessite une fonction de collation spéciale '{name}' que cette application ne peut pas fournir sans plus d'informations.\nSi vous choisissez de continuer, sachez que votre base de données peut subir des dommages.\nFaites une sauvegarde !
+
+en: Yes, and don't ask again
+fr: Oui, et ne plus demander
+
+en: Create unknown collations without asking (Preferences > Database)
+fr: Créer les collations inconnues sans demander (Préférences > Base de données)
+
+# --- Edit Table: constraint columns ---
+
+en: Available
+fr: Disponibles
+
+en: Selected
+fr: Sélectionnées
+
+en: Add this column
+fr: Ajouter cette colonne
+
+en: Remove this column
+fr: Retirer cette colonne
+
+# --- Toolbar styles per area ---
+
+en: Main Window
+fr: Fenêtre principale
+
+# --- Row count ---
+
+en: determining row count…
+fr: comptage des lignes…
+
+en: {first} – {last} of ≥ {total}
+fr: {first} – {last} sur ≥ {total}
+
+en: {first} – {last} of {total} (clipped at {limit} rows)
+fr: {first} – {last} sur {total} (limité à {limit} lignes)
+
+# --- Edit Database Cell: open with ---
+
+en: Open the contents of this cell in the default application; changes saved there can be applied to the cell
+fr: Ouvrir le contenu de cette cellule dans l'application par défaut ; les modifications qui y sont enregistrées peuvent être appliquées à la cellule
+
+en: Open with
+fr: Ouvrir avec
+
+en: Open the contents of this cell in an application you choose
+fr: Ouvrir le contenu de cette cellule dans une application de votre choix
+
+en: No application for this kind of data
+fr: Aucune application pour ce type de données
+
+en: Other Application
+fr: Autre application
+
+en: Open in application
+fr: Ouvrir dans l'application
+
+en: Open the link (http, https, ftp, mailto) or the file named in this cell
+fr: Ouvrir le lien (http, https, ftp, mailto) ou le fichier indiqué dans cette cellule
+
+en: The data of this cell is open in another application. Save it there, then apply it to the cell.
+fr: Les données de cette cellule sont ouvertes dans une autre application. Enregistrez-les là-bas, puis appliquez-les à la cellule.
+
+en: Apply Saved Data
+fr: Appliquer les données enregistrées
+
+en: Store the file saved in the other application in this cell
+fr: Enregistrer dans cette cellule le fichier enregistré dans l'autre application
+
+en: Keep the cell as it is
+fr: Laisser la cellule telle quelle
+
+en: '{name}' has no program to start.
+fr: '{name}' n'a aucun programme à lancer.
+
+en: Could not start '{name}': {e}
+fr: Impossible de lancer '{name}' : {e}
+
+en: The command of '{name}' has an unclosed quote.
+fr: La commande de '{name}' a un guillemet non fermé.
+
+# --- Display format: geometry ---
+
+en: SpatiaLite geometry as an SVG picture
+fr: Géométrie SpatiaLite en image SVG
+
+# --- Font families ---
+
+en: Font
+fr: Police
+
+en: Font:
+fr: Police :
+
+en: SQL editor font
+fr: Police de l'éditeur SQL
+
+en: Finding the installed fonts…
+fr: Recherche des polices installées…
+
+en: Rename Data Browser
+fr: Renommer le navigateur de données
+
+en: Close Data Browser
+fr: Fermer le navigateur de données
+
+en: Set a new name for the data browser. An empty name shows the table name again.
+fr: Définir un nouveau nom pour le navigateur de données. Un nom vide affiche de nouveau le nom de la table.
+
+en: The clipboard holds more cells than are selected.\nPaste all of them anyway?
+fr: Le presse-papiers contient plus de cellules que la sélection.\nColler quand même toutes les cellules ?
+
+en: Add to Filter
+fr: Ajouter au filtre
+
+en: Set to NULL
+fr: Définir à NULL
+
+en: Copy the CREATE statement and, for a table, INSERT statements with its data
+fr: Copier l'instruction CREATE et, pour une table, des instructions INSERT avec ses données
+
+en: Add New Record
+fr: Ajouter un nouvel enregistrement
+
+en: Replace all the values you typed with the defaults?
+fr: Remplacer toutes les valeurs saisies par les valeurs par défaut ?
+
+en: Auto-increment
+fr: Incrémentation automatique
+
+en: Type the values of the new row. Bold fields must have a value.
+fr: Saisissez les valeurs de la nouvelle ligne. Les champs en gras doivent avoir une valeur.
+
+en: Error adding record. Message from database engine:\n\n{e}
+fr: Erreur lors de l'ajout de l'enregistrement. Message du moteur de base de données :\n\n{e}
+
+en: Unique constraint
+fr: Contrainte d'unicité
+
+en: The values of the new row. Default values that are left unchanged are filled in by the database.
+fr: Les valeurs de la nouvelle ligne. Les valeurs par défaut laissées inchangées sont remplies par la base.
+
+en: Check constraint: {check}
+fr: Contrainte CHECK : {check}
+
+en: Default value: {default}
+fr: Valeur par défaut : {default}
+
+en: Foreign key: {fk}
+fr: Clé étrangère : {fk}
+
+en: A table with the name '{table}' already exists in schema '{schema}'.
+fr: Une table nommée « {table} » existe déjà dans le schéma « {schema} ».
+
+en: Choose another database to move the table there, with its indices and triggers
+fr: Choisissez une autre base de données pour y déplacer la table, avec ses index et déclencheurs
+
+en: The database the table is created in
+fr: La base de données dans laquelle la table est créée
+
+en: Import CSV file(s)…
+fr: Importer un ou des fichiers CSV…
+
+en: Open a Database or Project
+fr: Ouvrir une base de données ou un projet
+
+en: Select the action to apply to the dropped file(s).\nNote: only 'Import' will process more than one file.
+fr: Choisissez l'action à appliquer au(x) fichier(s) déposé(s).\nRemarque : seule l'importation traite plus d'un fichier.
+
+en: Opened '{name}' from recent file list
+fr: « {name} » ouvert depuis la liste des fichiers récents
+
+en: Opened '{name}' in read-only mode from recent file list
+fr: « {name} » ouvert en lecture seule depuis la liste des fichiers récents
+
+en: StepLeft
+fr: Escalier à gauche
+
+en: StepRight
+fr: Escalier à droite
+
+en: StepCenter
+fr: Escalier centré
+
+en: Disc
+fr: Disque
+
+en: Star
+fr: Étoile
+
+en: Triangle
+fr: Triangle
+
+en: TriangleInverted
+fr: Triangle inversé
+
+en: CrossSquare
+fr: Croix dans un carré
+
+en: PlusSquare
+fr: Plus dans un carré
+
+en: CrossCircle
+fr: Croix dans un cercle
+
+en: PlusCircle
+fr: Plus dans un cercle
+
+en: Peace
+fr: Symbole de paix
+
+en: Other (code)
+fr: Autre (code)
+
+en: Other (printable)
+fr: Autre (imprimable)
+
+en: The Unicode code of the character, e.g. 9 for a tab
+fr: Le code Unicode du caractère, par ex. 9 pour une tabulation
+
+en: The data contains too many control characters to read it with this separator or quote character.
+fr: Les données contiennent trop de caractères de contrôle pour être lues avec ce séparateur ou ce guillemet.
+
+# --- Syntax highlighting and INI settings files ---
+
+en: Syntax highlighting
+fr: Coloration syntaxique
+
+en: Context
+fr: Contexte
+
+en: Keyword
+fr: Mot-clé
+
+en: Function
+fr: Fonction
+
+en: Comment
+fr: Commentaire
+
+en: Identifier
+fr: Identifiant
+
+en: String
+fr: Chaîne
+
+en: Current line
+fr: Ligne courante
+
+en: Foreground
+fr: Premier plan
+
+en: Selection background
+fr: Arrière-plan de la sélection
+
+en: Selection foreground
+fr: Premier plan de la sélection
+
+en: Highlight
+fr: Surbrillance
+
+en: Use the colour of the application style
+fr: Utiliser la couleur du style de l'application
+
+en: Initialization File (*.ini)
+fr: Fichier d'initialisation (*.ini)
+
+en: Read settings from a file written by Export Settings or from an INI settings file
+fr: Lire les réglages depuis un fichier écrit par Exporter les réglages ou depuis un fichier de réglages INI
+
+en: Nothing was changed: the column(s) {columns} only take numbers (type INTEGER or REAL), but the new value is not a number.
+fr: Rien n'a été modifié : la ou les colonnes {columns} n'acceptent que des nombres (type INTEGER ou REAL), mais la nouvelle valeur n'est pas un nombre.
+
+en: Changing pragmas or compacting first writes all pending changes to the database.\nContinue?
+fr: Modifier les pragmas ou compacter écrit d'abord toutes les modifications en attente dans la base.\nContinuer ?
+
+en: Execution stopped by the user
+fr: Exécution arrêtée par l'utilisateur
+
+en: The content of the clipboard is smaller than the range selected.\nDo you want to insert it anyway?
+fr: Le contenu du presse-papiers est plus petit que la plage sélectionnée.\nVoulez-vous quand même l'insérer ?
+
+en: The field '{name}' cannot be removed while it is used by: {sql}\nChange or remove that constraint first.
+fr: Le champ '{name}' ne peut pas être supprimé tant qu'il est utilisé par : {sql}\nModifiez ou supprimez d'abord cette contrainte.
+
+en: The field '{name}' is NOT NULL, but {n} row(s) have no value for it. Give it a default value, or fill in these rows first.
+fr: Le champ '{name}' est NOT NULL, mais {n} ligne(s) n'ont pas de valeur pour lui. Donnez-lui une valeur par défaut, ou remplissez d'abord ces lignes.
+
+en: The database '{path}' of the project was not found. Where is it?
+fr: La base de données '{path}' du projet est introuvable. Où se trouve-t-elle ?
+
+en: The database '{path}' of the project was not found. Only the SQL tabs of the project were opened.
+fr: La base de données '{path}' du projet est introuvable. Seuls les onglets SQL du projet ont été ouverts.
+
+en: Page Size: SQLite kept the old value. The page size cannot be changed while the journal mode is WAL.
+fr: Taille de page : SQLite a conservé l'ancienne valeur. La taille de page ne peut pas être modifiée tant que le mode de journal est WAL.
+
+en: -- EXECUTING FILE '{file}'\n--
+fr: -- EXÉCUTION DU FICHIER '{file}'\n--
+
+en: Line {line}: {e}
+fr: Ligne {line} : {e}
+
+en: The table '{table}' does not exist.
+fr: La table '{table}' n'existe pas.
+
+en: The database file was replaced by another program; it was opened again.
+fr: Le fichier de la base de données a été remplacé par un autre programme ; il a été rouvert.
+
+en: Nothing was changed: the column(s) {columns} are NOT NULL and need a value; an empty value is not allowed there.
+fr: Rien n'a été modifié : la ou les colonnes {columns} sont NOT NULL et ont besoin d'une valeur ; une valeur vide n'y est pas autorisée.
+
+en: The field '{name}' is NOT NULL, so it needs a default value: rows added without a value for it would be refused. Enter a default value, e.g. {example}.
+fr: Le champ '{name}' est NOT NULL et a donc besoin d'une valeur par défaut : les lignes ajoutées sans valeur pour lui seraient refusées. Saisissez une valeur par défaut, par ex. {example}.
+
+en: This is one of SQLite's own tables, which SQLite manages and does not let you change or delete. sqlite_sequence keeps the largest AUTOINCREMENT value of each table, so that values are never used twice; it is created when a table has AUTOINCREMENT. Its rows can be edited to reset a counter.
+fr: Ceci est l'une des tables propres à SQLite, que SQLite gère et ne permet ni de modifier ni de supprimer. sqlite_sequence conserve la plus grande valeur AUTOINCREMENT de chaque table, afin que les valeurs ne soient jamais réutilisées ; elle est créée lorsqu'une table a AUTOINCREMENT. Ses lignes peuvent être modifiées pour réinitialiser un compteur.
+
+en: Clear the search
+fr: Effacer la recherche

@@ -1,0 +1,4 @@
+AGENTS.md
+target*
+test_db/tmp_*
+test_db/test.db

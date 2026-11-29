@@ -1,0 +1,3425 @@
+# Simplified Chinese translation of DB Viewer.
+#
+# Format: pairs of lines, "en: <English text>" followed by "zh: <Simplified Chinese
+# text>". In the texts, \n is a line break and \\ a backslash. Names in
+# braces, such as {path}, are filled in by the program and must be kept.
+# See README.md in this folder.
+
+# --- JSON and XML checks (cell_format.rs) ---
+
+en: {message} (line {line}, column {column})
+zh: {message}（第 {line} 行，第 {column} 列）
+
+en: Expected '{c}'
+zh: 应为 '{c}'
+
+en: Too deeply nested
+zh: 嵌套过深
+
+en: Expected a string as object key
+zh: 对象键应为字符串
+
+en: Expected ',' or '}'
+zh: 应为 ',' 或 '}'
+
+en: Expected ',' or ']'
+zh: 应为 ',' 或 ']'
+
+en: Expected a JSON value
+zh: 应为 JSON 值
+
+en: Unexpected end of the text
+zh: 文本意外结束
+
+en: Unterminated string
+zh: 字符串未结束
+
+en: Invalid \\u escape
+zh: 无效的 \\u 转义
+
+en: Invalid escape sequence
+zh: 无效的转义序列
+
+en: Control character in string
+zh: 字符串中有控制字符
+
+en: Invalid number
+zh: 无效的数字
+
+en: '&' must start a reference such as &amp;
+zh: '&' 必须开始一个引用，例如 &amp;
+
+en: Unknown reference '&{name};'
+zh: 未知的引用 '&{name};'
+
+en: Attributes must be separated by white space
+zh: 属性之间必须用空白分隔
+
+en: Invalid attribute name
+zh: 无效的属性名
+
+en: Duplicate attribute '{name}'
+zh: 重复的属性 '{name}'
+
+en: Attribute '{name}' needs a value
+zh: 属性 '{name}' 需要一个值
+
+en: Attribute values must be quoted
+zh: 属性值必须加引号
+
+en: '<' is not allowed in attribute values
+zh: 属性值中不允许出现 '<'
+
+en: Unterminated attribute value
+zh: 属性值未结束
+
+en: ']]>' is not allowed in text
+zh: 文本中不允许出现 ']]>'
+
+en: '<' inside a tag
+zh: 标签内出现 '<'
+
+en: Unterminated markup
+zh: 标记未结束
+
+en: Invalid end tag
+zh: 无效的结束标签
+
+en: Invalid element name
+zh: 无效的元素名
+
+en: '--' is not allowed inside a comment
+zh: 注释中不允许出现 '--'
+
+en: There must be exactly one root element
+zh: 必须有且只有一个根元素
+
+en: Expected </{open}>
+zh: 应为 </{open}>
+
+en: Text outside the root element
+zh: 根元素之外有文本
+
+en: CDATA outside the root element
+zh: 根元素之外有 CDATA
+
+en: There is no root element
+zh: 没有根元素
+
+en: The data is not a supported image (PNG, JPEG, GIF, BMP or ICO).
+zh: 数据不是受支持的图像（PNG、JPEG、GIF、BMP 或 ICO）。
+
+en: The image could not be read: {e}
+zh: 无法读取图像：{e}
+
+en: Each byte needs two hex digits
+zh: 每个字节需要两个十六进制数字
+
+# --- Settings (config.rs) ---
+
+en: Follow desktop style
+zh: 跟随桌面风格
+
+en: Light style
+zh: 浅色风格
+
+en: Dark style
+zh: 深色风格
+
+en: Edit Database Cell
+zh: 编辑数据库单元格
+
+en: SQL Log
+zh: SQL 日志
+
+en: DB Schema
+zh: 数据库架构
+
+en: Plot
+zh: 绘图
+
+en: Right
+zh: 右侧
+
+en: Left
+zh: 左侧
+
+en: Bottom
+zh: 底部
+
+en: Floating window
+zh: 浮动窗口
+
+# --- Database (db.rs) ---
+
+en: Table
+zh: 表
+
+en: View
+zh: 视图
+
+en: Index
+zh: 索引
+
+en: Trigger
+zh: 触发器
+
+en: Analysis Limit
+zh: 分析限制
+
+en: Auto Vacuum
+zh: 自动清理 (Auto Vacuum)
+
+en: Automatic Index
+zh: 自动索引
+
+en: Case Sensitive Like
+zh: Like 区分大小写
+
+en: Checkpoint Full FSYNC
+zh: 检查点完全同步 (Checkpoint Full FSYNC)
+
+en: Foreign Keys
+zh: 外键
+
+en: Full FSYNC
+zh: 完全同步 (Full FSYNC)
+
+en: Ignore Check Constraints
+zh: 忽略 CHECK 约束
+
+en: Journal Mode
+zh: 日志模式
+
+en: Journal Size Limit
+zh: 日志大小限制
+
+en: Locking Mode
+zh: 锁定模式
+
+en: Max Page Count
+zh: 最大页数
+
+en: Page Size
+zh: 页面大小
+
+en: Query Only
+zh: 仅查询 (Query Only)
+
+en: Recursive Triggers
+zh: 递归触发器
+
+en: Secure Delete
+zh: 安全删除
+
+en: Synchronous
+zh: 同步
+
+en: Temp Store
+zh: 临时存储
+
+en: User Version
+zh: 用户版本
+
+en: WAL Auto Checkpoint
+zh: WAL 自动检查点
+
+en: The file '{path}' does not exist.
+zh: 文件 '{path}' 不存在。
+
+en: Could not open '{path}': {e}
+zh: 无法打开 '{path}'：{e}
+
+en: The database is opened read-only.
+zh: 数据库以只读方式打开。
+
+en: There is nothing to undo.
+zh: 没有可撤销的操作。
+
+en: The change can no longer be undone: {e}
+zh: 此更改已无法撤销：{e}
+
+en: The change was not made: afterwards, {n} row(s) would break foreign keys (e.g. a row of '{table}' that refers to '{parent}').
+zh: 未执行更改：之后将有 {n} 行违反外键（例如 '{table}' 中引用 '{parent}' 的一行）。
+
+en: Please enter a schema name for the attached database.
+zh: 请输入附加数据库的架构名称。
+
+en: Please write or revert the pending changes first: SQLite cannot attach a database inside a transaction.
+zh: 请先写入或撤销待处理的更改：SQLite 无法在事务中附加数据库。
+
+en: The file name is not valid UTF-8.
+zh: 文件名不是有效的 UTF-8。
+
+en: Please write or revert the pending changes first: SQLite cannot detach a database inside a transaction.
+zh: 请先写入或撤销待处理的更改：SQLite 无法在事务中分离数据库。
+
+en: The row could not be found. It may have been changed or deleted.
+zh: 找不到该行。它可能已被更改或删除。
+
+en: Invalid value '{value}' for {pragma}
+zh: {pragma} 的值 '{value}' 无效
+
+en: Pragmas cannot be changed while there are pending changes. Please write or revert your changes first.
+zh: 有待处理的更改时不能修改编译指示。请先写入或撤销您的更改。
+
+en: Please write or revert pending changes first.
+zh: 请先写入或撤销待处理的更改。
+
+en: Please choose a different file than the current database.
+zh: 请选择与当前数据库不同的文件。
+
+en: Please write or revert pending changes before compacting the database.
+zh: 压缩数据库前请先写入或撤销待处理的更改。
+
+# --- Browse Data (gui/browse.rs) ---
+
+en: Not found in the next {limit} cells
+zh: 在接下来的 {limit} 个单元格中未找到
+
+en: Not found
+zh: 未找到
+
+en: Replace
+zh: 替换
+
+en: Replace All
+zh: 全部替换
+
+en: {n} replaced (stopped after {max} cells)
+zh: 已替换 {n} 处（在 {max} 个单元格后停止）
+
+en: {n} replaced
+zh: 已替换 {n} 处
+
+en: Close
+zh: 关闭
+
+en: Edit Cell
+zh: 编辑单元格
+
+en: Set as NULL
+zh: 设为 NULL
+
+en: Text encoding for all tables: {encoding}
+zh: 所有表的文本编码：{encoding}
+
+en: Paste
+zh: 粘贴
+
+en: {n} cell(s) pasted.
+zh: 已粘贴 {n} 个单元格。
+
+en: No cells were changed: an empty value is not valid in the number columns {columns}. Leave these columns out of the selection, or use Set as NULL (Alt+Delete) if they allow NULL.
+zh: 未更改任何单元格：空值在数字列 {columns} 中无效。请将这些列排除在选择之外，或在允许 NULL 时使用“设为 NULL”(Alt+Delete)。
+
+en: The foreign key is NULL; there is no referenced record.
+zh: 外键为 NULL；没有被引用的记录。
+
+en: Jump to referenced record
+zh: 跳转到被引用的记录
+
+en: The table '{target}' has no primary key to look up.
+zh: 表 '{target}' 没有可用于查找的主键。
+
+en: The referenced table '{target}' does not exist.
+zh: 被引用的表 '{target}' 不存在。
+
+en: Showing the record of '{target}' referenced by '{column}'.
+zh: 正在显示 '{column}' 引用的 '{target}' 记录。
+
+en: Duplicate Record
+zh: 复制记录
+
+en: Record duplicated.
+zh: 记录已复制。
+
+en: Delete Record
+zh: 删除记录
+
+en: {n} record(s) deleted.
+zh: 已删除 {n} 条记录。
+
+en: New Record
+zh: 新建记录
+
+en: New record inserted.
+zh: 已插入新记录。
+
+en: New record inserted. The filters were cleared to show it.
+zh: 已插入新记录。已清除筛选以显示它。
+
+en: Could not insert a new record:\n{e}\n\nA CHECK, UNIQUE or foreign key constraint may require values that cannot be chosen automatically. Use Execute SQL to insert the record.
+zh: 无法插入新记录：\n{e}\n\nCHECK、UNIQUE 或外键约束可能需要无法自动选择的值。请使用“执行 SQL”插入该记录。
+
+en: No database opened.
+zh: 未打开数据库。
+
+en: Table:
+zh: 表：
+
+en: Clear Filters
+zh: 清除筛选
+
+en: Clear all filters
+zh: 清除所有筛选
+
+en: Clear Sorting
+zh: 清除排序
+
+en: Filter on every column
+zh: 在所有列中筛选
+
+en: Show only rows where any column matches:
+zh: 仅显示任一列匹配的行：
+
+en: Add a row to the table shown
+zh: 向显示的表添加一行
+
+en: Insert Values…
+zh: 插入值…
+
+en: Delete the selected record(s)
+zh: 删除所选记录
+
+en: Export…
+zh: 导出…
+
+en: Format
+zh: 格式
+
+en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
+zh: 显示格式工具栏：所选列的字体、颜色和对齐方式，以及显示格式和条件格式
+
+en: (read only)
+zh: （只读）
+
+en: Scroll to the beginning
+zh: 滚动到开头
+
+en: Go up one page
+zh: 向上一页
+
+en: 0 – 0 of 0
+zh: 0 – 0 / 0
+
+en: {first} – {last} of {total}
+zh: {first} – {last} / {total}
+
+en: Go down one page
+zh: 向下一页
+
+en: Go to the last row
+zh: 转到最后一行
+
+en: Go to:
+zh: 转到：
+
+en: The database does not contain any tables or views.
+zh: 数据库中没有表或视图。
+
+en: B
+zh: B
+
+en: Bold
+zh: 粗体
+
+en: I
+zh: I
+
+en: Italic
+zh: 斜体
+
+en: U
+zh: U
+
+en: Underline
+zh: 下划线
+
+en: Text colour:
+zh: 文字颜色：
+
+en: Background:
+zh: 背景：
+
+en: Clear Format
+zh: 清除格式
+
+en: Remove the style, display format and conditional formats of the selected columns
+zh: 移除所选列的样式、显示格式和条件格式
+
+en: Display Format…
+zh: 显示格式…
+
+en: Conditional Formats…
+zh: 条件格式…
+
+en: Select cells to format their columns.
+zh: 选择单元格以设置其所在列的格式。
+
+en: The character '{c}' cannot be stored in the encoding {encoding}.
+zh: 字符 '{c}' 无法以 {encoding} 编码保存。
+
+en: Close this data browser
+zh: 关闭此数据浏览器
+
+# --- Dialogs (gui/dialogs.rs) ---
+
+en: Cancel
+zh: 取消
+
+en: Other type:
+zh: 其他类型：
+
+en: e.g. VARCHAR(255)
+zh: 例如 VARCHAR(255)
+
+en: (none)
+zh: （无）
+
+en: Choose the columns
+zh: 选择列
+
+en: must not contain ';'
+zh: 不能包含 ';'
+
+en: is empty
+zh: 为空
+
+en: has no columns
+zh: 没有列
+
+en: has no referenced table
+zh: 没有被引用的表
+
+en: has no condition
+zh: 没有条件
+
+en: Index Constraints
+zh: 索引约束
+
+en: Check Constraints
+zh: CHECK 约束
+
+en: {tab}: constraint {n} {problem}.
+zh: {tab}：约束 {n} {problem}。
+
+en: Unknown conflict algorithm.
+zh: 未知的冲突算法。
+
+en: Please enter a name for the table.
+zh: 请输入表名。
+
+en: Table names starting with 'sqlite_' are reserved for internal use.
+zh: 以 'sqlite_' 开头的表名保留供内部使用。
+
+en: The table needs at least one field.
+zh: 表至少需要一个字段。
+
+en: Field {n} has no name.
+zh: 字段 {n} 没有名称。
+
+en: There is more than one field named '{name}'.
+zh: 有多个名为 '{name}' 的字段。
+
+en: The type of field '{name}' contains invalid characters.
+zh: 字段 '{name}' 的类型包含无效字符。
+
+en: The collation of field '{name}' is not a valid name.
+zh: 字段 '{name}' 的排序规则不是有效名称。
+
+en: Default value, check constraint and foreign key of field '{name}' must not contain ';'.
+zh: 字段 '{name}' 的默认值、CHECK 约束和外键不能包含 ';'。
+
+en: A table can have only one primary key: use either the PK column of the fields or one primary key constraint.
+zh: 一个表只能有一个主键：请使用字段的主键列或一个主键约束。
+
+en: On Conflict needs a primary key field.
+zh: On Conflict 需要一个主键字段。
+
+en: AUTOINCREMENT is only allowed for a single INTEGER primary key field.
+zh: AUTOINCREMENT 只能用于单个 INTEGER 主键字段。
+
+en: AUTOINCREMENT cannot be used in WITHOUT ROWID tables.
+zh: AUTOINCREMENT 不能用于 WITHOUT ROWID 表。
+
+en: WITHOUT ROWID tables need a primary key.
+zh: WITHOUT ROWID 表需要主键。
+
+en: The definition of this table could not be read, so only renaming the table and renaming, adding and removing fields are possible.
+zh: 无法读取此表的定义，因此只能重命名表以及重命名、添加和删除字段。
+
+en: -- No changes
+zh: -- 无更改
+
+en: The table could not be found.
+zh: 找不到该表。
+
+en: The table definition could not be read.
+zh: 无法读取表定义。
+
+en: Modify Table
+zh: 修改表
+
+en: Create Table
+zh: 创建表
+
+en: Table '{name}' saved.
+zh: 表 '{name}' 已保存。
+
+en: Table '{name}' saved. Indices on removed fields were deleted: {indices}
+zh: 表 '{name}' 已保存。已删除被移除字段上的索引：{indices}
+
+en: ➕ Add
+zh: ➕ 添加
+
+en: ➖ Remove
+zh: ➖ 移除
+
+en: ⏫ Move to top
+zh: ⏫ 移到顶部
+
+en: ⏶ Move up
+zh: ⏶ 上移
+
+en: ⏷ Move down
+zh: ⏷ 下移
+
+en: ⏬ Move to bottom
+zh: ⏬ 移到底部
+
+en: Name
+zh: 名称
+
+en: Field name
+zh: 字段名
+
+en: Type
+zh: 类型
+
+en: Field type
+zh: 字段类型
+
+en: Not null
+zh: 非空
+
+en: Primary key
+zh: 主键
+
+en: Autoincrement
+zh: 自增
+
+en: Unique
+zh: 唯一
+
+en: Default
+zh: 默认
+
+en: Default value
+zh: 默认值
+
+en: Check
+zh: Check
+
+en: Check constraint
+zh: CHECK 约束
+
+en: Collation
+zh: 排序规则
+
+en: Foreign Key
+zh: 外键
+
+en: Referenced table and column, e.g. customers(id), optionally with actions such as ON DELETE CASCADE
+zh: 被引用的表和列，例如 customers(id)，可附带 ON DELETE CASCADE 等动作
+
+en: table(column)
+zh: 表(列)
+
+en: Remove this constraint
+zh: 移除此约束
+
+en: Primary keys and unique constraints over one or more fields. A primary key of whole fields can also be set with the PK column of the Fields tab.
+zh: 一个或多个字段上的主键和唯一约束。由整个字段组成的主键也可以通过“字段”页的主键列设置。
+
+en: Add Primary Key
+zh: 添加主键
+
+en: Add Unique
+zh: 添加 Unique
+
+en: Columns
+zh: 列
+
+en: The fields of the constraint, e.g. a, b DESC
+zh: 约束的字段，例如 a, b DESC
+
+en: Optional constraint name
+zh: 可选的约束名称
+
+en: On Conflict
+zh: On Conflict
+
+en: Conflict algorithm
+zh: 冲突算法
+
+en: Primary Key
+zh: 主键
+
+en: Foreign keys over one or more fields. A foreign key of a single field can also be set in the Foreign Key column of the Fields tab.
+zh: 一个或多个字段上的外键。单个字段的外键也可以在“字段”页的外键列中设置。
+
+en: Add Foreign Key
+zh: 添加外键
+
+en: The fields of this table
+zh: 此表的字段
+
+en: Referenced Table
+zh: 被引用的表
+
+en: Referenced Columns
+zh: 被引用的列
+
+en: Empty: the primary key of the referenced table
+zh: 为空：被引用表的主键
+
+en: Clause
+zh: 子句
+
+en: e.g. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+zh: 例如 ON DELETE CASCADE、ON UPDATE SET NULL、DEFERRABLE INITIALLY DEFERRED
+
+en: Conditions that every row must meet, e.g. a < b.
+zh: 每一行都必须满足的条件，例如 a < b。
+
+en: Add Check
+zh: 添加 CHECK
+
+en: The condition
+zh: 条件
+
+en: This constraint is edited as SQL text
+zh: 此约束以 SQL 文本形式编辑
+
+en: Edit table definition
+zh: 编辑表定义
+
+en: Table name
+zh: 表名
+
+en: Schema:
+zh: 架构：
+
+en: Fields ({n})
+zh: 字段 ({n})
+
+en: Index Constraints ({n})
+zh: 索引约束 ({n})
+
+en: Foreign Keys ({n})
+zh: 外键 ({n})
+
+en: Check Constraints ({n})
+zh: CHECK 约束 ({n})
+
+en: Without Rowid
+zh: 无 rowid
+
+en: Make this a 'WITHOUT ROWID' table
+zh: 使此表成为 'WITHOUT ROWID' 表
+
+en: Strict
+zh: Strict
+
+en: Make this a 'STRICT' table: values must match the column types (INT, INTEGER, REAL, TEXT, BLOB or ANY)
+zh: 使此表成为 'STRICT' 表：值必须与列类型匹配（INT、INTEGER、REAL、TEXT、BLOB 或 ANY）
+
+en: On Conflict:
+zh: On Conflict：
+
+en: What happens when an insert or update would give two rows the same primary key
+zh: 当插入或更新会使两行具有相同主键时的处理方式
+
+en: SQL statement:
+zh: SQL 语句：
+
+en: OK
+zh: 确定
+
+en: Attach Database
+zh: 附加数据库
+
+en: Please specify the database name under which you want to access the attached database:
+zh: 请指定访问附加数据库时使用的名称：
+
+en: Database '{path}' attached as '{name}'.
+zh: 数据库 '{path}' 已作为 '{name}' 附加。
+
+en: Display format
+zh: 显示格式
+
+en: Choose a display format for the column '{column}'. It is applied to each value before it is shown; the stored data does not change.
+zh: 为列 '{column}' 选择一种显示格式。它会在显示前应用于每个值；存储的数据不会改变。
+
+en: Custom
+zh: 自定义
+
+en: SQL expression (refer to the column by its name):
+zh: SQL 表达式（用列名引用该列）：
+
+en: Cells of a column with a display format cannot be edited in the grid.
+zh: 具有显示格式的列中的单元格无法在网格中编辑。
+
+en: Conditional formats
+zh: 条件格式
+
+en: Formats for the cells of the column '{column}' whose value meets a condition. The first matching condition applies. Conditions use the filter syntax, e.g. >100, =0, /^A/ or a text that must be contained.
+zh: 列 '{column}' 中值满足条件的单元格的格式。应用第一个满足的条件。条件使用筛选语法，例如 >100、=0、/^A/ 或必须包含的文本。
+
+en: Condition
+zh: 条件
+
+en: Text colour
+zh: 文字颜色
+
+en: Background
+zh: 背景
+
+en: Alignment
+zh: 对齐
+
+en: e.g. >100
+zh: 例如 >100
+
+en: Condition {n} is empty.
+zh: 条件 {n} 为空。
+
+en: Center
+zh: 居中
+
+en: Justify
+zh: 两端对齐
+
+en: Please enter a name for the index.
+zh: 请输入索引名称。
+
+en: Please select at least one column.
+zh: 请至少选择一列。
+
+en: The partial index condition must not contain ';'.
+zh: 部分索引条件不能包含 ';'。
+
+en: Create New Index
+zh: 创建新索引
+
+en: Index name:
+zh: 索引名称：
+
+en: Unique:
+zh: 唯一：
+
+en: Index columns
+zh: 索引列
+
+en: Partial index clause (WHERE):
+zh: 部分索引子句 (WHERE)：
+
+en: optional
+zh: 可选
+
+en: Create Index
+zh: 创建索引
+
+en: Index '{name}' created.
+zh: 索引 '{name}' 已创建。
+
+en: Tab
+zh: 制表符
+
+en: Import CSV file
+zh: 导入 CSV 文件
+
+en: Import CSV data from the clipboard
+zh: 从剪贴板导入 CSV 数据
+
+en: Paste the CSV data here (Ctrl+V):
+zh: 在此粘贴 CSV 数据 (Ctrl+V)：
+
+en: The pasted data is too large and was cut off; import it from a file instead.
+zh: 粘贴的数据过大，已被截断；请改为从文件导入。
+
+en: Table name:
+zh: 表名：
+
+en: Column names in first line:
+zh: 首行为列名：
+
+en: Field separator:
+zh: 字段分隔符：
+
+en: Quote character:
+zh: 引号字符：
+
+en: Trim fields:
+zh: 修剪字段：
+
+en: A table named '{name}' already exists. The data will be appended to it.
+zh: 名为 '{name}' 的表已存在。数据将追加到该表。
+
+en: Import CSV
+zh: 导入 CSV
+
+en: Imported {n} rows into '{table}'.
+zh: 已向 '{table}' 导入 {n} 行。
+
+en: {format} files
+zh: {format} 文件
+
+en: All files
+zh: 所有文件
+
+en: Exported {n} rows to {path}.
+zh: 已导出 {n} 行到 {path}。
+
+en: Database exported to {path}.
+zh: 数据库已导出到 {path}。
+
+en: Exported {n} tables to {dir}.
+zh: 已导出 {n} 个表到 {dir}。
+
+en: Export results
+zh: 导出结果
+
+en: Save the data in a CSV file
+zh: 将数据保存到 CSV 文件
+
+en: Save the data in a JSON file
+zh: 将数据保存到 JSON 文件
+
+en: Export SQL
+zh: 导出 SQL
+
+en: Format:
+zh: 格式：
+
+en: Tables
+zh: 表
+
+en: Select All
+zh: 全选
+
+en: Deselect All
+zh: 全不选
+
+en: New line characters:
+zh: 换行符：
+
+en: Pretty print
+zh: 美化输出
+
+en: Name the columns in each INSERT
+zh: 在每个 INSERT 中写出列名
+
+en: Export
+zh: 导出
+
+en: Everything
+zh: 全部
+
+en: Schema only
+zh: 仅架构
+
+en: Data only
+zh: 仅数据
+
+en: Leave existing tables in place (CREATE TABLE IF NOT EXISTS)
+zh: 保留现有的表 (CREATE TABLE IF NOT EXISTS)
+
+en: Replace existing tables (DROP TABLE before CREATE TABLE)
+zh: 替换现有的表 (在 CREATE TABLE 之前 DROP TABLE)
+
+en: Save
+zh: 保存
+
+en: Value
+zh: 值
+
+en: Insert Values
+zh: 插入值
+
+en: Record inserted.
+zh: 记录已插入。
+
+en: Save as View
+zh: 另存为视图
+
+en: View name:
+zh: 视图名称：
+
+en: Please enter a name for the view.
+zh: 请输入视图名称。
+
+en: An object named '{name}' already exists.
+zh: 名为 '{name}' 的对象已存在。
+
+en: View '{name}' created.
+zh: 视图 '{name}' 已创建。
+
+en: Preferences
+zh: 首选项
+
+en: Application style:
+zh: 应用程序风格：
+
+en: Language:
+zh: 语言：
+
+en: System
+zh: 系统
+
+en: Zoom:
+zh: 缩放：
+
+en: Text for NULL values:
+zh: NULL 值显示文本：
+
+en: Prefetch block size:
+zh: 预取块大小：
+
+en: SQL editor font size:
+zh: SQL 编辑器字号：
+
+en: Restore Defaults
+zh: 恢复默认值
+
+en: Clear recent files list
+zh: 清除最近文件列表
+
+en: Version {version}
+zh: 版本 {version}
+
+en: View, create and edit SQLite databases.
+zh: 查看、创建和编辑 SQLite 数据库。
+
+en: Written in Rust.
+zh: 使用 Rust 编写。
+
+en: SQLite version {version}
+zh: SQLite 版本 {version}
+
+en: Built with egui/eframe and rusqlite.
+zh: 使用 egui/eframe 和 rusqlite 构建。
+
+en: Licensed under the MIT license.
+zh: 采用 MIT 许可证。
+
+# --- Docks (gui/docks.rs) ---
+
+en: Text
+zh: 文本
+
+en: Binary
+zh: 二进制
+
+en: Image
+zh: 图像
+
+en: Binary data cannot be shown as text. Use the Binary or Image mode.
+zh: 二进制数据无法显示为文本。请使用二进制或图像模式。
+
+en: … ({n} more bytes)
+zh: …（还有 {n} 字节）
+
+en: Values larger than {n} MiB cannot be edited as hex. Use Import and Export.
+zh: 大于 {n} MiB 的值无法以十六进制编辑。请使用导入和导出。
+
+en: Invalid JSON: {e}
+zh: 无效的 JSON：{e}
+
+en: Invalid XML: {e}
+zh: 无效的 XML：{e}
+
+en: Invalid hex data: {e}
+zh: 无效的十六进制数据：{e}
+
+en: Image: {w} × {h} pixels
+zh: 图像：{w} × {h} 像素
+
+en: Type of data currently in cell: NULL
+zh: 单元格当前数据类型：NULL
+
+en: Type of data currently in cell: Numeric\n{n} characters
+zh: 单元格当前数据类型：数值\n{n} 个字符
+
+en: Type of data currently in cell: Text / Numeric\n{n} characters
+zh: 单元格当前数据类型：文本 / 数值\n{n} 个字符
+
+en: Type of data currently in cell: Binary\n{n} bytes
+zh: 单元格当前数据类型：二进制\n{n} 字节
+
+en: Select a cell in Browse Data or in the results of Execute SQL.
+zh: 请在“浏览数据”或“执行 SQL”的结果中选择一个单元格。
+
+en: Mode:
+zh: 模式：
+
+en: Correct it or undo the edit before switching the mode.
+zh: 切换模式前请先修正或撤销编辑。
+
+en: Auto-switch
+zh: 自动切换
+
+en: Choose the mode that fits the data of each cell (text, binary, image, JSON or XML)
+zh: 选择适合每个单元格数据的模式（文本、二进制、图像、JSON 或 XML）
+
+en: Auto-format
+zh: 自动格式化
+
+en: Indent the data when it is loaded and remove the indentation when it is saved
+zh: 加载数据时缩进，保存时移除缩进
+
+en: Import…
+zh: 导入…
+
+en: Import a file into this cell
+zh: 将文件导入此单元格
+
+en: Images
+zh: 图像
+
+en: The file is too large to be imported into a cell.
+zh: 文件太大，无法导入到单元格中。
+
+en: Export the contents of this cell to a file
+zh: 将此单元格的内容导出到文件
+
+en: Word wrap
+zh: 自动换行
+
+en: The cell does not contain an image.
+zh: 该单元格不包含图像。
+
+en: Apply
+zh: 应用
+
+en: Apply the changes to the cell (Ctrl+Return)
+zh: 将更改应用到单元格 (Ctrl+Enter)
+
+en: Submitted by:
+zh: 提交者：
+
+en: All
+zh: 全部
+
+en: User
+zh: 用户
+
+en: Application
+zh: 应用程序
+
+en: Clear
+zh: 清除
+
+en: -- User
+zh: -- 用户
+
+en: -- Application
+zh: -- 应用程序
+
+en: Move to: {place}
+zh: 移动到：{place}
+
+en: Hide
+zh: 隐藏
+
+en: Move or hide these docks
+zh: 移动或隐藏这些停靠窗口
+
+en: Floating dock
+zh: 浮动停靠窗口
+
+# --- Execute SQL (gui/execute.rs) ---
+
+en: Could not save '{file}': {e}
+zh: 无法保存 '{file}'：{e}
+
+en: SQL files
+zh: SQL 文件
+
+en: Open SQL File
+zh: 打开 SQL 文件
+
+en: The file is too large to be opened in the editor ({n} MiB).
+zh: 文件太大，无法在编辑器中打开（{n} MiB）。
+
+en: Could not read '{path}':\n{e}
+zh: 无法读取 '{path}'：\n{e}
+
+en: Could not write '{path}':\n{e}
+zh: 无法写入 '{path}'：\n{e}
+
+en: No SQL statement to execute.
+zh: 没有要执行的 SQL 语句。
+
+en: Executing…
+zh: 正在执行…
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms, {n} rows affected\nAt line {line}:\n{sql}
+zh: 执行完成，没有错误。\n结果：查询执行成功。耗时 {ms} 毫秒，影响 {n} 行\n第 {line} 行：\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned (truncated) in {ms}ms\nAt line {line}:\n{sql}
+zh: 执行完成，没有错误。\n结果：{ms} 毫秒内返回 {n} 行（已截断）\n第 {line} 行：\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned in {ms}ms\nAt line {line}:\n{sql}
+zh: 执行完成，没有错误。\n结果：{ms} 毫秒内返回 {n} 行\n第 {line} 行：\n{sql}
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms\nAt line {line}:\n{sql}
+zh: 执行完成，没有错误。\n结果：查询执行成功。耗时 {ms} 毫秒\n第 {line} 行：\n{sql}
+
+en: (line {line}, column {col})
+zh: （第 {line} 行，第 {col} 列）
+
+en: Execution aborted by errors.\nResult: {e}{position}\nAt line {line}:\n{sql}
+zh: 执行因错误而中止。\n结果：{e}{position}\n第 {line} 行：\n{sql}
+
+en: {count} statements executed in {ms}ms.
+zh: {ms} 毫秒内执行了 {count} 条语句。
+
+en: Open tab (Ctrl+T)
+zh: 打开标签页 (Ctrl+T)
+
+en: Open SQL file(s)
+zh: 打开 SQL 文件
+
+en: Open one or more SQL files in new tabs (Ctrl+Shift+T)
+zh: 在新标签页中打开一个或多个 SQL 文件 (Ctrl+Shift+T)
+
+en: Save SQL file
+zh: 保存 SQL 文件
+
+en: Save SQL file as…
+zh: SQL 文件另存为…
+
+en: Execute all
+zh: 全部执行
+
+en: Execute all/selected SQL (F5, Ctrl+Return)
+zh: 执行全部/所选 SQL (F5, Ctrl+Enter)
+
+en: Execute current line
+zh: 执行当前行
+
+en: Execute the statement under the cursor (Shift+F5)
+zh: 执行光标所在的语句 (Shift+F5)
+
+en: Un/comment
+zh: 注释/取消注释
+
+en: Comment or uncomment the selected lines (Ctrl+/)
+zh: 注释或取消注释所选行 (Ctrl+/)
+
+en: Find
+zh: 查找
+
+en: Find text in the SQL editor (Ctrl+F)
+zh: 在 SQL 编辑器中查找文本 (Ctrl+F)
+
+en: Find or replace text in the SQL editor (Ctrl+H)
+zh: 在 SQL 编辑器中查找或替换文本 (Ctrl+H)
+
+en: Save these results
+zh: 保存这些结果
+
+en: Export to CSV or JSON…
+zh: 导出为 CSV 或 JSON…
+
+en: Save as view…
+zh: 另存为视图…
+
+en: Only SELECT results can be saved as a view
+zh: 只有 SELECT 的结果可以另存为视图
+
+en: Close tab
+zh: 关闭标签页
+
+en: Type SQL here, then press F5 or Ctrl+Return to execute it.
+zh: 在此输入 SQL，然后按 F5 或 Ctrl+Enter 执行。
+
+en: Save SQL File
+zh: 保存 SQL 文件
+
+# --- Display formats (gui/format.rs) ---
+
+en: Decimal number
+zh: 十进制数
+
+en: Exponent notation
+zh: 科学计数法
+
+en: Hex blob
+zh: 十六进制 blob
+
+en: Hex number
+zh: 十六进制数
+
+en: Octal number
+zh: 八进制数
+
+en: Round number
+zh: 四舍五入
+
+en: Seconds since 2001 to date
+zh: 自 2001 年起的秒数转日期
+
+en: Milliseconds since 1970 to date
+zh: 自 1970 年起的毫秒数转日期
+
+en: Ticks (100 ns) since year 1 to date
+zh: 自公元 1 年起的刻度数（100 ns）转日期
+
+en: Julian day number to date
+zh: 儒略日数转日期
+
+en: Seconds since 1970 to date
+zh: 自 1970 年起的秒数转日期
+
+en: Seconds since 1970 to local time
+zh: 自 1970 年起的秒数转本地时间
+
+en: Days since 1899-12-30 to date
+zh: 自 1899-12-30 起的天数转日期
+
+en: Date as dd/mm/yyyy
+zh: 日期格式 dd/mm/yyyy
+
+en: Lower case
+zh: 小写
+
+en: Upper case
+zh: 大写
+
+en: Please enter an SQL expression.
+zh: 请输入 SQL 表达式。
+
+en: The expression must not contain ';'.
+zh: 表达式不能包含 ';'。
+
+# --- Data grid (gui/grid.rs) ---
+
+en: text: contains the text\n=value, <>value, >value, >=value, <value, <=value: compare\nlow~high: between two values\n/pattern/: matches the regular expression\n=NULL, <>NULL: is (not) NULL; =: is empty
+zh: 文本：包含该文本\n=值, <>值, >值, >=值, <值, <=值：比较\n低~高：介于两个值之间\n/模式/：匹配正则表达式\n=NULL, <>NULL：是（不是）NULL；=：为空
+
+en: Error: {err}
+zh: 错误：{err}
+
+en: The rowid of each record (read-only)
+zh: 每条记录的 rowid（只读）
+
+en: Filter
+zh: 筛选
+
+en: Click to sort by this column, Ctrl+click to add it to the sort order
+zh: 单击按此列排序，Ctrl+单击将其添加到排序顺序
+
+en: Display format: {format} (cells cannot be edited in the grid)
+zh: 显示格式：{format}（单元格无法在网格中编辑）
+
+en: Hide Column
+zh: 隐藏列
+
+en: Show All Columns
+zh: 显示所有列
+
+en: Show rowid column
+zh: 显示 rowid 列
+
+en: Freeze columns
+zh: 冻结列
+
+en: Keep the columns up to this one in place when scrolling sideways
+zh: 水平滚动时保持到此列为止的列不动
+
+en: Unfreeze columns
+zh: 取消冻结列
+
+en: Set Encoding
+zh: 设置编码
+
+en: Encoding of the text stored in this table
+zh: 此表中存储文本的编码
+
+en: Use for all tables
+zh: 用于所有表
+
+en: Use this encoding for every table shown from now on
+zh: 从现在起对显示的所有表使用此编码
+
+en: Edit Display Format…
+zh: 编辑显示格式…
+
+en: Edit Conditional Formats…
+zh: 编辑条件格式…
+
+en: Copy
+zh: 复制
+
+en: Copy with Headers
+zh: 连同标题复制
+
+en: Copy as SQL
+zh: 复制为 SQL
+
+en: Delete Record(s)
+zh: 删除记录
+
+# --- Main window (gui/mod.rs) ---
+
+en: Database Structure
+zh: 数据库结构
+
+en: Browse Data
+zh: 浏览数据
+
+en: Edit Pragmas
+zh: 编辑编译指示
+
+en: Execute SQL
+zh: 执行 SQL
+
+en: Created new database {path}
+zh: 已创建新数据库 {path}
+
+en: Create Database
+zh: 创建数据库
+
+en: Could not create the database file:\n{e}
+zh: 无法创建数据库文件：\n{e}
+
+en: Created a new in-memory database. Use File > Save Database As to keep it.
+zh: 已创建新的内存数据库。使用“文件 > 数据库另存为”保留它。
+
+en: New In-Memory Database
+zh: 新建内存数据库
+
+en: Opened {path} (read only)
+zh: 已打开 {path}（只读）
+
+en: Opened {path}
+zh: 已打开 {path}
+
+en: Open Database
+zh: 打开数据库
+
+en: Open Project
+zh: 打开项目
+
+en: The database of the project could not be opened:\n{e}
+zh: 无法打开项目的数据库：\n{e}
+
+en: Could not attach '{file}' as '{schema}': {e}
+zh: 无法将 '{file}' 附加为 '{schema}'：{e}
+
+en: Opened project {path}
+zh: 已打开项目 {path}
+
+en: Save Project
+zh: 保存项目
+
+en: A project needs a database file. Save the in-memory database with Save Database As first.
+zh: 项目需要一个数据库文件。请先用“数据库另存为”保存内存数据库。
+
+en: Project saved to {path}
+zh: 项目已保存到 {path}
+
+en: Save All
+zh: 全部保存
+
+en: All changes saved.
+zh: 所有更改已保存。
+
+en: Database saved as {path}
+zh: 数据库已另存为 {path}
+
+en: Save Database As
+zh: 数据库另存为
+
+en: Changes written to disk.
+zh: 更改已写入磁盘。
+
+en: Write Changes
+zh: 写入更改
+
+en: Undone: {label}
+zh: 已撤销：{label}
+
+en: Undo
+zh: 撤销
+
+en: All changes reverted.
+zh: 所有更改已撤销。
+
+en: Revert Changes
+zh: 撤销更改
+
+en: Schema
+zh: 架构
+
+en: Could not read the database schema:\n{e}
+zh: 无法读取数据库架构：\n{e}
+
+en: The first {shown} of {total} rows.
+zh: 共 {total} 行中的前 {shown} 行。
+
+en: Data
+zh: 数据
+
+en: Print
+zh: 打印
+
+en: The page to print was opened in the web browser.
+zh: 要打印的页面已在网页浏览器中打开。
+
+en: (no table)
+zh: （无表）
+
+en: Could not save settings: {e}
+zh: 无法保存设置：{e}
+
+en: Please open a database first.
+zh: 请先打开数据库。
+
+en: Execution aborted: internal error.
+zh: 执行中止：内部错误。
+
+en: Executing SQL…
+zh: 正在执行 SQL…
+
+en: Execution stopped.
+zh: 执行已停止。
+
+en: Execution finished in {secs} s.
+zh: 执行完成，用时 {secs} 秒。
+
+en: The SQL execution failed unexpectedly and the database was closed. Unsaved changes were lost.
+zh: SQL 执行意外失败，数据库已关闭。未保存的更改已丢失。
+
+en: Stopping SQL execution…
+zh: 正在停止 SQL 执行…
+
+en: Stop SQL execution
+zh: 停止 SQL 执行
+
+en: The database cannot be used until the execution has finished or was stopped.
+zh: 在执行完成或停止之前无法使用数据库。
+
+en: This is DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer does not connect to the internet by itself. The releases page, which lists the newest version, is opened in the web browser:\n{url}
+zh: 这是 DB Viewer {version}（SQLite {sqlite}）。\n\nDB Viewer 不会自行连接互联网。列出最新版本的发布页面将在网页浏览器中打开：\n{url}
+
+en: Check for Updates
+zh: 检查更新
+
+en: Choose a database file to attach
+zh: 选择要附加的数据库文件
+
+en: Database '{name}' detached.
+zh: 数据库 '{name}' 已分离。
+
+en: Detach Database
+zh: 分离数据库
+
+en: {kind} '{name}' deleted.
+zh: {kind} '{name}' 已删除。
+
+en: Delete
+zh: 删除
+
+en: File
+zh: 文件
+
+en: New Database…
+zh: 新建数据库…
+
+en: Open Database…
+zh: 打开数据库…
+
+en: Open Database Read Only…
+zh: 以只读方式打开数据库…
+
+en: Attach Database…
+zh: 附加数据库…
+
+en: Open another database file in addition, under a schema name
+zh: 以架构名称另外打开一个数据库文件
+
+en: Recent Files
+zh: 最近的文件
+
+en: No recent files
+zh: 没有最近的文件
+
+en: Save Database As…
+zh: 数据库另存为…
+
+en: Write a copy of the database to a new file and continue with it
+zh: 将数据库副本写入新文件并继续使用它
+
+en: Close Database
+zh: 关闭数据库
+
+en: Open Project…
+zh: 打开项目…
+
+en: Open a project file (.sqbpro): database, settings and SQL tabs
+zh: 打开项目文件 (.sqbpro)：数据库、设置和 SQL 标签页
+
+en: Save the database file name, Browse Data settings and SQL tabs as a project
+zh: 将数据库文件名、浏览数据设置和 SQL 标签页保存为项目
+
+en: Save Project As…
+zh: 项目另存为…
+
+en: Print…
+zh: 打印…
+
+en: Write changes, save changed SQL files and the project
+zh: 写入更改，保存已更改的 SQL 文件和项目
+
+en: Close Project
+zh: 关闭项目
+
+en: Close the project and its database
+zh: 关闭项目及其数据库
+
+en: Import
+zh: 导入
+
+en: Database from SQL file…
+zh: 从 SQL 文件导入数据库…
+
+en: Table from CSV file…
+zh: 从 CSV 文件导入表…
+
+en: Text files
+zh: 文本文件
+
+en: Table from CSV data in Clipboard…
+zh: 从剪贴板中的 CSV 数据导入表…
+
+en: Database to SQL file…
+zh: 将数据库导出为 SQL 文件…
+
+en: Table(s) as CSV file…
+zh: 将表导出为 CSV 文件…
+
+en: Table(s) to JSON…
+zh: 将表导出为 JSON…
+
+en: Exit
+zh: 退出
+
+en: Edit
+zh: 编辑
+
+en: Undo {l}
+zh: 撤销 {l}
+
+en: Create Table…
+zh: 创建表…
+
+en: Modify Table…
+zh: 修改表…
+
+en: Delete Table…
+zh: 删除表…
+
+en: Create Index…
+zh: 创建索引…
+
+en: Preferences…
+zh: 首选项…
+
+en: Dock Positions
+zh: 停靠窗口位置
+
+en: Reset Dock Positions
+zh: 重置停靠窗口位置
+
+en: All docks on the right, as at the start
+zh: 所有停靠窗口位于右侧，与初始状态相同
+
+en: New Data Browser
+zh: 新建数据浏览器
+
+en: Open another Browse Data tab
+zh: 打开另一个“浏览数据”标签页
+
+en: Toolbars
+zh: 工具栏
+
+en: DB Toolbar
+zh: 数据库工具栏
+
+en: Extra DB Toolbar
+zh: 附加数据库工具栏
+
+en: Project Toolbar
+zh: 项目工具栏
+
+en: Format Toolbar
+zh: 格式工具栏
+
+en: The Format toolbar of the Browse Data tab
+zh: “浏览数据”标签页的格式工具栏
+
+en: Zoom In
+zh: 放大
+
+en: Zoom Out
+zh: 缩小
+
+en: Reset Zoom
+zh: 重置缩放
+
+en: Tools
+zh: 工具
+
+en: Compact Database…
+zh: 压缩数据库…
+
+en: Integrity Check
+zh: 完整性检查
+
+en: Quick Integrity Check
+zh: 快速完整性检查
+
+en: Foreign-Key Check
+zh: 外键检查
+
+en: Optimize
+zh: 优化
+
+en: Show Row Counts
+zh: 显示行数
+
+en: Show the number of rows of each table and view in the schema tree
+zh: 在架构树中显示每个表和视图的行数
+
+en: Help
+zh: 帮助
+
+en: Open Link
+zh: 打开链接
+
+en: What's This?
+zh: 这是什么？
+
+en: Show what the buttons and fields do when the mouse is over them
+zh: 鼠标悬停时显示按钮和字段的作用
+
+en: Bug Report…
+zh: 报告错误…
+
+en: Report a problem on the project page (opens the web browser)
+zh: 在项目页面报告问题（打开网页浏览器）
+
+en: Bug Report
+zh: 错误报告
+
+en: Feature Request…
+zh: 功能请求…
+
+en: Suggest a feature on the project page (opens the web browser)
+zh: 在项目页面建议功能（打开网页浏览器）
+
+en: Feature Request
+zh: 功能请求
+
+en: Check for Updates…
+zh: 检查更新…
+
+en: About…
+zh: 关于…
+
+en: Open another database file under a schema name
+zh: 以架构名称打开另一个数据库文件
+
+en: Open a project file (.sqbpro)
+zh: 打开项目文件 (.sqbpro)
+
+en: Save the project
+zh: 保存项目
+
+en: New Database
+zh: 新建数据库
+
+en: Create a new database file (Ctrl+N)
+zh: 创建新的数据库文件 (Ctrl+N)
+
+en: Open an existing database file (Ctrl+O)
+zh: 打开现有数据库文件 (Ctrl+O)
+
+en: Write changes to the database file (Ctrl+S)
+zh: 将更改写入数据库文件 (Ctrl+S)
+
+en: Revert the database to the last saved state
+zh: 将数据库恢复到上次保存的状态
+
+en: Undo the last change: {l} (Ctrl+Z)
+zh: 撤销上一次更改：{l} (Ctrl+Z)
+
+en: Nothing to undo
+zh: 没有可撤销的操作
+
+en: Switch to the light style
+zh: 切换到浅色风格
+
+en: Switch to the dark style
+zh: 切换到深色风格
+
+en: Read only
+zh: 只读
+
+en: Unsaved changes
+zh: 未保存的更改
+
+en: In-Memory Database
+zh: 内存数据库
+
+en:  [read only]
+zh:  [只读]
+
+en: Do you want to save the changes made to the database file?
+zh: 是否保存对数据库文件所做的更改？
+
+en: Discard
+zh: 放弃
+
+en: The in-memory database will be lost. Do you want to save it to a file first?
+zh: 内存数据库将会丢失。是否先将其保存到文件？
+
+en: Save As…
+zh: 另存为…
+
+en: Are you sure you want to delete the {kind} '{name}'?\nAll data associated with it will be lost.
+zh: 确定要删除{kind} '{name}' 吗？\n所有相关数据都将丢失。
+
+en: Yes
+zh: 是
+
+en: No
+zh: 否
+
+en: Compact Database
+zh: 压缩数据库
+
+en: Compacting the database rebuilds the file to reclaim unused space (VACUUM). This may take a while for large databases.
+zh: 压缩数据库会重建文件以回收未使用的空间 (VACUUM)。对于大型数据库，这可能需要一些时间。
+
+en: Database compacted.
+zh: 数据库已压缩。
+
+en: Delete Table
+zh: 删除表
+
+en: Delete View
+zh: 删除视图
+
+en: Delete Index
+zh: 删除索引
+
+en: Delete Trigger
+zh: 删除触发器
+
+en: SQLite Documentation
+zh: SQLite 文档
+
+en: SQLite SQL Syntax
+zh: SQLite SQL 语法
+
+en: Refusing to open '{path}'.
+zh: 拒绝打开 '{path}'。
+
+en: Could not start the web browser (xdg-open): {e}
+zh: 无法启动网页浏览器 (xdg-open)：{e}
+
+en: Refusing to open the link '{url}'.
+zh: 拒绝打开链接 '{url}'。
+
+en: Project files
+zh: 项目文件
+
+en: SQLite database files
+zh: SQLite 数据库文件
+
+en: Move the mouse over a button or field to see what it does. Click or press Escape to leave.
+zh: 将鼠标移到按钮或字段上可查看其作用。单击或按 Esc 退出。
+
+# --- Plot dock (gui/plot.rs) ---
+
+en: None
+zh: 无
+
+en: Line
+zh: 直线
+
+en: Impulse
+zh: 脉冲
+
+en: Plot saved to {path}
+zh: 绘图已保存到 {path}
+
+en: The plot could not be saved: {e}
+zh: 无法保存绘图：{e}
+
+en: Browse a table or run a query to plot its data.
+zh: 浏览表或执行查询以绘制其数据。
+
+en: Column
+zh: 列
+
+en: Colour
+zh: 颜色
+
+en: (row number)
+zh: （行号）
+
+en: Line type:
+zh: 线型：
+
+en: Point shape:
+zh: 点形状：
+
+en: Load all data
+zh: 加载全部数据
+
+en: Plot up to {max} rows instead of the first {first}
+zh: 绘制最多 {max} 行，而不是前 {first} 行
+
+en: Save current plot…
+zh: 保存当前绘图…
+
+en: PNG image
+zh: PNG 图像
+
+en: Choose one or more Y columns.
+zh: 请选择一个或多个 Y 列。
+
+en: Showing the first {shown} of {total} rows.
+zh: 显示共 {total} 行中的前 {shown} 行。
+
+en: row number
+zh: 行号
+
+en: The plot could not be captured.
+zh: 无法捕获绘图。
+
+en: Circle
+zh: 圆形
+
+en: Diamond
+zh: 菱形
+
+en: Square
+zh: 正方形
+
+en: Cross
+zh: 叉号
+
+en: Plus
+zh: 加号
+
+# --- Edit Pragmas (gui/pragmas.rs) ---
+
+en: not available
+zh: 不可用
+
+en: Discard the edited values
+zh: 放弃已编辑的值
+
+en: Pragmas saved.
+zh: 编译指示已保存。
+
+# --- Printing (gui/print.rs) ---
+
+en: Could not create the print file: {e}
+zh: 无法创建打印文件：{e}
+
+en: Could not write the print file: {e}
+zh: 无法写入打印文件：{e}
+
+# --- Database Structure (gui/structure.rs) ---
+
+en: temporary
+zh: 临时
+
+en: attached
+zh: 已附加
+
+en: {name} ({n} rows)
+zh: {name}（{n} 行）
+
+en: on {table}
+zh: 在 {table} 上
+
+en: Clear the filter
+zh: 清除筛选
+
+en: Filter tables and columns
+zh: 筛选表和列
+
+en: Detach this database (DETACH DATABASE)
+zh: 分离此数据库 (DETACH DATABASE)
+
+en: Browse Table
+zh: 浏览表
+
+en: Export as CSV file…
+zh: 导出为 CSV 文件…
+
+en: Copy Name
+zh: 复制名称
+
+en: Copy Create statement
+zh: 复制 CREATE 语句
+
+en: No database opened.\nUse File > New Database or File > Open Database, or drop a file here.
+zh: 未打开数据库。\n请使用“文件 > 新建数据库”或“文件 > 打开数据库”，或将文件拖放到此处。
+
+# --- Import and export (import_export.rs) ---
+
+en: The CSV file does not contain any data.
+zh: CSV 文件不包含任何数据。
+
+en: The table '{table}' has {n} columns but the CSV file has {width}.
+zh: 表 '{table}' 有 {n} 列，但 CSV 文件有 {width} 列。
+
+# --- Project files (project.rs) ---
+
+en: The project file is not valid XML: {e}
+zh: 项目文件不是有效的 XML：{e}
+
+en: This is not a DB Viewer project file.
+zh: 这不是 DB Viewer 的项目文件。
+
+en: The project names no database.
+zh: 项目未指定数据库。
+
+en: Could not save the project '{path}': {e}
+zh: 无法保存项目 '{path}'：{e}
+
+en: The project file is too large.
+zh: 项目文件太大。
+
+en: Could not read '{path}': {e}
+zh: 无法读取 '{path}'：{e}
+
+# --- Added: texts in calls that span several lines ---
+
+en: menu|View
+zh: 查看
+
+en: Views
+zh: 视图
+
+en: Indices
+zh: 索引
+
+en: Triggers
+zh: 触发器
+
+en: This change requires rebuilding the table, but the table is referenced by foreign keys of {tables} and Foreign Keys are enabled, so rows in those tables could be deleted.
+zh: 此更改需要重建表，但该表被 {tables} 的外键引用且外键已启用，因此这些表中的行可能会被删除。
+
+en: {keyword} cannot be executed while there are pending changes. Please write or revert your changes first.
+zh: 存在待处理的更改时无法执行 {keyword}。请先写入或撤销您的更改。
+
+en: -- The table is rebuilt: a new table is created, the data is copied and\n-- indices, triggers and views are recreated.
+zh: -- 重建表：创建新表，复制数据，并\n-- 重新创建索引、触发器和视图。
+
+en: Foreign keys of {tables} refer to this table. OK first writes all pending changes to the database file, then rebuilds the table with Foreign Keys switched off and writes the result. It cannot be undone.
+zh: {tables} 的外键引用此表。“确定”会先将所有待处理的更改写入数据库文件，然后在关闭外键的情况下重建表并写入结果。此操作无法撤销。
+
+en: These changes rebuild the table: a new table is created, the data is copied and indices, triggers and views are recreated. Indices on removed fields are deleted.
+zh: 这些更改会重建表：创建新表，复制数据，并重新创建索引、触发器和视图。被移除字段上的索引将被删除。
+
+# --- Browse Data: toolbar, find bar, column search and cell menu ---
+
+en: Between this and…
+zh: 介于此值和…之间
+
+en: Case Sensitive
+zh: 区分大小写
+
+en: Click here to jump to the specified record
+zh: 单击此处跳转到指定记录
+
+en: Close Find Bar
+zh: 关闭查找栏
+
+en: Close column search
+zh: 关闭列搜索
+
+en: Containing
+zh: 包含
+
+en: Cut
+zh: 剪切
+
+en: Duplicate record
+zh: 复制记录
+
+en: Enter column name
+zh: 输入列名
+
+en: Row number to go to
+zh: 要转到的行号
+
+en: Save the rows that pass the filters as CSV
+zh: 将通过筛选的行保存为 CSV
+
+en: Save the rows that pass the filters as JSON
+zh: 将通过筛选的行保存为 JSON
+
+en: Export to CSV
+zh: 导出为 CSV
+
+en: Export to JSON
+zh: 导出为 JSON
+
+en: Find Column
+zh: 查找列
+
+en: Find a column by its name (Ctrl+Shift+F)
+zh: 按名称查找列 (Ctrl+Shift+F)
+
+en: Find in cells (Ctrl+F)
+zh: 在单元格中查找 (Ctrl+F)
+
+en: Find in table
+zh: 在表中查找
+
+en: Find next column
+zh: 下一列
+
+en: Next match (Enter, F3)
+zh: 下一个匹配 (Enter, F3)
+
+en: Find previous column
+zh: 上一列
+
+en: Previous match (Shift+F3)
+zh: 上一个匹配 (Shift+F3)
+
+en: Greater or equal
+zh: 大于或等于
+
+en: Greater than
+zh: 大于
+
+en: Add a row with the default values to the table shown
+zh: 向显示的表添加一行默认值
+
+en: Interpret the search pattern as a regular expression
+zh: 将搜索模式解释为正则表达式
+
+en: Invalid regular expression: {e}
+zh: 无效的正则表达式：{e}
+
+en: Less or equal
+zh: 小于或等于
+
+en: Less than
+zh: 小于
+
+en: No column found
+zh: 未找到列
+
+en: Not containing
+zh: 不包含
+
+en: Not equal to
+zh: 不等于
+
+en: Type the values of a new row in a dialog
+zh: 在对话框中输入新行的值
+
+en: Open a new data browser for another table
+zh: 为另一个表打开新的数据浏览器
+
+en: Print currently browsed table data (Ctrl+P)
+zh: 打印当前浏览的表数据 (Ctrl+P)
+
+en: Refresh the data in the selected table (F5, Ctrl+R)
+zh: 刷新所选表中的数据 (F5, Ctrl+R)
+
+en: Regular Expression
+zh: 正则表达式
+
+en: Regular expression
+zh: 正则表达式
+
+en: Replace all
+zh: 全部替换
+
+en: Replace all matches
+zh: 替换所有匹配项
+
+en: Replace next match
+zh: 替换下一个匹配项
+
+en: Replace text in cells (Ctrl+H)
+zh: 替换单元格中的文本 (Ctrl+H)
+
+en: Replace with
+zh: 替换为
+
+en: Show the rows in their stored order again
+zh: 重新按存储顺序显示行
+
+en: Save Table As…
+zh: 表另存为…
+
+en: Save as view
+zh: 另存为视图
+
+en: Create a view with the filters, sorting and display formats shown here
+zh: 用此处显示的筛选、排序和显示格式创建视图
+
+en: Save the table as it is shown now
+zh: 按当前显示的样子保存表
+
+en: Table or view whose data is shown
+zh: 显示其数据的表或视图
+
+en: Text to search for, using the options next to it
+zh: 要查找的文本（使用旁边的选项）
+
+en: Replacement text
+zh: 替换为的文本
+
+en: Upper and lower case must match
+zh: 大小写必须一致
+
+en: The found pattern must match the whole cell
+zh: 找到的模式必须与整个单元格匹配
+
+en: Filter by This Exact Value
+zh: 按此确切值筛选
+
+en: Whole Cell
+zh: 整个单元格
+
+# --- Browse Data: selection in the status bar ---
+
+en: . Sum: {sum}; Average: {average}; Min: {min}; Max: {max}
+zh: 。总和：{sum}；平均值：{average}；最小值：{min}；最大值：{max}
+
+en: {rows} row(s), {columns} column(s)
+zh: {rows} 行，{columns} 列
+
+# --- Execute SQL: tabs, find bar, editor menu, collations ---
+
+en: -- EXECUTING ALL IN '{tab}'\n--
+zh: -- 在 '{tab}' 中执行全部\n--
+
+en: -- EXECUTING LINE IN '{tab}'\n--
+zh: -- 在 '{tab}' 中执行当前行\n--
+
+en: -- EXECUTING SELECTION IN '{tab}'\n--
+zh: -- 在 '{tab}' 中执行所选内容\n--
+
+en: Close Tab
+zh: 关闭标签页
+
+en: Close the database file (Ctrl+F4)
+zh: 关闭数据库文件 (Ctrl+F4)
+
+en: Do you want to save the changes made to the SQL file {file}?
+zh: 是否保存对 SQL 文件 {file} 所做的更改？
+
+en: This SQL tab has changes. Save them in a new project file?
+zh: 此 SQL 标签页有更改。保存到新的项目文件中吗？
+
+en: Do you want to save the changes made to this SQL tab in the project file '{file}'?
+zh: 是否将此 SQL 标签页的更改保存到项目文件 '{file}' 中？
+
+en: Duplicate Tab
+zh: 复制标签页
+
+en: Find and Replace…
+zh: 查找和替换…
+
+en: Find…
+zh: 查找…
+
+en: Rename Tab
+zh: 重命名标签页
+
+en: Some SQL tabs have unsaved changes. Do you want to save them? SQL files are saved to their files, the other tabs in the project file.
+zh: 部分 SQL 标签页有未保存的更改。是否保存？SQL 文件保存到各自的文件，其他标签页保存到项目文件。
+
+en: The file "{file}" was modified by another program. Do you want to reload it?
+zh: 文件“{file}”已被其他程序修改。是否重新加载？
+
+en: Matches must be whole words
+zh: 匹配必须是整个单词
+
+en: Whole Words
+zh: 全字匹配
+
+en: Reloading discards your changes.
+zh: 重新加载会丢弃您的更改。
+
+# --- Main window: tabs, window layout, recent files, status bar ---
+
+en: All tabs are closed. Show them again from the View menu.
+zh: 所有标签页均已关闭。可从“查看”菜单重新显示。
+
+en: Busy
+zh: 忙碌
+
+en: Clear List
+zh: 清除列表
+
+en: Close Edit Pragmas and hide all docks
+zh: 关闭“编辑编译指示”并隐藏所有停靠窗口
+
+en: Ctrl+Shift+{n}: open read-only
+zh: Ctrl+Shift+{n}：以只读方式打开
+
+en: Docks at the Bottom
+zh: 停靠面板在底部
+
+en: Docks on the Left
+zh: 停靠面板在左侧
+
+en: Docks on the Right
+zh: 停靠面板在右侧
+
+en: Docks at the Top
+zh: 停靠面板在顶部
+
+en: Reset Window Layout
+zh: 重置窗口布局
+
+en: SQL is being executed
+zh: 正在执行 SQL
+
+en: Simplify Window Layout
+zh: 简化窗口布局
+
+en: The database file was changed by another program; the data was refreshed.
+zh: 数据库文件已被其他程序修改；数据已刷新。
+
+en: The text encoding of the database
+zh: 数据库的文本编码
+
+en: Top
+zh: 顶部
+
+en: Window Layout
+zh: 窗口布局
+
+# --- Preferences ---
+
+en: "Double quotes" (standard SQL, recommended)
+zh: "双引号"（标准 SQL，推荐）
+
+en: Always start in this folder
+zh: 总是从此文件夹开始
+
+en: Ask whether to save changed SQL tabs that are not linked to a file in a project file when quitting
+zh: 退出时询问是否将未关联文件的已修改 SQL 标签页保存到项目文件
+
+en: At character boundaries
+zh: 按字符边界
+
+en: At whitespace boundaries
+zh: 按空白边界
+
+en: At word boundaries
+zh: 按单词边界
+
+en: Open the most recent database when DB Viewer starts
+zh: DB Viewer 启动时打开最近的数据库
+
+en: Choose a folder
+zh: 选择文件夹
+
+en: Show a close button on each tab
+zh: 在每个标签页上显示关闭按钮
+
+en: Code completion
+zh: 代码补全
+
+en: DB file extensions:
+zh: 数据库文件扩展名：
+
+en: Data Browser
+zh: 数据浏览器
+
+en: Database
+zh: 数据库
+
+en: Database encoding
+zh: 数据库编码
+
+en: Font size of the Database Structure tab
+zh: "数据库结构"标签页的字号
+
+en: Default field type
+zh: 默认字段类型
+
+en: Default location
+zh: 默认位置
+
+en: Delay time (ms)
+zh: 延迟（毫秒）
+
+en: Turn off the REGEXP function
+zh: 关闭 REGEXP 函数
+
+en: Do not provide the REGEXP function (also used by /pattern/ filters). Takes effect when a database is opened.
+zh: 不提供 REGEXP 函数（/模式/ 筛选也使用它）。在打开数据库时生效。
+
+en: Error indicators
+zh: 错误指示器
+
+en: Escape character
+zh: 转义字符
+
+en: Export Settings…
+zh: 导出设置…
+
+en: Extensions
+zh: 扩展
+
+en: File name patterns of the Open Database dialog, separated by spaces, e.g. *.db *.sqlite
+zh: “打开数据库”对话框的文件名模式，用空格分隔，例如 *.db *.sqlite
+
+en: Font size
+zh: 字号
+
+en: Foreign keys
+zh: 外键
+
+en: Formatted
+zh: 已格式化
+
+en: General
+zh: 常规
+
+en: Horizontal tiling
+zh: 水平平铺
+
+en: Import Settings…
+zh: 导入设置…
+
+en: Write SQL keywords in capitals
+zh: 用大写字母书写 SQL 关键字
+
+en: Loading other extensions is not supported for security reasons.
+zh: 出于安全原因，不支持加载其他扩展。
+
+en: Max Recent Files:
+zh: 最近文件的最大数量：
+
+en: Most characters shown in a cell of the grid
+zh: 网格单元格中显示的最多字符数
+
+en: NULL
+zh: NULL
+
+en: Never
+zh: 从不
+
+en: Normal size
+zh: 正常大小
+
+en: Show just the icon
+zh: 只显示图标
+
+en: Show just the text
+zh: 只显示文本
+
+en: Ask whether to keep SQL tabs in a new project file
+zh: 询问是否在新项目文件中保留 SQL 标签页
+
+en: Quotes for identifiers
+zh: 标识符的引号
+
+en: Regular
+zh: 常规值
+
+en: Remember last location
+zh: 记住上次位置
+
+en: Remember last location for current session only
+zh: 仅在当前会话中记住上次位置
+
+en: Show schema statements on one line
+zh: 在一行中显示架构语句
+
+en: Results font size
+zh: 结果字号
+
+en: SQL
+zh: SQL
+
+en: SQL run each time a database is opened
+zh: 每次打开数据库时运行的 SQL
+
+en: Save these settings to a file
+zh: 将这些设置保存到文件
+
+en: Settings exported to {path}.
+zh: 设置已导出到 {path}。
+
+en: Settings files
+zh: 设置文件
+
+en: Settings imported. Press OK to use them.
+zh: 设置已导入。按“确定”使用它们。
+
+en: Draw images inside cells
+zh: 在单元格内绘制图像
+
+en: Show the data again when another program changes a database that is opened read-only
+zh: 当其他程序修改以只读方式打开的数据库时重新显示数据
+
+en: Show the editor and the results side by side
+zh: 并排显示编辑器和结果
+
+en: Most characters shown per cell
+zh: 每个单元格显示的最多字符数
+
+en: Tab size
+zh: 制表符大小
+
+en: The file is not a DB Viewer settings file.
+zh: 该文件不是 DB Viewer 设置文件。
+
+en: The file is too large to be a settings file.
+zh: 文件太大，不可能是设置文件。
+
+en: The image could not be read.
+zh: 无法读取图像。
+
+en: The quotes that auto-completion writes around names that need them
+zh: 自动补全在需要引号的名称周围写入的引号
+
+en: Text to the right of the icon
+zh: 文本在图标右侧
+
+en: Text below the icon
+zh: 文本在图标下方
+
+en: Row limit for auto-completion and selection totals
+zh: 自动补全和选区合计的行数上限
+
+en: Time after the last key press before a filter is applied
+zh: 最后一次按键后到应用筛选的时间
+
+en: Toolbar style:
+zh: 工具栏风格：
+
+en: Turn on foreign key checks when a database is opened
+zh: 打开数据库时启用外键检查
+
+en: Underline the part of the SQL that caused an error
+zh: 给导致错误的 SQL 部分加下划线
+
+en: Use Ctrl+Shift+1 … 9 to open recent files read-only
+zh: 使用 Ctrl+Shift+1 … 9 以只读方式打开最近的文件
+
+en: Indent with tab characters
+zh: 用制表符缩进
+
+en: When off, the Tab key inserts spaces up to the next tab stop
+zh: 关闭时，Tab 键插入空格直到下一个制表位
+
+en: When read-only, refresh on changed file
+zh: 只读时，文件更改后刷新
+
+en: Wrap lines
+zh: 自动换行
+
+en: Write it before an operator character to search for that character, e.g. \\=1
+zh: 在运算符字符前写上它以搜索该字符，例如 \\=1
+
+en: [Square brackets]
+zh: [方括号]
+
+en: `Grave accents`
+zh: `反引号`
+
+en: {kind}: text / background colour
+zh: {kind}：文字 / 背景颜色
+
+# --- Database Structure and DB Schema dock ---
+
+en: Browsables
+zh: 可浏览对象
+
+en: Clipboard/Drop Options
+zh: 复制/拖放选项
+
+en: Copy as set in Clipboard/Drop Options
+zh: 按复制/拖放选项复制
+
+en: Edit Index {name}
+zh: 编辑索引 {name}
+
+en: Edit Trigger {name}
+zh: 编辑触发器 {name}
+
+en: Edit View {name}
+zh: 编辑视图 {name}
+
+en: Edit the statements and execute them to change the object.
+zh: 编辑这些语句并执行它们以更改对象。
+
+en: Enquoted Names
+zh: 带引号的名称
+
+en: INSERT Statement
+zh: INSERT 语句
+
+en: Just Names
+zh: 仅名称
+
+en: Modify Index
+zh: 修改索引
+
+en: Modify Trigger
+zh: 修改触发器
+
+en: Modify View
+zh: 修改视图
+
+en: Print the structure of the database (Ctrl+P)
+zh: 打印数据库结构 (Ctrl+P)
+
+en: Printing is available in the Database Structure, Browse Data and Execute SQL tabs.
+zh: 可在“数据库结构”、“浏览数据”和“执行 SQL”标签页中打印。
+
+en: Qualified Names
+zh: 限定名称
+
+en: Reload the database structure (F5)
+zh: 重新加载数据库结构 (F5)
+
+en: SELECT Statement
+zh: SELECT 语句
+
+en: Write names in quotes
+zh: 将名称写在引号中
+
+en: Write names with their table (and database)
+zh: 将名称与其表（和数据库）一起写出
+
+# --- Dialogs: import, export, index, compact ---
+
+en: Abort import
+zh: 中止导入
+
+en: Add expression column
+zh: 添加表达式列
+
+en: Advanced
+zh: 高级
+
+en: An expression column must not contain ';'.
+zh: 表达式列不能包含 ';'。
+
+en: File to import
+zh: 要导入的文件
+
+en: Name of the file to write
+zh: 要写入的文件名
+
+en: Conflict strategy:
+zh: 冲突策略：
+
+en: Data type detection
+zh: 数据类型检测
+
+en: Import the SQL file into a new database file?\nChoose No to run it on the database that is open now.
+zh: 将 SQL 文件导入新的数据库文件吗？\n选择"否"则在当前打开的数据库上运行它。
+
+en: Encoding:
+zh: 编码：
+
+en: Stop when a value is missing
+zh: 缺少值时停止
+
+en: File {file} already exists. Please choose a different name.
+zh: 文件 {file} 已存在。请选择其他名称。
+
+en: Ignore default values
+zh: 忽略默认值
+
+en: Ignore row
+zh: 忽略该行
+
+en: Index an SQL expression instead of a column
+zh: 索引一个 SQL 表达式而不是列
+
+en: Missing value for the NOT NULL column '{column}' in line {line}.
+zh: 第 {line} 行缺少 NOT NULL 列 '{column}' 的值。
+
+en: Several rows in each INSERT (VALUES lists)
+zh: 每个 INSERT 中多行（VALUES 列表）
+
+en: Other
+zh: 其他
+
+en: Please write or revert the changes of the open database first.
+zh: 请先写入或撤销已打开数据库的更改。
+
+en: Read numbers with a decimal comma, like 1 234,5
+zh: 读取以逗号为小数点的数字，例如 1 234,5
+
+en: Remove this expression column
+zh: 移除此表达式列
+
+en: Replace existing row
+zh: 替换现有行
+
+en: Replace non-alphanumeric characters in column names
+zh: 替换列名中的非字母数字字符
+
+en: Select the databases to compact:
+zh: 选择要压缩的数据库：
+
+en: Stop the import at an empty field of a NOT NULL column without default value
+zh: 遇到没有默认值的 NOT NULL 列的空字段时停止导入
+
+en: The file is too large to be converted from its encoding.
+zh: 文件太大，无法从其编码进行转换。
+
+en: Use INTEGER and REAL for columns with numbers; when off, all columns of a new table are TEXT
+zh: 对含数字的列使用 INTEGER 和 REAL；关闭时，新表的所有列均为 TEXT
+
+en: Read numbers in the local format
+zh: 按本地格式读取数字
+
+en: Compacting writes all pending changes to the database first.
+zh: 压缩会先将所有待定更改写入数据库。
+
+en: When importing into an existing table, empty fields stay empty instead of getting the default value of the column
+zh: 导入到现有表时，空字段保持为空，而不是使用该列的默认值
+
+en: expression, e.g. lower(name)
+zh: 表达式，例如 lower(name)
+
+# --- Edit Database Cell additions ---
+
+en: Copy Hex and Characters
+zh: 复制十六进制和字符
+
+en: Editing row={row}, column={column}
+zh: 正在编辑 行={row}，列={column}
+
+en: Evaluation
+zh: 求值
+
+en: Fit to window
+zh: 适应窗口
+
+en: Open in default application
+zh: 在默认应用程序中打开
+
+en: Original size
+zh: 原始大小
+
+en: RTL Text
+zh: 从右到左文本
+
+en: Save file reference…
+zh: 保存文件引用…
+
+en: Store the name of a file in this cell instead of its contents
+zh: 在此单元格中存储文件名而不是其内容
+
+en: The cell editor contains data that has not been applied to the database yet.\nDo you want to apply the edited data to the cell it came from?
+zh: 单元格编辑器包含尚未应用到数据库的数据。\n是否将编辑后的数据应用到其来源单元格？
+
+en: The data is not valid. Do you really want to apply it to the cell?
+zh: 数据无效。确定要将其应用到单元格吗？
+
+en: The expression could not be evaluated: {e}
+zh: 无法对表达式求值：{e}
+
+en: The cell editor has changes that are not applied
+zh: 单元格编辑器有未应用的更改
+
+en: Zoom
+zh: 缩放
+
+# --- Plot dock additions ---
+
+en: Automatic
+zh: 自动
+
+en: BMP image
+zh: BMP 图像
+
+en: Bars of a label X axis are stacked instead of side by side
+zh: 标签型 X 轴的柱形堆叠显示，而不是并排显示
+
+en: Date/Time
+zh: 日期/时间
+
+en: Fixed number format
+zh: 固定数字格式
+
+en: JPEG image
+zh: JPEG 图像
+
+en: Label
+zh: 标签
+
+en: Logarithmic scale (X)
+zh: 对数刻度 (X)
+
+en: Logarithmic scale (Y)
+zh: 对数刻度 (Y)
+
+en: Numeric
+zh: 数值
+
+en: Open the plot as an image to print it
+zh: 将绘图作为图像打开以便打印
+
+en: Show legend
+zh: 显示图例
+
+en: Stacked bars
+zh: 堆叠柱形
+
+en: Write the axis numbers without abbreviations
+zh: 坐标轴数字不使用缩写
+
+en: X axis:
+zh: X 轴：
+
+# --- Browse Data grid additions ---
+
+en: Align Left
+zh: 左对齐
+
+en: Align Right
+zh: 右对齐
+
+en: 16-byte GUID to text
+zh: 16 字节 GUID 转文本
+
+en: Bold (Ctrl+B)
+zh: 粗体 (Ctrl+B)
+
+en: Center Horizontally
+zh: 水平居中
+
+en: Remove All Conditional Formats
+zh: 删除所有条件格式
+
+en: Copy column name
+zh: 复制列名
+
+en: Equal to
+zh: 等于
+
+en: Hide Columns
+zh: 隐藏列
+
+en: In range
+zh: 在范围内
+
+en: Is NULL
+zh: 为 NULL
+
+en: Is empty
+zh: 为空
+
+en: Is not NULL
+zh: 不为 NULL
+
+en: Is not empty
+zh: 不为空
+
+en: Opening '{value}'…
+zh: 正在打开 '{value}'…
+
+en: Select column
+zh: 选择列
+
+en: Set Filter Expression
+zh: 设置筛选表达式
+
+en: Underline (Ctrl+U)
+zh: 下划线 (Ctrl+U)
+
+en: Base a Conditional Format on This
+zh: 以此为基础创建条件格式
+
+en: Value is not a valid URL or filename: {value}
+zh: 该值不是有效的 URL 或文件名：{value}
+
+en: Microseconds since 1601 to date
+zh: 自 1601 年起的微秒数转日期
+
+en: Microseconds since 1601 to local time
+zh: 自 1601 年起的微秒数转本地时间
+
+# --- Foreign key values ---
+
+en: No matching value
+zh: 没有匹配的值
+
+# --- Unlock view editing ---
+
+en: Edit this view, using this column to identify the rows. The view needs INSTEAD OF triggers.
+zh: 使用此列标识行来编辑此视图。该视图需要 INSTEAD OF 触发器。
+
+en: Lock view editing
+zh: 锁定视图编辑
+
+en: The view can be edited now; rows are identified by '{key}'. Editing needs INSTEAD OF triggers on the view.
+zh: 现在可以编辑该视图；行由 '{key}' 标识。编辑需要视图上的 INSTEAD OF 触发器。
+
+en: Unlock view editing
+zh: 解锁视图编辑
+
+# --- Find All ---
+
+en: Find All
+zh: 查找全部
+
+en: Mark all matches
+zh: 标记所有匹配项
+
+en: {n} found
+zh: 找到 {n} 处
+
+# --- Font sizes, Sort Keys, reloading SQL files ---
+
+en: Font size:
+zh: 字号：
+
+en: Ignore any external change of the file without asking
+zh: 不询问，忽略文件的所有外部更改
+
+en: Asking resumes once the file is changed and saved.
+zh: 文件被修改并保存后会再次询问。
+
+en: No to All
+zh: 全部否
+
+en: Reload the file on any external change without asking
+zh: 不询问，在每次外部更改时重新加载文件
+
+en: Sort Keys
+zh: 排序键
+
+en: Sort the keys of JSON objects when the data is formatted
+zh: 格式化数据时对 JSON 对象的键排序
+
+en: Use an own font size
+zh: 使用自己的字号
+
+en: Yes to All
+zh: 全部是
+
+# --- Several CSV files ---
+
+en: Each file is imported into a table named after it
+zh: 每个文件导入到以其命名的表中
+
+en: Import each file into a table named after it
+zh: 将每个文件导入到以其命名的表中
+
+en: Imported {n} rows from {files} files.
+zh: 已从 {files} 个文件导入 {n} 行。
+
+en: Match Similar
+zh: 选择相似项
+
+en: Select the files with the same columns as the shown one
+zh: 选择与所显示文件列相同的文件
+
+en: Separate tables
+zh: 单独的表
+
+# --- Row heights ---
+
+en: Fit row heights to contents
+zh: 使行高适应内容
+
+en: Make the rows tall enough for values with several lines
+zh: 使行足够高以显示多行值
+
+# --- Plot: Date, Time and PDF ---
+
+en: Date
+zh: 日期
+
+en: PDF document
+zh: PDF 文档
+
+en: Time
+zh: 时间
+
+# --- Edit Index ---
+
+en: Edit Index Definition
+zh: 编辑索引定义
+
+en: Index '{name}' changed.
+zh: 索引 '{name}' 已更改。
+
+en: Move down
+zh: 下移
+
+en: Move up
+zh: 上移
+
+# --- Selection only ---
+
+en: Search and replace only in the text that was selected when this was checked
+zh: 仅在勾选此选项时所选的文本中查找和替换
+
+en: Select the text to search in first.
+zh: 请先选择要搜索的文本。
+
+en: Selection only
+zh: 仅限所选内容
+
+# --- Printing cell images ---
+
+en: Text is printed from the web browser; images are opened in the image viewer to print them
+zh: 文本从网页浏览器打印；图像在图像查看器中打开以便打印
+
+# --- Word wrap in cells ---
+
+en: Wrap long text in cells
+zh: 单元格中的长文本自动换行
+
+en: Long text in a cell continues on the next line.
+zh: 单元格中的长文本在下一行继续。
+
+# --- Wrap around in the SQL find bar ---
+
+en: Wrap around
+zh: 循环查找
+
+en: At the end of the text, continue searching from the other end
+zh: 到达文本末端时从另一端继续查找
+
+# --- CSV export: other line ends ---
+
+en: The characters written at the end of each line
+zh: 写在每行末尾的字符
+
+# --- Export SQL: Keep original CREATE statements ---
+
+en: Write CREATE statements as stored
+zh: 按存储的样子写出 CREATE 语句
+
+en: Write the statements as they were written when the objects were created (with comments) instead of in DB Viewer's layout
+zh: 按创建对象时的写法（包括注释）写出语句，而不是使用 DB Viewer 的布局
+
+# --- Plot: axis type per column ---
+
+en: Axis Type
+zh: 轴类型
+
+en: Only columns with numbers can be plotted on a Y axis
+zh: 只有数字列才能绘制在 Y 轴上
+
+# --- Custom display format checks ---
+
+en: Custom display format must contain a function call applied to {column}
+zh: 自定义显示格式必须包含作用于 {column} 的函数调用
+
+en: Custom display format must return only one column but it returned {n}.
+zh: 自定义显示格式只能返回一列，但返回了 {n} 列。
+
+en: Error in custom display format. Message from database engine:\n\n{e}
+zh: 自定义显示格式出错。数据库引擎消息：\n\n{e}
+
+# --- Find and Replace dialog (Execute SQL) ---
+
+en: Find and Replace
+zh: 查找和替换
+
+en: Find text:
+zh: 查找文本：
+
+en: Replace with:
+zh: 替换为：
+
+en: Match exact case
+zh: 区分大小写
+
+en: Whole words only
+zh: 仅整个单词
+
+en: Search backwards
+zh: 向后搜索
+
+en: Search towards the start of the text instead of towards the end
+zh: 向文本开头而不是末尾查找
+
+en: When checked, the pattern to find is searched only in the current selection.
+zh: 勾选后仅在当前所选内容中搜索。
+
+en: Use regular expressions
+zh: 使用正则表达式
+
+en: Find Next
+zh: 查找下一个
+
+en: Go to the next match after the cursor (or before it, when searching backwards)
+zh: 转到光标后的下一个匹配（向后查找时为光标前）
+
+en: Mark every match in the text
+zh: 标记文本中的每个匹配
+
+en: Replace every match in the text
+zh: 替换文本中的每个匹配
+
+# --- Collation needed ---
+
+en: Ask before creating unknown collations
+zh: 创建未知排序规则前询问
+
+en: A database can need a collation function that DB Viewer does not know; it can then be replaced by a simple text comparison
+zh: 数据库可能需要 DB Viewer 不认识的排序规则函数；此时可用简单的文本比较代替
+
+en: Collation needed! Proceed?
+zh: 需要排序规则！是否继续？
+
+en: A table in this database requires a special collation function '{name}' that this application can't provide without further knowledge.\nIf you choose to proceed, be aware bad things can happen to your database.\nCreate a backup!
+zh: 此数据库中的一个表需要特殊的排序规则函数 '{name}'，本应用程序在没有更多信息的情况下无法提供。\n如果选择继续，请注意您的数据库可能会出现问题。\n请先备份！
+
+en: Yes, and don't ask again
+zh: 是，不再询问
+
+en: Create unknown collations without asking (Preferences > Database)
+zh: 不询问，直接创建未知排序规则（首选项 > 数据库）
+
+# --- Edit Table: constraint columns ---
+
+en: Available
+zh: 可用
+
+en: Selected
+zh: 已选
+
+en: Add this column
+zh: 添加此列
+
+en: Remove this column
+zh: 移除此列
+
+# --- Toolbar styles per area ---
+
+en: Main Window
+zh: 主窗口
+
+# --- Row count ---
+
+en: determining row count…
+zh: 正在统计行数…
+
+en: {first} – {last} of ≥ {total}
+zh: {first} – {last} / ≥ {total}
+
+en: {first} – {last} of {total} (clipped at {limit} rows)
+zh: {first} – {last} / {total}（限制为 {limit} 行）
+
+# --- Edit Database Cell: open with ---
+
+en: Open the contents of this cell in the default application; changes saved there can be applied to the cell
+zh: 在默认应用程序中打开此单元格的内容；在那里保存的更改可以应用到单元格
+
+en: Open with
+zh: 打开方式
+
+en: Open the contents of this cell in an application you choose
+zh: 在您选择的应用程序中打开此单元格的内容
+
+en: No application for this kind of data
+zh: 没有适用于此类数据的应用程序
+
+en: Other Application
+zh: 其他应用程序
+
+en: Open in application
+zh: 在应用程序中打开
+
+en: Open the link (http, https, ftp, mailto) or the file named in this cell
+zh: 打开此单元格中的链接（http、https、ftp、mailto）或文件
+
+en: The data of this cell is open in another application. Save it there, then apply it to the cell.
+zh: 此单元格的数据已在另一个应用程序中打开。在那里保存，然后应用到单元格。
+
+en: Apply Saved Data
+zh: 应用已保存的数据
+
+en: Store the file saved in the other application in this cell
+zh: 将在另一个应用程序中保存的文件存入此单元格
+
+en: Keep the cell as it is
+zh: 保持单元格不变
+
+en: '{name}' has no program to start.
+zh: '{name}' 没有可启动的程序。
+
+en: Could not start '{name}': {e}
+zh: 无法启动 '{name}'：{e}
+
+en: The command of '{name}' has an unclosed quote.
+zh: '{name}' 的命令中有未闭合的引号。
+
+# --- Display format: geometry ---
+
+en: SpatiaLite geometry as an SVG picture
+zh: SpatiaLite 几何图形作为 SVG 图片
+
+# --- Font families ---
+
+en: Font
+zh: 字体
+
+en: Font:
+zh: 字体：
+
+en: SQL editor font
+zh: SQL 编辑器字体
+
+en: Finding the installed fonts…
+zh: 正在查找已安装的字体…
+
+en: Rename Data Browser
+zh: 重命名数据浏览器
+
+en: Close Data Browser
+zh: 关闭数据浏览器
+
+en: Set a new name for the data browser. An empty name shows the table name again.
+zh: 为数据浏览器设置新名称。名称为空时重新显示表名。
+
+en: The clipboard holds more cells than are selected.\nPaste all of them anyway?
+zh: 剪贴板中的单元格比所选的多。\n仍然全部粘贴吗？
+
+en: Add to Filter
+zh: 添加到筛选
+
+en: Set to NULL
+zh: 设置为 NULL
+
+en: Copy the CREATE statement and, for a table, INSERT statements with its data
+zh: 复制 CREATE 语句；对于表，还复制包含其数据的 INSERT 语句
+
+en: Add New Record
+zh: 添加新记录
+
+en: Replace all the values you typed with the defaults?
+zh: 将您输入的所有值替换为默认值吗？
+
+en: Auto-increment
+zh: 自动递增
+
+en: Type the values of the new row. Bold fields must have a value.
+zh: 输入新行的值。粗体字段必须有值。
+
+en: Error adding record. Message from database engine:\n\n{e}
+zh: 添加记录时出错。数据库引擎的消息：\n\n{e}
+
+en: Unique constraint
+zh: 唯一约束
+
+en: The values of the new row. Default values that are left unchanged are filled in by the database.
+zh: 新行的值。未更改的默认值由数据库填入。
+
+en: Check constraint: {check}
+zh: CHECK 约束： {check}
+
+en: Default value: {default}
+zh: 默认值： {default}
+
+en: Foreign key: {fk}
+zh: 外键： {fk}
+
+en: A table with the name '{table}' already exists in schema '{schema}'.
+zh: 架构“{schema}”中已存在名为“{table}”的表。
+
+en: Choose another database to move the table there, with its indices and triggers
+zh: 选择另一个数据库，将表连同其索引和触发器移动到那里
+
+en: The database the table is created in
+zh: 创建表所在的数据库
+
+en: Import CSV file(s)…
+zh: 导入 CSV 文件…
+
+en: Open a Database or Project
+zh: 打开数据库或项目
+
+en: Select the action to apply to the dropped file(s).\nNote: only 'Import' will process more than one file.
+zh: 请选择对拖放的文件执行的操作。\n注意：只有“导入”会处理多个文件。
+
+en: Opened '{name}' from recent file list
+zh: 已从最近文件列表打开“{name}”
+
+en: Opened '{name}' in read-only mode from recent file list
+zh: 已从最近文件列表以只读模式打开“{name}”
+
+en: StepLeft
+zh: 左阶梯
+
+en: StepRight
+zh: 右阶梯
+
+en: StepCenter
+zh: 居中阶梯
+
+en: Disc
+zh: 实心圆
+
+en: Star
+zh: 星形
+
+en: Triangle
+zh: 三角形
+
+en: TriangleInverted
+zh: 倒三角形
+
+en: CrossSquare
+zh: 方框叉
+
+en: PlusSquare
+zh: 方框加号
+
+en: CrossCircle
+zh: 圆圈叉
+
+en: PlusCircle
+zh: 圆圈加号
+
+en: Peace
+zh: 和平符号
+
+en: Other (code)
+zh: 其他（代码）
+
+en: Other (printable)
+zh: 其他（可打印）
+
+en: The Unicode code of the character, e.g. 9 for a tab
+zh: 字符的 Unicode 码，例如制表符为 9
+
+en: The data contains too many control characters to read it with this separator or quote character.
+zh: 数据包含的控制字符过多，无法用此分隔符或引号字符读取。
+
+# --- Syntax highlighting and INI settings files ---
+
+en: Syntax highlighting
+zh: 语法高亮
+
+en: Context
+zh: 上下文
+
+en: Keyword
+zh: 关键字
+
+en: Function
+zh: 函数
+
+en: Comment
+zh: 注释
+
+en: Identifier
+zh: 标识符
+
+en: String
+zh: 字符串
+
+en: Current line
+zh: 当前行
+
+en: Foreground
+zh: 前景
+
+en: Selection background
+zh: 选区背景
+
+en: Selection foreground
+zh: 选区前景
+
+en: Highlight
+zh: 高亮
+
+en: Use the colour of the application style
+zh: 使用应用程序样式的颜色
+
+en: Initialization File (*.ini)
+zh: 初始化文件 (*.ini)
+
+en: Read settings from a file written by Export Settings or from an INI settings file
+zh: 从“导出设置”写入的文件或 INI 设置文件中读取设置
+
+en: Nothing was changed: the column(s) {columns} only take numbers (type INTEGER or REAL), but the new value is not a number.
+zh: 未做任何更改：列 {columns} 只接受数字（INTEGER 或 REAL 类型），但新值不是数字。
+
+en: Changing pragmas or compacting first writes all pending changes to the database.\nContinue?
+zh: 更改编译指示或压缩会先将所有待定更改写入数据库。\n继续吗？
+
+en: Execution stopped by the user
+zh: 执行已被用户停止
+
+en: The content of the clipboard is smaller than the range selected.\nDo you want to insert it anyway?
+zh: 剪贴板的内容小于所选范围。\n仍要插入吗？
+
+en: The field '{name}' cannot be removed while it is used by: {sql}\nChange or remove that constraint first.
+zh: 字段“{name}”正在被以下内容使用，无法删除：{sql}\n请先修改或删除该约束。
+
+en: The field '{name}' is NOT NULL, but {n} row(s) have no value for it. Give it a default value, or fill in these rows first.
+zh: 字段“{name}”为 NOT NULL，但有 {n} 行没有它的值。请为其设置默认值，或先填写这些行。
+
+en: The database '{path}' of the project was not found. Where is it?
+zh: 未找到项目的数据库“{path}”。它在哪里？
+
+en: The database '{path}' of the project was not found. Only the SQL tabs of the project were opened.
+zh: 未找到项目的数据库“{path}”。仅打开了项目的 SQL 标签页。
+
+en: Page Size: SQLite kept the old value. The page size cannot be changed while the journal mode is WAL.
+zh: 页面大小：SQLite 保留了旧值。日志模式为 WAL 时无法更改页面大小。
+
+en: -- EXECUTING FILE '{file}'\n--
+zh: -- 执行文件 '{file}'\n--
+
+en: Line {line}: {e}
+zh: 第 {line} 行：{e}
+
+en: The table '{table}' does not exist.
+zh: 表 '{table}' 不存在。
+
+en: The database file was replaced by another program; it was opened again.
+zh: 数据库文件已被其他程序替换，已重新打开。
+
+en: Nothing was changed: the column(s) {columns} are NOT NULL and need a value; an empty value is not allowed there.
+zh: 未做任何更改：列 {columns} 为 NOT NULL，需要一个值；不允许为空值。
+
+en: The field '{name}' is NOT NULL, so it needs a default value: rows added without a value for it would be refused. Enter a default value, e.g. {example}.
+zh: 字段 '{name}' 为 NOT NULL，因此需要默认值：未为其提供值而添加的行会被拒绝。请输入默认值，例如 {example}。
+
+en: This is one of SQLite's own tables, which SQLite manages and does not let you change or delete. sqlite_sequence keeps the largest AUTOINCREMENT value of each table, so that values are never used twice; it is created when a table has AUTOINCREMENT. Its rows can be edited to reset a counter.
+zh: 这是 SQLite 自己的表，由 SQLite 管理，不允许修改或删除。sqlite_sequence 保存每个表最大的 AUTOINCREMENT 值，使值不会被重复使用；当某个表使用 AUTOINCREMENT 时会创建它。可以编辑它的行来重置计数器。
+
+en: Clear the search
+zh: 清除搜索

@@ -1,0 +1,3425 @@
+# Czech translation of DB Viewer.
+#
+# Format: pairs of lines, "en: <English text>" followed by "cs: <Czech
+# text>". In the texts, \n is a line break and \\ a backslash. Names in
+# braces, such as {path}, are filled in by the program and must be kept.
+# See README.md in this folder.
+
+# --- JSON and XML checks (cell_format.rs) ---
+
+en: {message} (line {line}, column {column})
+cs: {message} (řádek {line}, sloupec {column})
+
+en: Expected '{c}'
+cs: Očekáváno '{c}'
+
+en: Too deeply nested
+cs: Příliš hluboké vnoření
+
+en: Expected a string as object key
+cs: Jako klíč objektu je očekáván řetězec
+
+en: Expected ',' or '}'
+cs: Očekáváno ',' nebo '}'
+
+en: Expected ',' or ']'
+cs: Očekáváno ',' nebo ']'
+
+en: Expected a JSON value
+cs: Očekávána hodnota JSON
+
+en: Unexpected end of the text
+cs: Neočekávaný konec textu
+
+en: Unterminated string
+cs: Neukončený řetězec
+
+en: Invalid \\u escape
+cs: Neplatná sekvence \\u
+
+en: Invalid escape sequence
+cs: Neplatná escape sekvence
+
+en: Control character in string
+cs: Řídicí znak v řetězci
+
+en: Invalid number
+cs: Neplatné číslo
+
+en: '&' must start a reference such as &amp;
+cs: '&' musí začínat odkaz, např. &amp;
+
+en: Unknown reference '&{name};'
+cs: Neznámý odkaz '&{name};'
+
+en: Attributes must be separated by white space
+cs: Atributy musí být odděleny mezerami
+
+en: Invalid attribute name
+cs: Neplatný název atributu
+
+en: Duplicate attribute '{name}'
+cs: Duplicitní atribut '{name}'
+
+en: Attribute '{name}' needs a value
+cs: Atribut '{name}' vyžaduje hodnotu
+
+en: Attribute values must be quoted
+cs: Hodnoty atributů musí být v uvozovkách
+
+en: '<' is not allowed in attribute values
+cs: '<' není v hodnotách atributů povolen
+
+en: Unterminated attribute value
+cs: Neukončená hodnota atributu
+
+en: ']]>' is not allowed in text
+cs: ']]>' není v textu povoleno
+
+en: '<' inside a tag
+cs: '<' uvnitř značky
+
+en: Unterminated markup
+cs: Neukončené značky
+
+en: Invalid end tag
+cs: Neplatná ukončovací značka
+
+en: Invalid element name
+cs: Neplatný název prvku
+
+en: '--' is not allowed inside a comment
+cs: '--' není uvnitř komentáře povoleno
+
+en: There must be exactly one root element
+cs: Musí existovat právě jeden kořenový prvek
+
+en: Expected </{open}>
+cs: Očekáváno </{open}>
+
+en: Text outside the root element
+cs: Text mimo kořenový prvek
+
+en: CDATA outside the root element
+cs: CDATA mimo kořenový prvek
+
+en: There is no root element
+cs: Neexistuje kořenový prvek
+
+en: The data is not a supported image (PNG, JPEG, GIF, BMP or ICO).
+cs: Data nejsou podporovaný obrázek (PNG, JPEG, GIF, BMP nebo ICO).
+
+en: The image could not be read: {e}
+cs: Obrázek nelze načíst: {e}
+
+en: Each byte needs two hex digits
+cs: Každý bajt potřebuje dvě šestnáctkové číslice
+
+# --- Settings (config.rs) ---
+
+en: Follow desktop style
+cs: Podle stylu pracovní plochy
+
+en: Light style
+cs: Světlý styl
+
+en: Dark style
+cs: Tmavý styl
+
+en: Edit Database Cell
+cs: Upravit buňku databáze
+
+en: SQL Log
+cs: Protokol SQL
+
+en: DB Schema
+cs: Schéma DB
+
+en: Plot
+cs: Graf
+
+en: Right
+cs: Vpravo
+
+en: Left
+cs: Vlevo
+
+en: Bottom
+cs: Dole
+
+en: Floating window
+cs: Plovoucí okno
+
+# --- Database (db.rs) ---
+
+en: Table
+cs: Tabulka
+
+en: View
+cs: Pohled
+
+en: Index
+cs: Index
+
+en: Trigger
+cs: Spoušť
+
+en: Analysis Limit
+cs: Limit analýzy
+
+en: Auto Vacuum
+cs: Auto Vacuum
+
+en: Automatic Index
+cs: Automatický index
+
+en: Case Sensitive Like
+cs: Like rozlišující velikost písmen
+
+en: Checkpoint Full FSYNC
+cs: Checkpoint Full FSYNC
+
+en: Foreign Keys
+cs: Cizí klíče
+
+en: Full FSYNC
+cs: Full FSYNC
+
+en: Ignore Check Constraints
+cs: Ignorovat omezení CHECK
+
+en: Journal Mode
+cs: Režim žurnálu
+
+en: Journal Size Limit
+cs: Limit velikosti žurnálu
+
+en: Locking Mode
+cs: Režim zamykání
+
+en: Max Page Count
+cs: Maximální počet stránek
+
+en: Page Size
+cs: Velikost stránky
+
+en: Query Only
+cs: Pouze dotazy (Query Only)
+
+en: Recursive Triggers
+cs: Rekurzivní spouště
+
+en: Secure Delete
+cs: Bezpečné mazání
+
+en: Synchronous
+cs: Synchronizace
+
+en: Temp Store
+cs: Dočasné úložiště
+
+en: User Version
+cs: Uživatelská verze
+
+en: WAL Auto Checkpoint
+cs: Automatický kontrolní bod WAL
+
+en: The file '{path}' does not exist.
+cs: Soubor '{path}' neexistuje.
+
+en: Could not open '{path}': {e}
+cs: Nelze otevřít '{path}': {e}
+
+en: The database is opened read-only.
+cs: Databáze je otevřena pouze pro čtení.
+
+en: There is nothing to undo.
+cs: Není co vrátit zpět.
+
+en: The change can no longer be undone: {e}
+cs: Změnu již nelze vrátit zpět: {e}
+
+en: The change was not made: afterwards, {n} row(s) would break foreign keys (e.g. a row of '{table}' that refers to '{parent}').
+cs: Změna nebyla provedena: poté by {n} řádk(ů) porušilo cizí klíče (např. řádek '{table}', který odkazuje na '{parent}').
+
+en: Please enter a schema name for the attached database.
+cs: Zadejte název schématu připojené databáze.
+
+en: Please write or revert the pending changes first: SQLite cannot attach a database inside a transaction.
+cs: Nejprve zapište nebo vraťte čekající změny: SQLite nemůže připojit databázi uvnitř transakce.
+
+en: The file name is not valid UTF-8.
+cs: Název souboru není platné UTF-8.
+
+en: Please write or revert the pending changes first: SQLite cannot detach a database inside a transaction.
+cs: Nejprve zapište nebo vraťte čekající změny: SQLite nemůže odpojit databázi uvnitř transakce.
+
+en: The row could not be found. It may have been changed or deleted.
+cs: Řádek nebyl nalezen. Mohl být změněn nebo smazán.
+
+en: Invalid value '{value}' for {pragma}
+cs: Neplatná hodnota '{value}' pro {pragma}
+
+en: Pragmas cannot be changed while there are pending changes. Please write or revert your changes first.
+cs: Pragmy nelze měnit, dokud existují čekající změny. Nejprve zapište nebo vraťte své změny.
+
+en: Please write or revert pending changes first.
+cs: Nejprve zapište nebo vraťte čekající změny.
+
+en: Please choose a different file than the current database.
+cs: Zvolte jiný soubor než aktuální databázi.
+
+en: Please write or revert pending changes before compacting the database.
+cs: Před zhuštěním databáze zapište nebo vraťte čekající změny.
+
+# --- Browse Data (gui/browse.rs) ---
+
+en: Not found in the next {limit} cells
+cs: Nenalezeno v dalších {limit} buňkách
+
+en: Not found
+cs: Nenalezeno
+
+en: Replace
+cs: Nahradit
+
+en: Replace All
+cs: Nahradit vše
+
+en: {n} replaced (stopped after {max} cells)
+cs: Nahrazeno: {n} (zastaveno po {max} buňkách)
+
+en: {n} replaced
+cs: Nahrazeno: {n}
+
+en: Close
+cs: Zavřít
+
+en: Edit Cell
+cs: Upravit buňku
+
+en: Set as NULL
+cs: Nastavit na NULL
+
+en: Text encoding for all tables: {encoding}
+cs: Kódování textu pro všechny tabulky: {encoding}
+
+en: Paste
+cs: Vložit
+
+en: {n} cell(s) pasted.
+cs: Vloženo buněk: {n}.
+
+en: No cells were changed: an empty value is not valid in the number columns {columns}. Leave these columns out of the selection, or use Set as NULL (Alt+Delete) if they allow NULL.
+cs: Žádné buňky nebyly změněny: prázdná hodnota není platná v číselných sloupcích {columns}. Vynechte tyto sloupce z výběru, nebo použijte Nastavit na NULL (Alt+Delete), pokud NULL povolují.
+
+en: The foreign key is NULL; there is no referenced record.
+cs: Cizí klíč je NULL; neexistuje odkazovaný záznam.
+
+en: Jump to referenced record
+cs: Přejít na odkazovaný záznam
+
+en: The table '{target}' has no primary key to look up.
+cs: Tabulka '{target}' nemá primární klíč, podle kterého by se dalo hledat.
+
+en: The referenced table '{target}' does not exist.
+cs: Odkazovaná tabulka '{target}' neexistuje.
+
+en: Showing the record of '{target}' referenced by '{column}'.
+cs: Zobrazuje se záznam '{target}', na který odkazuje '{column}'.
+
+en: Duplicate Record
+cs: Duplikovat záznam
+
+en: Record duplicated.
+cs: Záznam duplikován.
+
+en: Delete Record
+cs: Smazat záznam
+
+en: {n} record(s) deleted.
+cs: Smazáno záznamů: {n}.
+
+en: New Record
+cs: Nový záznam
+
+en: New record inserted.
+cs: Nový záznam vložen.
+
+en: New record inserted. The filters were cleared to show it.
+cs: Nový záznam vložen. Filtry byly vymazány, aby byl vidět.
+
+en: Could not insert a new record:\n{e}\n\nA CHECK, UNIQUE or foreign key constraint may require values that cannot be chosen automatically. Use Execute SQL to insert the record.
+cs: Nelze vložit nový záznam:\n{e}\n\nOmezení CHECK, UNIQUE nebo cizího klíče může vyžadovat hodnoty, které nelze zvolit automaticky. Pro vložení záznamu použijte Spustit SQL.
+
+en: No database opened.
+cs: Není otevřena žádná databáze.
+
+en: Table:
+cs: Tabulka:
+
+en: Clear Filters
+cs: Vymazat filtry
+
+en: Clear all filters
+cs: Vymazat všechny filtry
+
+en: Clear Sorting
+cs: Vymazat řazení
+
+en: Filter on every column
+cs: Filtrovat podle všech sloupců
+
+en: Show only rows where any column matches:
+cs: Zobrazit jen řádky, kde odpovídá kterýkoli sloupec:
+
+en: Add a row to the table shown
+cs: Přidat řádek do zobrazené tabulky
+
+en: Insert Values…
+cs: Vložit hodnoty…
+
+en: Delete the selected record(s)
+cs: Smazat vybrané záznamy
+
+en: Export…
+cs: Exportovat…
+
+en: Format
+cs: Formát
+
+en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
+cs: Zobrazit panel formátování: písmo, barvy a zarovnání vybraných sloupců, formáty zobrazení a podmíněné formáty
+
+en: (read only)
+cs: (pouze pro čtení)
+
+en: Scroll to the beginning
+cs: Posunout na začátek
+
+en: Go up one page
+cs: O stránku nahoru
+
+en: 0 – 0 of 0
+cs: 0 – 0 z 0
+
+en: {first} – {last} of {total}
+cs: {first} – {last} z {total}
+
+en: Go down one page
+cs: O stránku dolů
+
+en: Go to the last row
+cs: Na poslední řádek
+
+en: Go to:
+cs: Přejít na:
+
+en: The database does not contain any tables or views.
+cs: Databáze neobsahuje žádné tabulky ani pohledy.
+
+en: B
+cs: T
+
+en: Bold
+cs: Tučné
+
+en: I
+cs: K
+
+en: Italic
+cs: Kurzíva
+
+en: U
+cs: P
+
+en: Underline
+cs: Podtržené
+
+en: Text colour:
+cs: Barva textu:
+
+en: Background:
+cs: Pozadí:
+
+en: Clear Format
+cs: Vymazat formátování
+
+en: Remove the style, display format and conditional formats of the selected columns
+cs: Odstranit styl, formát zobrazení a podmíněné formáty vybraných sloupců
+
+en: Display Format…
+cs: Formát zobrazení…
+
+en: Conditional Formats…
+cs: Podmíněné formáty…
+
+en: Select cells to format their columns.
+cs: Vyberte buňky, jejichž sloupce chcete formátovat.
+
+en: The character '{c}' cannot be stored in the encoding {encoding}.
+cs: Znak '{c}' nelze uložit v kódování {encoding}.
+
+en: Close this data browser
+cs: Zavřít tento prohlížeč dat
+
+# --- Dialogs (gui/dialogs.rs) ---
+
+en: Cancel
+cs: Zrušit
+
+en: Other type:
+cs: Jiný typ:
+
+en: e.g. VARCHAR(255)
+cs: např. VARCHAR(255)
+
+en: (none)
+cs: (žádný)
+
+en: Choose the columns
+cs: Zvolit sloupce
+
+en: must not contain ';'
+cs: nesmí obsahovat ';'
+
+en: is empty
+cs: je prázdné
+
+en: has no columns
+cs: nemá sloupce
+
+en: has no referenced table
+cs: nemá odkazovanou tabulku
+
+en: has no condition
+cs: nemá podmínku
+
+en: Index Constraints
+cs: Omezení indexu
+
+en: Check Constraints
+cs: Omezení CHECK
+
+en: {tab}: constraint {n} {problem}.
+cs: {tab}: omezení {n} {problem}.
+
+en: Unknown conflict algorithm.
+cs: Neznámý algoritmus konfliktu.
+
+en: Please enter a name for the table.
+cs: Zadejte název tabulky.
+
+en: Table names starting with 'sqlite_' are reserved for internal use.
+cs: Názvy tabulek začínající 'sqlite_' jsou vyhrazeny pro interní použití.
+
+en: The table needs at least one field.
+cs: Tabulka potřebuje alespoň jedno pole.
+
+en: Field {n} has no name.
+cs: Pole {n} nemá název.
+
+en: There is more than one field named '{name}'.
+cs: Existuje více polí s názvem '{name}'.
+
+en: The type of field '{name}' contains invalid characters.
+cs: Typ pole '{name}' obsahuje neplatné znaky.
+
+en: The collation of field '{name}' is not a valid name.
+cs: Řazení (collation) pole '{name}' není platný název.
+
+en: Default value, check constraint and foreign key of field '{name}' must not contain ';'.
+cs: Výchozí hodnota, omezení CHECK a cizí klíč pole '{name}' nesmí obsahovat ';'.
+
+en: A table can have only one primary key: use either the PK column of the fields or one primary key constraint.
+cs: Tabulka může mít jen jeden primární klíč: použijte buď sloupec PK u polí, nebo jedno omezení primárního klíče.
+
+en: On Conflict needs a primary key field.
+cs: On Conflict vyžaduje pole primárního klíče.
+
+en: AUTOINCREMENT is only allowed for a single INTEGER primary key field.
+cs: AUTOINCREMENT je povolen jen pro jediné pole primárního klíče INTEGER.
+
+en: AUTOINCREMENT cannot be used in WITHOUT ROWID tables.
+cs: AUTOINCREMENT nelze použít v tabulkách WITHOUT ROWID.
+
+en: WITHOUT ROWID tables need a primary key.
+cs: Tabulky WITHOUT ROWID potřebují primární klíč.
+
+en: The definition of this table could not be read, so only renaming the table and renaming, adding and removing fields are possible.
+cs: Definici této tabulky nelze načíst, proto je možné jen přejmenování tabulky a přejmenování, přidání a odebrání polí.
+
+en: -- No changes
+cs: -- Žádné změny
+
+en: The table could not be found.
+cs: Tabulka nebyla nalezena.
+
+en: The table definition could not be read.
+cs: Definici tabulky nelze načíst.
+
+en: Modify Table
+cs: Upravit tabulku
+
+en: Create Table
+cs: Vytvořit tabulku
+
+en: Table '{name}' saved.
+cs: Tabulka '{name}' uložena.
+
+en: Table '{name}' saved. Indices on removed fields were deleted: {indices}
+cs: Tabulka '{name}' uložena. Indexy odebraných polí byly smazány: {indices}
+
+en: ➕ Add
+cs: ➕ Přidat
+
+en: ➖ Remove
+cs: ➖ Odebrat
+
+en: ⏫ Move to top
+cs: ⏫ Úplně nahoru
+
+en: ⏶ Move up
+cs: ⏶ Nahoru
+
+en: ⏷ Move down
+cs: ⏷ Dolů
+
+en: ⏬ Move to bottom
+cs: ⏬ Úplně dolů
+
+en: Name
+cs: Název
+
+en: Field name
+cs: Název pole
+
+en: Type
+cs: Typ
+
+en: Field type
+cs: Typ pole
+
+en: Not null
+cs: Není NULL
+
+en: Primary key
+cs: Primární klíč
+
+en: Autoincrement
+cs: Autoinkrement
+
+en: Unique
+cs: Unikátní
+
+en: Default
+cs: Výchozí
+
+en: Default value
+cs: Výchozí hodnota
+
+en: Check
+cs: Check
+
+en: Check constraint
+cs: Omezení CHECK
+
+en: Collation
+cs: Řazení
+
+en: Foreign Key
+cs: Cizí klíč
+
+en: Referenced table and column, e.g. customers(id), optionally with actions such as ON DELETE CASCADE
+cs: Odkazovaná tabulka a sloupec, např. customers(id), případně s akcemi jako ON DELETE CASCADE
+
+en: table(column)
+cs: tabulka(sloupec)
+
+en: Remove this constraint
+cs: Odebrat toto omezení
+
+en: Primary keys and unique constraints over one or more fields. A primary key of whole fields can also be set with the PK column of the Fields tab.
+cs: Primární klíče a omezení jedinečnosti nad jedním či více poli. Primární klíč celých polí lze nastavit také sloupcem PK na kartě Pole.
+
+en: Add Primary Key
+cs: Přidat primární klíč
+
+en: Add Unique
+cs: Přidat Unique
+
+en: Columns
+cs: Sloupce
+
+en: The fields of the constraint, e.g. a, b DESC
+cs: Pole omezení, např. a, b DESC
+
+en: Optional constraint name
+cs: Volitelný název omezení
+
+en: On Conflict
+cs: On Conflict
+
+en: Conflict algorithm
+cs: Algoritmus konfliktu
+
+en: Primary Key
+cs: Primární klíč
+
+en: Foreign keys over one or more fields. A foreign key of a single field can also be set in the Foreign Key column of the Fields tab.
+cs: Cizí klíče nad jedním či více poli. Cizí klíč jednoho pole lze nastavit také ve sloupci Cizí klíč na kartě Pole.
+
+en: Add Foreign Key
+cs: Přidat cizí klíč
+
+en: The fields of this table
+cs: Pole této tabulky
+
+en: Referenced Table
+cs: Odkazovaná tabulka
+
+en: Referenced Columns
+cs: Odkazované sloupce
+
+en: Empty: the primary key of the referenced table
+cs: Prázdné: primární klíč odkazované tabulky
+
+en: Clause
+cs: Klauzule
+
+en: e.g. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+cs: např. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+
+en: Conditions that every row must meet, e.g. a < b.
+cs: Podmínky, které musí splnit každý řádek, např. a < b.
+
+en: Add Check
+cs: Přidat CHECK
+
+en: The condition
+cs: Podmínka
+
+en: This constraint is edited as SQL text
+cs: Toto omezení se upravuje jako text SQL
+
+en: Edit table definition
+cs: Upravit definici tabulky
+
+en: Table name
+cs: Název tabulky
+
+en: Schema:
+cs: Schéma:
+
+en: Fields ({n})
+cs: Pole ({n})
+
+en: Index Constraints ({n})
+cs: Omezení indexu ({n})
+
+en: Foreign Keys ({n})
+cs: Cizí klíče ({n})
+
+en: Check Constraints ({n})
+cs: Omezení CHECK ({n})
+
+en: Without Rowid
+cs: Bez rowid
+
+en: Make this a 'WITHOUT ROWID' table
+cs: Udělat z této tabulky tabulku 'WITHOUT ROWID'
+
+en: Strict
+cs: Strict
+
+en: Make this a 'STRICT' table: values must match the column types (INT, INTEGER, REAL, TEXT, BLOB or ANY)
+cs: Udělat z této tabulky tabulku 'STRICT': hodnoty musí odpovídat typům sloupců (INT, INTEGER, REAL, TEXT, BLOB nebo ANY)
+
+en: On Conflict:
+cs: On Conflict:
+
+en: What happens when an insert or update would give two rows the same primary key
+cs: Co se stane, když by vložení nebo aktualizace dalo dvěma řádkům stejný primární klíč
+
+en: SQL statement:
+cs: Příkaz SQL:
+
+en: OK
+cs: OK
+
+en: Attach Database
+cs: Připojit databázi
+
+en: Please specify the database name under which you want to access the attached database:
+cs: Zadejte název, pod kterým chcete k připojené databázi přistupovat:
+
+en: Database '{path}' attached as '{name}'.
+cs: Databáze '{path}' připojena jako '{name}'.
+
+en: Display format
+cs: Formát zobrazení
+
+en: Choose a display format for the column '{column}'. It is applied to each value before it is shown; the stored data does not change.
+cs: Zvolte formát zobrazení sloupce '{column}'. Použije se na každou hodnotu před jejím zobrazením; uložená data se nemění.
+
+en: Custom
+cs: Vlastní
+
+en: SQL expression (refer to the column by its name):
+cs: Výraz SQL (na sloupec odkazujte jeho názvem):
+
+en: Cells of a column with a display format cannot be edited in the grid.
+cs: Buňky sloupce s formátem zobrazení nelze upravovat v mřížce.
+
+en: Conditional formats
+cs: Podmíněné formáty
+
+en: Formats for the cells of the column '{column}' whose value meets a condition. The first matching condition applies. Conditions use the filter syntax, e.g. >100, =0, /^A/ or a text that must be contained.
+cs: Formáty pro buňky sloupce '{column}', jejichž hodnota splňuje podmínku. Použije se první splněná podmínka. Podmínky používají syntaxi filtrů, např. >100, =0, /^A/ nebo text, který musí být obsažen.
+
+en: Condition
+cs: Podmínka
+
+en: Text colour
+cs: Barva textu
+
+en: Background
+cs: Pozadí
+
+en: Alignment
+cs: Zarovnání
+
+en: e.g. >100
+cs: např. >100
+
+en: Condition {n} is empty.
+cs: Podmínka {n} je prázdná.
+
+en: Center
+cs: Na střed
+
+en: Justify
+cs: Do bloku
+
+en: Please enter a name for the index.
+cs: Zadejte název indexu.
+
+en: Please select at least one column.
+cs: Vyberte alespoň jeden sloupec.
+
+en: The partial index condition must not contain ';'.
+cs: Podmínka částečného indexu nesmí obsahovat ';'.
+
+en: Create New Index
+cs: Vytvořit nový index
+
+en: Index name:
+cs: Název indexu:
+
+en: Unique:
+cs: Unikátní:
+
+en: Index columns
+cs: Sloupce indexu
+
+en: Partial index clause (WHERE):
+cs: Klauzule částečného indexu (WHERE):
+
+en: optional
+cs: volitelné
+
+en: Create Index
+cs: Vytvořit index
+
+en: Index '{name}' created.
+cs: Index '{name}' vytvořen.
+
+en: Tab
+cs: Tabulátor
+
+en: Import CSV file
+cs: Importovat soubor CSV
+
+en: Import CSV data from the clipboard
+cs: Importovat data CSV ze schránky
+
+en: Paste the CSV data here (Ctrl+V):
+cs: Sem vložte data CSV (Ctrl+V):
+
+en: The pasted data is too large and was cut off; import it from a file instead.
+cs: Vložená data jsou příliš velká a byla zkrácena; importujte je raději ze souboru.
+
+en: Table name:
+cs: Název tabulky:
+
+en: Column names in first line:
+cs: Názvy sloupců v prvním řádku:
+
+en: Field separator:
+cs: Oddělovač polí:
+
+en: Quote character:
+cs: Znak uvozovek:
+
+en: Trim fields:
+cs: Oříznout pole:
+
+en: A table named '{name}' already exists. The data will be appended to it.
+cs: Tabulka s názvem '{name}' již existuje. Data budou připojena k ní.
+
+en: Import CSV
+cs: Importovat CSV
+
+en: Imported {n} rows into '{table}'.
+cs: Importováno řádků do '{table}': {n}.
+
+en: {format} files
+cs: Soubory {format}
+
+en: All files
+cs: Všechny soubory
+
+en: Exported {n} rows to {path}.
+cs: Exportováno řádků do {path}: {n}.
+
+en: Database exported to {path}.
+cs: Databáze exportována do {path}.
+
+en: Exported {n} tables to {dir}.
+cs: Exportováno tabulek do {dir}: {n}.
+
+en: Export results
+cs: Exportovat výsledky
+
+en: Save the data in a CSV file
+cs: Uložit data do souboru CSV
+
+en: Save the data in a JSON file
+cs: Uložit data do souboru JSON
+
+en: Export SQL
+cs: Exportovat SQL
+
+en: Format:
+cs: Formát:
+
+en: Tables
+cs: Tabulky
+
+en: Select All
+cs: Vybrat vše
+
+en: Deselect All
+cs: Zrušit výběr
+
+en: New line characters:
+cs: Znaky nového řádku:
+
+en: Pretty print
+cs: Čitelné formátování
+
+en: Name the columns in each INSERT
+cs: Pojmenovat sloupce v každém INSERT
+
+en: Export
+cs: Exportovat
+
+en: Everything
+cs: Vše
+
+en: Schema only
+cs: Pouze schéma
+
+en: Data only
+cs: Pouze data
+
+en: Leave existing tables in place (CREATE TABLE IF NOT EXISTS)
+cs: Ponechat existující tabulky (CREATE TABLE IF NOT EXISTS)
+
+en: Replace existing tables (DROP TABLE before CREATE TABLE)
+cs: Nahradit existující tabulky (DROP TABLE před CREATE TABLE)
+
+en: Save
+cs: Uložit
+
+en: Value
+cs: Hodnota
+
+en: Insert Values
+cs: Vložit hodnoty
+
+en: Record inserted.
+cs: Záznam vložen.
+
+en: Save as View
+cs: Uložit jako pohled
+
+en: View name:
+cs: Název pohledu:
+
+en: Please enter a name for the view.
+cs: Zadejte název pohledu.
+
+en: An object named '{name}' already exists.
+cs: Objekt s názvem '{name}' již existuje.
+
+en: View '{name}' created.
+cs: Pohled '{name}' vytvořen.
+
+en: Preferences
+cs: Předvolby
+
+en: Application style:
+cs: Styl aplikace:
+
+en: Language:
+cs: Jazyk:
+
+en: System
+cs: Systémový
+
+en: Zoom:
+cs: Přiblížení:
+
+en: Text for NULL values:
+cs: Text pro hodnoty NULL:
+
+en: Prefetch block size:
+cs: Velikost bloku předběžného načítání:
+
+en: SQL editor font size:
+cs: Velikost písma editoru SQL:
+
+en: Restore Defaults
+cs: Obnovit výchozí
+
+en: Clear recent files list
+cs: Vymazat seznam posledních souborů
+
+en: Version {version}
+cs: Verze {version}
+
+en: View, create and edit SQLite databases.
+cs: Prohlížení, vytváření a úpravy databází SQLite.
+
+en: Written in Rust.
+cs: Napsáno v jazyce Rust.
+
+en: SQLite version {version}
+cs: SQLite verze {version}
+
+en: Built with egui/eframe and rusqlite.
+cs: Vytvořeno pomocí egui/eframe a rusqlite.
+
+en: Licensed under the MIT license.
+cs: Šířeno pod licencí MIT.
+
+# --- Docks (gui/docks.rs) ---
+
+en: Text
+cs: Text
+
+en: Binary
+cs: Binární
+
+en: Image
+cs: Obrázek
+
+en: Binary data cannot be shown as text. Use the Binary or Image mode.
+cs: Binární data nelze zobrazit jako text. Použijte režim Binární nebo Obrázek.
+
+en: … ({n} more bytes)
+cs: … (dalších {n} bajtů)
+
+en: Values larger than {n} MiB cannot be edited as hex. Use Import and Export.
+cs: Hodnoty větší než {n} MiB nelze upravovat šestnáctkově. Použijte import a export.
+
+en: Invalid JSON: {e}
+cs: Neplatný JSON: {e}
+
+en: Invalid XML: {e}
+cs: Neplatný XML: {e}
+
+en: Invalid hex data: {e}
+cs: Neplatná šestnáctková data: {e}
+
+en: Image: {w} × {h} pixels
+cs: Obrázek: {w} × {h} pixelů
+
+en: Type of data currently in cell: NULL
+cs: Typ dat v buňce: NULL
+
+en: Type of data currently in cell: Numeric\n{n} characters
+cs: Typ dat v buňce: číslo\nZnaků: {n}
+
+en: Type of data currently in cell: Text / Numeric\n{n} characters
+cs: Typ dat v buňce: text / číslo\nZnaků: {n}
+
+en: Type of data currently in cell: Binary\n{n} bytes
+cs: Typ dat v buňce: binární\nBajtů: {n}
+
+en: Select a cell in Browse Data or in the results of Execute SQL.
+cs: Vyberte buňku v Prohlížení dat nebo ve výsledcích Spustit SQL.
+
+en: Mode:
+cs: Režim:
+
+en: Correct it or undo the edit before switching the mode.
+cs: Před změnou režimu to opravte nebo úpravu vraťte zpět.
+
+en: Auto-switch
+cs: Automatické přepínání
+
+en: Choose the mode that fits the data of each cell (text, binary, image, JSON or XML)
+cs: Volit režim odpovídající datům každé buňky (text, binární, obrázek, JSON nebo XML)
+
+en: Auto-format
+cs: Automatické formátování
+
+en: Indent the data when it is loaded and remove the indentation when it is saved
+cs: Odsazovat data při načtení a odsazení odstranit při uložení
+
+en: Import…
+cs: Importovat…
+
+en: Import a file into this cell
+cs: Importovat soubor do této buňky
+
+en: Images
+cs: Obrázky
+
+en: The file is too large to be imported into a cell.
+cs: Soubor je příliš velký pro import do buňky.
+
+en: Export the contents of this cell to a file
+cs: Exportovat obsah této buňky do souboru
+
+en: Word wrap
+cs: Zalamování řádků
+
+en: The cell does not contain an image.
+cs: Buňka neobsahuje obrázek.
+
+en: Apply
+cs: Použít
+
+en: Apply the changes to the cell (Ctrl+Return)
+cs: Použít změny na buňku (Ctrl+Enter)
+
+en: Submitted by:
+cs: Odesláno:
+
+en: All
+cs: Vše
+
+en: User
+cs: Uživatel
+
+en: Application
+cs: Aplikace
+
+en: Clear
+cs: Vymazat
+
+en: -- User
+cs: -- Uživatel
+
+en: -- Application
+cs: -- Aplikace
+
+en: Move to: {place}
+cs: Přesunout: {place}
+
+en: Hide
+cs: Skrýt
+
+en: Move or hide these docks
+cs: Přesunout nebo skrýt tyto panely
+
+en: Floating dock
+cs: Plovoucí panel
+
+# --- Execute SQL (gui/execute.rs) ---
+
+en: Could not save '{file}': {e}
+cs: Nelze uložit '{file}': {e}
+
+en: SQL files
+cs: Soubory SQL
+
+en: Open SQL File
+cs: Otevřít soubor SQL
+
+en: The file is too large to be opened in the editor ({n} MiB).
+cs: Soubor je příliš velký pro otevření v editoru ({n} MiB).
+
+en: Could not read '{path}':\n{e}
+cs: Nelze přečíst '{path}':\n{e}
+
+en: Could not write '{path}':\n{e}
+cs: Nelze zapsat '{path}':\n{e}
+
+en: No SQL statement to execute.
+cs: Žádný příkaz SQL ke spuštění.
+
+en: Executing…
+cs: Spouštění…
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms, {n} rows affected\nAt line {line}:\n{sql}
+cs: Spuštění dokončeno bez chyb.\nVýsledek: dotaz úspěšně proveden. Trvalo {ms} ms, ovlivněno řádků: {n}\nNa řádku {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned (truncated) in {ms}ms\nAt line {line}:\n{sql}
+cs: Spuštění dokončeno bez chyb.\nVýsledek: vráceno řádků: {n} (zkráceno) za {ms} ms\nNa řádku {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned in {ms}ms\nAt line {line}:\n{sql}
+cs: Spuštění dokončeno bez chyb.\nVýsledek: vráceno řádků: {n} za {ms} ms\nNa řádku {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms\nAt line {line}:\n{sql}
+cs: Spuštění dokončeno bez chyb.\nVýsledek: dotaz úspěšně proveden. Trvalo {ms} ms\nNa řádku {line}:\n{sql}
+
+en: (line {line}, column {col})
+cs: (řádek {line}, sloupec {col})
+
+en: Execution aborted by errors.\nResult: {e}{position}\nAt line {line}:\n{sql}
+cs: Spuštění přerušeno chybami.\nVýsledek: {e}{position}\nNa řádku {line}:\n{sql}
+
+en: {count} statements executed in {ms}ms.
+cs: Provedeno příkazů: {count} za {ms} ms.
+
+en: Open tab (Ctrl+T)
+cs: Otevřít kartu (Ctrl+T)
+
+en: Open SQL file(s)
+cs: Otevřít soubory SQL
+
+en: Open one or more SQL files in new tabs (Ctrl+Shift+T)
+cs: Otevřít jeden nebo více souborů SQL v nových kartách (Ctrl+Shift+T)
+
+en: Save SQL file
+cs: Uložit soubor SQL
+
+en: Save SQL file as…
+cs: Uložit soubor SQL jako…
+
+en: Execute all
+cs: Spustit vše
+
+en: Execute all/selected SQL (F5, Ctrl+Return)
+cs: Spustit celé SQL nebo výběr (F5, Ctrl+Enter)
+
+en: Execute current line
+cs: Spustit aktuální řádek
+
+en: Execute the statement under the cursor (Shift+F5)
+cs: Spustit příkaz pod kurzorem (Shift+F5)
+
+en: Un/comment
+cs: Zakomentovat/odkomentovat
+
+en: Comment or uncomment the selected lines (Ctrl+/)
+cs: Zakomentovat nebo odkomentovat vybrané řádky (Ctrl+/)
+
+en: Find
+cs: Najít
+
+en: Find text in the SQL editor (Ctrl+F)
+cs: Najít text v editoru SQL (Ctrl+F)
+
+en: Find or replace text in the SQL editor (Ctrl+H)
+cs: Najít nebo nahradit text v editoru SQL (Ctrl+H)
+
+en: Save these results
+cs: Uložit tyto výsledky
+
+en: Export to CSV or JSON…
+cs: Exportovat do CSV nebo JSON…
+
+en: Save as view…
+cs: Uložit jako pohled…
+
+en: Only SELECT results can be saved as a view
+cs: Jako pohled lze uložit jen výsledky SELECT
+
+en: Close tab
+cs: Zavřít kartu
+
+en: Type SQL here, then press F5 or Ctrl+Return to execute it.
+cs: Sem napište SQL a stiskněte F5 nebo Ctrl+Enter pro jeho spuštění.
+
+en: Save SQL File
+cs: Uložit soubor SQL
+
+# --- Display formats (gui/format.rs) ---
+
+en: Decimal number
+cs: Desetinné číslo
+
+en: Exponent notation
+cs: Exponenciální zápis
+
+en: Hex blob
+cs: Šestnáctkový blob
+
+en: Hex number
+cs: Šestnáctkové číslo
+
+en: Octal number
+cs: Osmičkové číslo
+
+en: Round number
+cs: Zaokrouhlené číslo
+
+en: Seconds since 2001 to date
+cs: Sekundy od roku 2001 na datum
+
+en: Milliseconds since 1970 to date
+cs: Milisekundy od roku 1970 na datum
+
+en: Ticks (100 ns) since year 1 to date
+cs: Tiky (100 ns) od roku 1 na datum
+
+en: Julian day number to date
+cs: Číslo juliánského dne na datum
+
+en: Seconds since 1970 to date
+cs: Sekundy od roku 1970 na datum
+
+en: Seconds since 1970 to local time
+cs: Sekundy od roku 1970 na místní čas
+
+en: Days since 1899-12-30 to date
+cs: Dny od 30. 12. 1899 na datum
+
+en: Date as dd/mm/yyyy
+cs: Datum jako dd/mm/rrrr
+
+en: Lower case
+cs: Malá písmena
+
+en: Upper case
+cs: Velká písmena
+
+en: Please enter an SQL expression.
+cs: Zadejte výraz SQL.
+
+en: The expression must not contain ';'.
+cs: Výraz nesmí obsahovat ';'.
+
+# --- Data grid (gui/grid.rs) ---
+
+en: text: contains the text\n=value, <>value, >value, >=value, <value, <=value: compare\nlow~high: between two values\n/pattern/: matches the regular expression\n=NULL, <>NULL: is (not) NULL; =: is empty
+cs: text: obsahuje text\n=hodnota, <>hodnota, >hodnota, >=hodnota, <hodnota, <=hodnota: porovnání\nod~do: mezi dvěma hodnotami\n/vzor/: odpovídá regulárnímu výrazu\n=NULL, <>NULL: je (není) NULL; =: je prázdné
+
+en: Error: {err}
+cs: Chyba: {err}
+
+en: The rowid of each record (read-only)
+cs: rowid každého záznamu (pouze pro čtení)
+
+en: Filter
+cs: Filtr
+
+en: Click to sort by this column, Ctrl+click to add it to the sort order
+cs: Kliknutím seřadíte podle tohoto sloupce, Ctrl+kliknutím jej přidáte k pořadí řazení
+
+en: Display format: {format} (cells cannot be edited in the grid)
+cs: Formát zobrazení: {format} (buňky nelze upravovat v mřížce)
+
+en: Hide Column
+cs: Skrýt sloupec
+
+en: Show All Columns
+cs: Zobrazit všechny sloupce
+
+en: Show rowid column
+cs: Zobrazit sloupec rowid
+
+en: Freeze columns
+cs: Ukotvit sloupce
+
+en: Keep the columns up to this one in place when scrolling sideways
+cs: Ponechat sloupce až po tento na místě při vodorovném posouvání
+
+en: Unfreeze columns
+cs: Uvolnit sloupce
+
+en: Set Encoding
+cs: Nastavit kódování
+
+en: Encoding of the text stored in this table
+cs: Kódování textu uloženého v této tabulce
+
+en: Use for all tables
+cs: Použít pro všechny tabulky
+
+en: Use this encoding for every table shown from now on
+cs: Používat toto kódování pro všechny tabulky zobrazené od nynějška
+
+en: Edit Display Format…
+cs: Upravit formát zobrazení…
+
+en: Edit Conditional Formats…
+cs: Upravit podmíněné formáty…
+
+en: Copy
+cs: Kopírovat
+
+en: Copy with Headers
+cs: Kopírovat se záhlavím
+
+en: Copy as SQL
+cs: Kopírovat jako SQL
+
+en: Delete Record(s)
+cs: Smazat záznamy
+
+# --- Main window (gui/mod.rs) ---
+
+en: Database Structure
+cs: Struktura databáze
+
+en: Browse Data
+cs: Prohlížení dat
+
+en: Edit Pragmas
+cs: Úprava pragem
+
+en: Execute SQL
+cs: Spustit SQL
+
+en: Created new database {path}
+cs: Vytvořena nová databáze {path}
+
+en: Create Database
+cs: Vytvořit databázi
+
+en: Could not create the database file:\n{e}
+cs: Nelze vytvořit soubor databáze:\n{e}
+
+en: Created a new in-memory database. Use File > Save Database As to keep it.
+cs: Vytvořena nová databáze v paměti. Pro její zachování použijte Soubor > Uložit databázi jako.
+
+en: New In-Memory Database
+cs: Nová databáze v paměti
+
+en: Opened {path} (read only)
+cs: Otevřeno {path} (pouze pro čtení)
+
+en: Opened {path}
+cs: Otevřeno {path}
+
+en: Open Database
+cs: Otevřít databázi
+
+en: Open Project
+cs: Otevřít projekt
+
+en: The database of the project could not be opened:\n{e}
+cs: Databázi projektu nelze otevřít:\n{e}
+
+en: Could not attach '{file}' as '{schema}': {e}
+cs: Nelze připojit '{file}' jako '{schema}': {e}
+
+en: Opened project {path}
+cs: Otevřen projekt {path}
+
+en: Save Project
+cs: Uložit projekt
+
+en: A project needs a database file. Save the in-memory database with Save Database As first.
+cs: Projekt potřebuje soubor databáze. Nejprve uložte databázi v paměti pomocí Uložit databázi jako.
+
+en: Project saved to {path}
+cs: Projekt uložen do {path}
+
+en: Save All
+cs: Uložit vše
+
+en: All changes saved.
+cs: Všechny změny uloženy.
+
+en: Database saved as {path}
+cs: Databáze uložena jako {path}
+
+en: Save Database As
+cs: Uložit databázi jako
+
+en: Changes written to disk.
+cs: Změny zapsány na disk.
+
+en: Write Changes
+cs: Zapsat změny
+
+en: Undone: {label}
+cs: Vráceno zpět: {label}
+
+en: Undo
+cs: Zpět
+
+en: All changes reverted.
+cs: Všechny změny vráceny.
+
+en: Revert Changes
+cs: Vrátit změny
+
+en: Schema
+cs: Schéma
+
+en: Could not read the database schema:\n{e}
+cs: Nelze přečíst schéma databáze:\n{e}
+
+en: The first {shown} of {total} rows.
+cs: Prvních {shown} z {total} řádků.
+
+en: Data
+cs: Data
+
+en: Print
+cs: Tisk
+
+en: The page to print was opened in the web browser.
+cs: Stránka k tisku byla otevřena ve webovém prohlížeči.
+
+en: (no table)
+cs: (žádná tabulka)
+
+en: Could not save settings: {e}
+cs: Nelze uložit nastavení: {e}
+
+en: Please open a database first.
+cs: Nejprve otevřete databázi.
+
+en: Execution aborted: internal error.
+cs: Spuštění přerušeno: vnitřní chyba.
+
+en: Executing SQL…
+cs: Spouštění SQL…
+
+en: Execution stopped.
+cs: Spuštění zastaveno.
+
+en: Execution finished in {secs} s.
+cs: Spuštění dokončeno za {secs} s.
+
+en: The SQL execution failed unexpectedly and the database was closed. Unsaved changes were lost.
+cs: Spuštění SQL neočekávaně selhalo a databáze byla zavřena. Neuložené změny byly ztraceny.
+
+en: Stopping SQL execution…
+cs: Zastavování spuštění SQL…
+
+en: Stop SQL execution
+cs: Zastavit spuštění SQL
+
+en: The database cannot be used until the execution has finished or was stopped.
+cs: Databázi nelze používat, dokud spuštění neskončí nebo není zastaveno.
+
+en: This is DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer does not connect to the internet by itself. The releases page, which lists the newest version, is opened in the web browser:\n{url}
+cs: Toto je DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer se sám nepřipojuje k internetu. Stránka vydání s nejnovější verzí se otevře ve webovém prohlížeči:\n{url}
+
+en: Check for Updates
+cs: Zkontrolovat aktualizace
+
+en: Choose a database file to attach
+cs: Zvolte soubor databáze k připojení
+
+en: Database '{name}' detached.
+cs: Databáze '{name}' odpojena.
+
+en: Detach Database
+cs: Odpojit databázi
+
+en: {kind} '{name}' deleted.
+cs: {kind} '{name}' smazán(a).
+
+en: Delete
+cs: Smazat
+
+en: File
+cs: Soubor
+
+en: New Database…
+cs: Nová databáze…
+
+en: Open Database…
+cs: Otevřít databázi…
+
+en: Open Database Read Only…
+cs: Otevřít databázi pouze pro čtení…
+
+en: Attach Database…
+cs: Připojit databázi…
+
+en: Open another database file in addition, under a schema name
+cs: Otevřít navíc další soubor databáze pod názvem schématu
+
+en: Recent Files
+cs: Poslední soubory
+
+en: No recent files
+cs: Žádné poslední soubory
+
+en: Save Database As…
+cs: Uložit databázi jako…
+
+en: Write a copy of the database to a new file and continue with it
+cs: Zapsat kopii databáze do nového souboru a pokračovat s ní
+
+en: Close Database
+cs: Zavřít databázi
+
+en: Open Project…
+cs: Otevřít projekt…
+
+en: Open a project file (.sqbpro): database, settings and SQL tabs
+cs: Otevřít soubor projektu (.sqbpro): databáze, nastavení a karty SQL
+
+en: Save the database file name, Browse Data settings and SQL tabs as a project
+cs: Uložit název souboru databáze, nastavení Prohlížení dat a karty SQL jako projekt
+
+en: Save Project As…
+cs: Uložit projekt jako…
+
+en: Print…
+cs: Tisk…
+
+en: Write changes, save changed SQL files and the project
+cs: Zapsat změny, uložit změněné soubory SQL a projekt
+
+en: Close Project
+cs: Zavřít projekt
+
+en: Close the project and its database
+cs: Zavřít projekt a jeho databázi
+
+en: Import
+cs: Import
+
+en: Database from SQL file…
+cs: Databázi ze souboru SQL…
+
+en: Table from CSV file…
+cs: Tabulku ze souboru CSV…
+
+en: Text files
+cs: Textové soubory
+
+en: Table from CSV data in Clipboard…
+cs: Tabulku z dat CSV ve schránce…
+
+en: Database to SQL file…
+cs: Databázi do souboru SQL…
+
+en: Table(s) as CSV file…
+cs: Tabulky jako soubor CSV…
+
+en: Table(s) to JSON…
+cs: Tabulky do JSON…
+
+en: Exit
+cs: Konec
+
+en: Edit
+cs: Úpravy
+
+en: Undo {l}
+cs: Zpět: {l}
+
+en: Create Table…
+cs: Vytvořit tabulku…
+
+en: Modify Table…
+cs: Upravit tabulku…
+
+en: Delete Table…
+cs: Smazat tabulku…
+
+en: Create Index…
+cs: Vytvořit index…
+
+en: Preferences…
+cs: Předvolby…
+
+en: Dock Positions
+cs: Umístění panelů
+
+en: Reset Dock Positions
+cs: Obnovit umístění panelů
+
+en: All docks on the right, as at the start
+cs: Všechny panely vpravo, jako na začátku
+
+en: New Data Browser
+cs: Nový prohlížeč dat
+
+en: Open another Browse Data tab
+cs: Otevřít další kartu Prohlížení dat
+
+en: Toolbars
+cs: Panely nástrojů
+
+en: DB Toolbar
+cs: Panel DB
+
+en: Extra DB Toolbar
+cs: Další panel DB
+
+en: Project Toolbar
+cs: Panel projektu
+
+en: Format Toolbar
+cs: Panel formátování
+
+en: The Format toolbar of the Browse Data tab
+cs: Panel formátování karty Prohlížení dat
+
+en: Zoom In
+cs: Přiblížit
+
+en: Zoom Out
+cs: Oddálit
+
+en: Reset Zoom
+cs: Obnovit přiblížení
+
+en: Tools
+cs: Nástroje
+
+en: Compact Database…
+cs: Zhustit databázi…
+
+en: Integrity Check
+cs: Kontrola integrity
+
+en: Quick Integrity Check
+cs: Rychlá kontrola integrity
+
+en: Foreign-Key Check
+cs: Kontrola cizích klíčů
+
+en: Optimize
+cs: Optimalizovat
+
+en: Show Row Counts
+cs: Zobrazit počty řádků
+
+en: Show the number of rows of each table and view in the schema tree
+cs: Zobrazit počet řádků každé tabulky a pohledu ve stromu schématu
+
+en: Help
+cs: Nápověda
+
+en: Open Link
+cs: Otevřít odkaz
+
+en: What's This?
+cs: Co je to?
+
+en: Show what the buttons and fields do when the mouse is over them
+cs: Zobrazit, co dělají tlačítka a pole, když je nad nimi myš
+
+en: Bug Report…
+cs: Nahlásit chybu…
+
+en: Report a problem on the project page (opens the web browser)
+cs: Nahlásit problém na stránce projektu (otevře webový prohlížeč)
+
+en: Bug Report
+cs: Hlášení chyby
+
+en: Feature Request…
+cs: Požádat o funkci…
+
+en: Suggest a feature on the project page (opens the web browser)
+cs: Navrhnout funkci na stránce projektu (otevře webový prohlížeč)
+
+en: Feature Request
+cs: Požadavek na funkci
+
+en: Check for Updates…
+cs: Zkontrolovat aktualizace…
+
+en: About…
+cs: O aplikaci…
+
+en: Open another database file under a schema name
+cs: Otevřít další soubor databáze pod názvem schématu
+
+en: Open a project file (.sqbpro)
+cs: Otevřít soubor projektu (.sqbpro)
+
+en: Save the project
+cs: Uložit projekt
+
+en: New Database
+cs: Nová databáze
+
+en: Create a new database file (Ctrl+N)
+cs: Vytvořit nový soubor databáze (Ctrl+N)
+
+en: Open an existing database file (Ctrl+O)
+cs: Otevřít existující soubor databáze (Ctrl+O)
+
+en: Write changes to the database file (Ctrl+S)
+cs: Zapsat změny do souboru databáze (Ctrl+S)
+
+en: Revert the database to the last saved state
+cs: Vrátit databázi do posledního uloženého stavu
+
+en: Undo the last change: {l} (Ctrl+Z)
+cs: Vrátit poslední změnu: {l} (Ctrl+Z)
+
+en: Nothing to undo
+cs: Není co vrátit
+
+en: Switch to the light style
+cs: Přepnout na světlý styl
+
+en: Switch to the dark style
+cs: Přepnout na tmavý styl
+
+en: Read only
+cs: Pouze pro čtení
+
+en: Unsaved changes
+cs: Neuložené změny
+
+en: In-Memory Database
+cs: Databáze v paměti
+
+en:  [read only]
+cs:  [pouze pro čtení]
+
+en: Do you want to save the changes made to the database file?
+cs: Chcete uložit změny provedené v souboru databáze?
+
+en: Discard
+cs: Zahodit
+
+en: The in-memory database will be lost. Do you want to save it to a file first?
+cs: Databáze v paměti bude ztracena. Chcete ji nejprve uložit do souboru?
+
+en: Save As…
+cs: Uložit jako…
+
+en: Are you sure you want to delete the {kind} '{name}'?\nAll data associated with it will be lost.
+cs: Opravdu chcete smazat {kind} '{name}'?\nVšechna související data budou ztracena.
+
+en: Yes
+cs: Ano
+
+en: No
+cs: Ne
+
+en: Compact Database
+cs: Zhustit databázi
+
+en: Compacting the database rebuilds the file to reclaim unused space (VACUUM). This may take a while for large databases.
+cs: Zhuštění databáze znovu sestaví soubor a uvolní nepoužité místo (VACUUM). U velkých databází to může chvíli trvat.
+
+en: Database compacted.
+cs: Databáze zhuštěna.
+
+en: Delete Table
+cs: Smazat tabulku
+
+en: Delete View
+cs: Smazat pohled
+
+en: Delete Index
+cs: Smazat index
+
+en: Delete Trigger
+cs: Smazat spoušť
+
+en: SQLite Documentation
+cs: Dokumentace SQLite
+
+en: SQLite SQL Syntax
+cs: Syntaxe SQL v SQLite
+
+en: Refusing to open '{path}'.
+cs: Otevření '{path}' odmítnuto.
+
+en: Could not start the web browser (xdg-open): {e}
+cs: Nelze spustit webový prohlížeč (xdg-open): {e}
+
+en: Refusing to open the link '{url}'.
+cs: Otevření odkazu '{url}' odmítnuto.
+
+en: Project files
+cs: Soubory projektů
+
+en: SQLite database files
+cs: Soubory databází SQLite
+
+en: Move the mouse over a button or field to see what it does. Click or press Escape to leave.
+cs: Najeďte myší na tlačítko nebo pole a uvidíte, co dělá. Klepnutím nebo klávesou Escape režim ukončíte.
+
+# --- Plot dock (gui/plot.rs) ---
+
+en: None
+cs: Žádný
+
+en: Line
+cs: Čára
+
+en: Impulse
+cs: Impulzy
+
+en: Plot saved to {path}
+cs: Graf uložen do {path}
+
+en: The plot could not be saved: {e}
+cs: Graf nelze uložit: {e}
+
+en: Browse a table or run a query to plot its data.
+cs: Procházejte tabulku nebo spusťte dotaz, abyste vykreslili jeho data.
+
+en: Column
+cs: Sloupec
+
+en: Colour
+cs: Barva
+
+en: (row number)
+cs: (číslo řádku)
+
+en: Line type:
+cs: Typ čáry:
+
+en: Point shape:
+cs: Tvar bodů:
+
+en: Load all data
+cs: Načíst všechna data
+
+en: Plot up to {max} rows instead of the first {first}
+cs: Vykreslit až {max} řádků místo prvních {first}
+
+en: Save current plot…
+cs: Uložit aktuální graf…
+
+en: PNG image
+cs: Obrázek PNG
+
+en: Choose one or more Y columns.
+cs: Vyberte jeden nebo více sloupců Y.
+
+en: Showing the first {shown} of {total} rows.
+cs: Zobrazeno prvních {shown} z {total} řádků.
+
+en: row number
+cs: číslo řádku
+
+en: The plot could not be captured.
+cs: Graf nelze zachytit.
+
+en: Circle
+cs: Kruh
+
+en: Diamond
+cs: Kosočtverec
+
+en: Square
+cs: Čtverec
+
+en: Cross
+cs: Křížek
+
+en: Plus
+cs: Plus
+
+# --- Edit Pragmas (gui/pragmas.rs) ---
+
+en: not available
+cs: nedostupné
+
+en: Discard the edited values
+cs: Zahodit upravené hodnoty
+
+en: Pragmas saved.
+cs: Pragmy uloženy.
+
+# --- Printing (gui/print.rs) ---
+
+en: Could not create the print file: {e}
+cs: Nelze vytvořit soubor k tisku: {e}
+
+en: Could not write the print file: {e}
+cs: Nelze zapsat soubor k tisku: {e}
+
+# --- Database Structure (gui/structure.rs) ---
+
+en: temporary
+cs: dočasná
+
+en: attached
+cs: připojená
+
+en: {name} ({n} rows)
+cs: {name} ({n} řádků)
+
+en: on {table}
+cs: na {table}
+
+en: Clear the filter
+cs: Vymazat filtr
+
+en: Filter tables and columns
+cs: Filtrovat tabulky a sloupce
+
+en: Detach this database (DETACH DATABASE)
+cs: Odpojit tuto databázi (DETACH DATABASE)
+
+en: Browse Table
+cs: Procházet tabulku
+
+en: Export as CSV file…
+cs: Exportovat jako soubor CSV…
+
+en: Copy Name
+cs: Kopírovat název
+
+en: Copy Create statement
+cs: Kopírovat příkaz CREATE
+
+en: No database opened.\nUse File > New Database or File > Open Database, or drop a file here.
+cs: Není otevřena žádná databáze.\nPoužijte Soubor > Nová databáze nebo Soubor > Otevřít databázi, nebo sem přetáhněte soubor.
+
+# --- Import and export (import_export.rs) ---
+
+en: The CSV file does not contain any data.
+cs: Soubor CSV neobsahuje žádná data.
+
+en: The table '{table}' has {n} columns but the CSV file has {width}.
+cs: Tabulka '{table}' má {n} sloupců, ale soubor CSV jich má {width}.
+
+# --- Project files (project.rs) ---
+
+en: The project file is not valid XML: {e}
+cs: Soubor projektu není platné XML: {e}
+
+en: This is not a DB Viewer project file.
+cs: Toto není soubor projektu DB Viewer.
+
+en: The project names no database.
+cs: Projekt neuvádí žádnou databázi.
+
+en: Could not save the project '{path}': {e}
+cs: Nelze uložit projekt '{path}': {e}
+
+en: The project file is too large.
+cs: Soubor projektu je příliš velký.
+
+en: Could not read '{path}': {e}
+cs: Nelze přečíst '{path}': {e}
+
+# --- Added: texts in calls that span several lines ---
+
+en: menu|View
+cs: Zobrazení
+
+en: Views
+cs: Pohledy
+
+en: Indices
+cs: Indexy
+
+en: Triggers
+cs: Spouště
+
+en: This change requires rebuilding the table, but the table is referenced by foreign keys of {tables} and Foreign Keys are enabled, so rows in those tables could be deleted.
+cs: Tato změna vyžaduje znovu sestavit tabulku, ale na tabulku odkazují cizí klíče {tables} a cizí klíče jsou zapnuté, takže řádky v těchto tabulkách by mohly být smazány.
+
+en: {keyword} cannot be executed while there are pending changes. Please write or revert your changes first.
+cs: {keyword} nelze spustit, dokud existují čekající změny. Nejprve zapište nebo vraťte své změny.
+
+en: -- The table is rebuilt: a new table is created, the data is copied and\n-- indices, triggers and views are recreated.
+cs: -- Tabulka se znovu sestaví: vytvoří se nová tabulka, data se zkopírují a\n-- indexy, spouště a pohledy se znovu vytvoří.
+
+en: Foreign keys of {tables} refer to this table. OK first writes all pending changes to the database file, then rebuilds the table with Foreign Keys switched off and writes the result. It cannot be undone.
+cs: Na tuto tabulku odkazují cizí klíče {tables}. OK nejprve zapíše všechny čekající změny do souboru databáze, poté znovu sestaví tabulku s vypnutými cizími klíči a zapíše výsledek. Nelze to vrátit zpět.
+
+en: These changes rebuild the table: a new table is created, the data is copied and indices, triggers and views are recreated. Indices on removed fields are deleted.
+cs: Tyto změny znovu sestaví tabulku: vytvoří se nová tabulka, data se zkopírují a indexy, spouště a pohledy se znovu vytvoří. Indexy odebraných polí se smažou.
+
+# --- Browse Data: toolbar, find bar, column search and cell menu ---
+
+en: Between this and…
+cs: Mezi tímto a…
+
+en: Case Sensitive
+cs: Rozlišovat velikost písmen
+
+en: Click here to jump to the specified record
+cs: Klepnutím sem přejdete na zadaný záznam
+
+en: Close Find Bar
+cs: Zavřít panel hledání
+
+en: Close column search
+cs: Zavřít hledání sloupců
+
+en: Containing
+cs: Obsahuje
+
+en: Cut
+cs: Vyjmout
+
+en: Duplicate record
+cs: Duplikovat záznam
+
+en: Enter column name
+cs: Zadejte název sloupce
+
+en: Row number to go to
+cs: Číslo řádku, na který přejít
+
+en: Save the rows that pass the filters as CSV
+cs: Uložit řádky, které projdou filtry, jako CSV
+
+en: Save the rows that pass the filters as JSON
+cs: Uložit řádky, které projdou filtry, jako JSON
+
+en: Export to CSV
+cs: Exportovat do CSV
+
+en: Export to JSON
+cs: Exportovat do JSON
+
+en: Find Column
+cs: Najít sloupec
+
+en: Find a column by its name (Ctrl+Shift+F)
+cs: Najít sloupec podle názvu (Ctrl+Shift+F)
+
+en: Find in cells (Ctrl+F)
+cs: Najít v buňkách (Ctrl+F)
+
+en: Find in table
+cs: Najít v tabulce
+
+en: Find next column
+cs: Další sloupec
+
+en: Next match (Enter, F3)
+cs: Další shoda (Enter, F3)
+
+en: Find previous column
+cs: Předchozí sloupec
+
+en: Previous match (Shift+F3)
+cs: Předchozí shoda (Shift+F3)
+
+en: Greater or equal
+cs: Větší nebo rovno
+
+en: Greater than
+cs: Větší než
+
+en: Add a row with the default values to the table shown
+cs: Přidat řádek s výchozími hodnotami do zobrazené tabulky
+
+en: Interpret the search pattern as a regular expression
+cs: Interpretovat hledaný vzor jako regulární výraz
+
+en: Invalid regular expression: {e}
+cs: Neplatný regulární výraz: {e}
+
+en: Less or equal
+cs: Menší nebo rovno
+
+en: Less than
+cs: Menší než
+
+en: No column found
+cs: Žádný sloupec nenalezen
+
+en: Not containing
+cs: Neobsahuje
+
+en: Not equal to
+cs: Různé od
+
+en: Type the values of a new row in a dialog
+cs: Zadat hodnoty nového řádku v dialogu
+
+en: Open a new data browser for another table
+cs: Otevřít nový prohlížeč dat pro jinou tabulku
+
+en: Print currently browsed table data (Ctrl+P)
+cs: Vytisknout data procházené tabulky (Ctrl+P)
+
+en: Refresh the data in the selected table (F5, Ctrl+R)
+cs: Obnovit data vybrané tabulky (F5, Ctrl+R)
+
+en: Regular Expression
+cs: Regulární výraz
+
+en: Regular expression
+cs: Regulární výraz
+
+en: Replace all
+cs: Nahradit vše
+
+en: Replace all matches
+cs: Nahradit všechny shody
+
+en: Replace next match
+cs: Nahradit další shodu
+
+en: Replace text in cells (Ctrl+H)
+cs: Nahradit text v buňkách (Ctrl+H)
+
+en: Replace with
+cs: Nahradit čím
+
+en: Show the rows in their stored order again
+cs: Znovu zobrazit řádky v uloženém pořadí
+
+en: Save Table As…
+cs: Uložit tabulku jako…
+
+en: Save as view
+cs: Uložit jako pohled
+
+en: Create a view with the filters, sorting and display formats shown here
+cs: Vytvořit pohled s filtry, řazením a formáty zobrazení, které jsou zde vidět
+
+en: Save the table as it is shown now
+cs: Uložit tabulku tak, jak je nyní zobrazena
+
+en: Table or view whose data is shown
+cs: Tabulka nebo pohled, jehož data se zobrazují
+
+en: Text to search for, using the options next to it
+cs: Hledaný text, s volbami vedle
+
+en: Replacement text
+cs: Náhradní text
+
+en: Upper and lower case must match
+cs: Velká a malá písmena se musí shodovat
+
+en: The found pattern must match the whole cell
+cs: Nalezený vzor musí odpovídat celé buňce
+
+en: Filter by This Exact Value
+cs: Filtrovat podle přesně této hodnoty
+
+en: Whole Cell
+cs: Celá buňka
+
+# --- Browse Data: selection in the status bar ---
+
+en: . Sum: {sum}; Average: {average}; Min: {min}; Max: {max}
+cs: . Součet: {sum}; průměr: {average}; min.: {min}; max.: {max}
+
+en: {rows} row(s), {columns} column(s)
+cs: Řádků: {rows}, sloupců: {columns}
+
+# --- Execute SQL: tabs, find bar, editor menu, collations ---
+
+en: -- EXECUTING ALL IN '{tab}'\n--
+cs: -- SPOUŠTĚNÍ VŠEHO V '{tab}'\n--
+
+en: -- EXECUTING LINE IN '{tab}'\n--
+cs: -- SPOUŠTĚNÍ ŘÁDKU V '{tab}'\n--
+
+en: -- EXECUTING SELECTION IN '{tab}'\n--
+cs: -- SPOUŠTĚNÍ VÝBĚRU V '{tab}'\n--
+
+en: Close Tab
+cs: Zavřít kartu
+
+en: Close the database file (Ctrl+F4)
+cs: Zavřít soubor databáze (Ctrl+F4)
+
+en: Do you want to save the changes made to the SQL file {file}?
+cs: Chcete uložit změny v souboru SQL {file}?
+
+en: This SQL tab has changes. Save them in a new project file?
+cs: Tato karta SQL má změny. Uložit je do nového souboru projektu?
+
+en: Do you want to save the changes made to this SQL tab in the project file '{file}'?
+cs: Chcete uložit změny této karty SQL do souboru projektu '{file}'?
+
+en: Duplicate Tab
+cs: Duplikovat kartu
+
+en: Find and Replace…
+cs: Najít a nahradit…
+
+en: Find…
+cs: Najít…
+
+en: Rename Tab
+cs: Přejmenovat kartu
+
+en: Some SQL tabs have unsaved changes. Do you want to save them? SQL files are saved to their files, the other tabs in the project file.
+cs: Některé karty SQL mají neuložené změny. Chcete je uložit? Soubory SQL se ukládají do svých souborů, ostatní karty do souboru projektu.
+
+en: The file "{file}" was modified by another program. Do you want to reload it?
+cs: Soubor "{file}" byl změněn jiným programem. Chcete jej znovu načíst?
+
+en: Matches must be whole words
+cs: Shody musí být celá slova
+
+en: Whole Words
+cs: Celá slova
+
+en: Reloading discards your changes.
+cs: Opětovné načtení zahodí vaše změny.
+
+# --- Main window: tabs, window layout, recent files, status bar ---
+
+en: All tabs are closed. Show them again from the View menu.
+cs: Všechny karty jsou zavřené. Znovu je zobrazíte v nabídce Zobrazení.
+
+en: Busy
+cs: Zaneprázdněno
+
+en: Clear List
+cs: Vymazat seznam
+
+en: Close Edit Pragmas and hide all docks
+cs: Zavřít Úpravu pragem a skrýt všechny panely
+
+en: Ctrl+Shift+{n}: open read-only
+cs: Ctrl+Shift+{n}: otevřít pouze pro čtení
+
+en: Docks at the Bottom
+cs: Doky dole
+
+en: Docks on the Left
+cs: Doky vlevo
+
+en: Docks on the Right
+cs: Doky vpravo
+
+en: Docks at the Top
+cs: Doky nahoře
+
+en: Reset Window Layout
+cs: Obnovit rozložení oken
+
+en: SQL is being executed
+cs: Probíhá spouštění SQL
+
+en: Simplify Window Layout
+cs: Zjednodušit rozložení oken
+
+en: The database file was changed by another program; the data was refreshed.
+cs: Soubor databáze byl změněn jiným programem; data byla obnovena.
+
+en: The text encoding of the database
+cs: Kódování textu databáze
+
+en: Top
+cs: Nahoře
+
+en: Window Layout
+cs: Rozložení oken
+
+# --- Preferences ---
+
+en: "Double quotes" (standard SQL, recommended)
+cs: "Dvojité uvozovky" (standardní SQL, doporučeno)
+
+en: Always start in this folder
+cs: Vždy začínat v této složce
+
+en: Ask whether to save changed SQL tabs that are not linked to a file in a project file when quitting
+cs: Při ukončení se ptát, zda uložit do souboru projektu změněné karty SQL, které nejsou propojeny se souborem
+
+en: At character boundaries
+cs: Na hranicích znaků
+
+en: At whitespace boundaries
+cs: Na hranicích mezer
+
+en: At word boundaries
+cs: Na hranicích slov
+
+en: Open the most recent database when DB Viewer starts
+cs: Při spuštění DB Viewer otevřít naposledy použitou databázi
+
+en: Choose a folder
+cs: Zvolit složku
+
+en: Show a close button on each tab
+cs: Zobrazit na každé kartě tlačítko zavření
+
+en: Code completion
+cs: Doplňování kódu
+
+en: DB file extensions:
+cs: Přípony souborů DB:
+
+en: Data Browser
+cs: Prohlížeč dat
+
+en: Database
+cs: Databáze
+
+en: Database encoding
+cs: Kódování databáze
+
+en: Font size of the Database Structure tab
+cs: Velikost písma karty Struktura databáze
+
+en: Default field type
+cs: Výchozí typ pole
+
+en: Default location
+cs: Výchozí umístění
+
+en: Delay time (ms)
+cs: Zpoždění (ms)
+
+en: Turn off the REGEXP function
+cs: Vypnout funkci REGEXP
+
+en: Do not provide the REGEXP function (also used by /pattern/ filters). Takes effect when a database is opened.
+cs: Neposkytovat funkci REGEXP (používají ji i filtry /vzor/). Projeví se při otevření databáze.
+
+en: Error indicators
+cs: Ukazatele chyb
+
+en: Escape character
+cs: Únikový znak
+
+en: Export Settings…
+cs: Exportovat nastavení…
+
+en: Extensions
+cs: Rozšíření
+
+en: File name patterns of the Open Database dialog, separated by spaces, e.g. *.db *.sqlite
+cs: Vzory názvů souborů dialogu Otevřít databázi oddělené mezerami, např. *.db *.sqlite
+
+en: Font size
+cs: Velikost písma
+
+en: Foreign keys
+cs: Cizí klíče
+
+en: Formatted
+cs: Formátované
+
+en: General
+cs: Obecné
+
+en: Horizontal tiling
+cs: Vodorovné rozložení vedle sebe
+
+en: Import Settings…
+cs: Importovat nastavení…
+
+en: Write SQL keywords in capitals
+cs: Psát klíčová slova SQL velkými písmeny
+
+en: Loading other extensions is not supported for security reasons.
+cs: Načítání dalších rozšíření není z bezpečnostních důvodů podporováno.
+
+en: Max Recent Files:
+cs: Max. posledních souborů:
+
+en: Most characters shown in a cell of the grid
+cs: Nejvyšší počet znaků zobrazený v buňce mřížky
+
+en: NULL
+cs: NULL
+
+en: Never
+cs: Nikdy
+
+en: Normal size
+cs: Normální velikost
+
+en: Show just the icon
+cs: Zobrazit jen ikonu
+
+en: Show just the text
+cs: Zobrazit jen text
+
+en: Ask whether to keep SQL tabs in a new project file
+cs: Zeptat se, zda ponechat karty SQL v novém souboru projektu
+
+en: Quotes for identifiers
+cs: Uvozovky pro identifikátory
+
+en: Regular
+cs: Běžné
+
+en: Remember last location
+cs: Pamatovat si poslední umístění
+
+en: Remember last location for current session only
+cs: Pamatovat si poslední umístění jen pro aktuální relaci
+
+en: Show schema statements on one line
+cs: Zobrazit příkazy schématu na jednom řádku
+
+en: Results font size
+cs: Velikost písma výsledků
+
+en: SQL
+cs: SQL
+
+en: SQL run each time a database is opened
+cs: SQL spuštěné při každém otevření databáze
+
+en: Save these settings to a file
+cs: Uložit tato nastavení do souboru
+
+en: Settings exported to {path}.
+cs: Nastavení exportována do {path}.
+
+en: Settings files
+cs: Soubory nastavení
+
+en: Settings imported. Press OK to use them.
+cs: Nastavení importována. Stisknutím OK je použijete.
+
+en: Draw images inside cells
+cs: Kreslit obrázky v buňkách
+
+en: Show the data again when another program changes a database that is opened read-only
+cs: Znovu zobrazit data, když jiný program změní databázi otevřenou pouze pro čtení
+
+en: Show the editor and the results side by side
+cs: Zobrazit editor a výsledky vedle sebe
+
+en: Most characters shown per cell
+cs: Nejvyšší počet znaků zobrazených v buňce
+
+en: Tab size
+cs: Velikost tabulátoru
+
+en: The file is not a DB Viewer settings file.
+cs: Soubor není souborem nastavení DB Viewer.
+
+en: The file is too large to be a settings file.
+cs: Soubor je na soubor nastavení příliš velký.
+
+en: The image could not be read.
+cs: Obrázek nelze načíst.
+
+en: The quotes that auto-completion writes around names that need them
+cs: Uvozovky, které automatické doplňování píše kolem názvů, které je potřebují
+
+en: Text to the right of the icon
+cs: Text vpravo od ikony
+
+en: Text below the icon
+cs: Text pod ikonou
+
+en: Row limit for auto-completion and selection totals
+cs: Limit řádků pro automatické doplňování a součty výběru
+
+en: Time after the last key press before a filter is applied
+cs: Doba od posledního stisku klávesy do použití filtru
+
+en: Toolbar style:
+cs: Styl panelu nástrojů:
+
+en: Turn on foreign key checks when a database is opened
+cs: Při otevření databáze zapnout kontrolu cizích klíčů
+
+en: Underline the part of the SQL that caused an error
+cs: Podtrhnout část SQL, která způsobila chybu
+
+en: Use Ctrl+Shift+1 … 9 to open recent files read-only
+cs: Používat Ctrl+Shift+1 … 9 k otevření posledních souborů pouze pro čtení
+
+en: Indent with tab characters
+cs: Odsazovat tabulátory
+
+en: When off, the Tab key inserts spaces up to the next tab stop
+cs: Pokud je vypnuto, klávesa Tab vkládá mezery až k další zarážce tabulátoru
+
+en: When read-only, refresh on changed file
+cs: Při režimu pouze pro čtení obnovit po změně souboru
+
+en: Wrap lines
+cs: Zalamovat řádky
+
+en: Write it before an operator character to search for that character, e.g. \\=1
+cs: Napište jej před znak operátoru, chcete-li hledat tento znak, např. \\=1
+
+en: [Square brackets]
+cs: [Hranaté závorky]
+
+en: `Grave accents`
+cs: `Obrácené čárky`
+
+en: {kind}: text / background colour
+cs: {kind}: barva textu / pozadí
+
+# --- Database Structure and DB Schema dock ---
+
+en: Browsables
+cs: Procházitelné
+
+en: Clipboard/Drop Options
+cs: Možnosti kopírování/přetažení
+
+en: Copy as set in Clipboard/Drop Options
+cs: Kopírovat podle možností kopírování/přetažení
+
+en: Edit Index {name}
+cs: Upravit index {name}
+
+en: Edit Trigger {name}
+cs: Upravit spoušť {name}
+
+en: Edit View {name}
+cs: Upravit pohled {name}
+
+en: Edit the statements and execute them to change the object.
+cs: Upravte příkazy a spusťte je, abyste objekt změnili.
+
+en: Enquoted Names
+cs: Názvy v uvozovkách
+
+en: INSERT Statement
+cs: Příkaz INSERT
+
+en: Just Names
+cs: Jen názvy
+
+en: Modify Index
+cs: Upravit index
+
+en: Modify Trigger
+cs: Upravit spoušť
+
+en: Modify View
+cs: Upravit pohled
+
+en: Print the structure of the database (Ctrl+P)
+cs: Vytisknout strukturu databáze (Ctrl+P)
+
+en: Printing is available in the Database Structure, Browse Data and Execute SQL tabs.
+cs: Tisk je dostupný na kartách Struktura databáze, Prohlížení dat a Spustit SQL.
+
+en: Qualified Names
+cs: Plně kvalifikované názvy
+
+en: Reload the database structure (F5)
+cs: Znovu načíst strukturu databáze (F5)
+
+en: SELECT Statement
+cs: Příkaz SELECT
+
+en: Write names in quotes
+cs: Psát názvy v uvozovkách
+
+en: Write names with their table (and database)
+cs: Psát názvy s jejich tabulkou (a databází)
+
+# --- Dialogs: import, export, index, compact ---
+
+en: Abort import
+cs: Přerušit import
+
+en: Add expression column
+cs: Přidat sloupec s výrazem
+
+en: Advanced
+cs: Pokročilé
+
+en: An expression column must not contain ';'.
+cs: Sloupec s výrazem nesmí obsahovat ';'.
+
+en: File to import
+cs: Soubor k importu
+
+en: Name of the file to write
+cs: Název souboru k zápisu
+
+en: Conflict strategy:
+cs: Strategie při konfliktu:
+
+en: Data type detection
+cs: Rozpoznání datových typů
+
+en: Import the SQL file into a new database file?\nChoose No to run it on the database that is open now.
+cs: Importovat soubor SQL do nového souboru databáze?\nZvolte Ne, chcete-li jej spustit na právě otevřené databázi.
+
+en: Encoding:
+cs: Kódování:
+
+en: Stop when a value is missing
+cs: Zastavit, když chybí hodnota
+
+en: File {file} already exists. Please choose a different name.
+cs: Soubor {file} již existuje. Zvolte jiný název.
+
+en: Ignore default values
+cs: Ignorovat výchozí hodnoty
+
+en: Ignore row
+cs: Přeskočit řádek
+
+en: Index an SQL expression instead of a column
+cs: Indexovat výraz SQL místo sloupce
+
+en: Missing value for the NOT NULL column '{column}' in line {line}.
+cs: Chybí hodnota sloupce NOT NULL '{column}' na řádku {line}.
+
+en: Several rows in each INSERT (VALUES lists)
+cs: Více řádků v každém INSERT (seznamy VALUES)
+
+en: Other
+cs: Jiné
+
+en: Please write or revert the changes of the open database first.
+cs: Nejprve zapište nebo vraťte změny otevřené databáze.
+
+en: Read numbers with a decimal comma, like 1 234,5
+cs: Číst čísla s desetinnou čárkou, např. 1 234,5
+
+en: Remove this expression column
+cs: Odebrat tento sloupec s výrazem
+
+en: Replace existing row
+cs: Nahradit existující řádek
+
+en: Replace non-alphanumeric characters in column names
+cs: Nahrazovat nealfanumerické znaky v názvech sloupců
+
+en: Select the databases to compact:
+cs: Vyberte databáze ke zhuštění:
+
+en: Stop the import at an empty field of a NOT NULL column without default value
+cs: Přerušit import u prázdného pole sloupce NOT NULL bez výchozí hodnoty
+
+en: The file is too large to be converted from its encoding.
+cs: Soubor je příliš velký pro převod z jeho kódování.
+
+en: Use INTEGER and REAL for columns with numbers; when off, all columns of a new table are TEXT
+cs: Používat INTEGER a REAL pro sloupce s čísly; pokud je vypnuto, všechny sloupce nové tabulky jsou TEXT
+
+en: Read numbers in the local format
+cs: Číst čísla v místním formátu
+
+en: Compacting writes all pending changes to the database first.
+cs: Zhutnění nejprve zapíše do databáze všechny čekající změny.
+
+en: When importing into an existing table, empty fields stay empty instead of getting the default value of the column
+cs: Při importu do existující tabulky zůstanou prázdná pole prázdná místo výchozí hodnoty sloupce
+
+en: expression, e.g. lower(name)
+cs: výraz, např. lower(name)
+
+# --- Edit Database Cell additions ---
+
+en: Copy Hex and Characters
+cs: Kopírovat hex a znaky
+
+en: Editing row={row}, column={column}
+cs: Úprava řádek={row}, sloupec={column}
+
+en: Evaluation
+cs: Vyhodnocení
+
+en: Fit to window
+cs: Přizpůsobit oknu
+
+en: Open in default application
+cs: Otevřít ve výchozí aplikaci
+
+en: Original size
+cs: Původní velikost
+
+en: RTL Text
+cs: Text zprava doleva
+
+en: Save file reference…
+cs: Uložit odkaz na soubor…
+
+en: Store the name of a file in this cell instead of its contents
+cs: Uložit do této buňky název souboru místo jeho obsahu
+
+en: The cell editor contains data that has not been applied to the database yet.\nDo you want to apply the edited data to the cell it came from?
+cs: Editor buňky obsahuje data, která ještě nebyla použita v databázi.\nChcete upravená data použít na buňku, ze které pocházejí?
+
+en: The data is not valid. Do you really want to apply it to the cell?
+cs: Data nejsou platná. Opravdu je chcete použít na buňku?
+
+en: The expression could not be evaluated: {e}
+cs: Výraz nelze vyhodnotit: {e}
+
+en: The cell editor has changes that are not applied
+cs: Editor buňky má nepoužité změny
+
+en: Zoom
+cs: Přiblížení
+
+# --- Plot dock additions ---
+
+en: Automatic
+cs: Automaticky
+
+en: BMP image
+cs: Obrázek BMP
+
+en: Bars of a label X axis are stacked instead of side by side
+cs: Sloupce osy X s popisky jsou skládány na sebe místo vedle sebe
+
+en: Date/Time
+cs: Datum/čas
+
+en: Fixed number format
+cs: Pevný formát čísel
+
+en: JPEG image
+cs: Obrázek JPEG
+
+en: Label
+cs: Popisek
+
+en: Logarithmic scale (X)
+cs: Logaritmická stupnice (X)
+
+en: Logarithmic scale (Y)
+cs: Logaritmická stupnice (Y)
+
+en: Numeric
+cs: Číselný
+
+en: Open the plot as an image to print it
+cs: Otevřít graf jako obrázek pro tisk
+
+en: Show legend
+cs: Zobrazit legendu
+
+en: Stacked bars
+cs: Skládané sloupce
+
+en: Write the axis numbers without abbreviations
+cs: Psát čísla os bez zkratek
+
+en: X axis:
+cs: Osa X:
+
+# --- Browse Data grid additions ---
+
+en: Align Left
+cs: Zarovnat vlevo
+
+en: Align Right
+cs: Zarovnat vpravo
+
+en: 16-byte GUID to text
+cs: 16bajtový GUID na text
+
+en: Bold (Ctrl+B)
+cs: Tučné (Ctrl+B)
+
+en: Center Horizontally
+cs: Zarovnat vodorovně na střed
+
+en: Remove All Conditional Formats
+cs: Odebrat všechny podmíněné formáty
+
+en: Copy column name
+cs: Kopírovat název sloupce
+
+en: Equal to
+cs: Rovno
+
+en: Hide Columns
+cs: Skrýt sloupce
+
+en: In range
+cs: V rozsahu
+
+en: Is NULL
+cs: Je NULL
+
+en: Is empty
+cs: Je prázdné
+
+en: Is not NULL
+cs: Není NULL
+
+en: Is not empty
+cs: Není prázdné
+
+en: Opening '{value}'…
+cs: Otevírání '{value}'…
+
+en: Select column
+cs: Vybrat sloupec
+
+en: Set Filter Expression
+cs: Nastavit výraz filtru
+
+en: Underline (Ctrl+U)
+cs: Podtržené (Ctrl+U)
+
+en: Base a Conditional Format on This
+cs: Založit na tomto podmíněný formát
+
+en: Value is not a valid URL or filename: {value}
+cs: Hodnota není platná adresa URL ani název souboru: {value}
+
+en: Microseconds since 1601 to date
+cs: Mikrosekundy od roku 1601 na datum
+
+en: Microseconds since 1601 to local time
+cs: Mikrosekundy od roku 1601 na místní čas
+
+# --- Foreign key values ---
+
+en: No matching value
+cs: Žádná odpovídající hodnota
+
+# --- Unlock view editing ---
+
+en: Edit this view, using this column to identify the rows. The view needs INSTEAD OF triggers.
+cs: Upravovat tento pohled s použitím tohoto sloupce k identifikaci řádků. Pohled potřebuje spouště INSTEAD OF.
+
+en: Lock view editing
+cs: Zamknout úpravy pohledu
+
+en: The view can be edited now; rows are identified by '{key}'. Editing needs INSTEAD OF triggers on the view.
+cs: Pohled lze nyní upravovat; řádky se identifikují podle '{key}'. Úpravy vyžadují spouště INSTEAD OF na pohledu.
+
+en: Unlock view editing
+cs: Odemknout úpravy pohledu
+
+# --- Find All ---
+
+en: Find All
+cs: Najít vše
+
+en: Mark all matches
+cs: Označit všechny shody
+
+en: {n} found
+cs: Nalezeno: {n}
+
+# --- Font sizes, Sort Keys, reloading SQL files ---
+
+en: Font size:
+cs: Velikost písma:
+
+en: Ignore any external change of the file without asking
+cs: Ignorovat bez dotazu jakoukoli vnější změnu souboru
+
+en: Asking resumes once the file is changed and saved.
+cs: Dotaz se vrátí, jakmile bude soubor změněn a uložen.
+
+en: No to All
+cs: Ne pro vše
+
+en: Reload the file on any external change without asking
+cs: Znovu načíst soubor bez dotazu při jakékoli vnější změně
+
+en: Sort Keys
+cs: Řadit klíče
+
+en: Sort the keys of JSON objects when the data is formatted
+cs: Řadit klíče objektů JSON při formátování dat
+
+en: Use an own font size
+cs: Použít vlastní velikost písma
+
+en: Yes to All
+cs: Ano pro vše
+
+# --- Several CSV files ---
+
+en: Each file is imported into a table named after it
+cs: Každý soubor se importuje do tabulky podle svého názvu
+
+en: Import each file into a table named after it
+cs: Importovat každý soubor do tabulky podle jeho názvu
+
+en: Imported {n} rows from {files} files.
+cs: Importováno řádků: {n} ze souborů: {files}.
+
+en: Match Similar
+cs: Vybrat podobné
+
+en: Select the files with the same columns as the shown one
+cs: Vybrat soubory se stejnými sloupci jako zobrazený
+
+en: Separate tables
+cs: Samostatné tabulky
+
+# --- Row heights ---
+
+en: Fit row heights to contents
+cs: Přizpůsobit výšku řádků obsahu
+
+en: Make the rows tall enough for values with several lines
+cs: Udělat řádky dost vysoké pro víceřádkové hodnoty
+
+# --- Plot: Date, Time and PDF ---
+
+en: Date
+cs: Datum
+
+en: PDF document
+cs: Dokument PDF
+
+en: Time
+cs: Čas
+
+# --- Edit Index ---
+
+en: Edit Index Definition
+cs: Upravit definici indexu
+
+en: Index '{name}' changed.
+cs: Index '{name}' změněn.
+
+en: Move down
+cs: Posunout dolů
+
+en: Move up
+cs: Posunout nahoru
+
+# --- Selection only ---
+
+en: Search and replace only in the text that was selected when this was checked
+cs: Hledat a nahrazovat jen v textu, který byl vybrán při zaškrtnutí této volby
+
+en: Select the text to search in first.
+cs: Nejprve vyberte text, ve kterém se má hledat.
+
+en: Selection only
+cs: Pouze výběr
+
+# --- Printing cell images ---
+
+en: Text is printed from the web browser; images are opened in the image viewer to print them
+cs: Text se tiskne z webového prohlížeče; obrázky se k tisku otevírají v prohlížeči obrázků
+
+# --- Word wrap in cells ---
+
+en: Wrap long text in cells
+cs: Zalamovat dlouhý text v buňkách
+
+en: Long text in a cell continues on the next line.
+cs: Dlouhý text v buňce pokračuje na dalším řádku.
+
+# --- Wrap around in the SQL find bar ---
+
+en: Wrap around
+cs: Pokračovat od začátku
+
+en: At the end of the text, continue searching from the other end
+cs: Na konci textu pokračovat v hledání od druhého konce
+
+# --- CSV export: other line ends ---
+
+en: The characters written at the end of each line
+cs: Znaky zapisované na konec každého řádku
+
+# --- Export SQL: Keep original CREATE statements ---
+
+en: Write CREATE statements as stored
+cs: Zapisovat příkazy CREATE tak, jak jsou uloženy
+
+en: Write the statements as they were written when the objects were created (with comments) instead of in DB Viewer's layout
+cs: Psát příkazy tak, jak byly napsány při vytváření objektů (s komentáři), místo v rozložení DB Viewer
+
+# --- Plot: axis type per column ---
+
+en: Axis Type
+cs: Typ osy
+
+en: Only columns with numbers can be plotted on a Y axis
+cs: Na osu Y lze vykreslit jen sloupce s čísly
+
+# --- Custom display format checks ---
+
+en: Custom display format must contain a function call applied to {column}
+cs: Vlastní formát zobrazení musí obsahovat volání funkce použité na {column}
+
+en: Custom display format must return only one column but it returned {n}.
+cs: Vlastní formát zobrazení smí vracet jen jeden sloupec, ale vrátil {n}.
+
+en: Error in custom display format. Message from database engine:\n\n{e}
+cs: Chyba ve vlastním formátu zobrazení. Zpráva databázového stroje:\n\n{e}
+
+# --- Find and Replace dialog (Execute SQL) ---
+
+en: Find and Replace
+cs: Najít a nahradit
+
+en: Find text:
+cs: Hledaný text:
+
+en: Replace with:
+cs: Nahradit čím:
+
+en: Match exact case
+cs: Rozlišovat velikost písmen
+
+en: Whole words only
+cs: Jen celá slova
+
+en: Search backwards
+cs: Hledat zpět
+
+en: Search towards the start of the text instead of towards the end
+cs: Hledat směrem k začátku textu místo ke konci
+
+en: When checked, the pattern to find is searched only in the current selection.
+cs: Je-li zaškrtnuto, vzor se hledá jen v aktuálním výběru.
+
+en: Use regular expressions
+cs: Používat regulární výrazy
+
+en: Find Next
+cs: Najít další
+
+en: Go to the next match after the cursor (or before it, when searching backwards)
+cs: Přejít na další shodu za kurzorem (nebo před ním při hledání zpět)
+
+en: Mark every match in the text
+cs: Označit každou shodu v textu
+
+en: Replace every match in the text
+cs: Nahradit každou shodu v textu
+
+# --- Collation needed ---
+
+en: Ask before creating unknown collations
+cs: Ptát se před vytvořením neznámých řazení
+
+en: A database can need a collation function that DB Viewer does not know; it can then be replaced by a simple text comparison
+cs: Databáze může potřebovat funkci řazení (collation), kterou DB Viewer nezná; pak ji lze nahradit prostým porovnáním textu
+
+en: Collation needed! Proceed?
+cs: Je potřeba řazení! Pokračovat?
+
+en: A table in this database requires a special collation function '{name}' that this application can't provide without further knowledge.\nIf you choose to proceed, be aware bad things can happen to your database.\nCreate a backup!
+cs: Tabulka v této databázi vyžaduje zvláštní funkci řazení '{name}', kterou tato aplikace bez dalších znalostí nemůže poskytnout.\nPokud budete pokračovat, může se s vaší databází stát něco špatného.\nVytvořte si zálohu!
+
+en: Yes, and don't ask again
+cs: Ano a už se neptat
+
+en: Create unknown collations without asking (Preferences > Database)
+cs: Vytvářet neznámá řazení bez dotazu (Předvolby > Databáze)
+
+# --- Edit Table: constraint columns ---
+
+en: Available
+cs: Dostupné
+
+en: Selected
+cs: Vybrané
+
+en: Add this column
+cs: Přidat tento sloupec
+
+en: Remove this column
+cs: Odebrat tento sloupec
+
+# --- Toolbar styles per area ---
+
+en: Main Window
+cs: Hlavní okno
+
+# --- Row count ---
+
+en: determining row count…
+cs: zjišťování počtu řádků…
+
+en: {first} – {last} of ≥ {total}
+cs: {first} – {last} z ≥ {total}
+
+en: {first} – {last} of {total} (clipped at {limit} rows)
+cs: {first} – {last} z {total} (omezeno na {limit} řádků)
+
+# --- Edit Database Cell: open with ---
+
+en: Open the contents of this cell in the default application; changes saved there can be applied to the cell
+cs: Otevřít obsah této buňky ve výchozí aplikaci; změny tam uložené lze použít na buňku
+
+en: Open with
+cs: Otevřít pomocí
+
+en: Open the contents of this cell in an application you choose
+cs: Otevřít obsah této buňky v aplikaci, kterou zvolíte
+
+en: No application for this kind of data
+cs: Žádná aplikace pro tento druh dat
+
+en: Other Application
+cs: Jiná aplikace
+
+en: Open in application
+cs: Otevřít v aplikaci
+
+en: Open the link (http, https, ftp, mailto) or the file named in this cell
+cs: Otevřít odkaz (http, https, ftp, mailto) nebo soubor uvedený v této buňce
+
+en: The data of this cell is open in another application. Save it there, then apply it to the cell.
+cs: Data této buňky jsou otevřena v jiné aplikaci. Uložte je tam a pak je použijte na buňku.
+
+en: Apply Saved Data
+cs: Použít uložená data
+
+en: Store the file saved in the other application in this cell
+cs: Uložit do této buňky soubor uložený v jiné aplikaci
+
+en: Keep the cell as it is
+cs: Ponechat buňku beze změny
+
+en: '{name}' has no program to start.
+cs: '{name}' nemá žádný program ke spuštění.
+
+en: Could not start '{name}': {e}
+cs: Nelze spustit '{name}': {e}
+
+en: The command of '{name}' has an unclosed quote.
+cs: Příkaz '{name}' má neuzavřené uvozovky.
+
+# --- Display format: geometry ---
+
+en: SpatiaLite geometry as an SVG picture
+cs: Geometrie SpatiaLite jako obrázek SVG
+
+# --- Font families ---
+
+en: Font
+cs: Písmo
+
+en: Font:
+cs: Písmo:
+
+en: SQL editor font
+cs: Písmo editoru SQL
+
+en: Finding the installed fonts…
+cs: Hledání nainstalovaných písem…
+
+en: Rename Data Browser
+cs: Přejmenovat prohlížeč dat
+
+en: Close Data Browser
+cs: Zavřít prohlížeč dat
+
+en: Set a new name for the data browser. An empty name shows the table name again.
+cs: Nastavit nový název prohlížeče dat. Prázdný název znovu zobrazí název tabulky.
+
+en: The clipboard holds more cells than are selected.\nPaste all of them anyway?
+cs: Schránka obsahuje více buněk, než je vybráno.\nPřesto vložit všechny?
+
+en: Add to Filter
+cs: Přidat do filtru
+
+en: Set to NULL
+cs: Nastavit na NULL
+
+en: Copy the CREATE statement and, for a table, INSERT statements with its data
+cs: Kopírovat příkaz CREATE a u tabulky také příkazy INSERT s jejími daty
+
+en: Add New Record
+cs: Přidat nový záznam
+
+en: Replace all the values you typed with the defaults?
+cs: Nahradit všechny zadané hodnoty výchozími?
+
+en: Auto-increment
+cs: Automatické zvyšování
+
+en: Type the values of the new row. Bold fields must have a value.
+cs: Zadejte hodnoty nového řádku. Tučná pole musí mít hodnotu.
+
+en: Error adding record. Message from database engine:\n\n{e}
+cs: Chyba při přidávání záznamu. Zpráva databázového stroje:\n\n{e}
+
+en: Unique constraint
+cs: Omezení jedinečnosti
+
+en: The values of the new row. Default values that are left unchanged are filled in by the database.
+cs: Hodnoty nového řádku. Výchozí hodnoty ponechané beze změny doplní databáze.
+
+en: Check constraint: {check}
+cs: Omezení CHECK: {check}
+
+en: Default value: {default}
+cs: Výchozí hodnota: {default}
+
+en: Foreign key: {fk}
+cs: Cizí klíč: {fk}
+
+en: A table with the name '{table}' already exists in schema '{schema}'.
+cs: Tabulka s názvem „{table}“ již ve schématu „{schema}“ existuje.
+
+en: Choose another database to move the table there, with its indices and triggers
+cs: Vyberte jinou databázi, kam se tabulka přesune i s indexy a spouštěmi
+
+en: The database the table is created in
+cs: Databáze, ve které se tabulka vytvoří
+
+en: Import CSV file(s)…
+cs: Importovat soubor(y) CSV…
+
+en: Open a Database or Project
+cs: Otevřít databázi nebo projekt
+
+en: Select the action to apply to the dropped file(s).\nNote: only 'Import' will process more than one file.
+cs: Vyberte akci pro přetažené soubory.\nPoznámka: více než jeden soubor zpracuje jen „Import“.
+
+en: Opened '{name}' from recent file list
+cs: Soubor „{name}“ otevřen ze seznamu nedávných souborů
+
+en: Opened '{name}' in read-only mode from recent file list
+cs: Soubor „{name}“ otevřen jen pro čtení ze seznamu nedávných souborů
+
+en: StepLeft
+cs: Schod vlevo
+
+en: StepRight
+cs: Schod vpravo
+
+en: StepCenter
+cs: Schod uprostřed
+
+en: Disc
+cs: Disk
+
+en: Star
+cs: Hvězda
+
+en: Triangle
+cs: Trojúhelník
+
+en: TriangleInverted
+cs: Obrácený trojúhelník
+
+en: CrossSquare
+cs: Křížek ve čtverci
+
+en: PlusSquare
+cs: Plus ve čtverci
+
+en: CrossCircle
+cs: Křížek v kruhu
+
+en: PlusCircle
+cs: Plus v kruhu
+
+en: Peace
+cs: Symbol míru
+
+en: Other (code)
+cs: Jiný (kód)
+
+en: Other (printable)
+cs: Jiný (tisknutelný)
+
+en: The Unicode code of the character, e.g. 9 for a tab
+cs: Kód znaku v Unicode, např. 9 pro tabulátor
+
+en: The data contains too many control characters to read it with this separator or quote character.
+cs: Data obsahují příliš mnoho řídicích znaků, aby je bylo možné přečíst s tímto oddělovačem nebo uvozovkou.
+
+# --- Syntax highlighting and INI settings files ---
+
+en: Syntax highlighting
+cs: Zvýraznění syntaxe
+
+en: Context
+cs: Kontext
+
+en: Keyword
+cs: Klíčové slovo
+
+en: Function
+cs: Funkce
+
+en: Comment
+cs: Komentář
+
+en: Identifier
+cs: Identifikátor
+
+en: String
+cs: Řetězec
+
+en: Current line
+cs: Aktuální řádek
+
+en: Foreground
+cs: Popředí
+
+en: Selection background
+cs: Pozadí výběru
+
+en: Selection foreground
+cs: Popředí výběru
+
+en: Highlight
+cs: Zvýraznění
+
+en: Use the colour of the application style
+cs: Použít barvu stylu aplikace
+
+en: Initialization File (*.ini)
+cs: Inicializační soubor (*.ini)
+
+en: Read settings from a file written by Export Settings or from an INI settings file
+cs: Načíst nastavení ze souboru zapsaného funkcí Exportovat nastavení nebo ze souboru nastavení INI
+
+en: Nothing was changed: the column(s) {columns} only take numbers (type INTEGER or REAL), but the new value is not a number.
+cs: Nic nebylo změněno: sloupce {columns} přijímají pouze čísla (typ INTEGER nebo REAL), ale nová hodnota není číslo.
+
+en: Changing pragmas or compacting first writes all pending changes to the database.\nContinue?
+cs: Změna pragmat nebo zhutnění nejprve zapíše do databáze všechny čekající změny.\nPokračovat?
+
+en: Execution stopped by the user
+cs: Provádění zastaveno uživatelem
+
+en: The content of the clipboard is smaller than the range selected.\nDo you want to insert it anyway?
+cs: Obsah schránky je menší než vybraná oblast.\nChcete ho přesto vložit?
+
+en: The field '{name}' cannot be removed while it is used by: {sql}\nChange or remove that constraint first.
+cs: Pole '{name}' nelze odebrat, dokud ho používá: {sql}\nNejprve toto omezení změňte nebo odeberte.
+
+en: The field '{name}' is NOT NULL, but {n} row(s) have no value for it. Give it a default value, or fill in these rows first.
+cs: Pole '{name}' je NOT NULL, ale {n} řádků pro něj nemá hodnotu. Zadejte výchozí hodnotu, nebo tyto řádky nejprve vyplňte.
+
+en: The database '{path}' of the project was not found. Where is it?
+cs: Databáze '{path}' projektu nebyla nalezena. Kde je?
+
+en: The database '{path}' of the project was not found. Only the SQL tabs of the project were opened.
+cs: Databáze '{path}' projektu nebyla nalezena. Byly otevřeny pouze karty SQL projektu.
+
+en: Page Size: SQLite kept the old value. The page size cannot be changed while the journal mode is WAL.
+cs: Velikost stránky: SQLite ponechal původní hodnotu. Velikost stránky nelze změnit, dokud je režim žurnálu WAL.
+
+en: -- EXECUTING FILE '{file}'\n--
+cs: -- SPOUŠTĚNÍ SOUBORU '{file}'\n--
+
+en: Line {line}: {e}
+cs: Řádek {line}: {e}
+
+en: The table '{table}' does not exist.
+cs: Tabulka '{table}' neexistuje.
+
+en: The database file was replaced by another program; it was opened again.
+cs: Soubor databáze byl nahrazen jiným programem; byl znovu otevřen.
+
+en: Nothing was changed: the column(s) {columns} are NOT NULL and need a value; an empty value is not allowed there.
+cs: Nic nebylo změněno: sloupce {columns} jsou NOT NULL a potřebují hodnotu; prázdná hodnota tam není povolena.
+
+en: The field '{name}' is NOT NULL, so it needs a default value: rows added without a value for it would be refused. Enter a default value, e.g. {example}.
+cs: Pole '{name}' je NOT NULL, a proto potřebuje výchozí hodnotu: řádky přidané bez hodnoty pro něj by byly odmítnuty. Zadejte výchozí hodnotu, např. {example}.
+
+en: This is one of SQLite's own tables, which SQLite manages and does not let you change or delete. sqlite_sequence keeps the largest AUTOINCREMENT value of each table, so that values are never used twice; it is created when a table has AUTOINCREMENT. Its rows can be edited to reset a counter.
+cs: Toto je jedna z vlastních tabulek SQLite, kterou SQLite spravuje a nedovolí ji měnit ani smazat. sqlite_sequence uchovává největší hodnotu AUTOINCREMENT každé tabulky, aby se hodnoty nikdy nepoužily dvakrát; vzniká, když má tabulka AUTOINCREMENT. Její řádky lze upravit a tím vynulovat počítadlo.
+
+en: Clear the search
+cs: Vymazat hledání

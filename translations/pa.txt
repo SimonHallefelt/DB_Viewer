@@ -1,0 +1,3425 @@
+# Punjabi (Gurmukhi) translation of DB Viewer.
+#
+# Format: pairs of lines, "en: <English text>" followed by "pa: <Punjabi
+# text>". In the texts, \n is a line break and \\ a backslash. Names in
+# braces, such as {path}, are filled in by the program and must be kept.
+# See README.md in this folder.
+
+# --- JSON and XML checks (cell_format.rs) ---
+
+en: {message} (line {line}, column {column})
+pa: {message} (ਲਾਈਨ {line}, ਕਾਲਮ {column})
+
+en: Expected '{c}'
+pa: '{c}' ਦੀ ਉਮੀਦ ਸੀ
+
+en: Too deeply nested
+pa: ਬਹੁਤ ਡੂੰਘਾਈ ਤੱਕ ਨੈਸਟ ਕੀਤਾ ਗਿਆ
+
+en: Expected a string as object key
+pa: ਆਬਜੈਕਟ ਕੁੰਜੀ ਵਜੋਂ ਸਤਰ ਦੀ ਉਮੀਦ ਸੀ
+
+en: Expected ',' or '}'
+pa: ',' ਜਾਂ '}' ਦੀ ਉਮੀਦ ਸੀ
+
+en: Expected ',' or ']'
+pa: ',' ਜਾਂ ']' ਦੀ ਉਮੀਦ ਸੀ
+
+en: Expected a JSON value
+pa: JSON ਮੁੱਲ ਦੀ ਉਮੀਦ ਸੀ
+
+en: Unexpected end of the text
+pa: ਟੈਕਸਟ ਅਚਾਨਕ ਖਤਮ ਹੋ ਗਿਆ
+
+en: Unterminated string
+pa: ਸਤਰ ਬੰਦ ਨਹੀਂ ਕੀਤੀ ਗਈ
+
+en: Invalid \\u escape
+pa: ਅਵੈਧ \\u ਐਸਕੇਪ
+
+en: Invalid escape sequence
+pa: ਅਵੈਧ ਐਸਕੇਪ ਕ੍ਰਮ
+
+en: Control character in string
+pa: ਸਤਰ ਵਿੱਚ ਕੰਟਰੋਲ ਅੱਖਰ
+
+en: Invalid number
+pa: ਅਵੈਧ ਨੰਬਰ
+
+en: '&' must start a reference such as &amp;
+pa: '&' ਨਾਲ &amp; ਵਰਗਾ ਹਵਾਲਾ ਸ਼ੁਰੂ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ
+
+en: Unknown reference '&{name};'
+pa: ਅਣਜਾਣ ਹਵਾਲਾ '&{name};'
+
+en: Attributes must be separated by white space
+pa: ਗੁਣਾਂ ਨੂੰ ਖਾਲੀ ਥਾਂ ਨਾਲ ਵੱਖ ਕੀਤਾ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ
+
+en: Invalid attribute name
+pa: ਅਵੈਧ ਗੁਣ ਨਾਮ
+
+en: Duplicate attribute '{name}'
+pa: ਦੁਹਰਾਇਆ ਗੁਣ '{name}'
+
+en: Attribute '{name}' needs a value
+pa: ਗੁਣ '{name}' ਨੂੰ ਮੁੱਲ ਚਾਹੀਦਾ ਹੈ
+
+en: Attribute values must be quoted
+pa: ਗੁਣ ਮੁੱਲ ਕੋਟਸ ਵਿੱਚ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ
+
+en: '<' is not allowed in attribute values
+pa: ਗੁਣ ਮੁੱਲਾਂ ਵਿੱਚ '<' ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ
+
+en: Unterminated attribute value
+pa: ਗੁਣ ਮੁੱਲ ਬੰਦ ਨਹੀਂ ਕੀਤਾ ਗਿਆ
+
+en: ']]>' is not allowed in text
+pa: ਟੈਕਸਟ ਵਿੱਚ ']]>' ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ
+
+en: '<' inside a tag
+pa: ਟੈਗ ਦੇ ਅੰਦਰ '<'
+
+en: Unterminated markup
+pa: ਮਾਰਕਅੱਪ ਬੰਦ ਨਹੀਂ ਕੀਤਾ ਗਿਆ
+
+en: Invalid end tag
+pa: ਅਵੈਧ ਅੰਤ ਟੈਗ
+
+en: Invalid element name
+pa: ਅਵੈਧ ਐਲੀਮੈਂਟ ਨਾਮ
+
+en: '--' is not allowed inside a comment
+pa: ਟਿੱਪਣੀ ਦੇ ਅੰਦਰ '--' ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ
+
+en: There must be exactly one root element
+pa: ਬਿਲਕੁਲ ਇੱਕ ਮੂਲ ਐਲੀਮੈਂਟ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ
+
+en: Expected </{open}>
+pa: </{open}> ਦੀ ਉਮੀਦ ਸੀ
+
+en: Text outside the root element
+pa: ਮੂਲ ਐਲੀਮੈਂਟ ਤੋਂ ਬਾਹਰ ਟੈਕਸਟ
+
+en: CDATA outside the root element
+pa: ਮੂਲ ਐਲੀਮੈਂਟ ਤੋਂ ਬਾਹਰ CDATA
+
+en: There is no root element
+pa: ਕੋਈ ਮੂਲ ਐਲੀਮੈਂਟ ਨਹੀਂ ਹੈ
+
+en: The data is not a supported image (PNG, JPEG, GIF, BMP or ICO).
+pa: ਡਾਟਾ ਸਮਰਥਿਤ ਚਿੱਤਰ ਨਹੀਂ ਹੈ (PNG, JPEG, GIF, BMP ਜਾਂ ICO)।
+
+en: The image could not be read: {e}
+pa: ਚਿੱਤਰ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: {e}
+
+en: Each byte needs two hex digits
+pa: ਹਰ ਬਾਈਟ ਨੂੰ ਦੋ ਹੈਕਸ ਅੰਕ ਚਾਹੀਦੇ ਹਨ
+
+# --- Settings (config.rs) ---
+
+en: Follow desktop style
+pa: ਡੈਸਕਟਾਪ ਸ਼ੈਲੀ ਦੀ ਪਾਲਣਾ ਕਰੋ
+
+en: Light style
+pa: ਹਲਕੀ ਸ਼ੈਲੀ
+
+en: Dark style
+pa: ਗੂੜ੍ਹੀ ਸ਼ੈਲੀ
+
+en: Edit Database Cell
+pa: ਡਾਟਾਬੇਸ ਸੈੱਲ ਸੋਧੋ
+
+en: SQL Log
+pa: SQL ਲੌਗ
+
+en: DB Schema
+pa: DB ਸਕੀਮਾ
+
+en: Plot
+pa: ਪਲਾਟ
+
+en: Right
+pa: ਸੱਜੇ
+
+en: Left
+pa: ਖੱਬੇ
+
+en: Bottom
+pa: ਹੇਠਾਂ
+
+en: Floating window
+pa: ਤੈਰਦੀ ਵਿੰਡੋ
+
+# --- Database (db.rs) ---
+
+en: Table
+pa: ਟੇਬਲ
+
+en: View
+pa: ਵਿਊ
+
+en: Index
+pa: ਇੰਡੈਕਸ
+
+en: Trigger
+pa: ਟ੍ਰਿਗਰ
+
+en: Analysis Limit
+pa: ਵਿਸ਼ਲੇਸ਼ਣ ਸੀਮਾ
+
+en: Auto Vacuum
+pa: ਆਟੋ ਵੈਕਿਊਮ
+
+en: Automatic Index
+pa: ਆਟੋਮੈਟਿਕ ਇੰਡੈਕਸ
+
+en: Case Sensitive Like
+pa: ਕੇਸ ਸੰਵੇਦਨਸ਼ੀਲ LIKE
+
+en: Checkpoint Full FSYNC
+pa: ਚੈੱਕਪੁਆਇੰਟ ਪੂਰਾ FSYNC
+
+en: Foreign Keys
+pa: ਫੌਰਨ ਕੁੰਜੀਆਂ
+
+en: Full FSYNC
+pa: ਪੂਰਾ FSYNC
+
+en: Ignore Check Constraints
+pa: CHECK ਪਾਬੰਦੀਆਂ ਨੂੰ ਅਣਡਿੱਠਾ ਕਰੋ
+
+en: Journal Mode
+pa: ਜਰਨਲ ਮੋਡ
+
+en: Journal Size Limit
+pa: ਜਰਨਲ ਆਕਾਰ ਸੀਮਾ
+
+en: Locking Mode
+pa: ਲੌਕਿੰਗ ਮੋਡ
+
+en: Max Page Count
+pa: ਵੱਧ ਤੋਂ ਵੱਧ ਪੰਨਾ ਗਿਣਤੀ
+
+en: Page Size
+pa: ਪੰਨਾ ਆਕਾਰ
+
+en: Query Only
+pa: ਸਿਰਫ਼ ਪੁੱਛਗਿੱਛ
+
+en: Recursive Triggers
+pa: ਰਿਕਰਸਿਵ ਟ੍ਰਿਗਰ
+
+en: Secure Delete
+pa: ਸੁਰੱਖਿਅਤ ਮਿਟਾਉਣਾ
+
+en: Synchronous
+pa: ਸਿੰਕ੍ਰੋਨਸ
+
+en: Temp Store
+pa: ਅਸਥਾਈ ਸਟੋਰ
+
+en: User Version
+pa: ਯੂਜ਼ਰ ਵਰਜਨ
+
+en: WAL Auto Checkpoint
+pa: WAL ਆਟੋ ਚੈੱਕਪੁਆਇੰਟ
+
+en: The file '{path}' does not exist.
+pa: ਫ਼ਾਈਲ '{path}' ਮੌਜੂਦ ਨਹੀਂ ਹੈ।
+
+en: Could not open '{path}': {e}
+pa: '{path}' ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ: {e}
+
+en: The database is opened read-only.
+pa: ਡਾਟਾਬੇਸ ਸਿਰਫ਼-ਪੜ੍ਹਨ ਲਈ ਖੋਲ੍ਹਿਆ ਗਿਆ ਹੈ।
+
+en: There is nothing to undo.
+pa: ਵਾਪਸ ਲੈਣ ਲਈ ਕੁਝ ਨਹੀਂ ਹੈ।
+
+en: The change can no longer be undone: {e}
+pa: ਬਦਲਾਅ ਹੁਣ ਵਾਪਸ ਨਹੀਂ ਲਿਆ ਜਾ ਸਕਦਾ: {e}
+
+en: The change was not made: afterwards, {n} row(s) would break foreign keys (e.g. a row of '{table}' that refers to '{parent}').
+pa: ਬਦਲਾਅ ਨਹੀਂ ਕੀਤਾ ਗਿਆ: ਇਸ ਤੋਂ ਬਾਅਦ {n} ਕਤਾਰ(ਆਂ) ਫੌਰਨ ਕੁੰਜੀਆਂ ਨੂੰ ਤੋੜ ਦੇਣਗੀਆਂ (ਜਿਵੇਂ '{table}' ਦੀ ਇੱਕ ਕਤਾਰ ਜੋ '{parent}' ਦਾ ਹਵਾਲਾ ਦਿੰਦੀ ਹੈ)।
+
+en: Please enter a schema name for the attached database.
+pa: ਕਿਰਪਾ ਕਰਕੇ ਜੋੜੇ ਗਏ ਡਾਟਾਬੇਸ ਲਈ ਸਕੀਮਾ ਨਾਮ ਦਿਓ।
+
+en: Please write or revert the pending changes first: SQLite cannot attach a database inside a transaction.
+pa: ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਬਕਾਇਆ ਬਦਲਾਅ ਲਿਖੋ ਜਾਂ ਵਾਪਸ ਲਓ: SQLite ਟ੍ਰਾਂਜ਼ੈਕਸ਼ਨ ਦੇ ਅੰਦਰ ਡਾਟਾਬੇਸ ਨਹੀਂ ਜੋੜ ਸਕਦਾ।
+
+en: The file name is not valid UTF-8.
+pa: ਫ਼ਾਈਲ ਦਾ ਨਾਮ ਵੈਧ UTF-8 ਨਹੀਂ ਹੈ।
+
+en: Please write or revert the pending changes first: SQLite cannot detach a database inside a transaction.
+pa: ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਬਕਾਇਆ ਬਦਲਾਅ ਲਿਖੋ ਜਾਂ ਵਾਪਸ ਲਓ: SQLite ਟ੍ਰਾਂਜ਼ੈਕਸ਼ਨ ਦੇ ਅੰਦਰ ਡਾਟਾਬੇਸ ਨੂੰ ਵੱਖ ਨਹੀਂ ਕਰ ਸਕਦਾ।
+
+en: The row could not be found. It may have been changed or deleted.
+pa: ਕਤਾਰ ਨਹੀਂ ਲੱਭੀ ਜਾ ਸਕੀ। ਹੋ ਸਕਦਾ ਹੈ ਇਹ ਬਦਲੀ ਜਾਂ ਮਿਟਾਈ ਗਈ ਹੋਵੇ।
+
+en: Invalid value '{value}' for {pragma}
+pa: {pragma} ਲਈ ਅਵੈਧ ਮੁੱਲ '{value}'
+
+en: Pragmas cannot be changed while there are pending changes. Please write or revert your changes first.
+pa: ਬਕਾਇਆ ਬਦਲਾਅ ਹੋਣ ਦੌਰਾਨ ਪ੍ਰਾਗਮਾ ਨਹੀਂ ਬਦਲੇ ਜਾ ਸਕਦੇ। ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਆਪਣੇ ਬਦਲਾਅ ਲਿਖੋ ਜਾਂ ਵਾਪਸ ਲਓ।
+
+en: Please write or revert pending changes first.
+pa: ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਬਕਾਇਆ ਬਦਲਾਅ ਲਿਖੋ ਜਾਂ ਵਾਪਸ ਲਓ।
+
+en: Please choose a different file than the current database.
+pa: ਕਿਰਪਾ ਕਰਕੇ ਮੌਜੂਦਾ ਡਾਟਾਬੇਸ ਤੋਂ ਵੱਖਰੀ ਫ਼ਾਈਲ ਚੁਣੋ।
+
+en: Please write or revert pending changes before compacting the database.
+pa: ਕਿਰਪਾ ਕਰਕੇ ਡਾਟਾਬੇਸ ਨੂੰ ਸੰਖੇਪ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਬਕਾਇਆ ਬਦਲਾਅ ਲਿਖੋ ਜਾਂ ਵਾਪਸ ਲਓ।
+
+# --- Browse Data (gui/browse.rs) ---
+
+en: Not found in the next {limit} cells
+pa: ਅਗਲੇ {limit} ਸੈੱਲਾਂ ਵਿੱਚ ਨਹੀਂ ਲੱਭਿਆ
+
+en: Not found
+pa: ਨਹੀਂ ਲੱਭਿਆ
+
+en: Replace
+pa: ਬਦਲੋ
+
+en: Replace All
+pa: ਸਭ ਬਦਲੋ
+
+en: {n} replaced (stopped after {max} cells)
+pa: {n} ਬਦਲੇ ਗਏ ({max} ਸੈੱਲਾਂ ਤੋਂ ਬਾਅਦ ਰੁਕਿਆ)
+
+en: {n} replaced
+pa: {n} ਬਦਲੇ ਗਏ
+
+en: Close
+pa: ਬੰਦ ਕਰੋ
+
+en: Edit Cell
+pa: ਸੈੱਲ ਸੋਧੋ
+
+en: Set as NULL
+pa: NULL ਵਜੋਂ ਸੈੱਟ ਕਰੋ
+
+en: Text encoding for all tables: {encoding}
+pa: ਸਾਰੇ ਟੇਬਲਾਂ ਲਈ ਟੈਕਸਟ ਐਨਕੋਡਿੰਗ: {encoding}
+
+en: Paste
+pa: ਚਿਪਕਾਓ
+
+en: {n} cell(s) pasted.
+pa: {n} ਸੈੱਲ ਚਿਪਕਾਏ ਗਏ।
+
+en: No cells were changed: an empty value is not valid in the number columns {columns}. Leave these columns out of the selection, or use Set as NULL (Alt+Delete) if they allow NULL.
+pa: ਕੋਈ ਸੈੱਲ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ: ਨੰਬਰ ਕਾਲਮਾਂ {columns} ਵਿੱਚ ਖਾਲੀ ਮੁੱਲ ਵੈਧ ਨਹੀਂ ਹੈ। ਇਹਨਾਂ ਕਾਲਮਾਂ ਨੂੰ ਚੋਣ ਤੋਂ ਬਾਹਰ ਰੱਖੋ, ਜਾਂ ਜੇ ਉਹ NULL ਦੀ ਇਜਾਜ਼ਤ ਦਿੰਦੇ ਹਨ ਤਾਂ NULL ਵਜੋਂ ਸੈੱਟ ਕਰੋ (Alt+Delete) ਵਰਤੋ।
+
+en: The foreign key is NULL; there is no referenced record.
+pa: ਫੌਰਨ ਕੁੰਜੀ NULL ਹੈ; ਕੋਈ ਹਵਾਲਾ ਦਿੱਤਾ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ।
+
+en: Jump to referenced record
+pa: ਹਵਾਲਾ ਦਿੱਤੇ ਰਿਕਾਰਡ 'ਤੇ ਜਾਓ
+
+en: The table '{target}' has no primary key to look up.
+pa: ਟੇਬਲ '{target}' ਵਿੱਚ ਲੱਭਣ ਲਈ ਕੋਈ ਪ੍ਰਾਇਮਰੀ ਕੁੰਜੀ ਨਹੀਂ ਹੈ।
+
+en: The referenced table '{target}' does not exist.
+pa: ਹਵਾਲਾ ਦਿੱਤਾ ਟੇਬਲ '{target}' ਮੌਜੂਦ ਨਹੀਂ ਹੈ।
+
+en: Showing the record of '{target}' referenced by '{column}'.
+pa: '{column}' ਦੁਆਰਾ ਹਵਾਲਾ ਦਿੱਤਾ '{target}' ਦਾ ਰਿਕਾਰਡ ਦਿਖਾਇਆ ਜਾ ਰਿਹਾ ਹੈ।
+
+en: Duplicate Record
+pa: ਰਿਕਾਰਡ ਦੀ ਨਕਲ ਬਣਾਓ
+
+en: Record duplicated.
+pa: ਰਿਕਾਰਡ ਦੀ ਨਕਲ ਬਣਾਈ ਗਈ।
+
+en: Delete Record
+pa: ਰਿਕਾਰਡ ਮਿਟਾਓ
+
+en: {n} record(s) deleted.
+pa: {n} ਰਿਕਾਰਡ ਮਿਟਾਏ ਗਏ।
+
+en: New Record
+pa: ਨਵਾਂ ਰਿਕਾਰਡ
+
+en: New record inserted.
+pa: ਨਵਾਂ ਰਿਕਾਰਡ ਪਾਇਆ ਗਿਆ।
+
+en: New record inserted. The filters were cleared to show it.
+pa: ਨਵਾਂ ਰਿਕਾਰਡ ਪਾਇਆ ਗਿਆ। ਇਸਨੂੰ ਦਿਖਾਉਣ ਲਈ ਫਿਲਟਰ ਸਾਫ਼ ਕੀਤੇ ਗਏ।
+
+en: Could not insert a new record:\n{e}\n\nA CHECK, UNIQUE or foreign key constraint may require values that cannot be chosen automatically. Use Execute SQL to insert the record.
+pa: ਨਵਾਂ ਰਿਕਾਰਡ ਪਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ:\n{e}\n\nਕਿਸੇ CHECK, UNIQUE ਜਾਂ ਫੌਰਨ ਕੁੰਜੀ ਪਾਬੰਦੀ ਨੂੰ ਅਜਿਹੇ ਮੁੱਲਾਂ ਦੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ ਜੋ ਆਪਣੇ-ਆਪ ਨਹੀਂ ਚੁਣੇ ਜਾ ਸਕਦੇ। ਰਿਕਾਰਡ ਪਾਉਣ ਲਈ SQL ਚਲਾਓ ਵਰਤੋ।
+
+en: No database opened.
+pa: ਕੋਈ ਡਾਟਾਬੇਸ ਨਹੀਂ ਖੋਲ੍ਹਿਆ ਗਿਆ।
+
+en: Table:
+pa: ਟੇਬਲ:
+
+en: Clear Filters
+pa: ਫਿਲਟਰ ਸਾਫ਼ ਕਰੋ
+
+en: Clear all filters
+pa: ਸਾਰੇ ਫਿਲਟਰ ਸਾਫ਼ ਕਰੋ
+
+en: Clear Sorting
+pa: ਛਾਂਟੀ ਸਾਫ਼ ਕਰੋ
+
+en: Filter on every column
+pa: ਸਾਰੇ ਕਾਲਮਾਂ ਉੱਤੇ ਫਿਲਟਰ ਕਰੋ
+
+en: Show only rows where any column matches:
+pa: ਸਿਰਫ਼ ਉਹ ਕਤਾਰਾਂ ਦਿਖਾਓ ਜਿੱਥੇ ਕੋਈ ਵੀ ਕਾਲਮ ਮੇਲ ਖਾਂਦਾ ਹੈ:
+
+en: Add a row to the table shown
+pa: ਦਿਖਾਈ ਗਈ ਟੇਬਲ ਵਿੱਚ ਇੱਕ ਕਤਾਰ ਜੋੜੋ
+
+en: Insert Values…
+pa: ਮੁੱਲ ਪਾਓ…
+
+en: Delete the selected record(s)
+pa: ਚੁਣੇ ਰਿਕਾਰਡ ਮਿਟਾਓ
+
+en: Export…
+pa: ਨਿਰਯਾਤ ਕਰੋ…
+
+en: Format
+pa: ਫਾਰਮੈਟ
+
+en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
+pa: ਫਾਰਮੈਟ ਟੂਲਬਾਰ ਦਿਖਾਓ: ਚੁਣੇ ਕਾਲਮਾਂ ਦਾ ਫੌਂਟ, ਰੰਗ ਅਤੇ ਇਕਸਾਰਤਾ, ਡਿਸਪਲੇ ਅਤੇ ਸ਼ਰਤੀਆ ਫਾਰਮੈਟ
+
+en: (read only)
+pa: (ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ)
+
+en: Scroll to the beginning
+pa: ਸ਼ੁਰੂ ਤੱਕ ਸਕ੍ਰੋਲ ਕਰੋ
+
+en: Go up one page
+pa: ਇੱਕ ਸਫ਼ਾ ਉੱਪਰ
+
+en: 0 – 0 of 0
+pa: 0 – 0 / 0
+
+en: {first} – {last} of {total}
+pa: {first} – {last} / {total}
+
+en: Go down one page
+pa: ਇੱਕ ਸਫ਼ਾ ਹੇਠਾਂ
+
+en: Go to the last row
+pa: ਆਖਰੀ ਕਤਾਰ ਉੱਤੇ ਜਾਓ
+
+en: Go to:
+pa: ਇੱਥੇ ਜਾਓ:
+
+en: The database does not contain any tables or views.
+pa: ਡਾਟਾਬੇਸ ਵਿੱਚ ਕੋਈ ਟੇਬਲ ਜਾਂ ਵਿਊ ਨਹੀਂ ਹੈ।
+
+en: B
+pa: B
+
+en: Bold
+pa: ਮੋਟਾ
+
+en: I
+pa: I
+
+en: Italic
+pa: ਤਿਰਛਾ
+
+en: U
+pa: U
+
+en: Underline
+pa: ਹੇਠਾਂ ਲਕੀਰ
+
+en: Text colour:
+pa: ਟੈਕਸਟ ਦਾ ਰੰਗ:
+
+en: Background:
+pa: ਪਿਛੋਕੜ:
+
+en: Clear Format
+pa: ਫਾਰਮੈਟ ਸਾਫ਼ ਕਰੋ
+
+en: Remove the style, display format and conditional formats of the selected columns
+pa: ਚੁਣੇ ਕਾਲਮਾਂ ਦੀ ਸ਼ੈਲੀ, ਡਿਸਪਲੇ ਫਾਰਮੈਟ ਅਤੇ ਸ਼ਰਤੀਆ ਫਾਰਮੈਟ ਹਟਾਓ
+
+en: Display Format…
+pa: ਡਿਸਪਲੇ ਫਾਰਮੈਟ…
+
+en: Conditional Formats…
+pa: ਸ਼ਰਤੀਆ ਫਾਰਮੈਟ…
+
+en: Select cells to format their columns.
+pa: ਉਹਨਾਂ ਦੇ ਕਾਲਮ ਫਾਰਮੈਟ ਕਰਨ ਲਈ ਸੈੱਲ ਚੁਣੋ।
+
+en: The character '{c}' cannot be stored in the encoding {encoding}.
+pa: ਅੱਖਰ '{c}' ਨੂੰ ਐਨਕੋਡਿੰਗ {encoding} ਵਿੱਚ ਸਟੋਰ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।
+
+en: Close this data browser
+pa: ਇਹ ਡਾਟਾ ਬ੍ਰਾਊਜ਼ਰ ਬੰਦ ਕਰੋ
+
+# --- Dialogs (gui/dialogs.rs) ---
+
+en: Cancel
+pa: ਰੱਦ ਕਰੋ
+
+en: Other type:
+pa: ਹੋਰ ਕਿਸਮ:
+
+en: e.g. VARCHAR(255)
+pa: ਜਿਵੇਂ VARCHAR(255)
+
+en: (none)
+pa: (ਕੋਈ ਨਹੀਂ)
+
+en: Choose the columns
+pa: ਕਾਲਮ ਚੁਣੋ
+
+en: must not contain ';'
+pa: ਵਿੱਚ ';' ਨਹੀਂ ਹੋਣਾ ਚਾਹੀਦਾ
+
+en: is empty
+pa: ਖਾਲੀ ਹੈ
+
+en: has no columns
+pa: ਵਿੱਚ ਕੋਈ ਕਾਲਮ ਨਹੀਂ ਹੈ
+
+en: has no referenced table
+pa: ਵਿੱਚ ਕੋਈ ਹਵਾਲਾ ਦਿੱਤਾ ਟੇਬਲ ਨਹੀਂ ਹੈ
+
+en: has no condition
+pa: ਵਿੱਚ ਕੋਈ ਸ਼ਰਤ ਨਹੀਂ ਹੈ
+
+en: Index Constraints
+pa: ਇੰਡੈਕਸ ਪਾਬੰਦੀਆਂ
+
+en: Check Constraints
+pa: CHECK ਪਾਬੰਦੀਆਂ
+
+en: {tab}: constraint {n} {problem}.
+pa: {tab}: ਪਾਬੰਦੀ {n} {problem}।
+
+en: Unknown conflict algorithm.
+pa: ਅਣਜਾਣ ਟਕਰਾਅ ਐਲਗੋਰਿਦਮ।
+
+en: Please enter a name for the table.
+pa: ਕਿਰਪਾ ਕਰਕੇ ਟੇਬਲ ਲਈ ਨਾਮ ਦਿਓ।
+
+en: Table names starting with 'sqlite_' are reserved for internal use.
+pa: 'sqlite_' ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲੇ ਟੇਬਲ ਨਾਮ ਅੰਦਰੂਨੀ ਵਰਤੋਂ ਲਈ ਰਾਖਵੇਂ ਹਨ।
+
+en: The table needs at least one field.
+pa: ਟੇਬਲ ਨੂੰ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਫੀਲਡ ਚਾਹੀਦਾ ਹੈ।
+
+en: Field {n} has no name.
+pa: ਫੀਲਡ {n} ਦਾ ਕੋਈ ਨਾਮ ਨਹੀਂ ਹੈ।
+
+en: There is more than one field named '{name}'.
+pa: '{name}' ਨਾਮ ਦੇ ਇੱਕ ਤੋਂ ਵੱਧ ਫੀਲਡ ਹਨ।
+
+en: The type of field '{name}' contains invalid characters.
+pa: ਫੀਲਡ '{name}' ਦੀ ਕਿਸਮ ਵਿੱਚ ਅਵੈਧ ਅੱਖਰ ਹਨ।
+
+en: The collation of field '{name}' is not a valid name.
+pa: ਫੀਲਡ '{name}' ਦਾ ਕੋਲੇਸ਼ਨ ਵੈਧ ਨਾਮ ਨਹੀਂ ਹੈ।
+
+en: Default value, check constraint and foreign key of field '{name}' must not contain ';'.
+pa: ਫੀਲਡ '{name}' ਦੇ ਡਿਫਾਲਟ ਮੁੱਲ, CHECK ਪਾਬੰਦੀ ਅਤੇ ਫੌਰਨ ਕੁੰਜੀ ਵਿੱਚ ';' ਨਹੀਂ ਹੋਣਾ ਚਾਹੀਦਾ।
+
+en: A table can have only one primary key: use either the PK column of the fields or one primary key constraint.
+pa: ਟੇਬਲ ਦੀ ਸਿਰਫ਼ ਇੱਕ ਪ੍ਰਾਇਮਰੀ ਕੁੰਜੀ ਹੋ ਸਕਦੀ ਹੈ: ਜਾਂ ਤਾਂ ਫੀਲਡਾਂ ਦਾ PK ਕਾਲਮ ਵਰਤੋ ਜਾਂ ਇੱਕ ਪ੍ਰਾਇਮਰੀ ਕੁੰਜੀ ਪਾਬੰਦੀ।
+
+en: On Conflict needs a primary key field.
+pa: On Conflict ਲਈ ਪ੍ਰਾਇਮਰੀ ਕੁੰਜੀ ਫੀਲਡ ਚਾਹੀਦਾ ਹੈ।
+
+en: AUTOINCREMENT is only allowed for a single INTEGER primary key field.
+pa: AUTOINCREMENT ਸਿਰਫ਼ ਇੱਕੋ INTEGER ਪ੍ਰਾਇਮਰੀ ਕੁੰਜੀ ਫੀਲਡ ਲਈ ਮਨਜ਼ੂਰ ਹੈ।
+
+en: AUTOINCREMENT cannot be used in WITHOUT ROWID tables.
+pa: AUTOINCREMENT ਨੂੰ WITHOUT ROWID ਟੇਬਲਾਂ ਵਿੱਚ ਨਹੀਂ ਵਰਤਿਆ ਜਾ ਸਕਦਾ।
+
+en: WITHOUT ROWID tables need a primary key.
+pa: WITHOUT ROWID ਟੇਬਲਾਂ ਨੂੰ ਪ੍ਰਾਇਮਰੀ ਕੁੰਜੀ ਚਾਹੀਦੀ ਹੈ।
+
+en: The definition of this table could not be read, so only renaming the table and renaming, adding and removing fields are possible.
+pa: ਇਸ ਟੇਬਲ ਦੀ ਪਰਿਭਾਸ਼ਾ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ, ਇਸ ਲਈ ਸਿਰਫ਼ ਟੇਬਲ ਦਾ ਨਾਮ ਬਦਲਣਾ ਅਤੇ ਫੀਲਡਾਂ ਦਾ ਨਾਮ ਬਦਲਣਾ, ਜੋੜਨਾ ਅਤੇ ਹਟਾਉਣਾ ਸੰਭਵ ਹੈ।
+
+en: -- No changes
+pa: -- ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ
+
+en: The table could not be found.
+pa: ਟੇਬਲ ਨਹੀਂ ਲੱਭਿਆ ਜਾ ਸਕਿਆ।
+
+en: The table definition could not be read.
+pa: ਟੇਬਲ ਦੀ ਪਰਿਭਾਸ਼ਾ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ।
+
+en: Modify Table
+pa: ਟੇਬਲ ਸੋਧੋ
+
+en: Create Table
+pa: ਟੇਬਲ ਬਣਾਓ
+
+en: Table '{name}' saved.
+pa: ਟੇਬਲ '{name}' ਸੰਭਾਲਿਆ ਗਿਆ।
+
+en: Table '{name}' saved. Indices on removed fields were deleted: {indices}
+pa: ਟੇਬਲ '{name}' ਸੰਭਾਲਿਆ ਗਿਆ। ਹਟਾਏ ਫੀਲਡਾਂ ਦੇ ਇੰਡੈਕਸ ਮਿਟਾਏ ਗਏ: {indices}
+
+en: ➕ Add
+pa: ➕ ਜੋੜੋ
+
+en: ➖ Remove
+pa: ➖ ਹਟਾਓ
+
+en: ⏫ Move to top
+pa: ⏫ ਸਿਖਰ 'ਤੇ ਲਿਜਾਓ
+
+en: ⏶ Move up
+pa: ⏶ ਉੱਪਰ ਲਿਜਾਓ
+
+en: ⏷ Move down
+pa: ⏷ ਹੇਠਾਂ ਲਿਜਾਓ
+
+en: ⏬ Move to bottom
+pa: ⏬ ਹੇਠਲੇ ਸਿਰੇ 'ਤੇ ਲਿਜਾਓ
+
+en: Name
+pa: ਨਾਮ
+
+en: Field name
+pa: ਫੀਲਡ ਨਾਮ
+
+en: Type
+pa: ਕਿਸਮ
+
+en: Field type
+pa: ਫੀਲਡ ਕਿਸਮ
+
+en: Not null
+pa: NULL ਨਹੀਂ
+
+en: Primary key
+pa: ਪ੍ਰਾਇਮਰੀ ਕੁੰਜੀ
+
+en: Autoincrement
+pa: ਆਟੋ-ਵਾਧਾ
+
+en: Unique
+pa: ਵਿਲੱਖਣ
+
+en: Default
+pa: ਡਿਫਾਲਟ
+
+en: Default value
+pa: ਡਿਫਾਲਟ ਮੁੱਲ
+
+en: Check
+pa: CHECK
+
+en: Check constraint
+pa: CHECK ਪਾਬੰਦੀ
+
+en: Collation
+pa: ਕੋਲੇਸ਼ਨ
+
+en: Foreign Key
+pa: ਫੌਰਨ ਕੁੰਜੀ
+
+en: Referenced table and column, e.g. customers(id), optionally with actions such as ON DELETE CASCADE
+pa: ਹਵਾਲਾ ਦਿੱਤਾ ਟੇਬਲ ਅਤੇ ਕਾਲਮ, ਜਿਵੇਂ customers(id), ਵਿਕਲਪਿਕ ਤੌਰ 'ਤੇ ON DELETE CASCADE ਵਰਗੀਆਂ ਕਾਰਵਾਈਆਂ ਨਾਲ
+
+en: table(column)
+pa: table(column)
+
+en: Remove this constraint
+pa: ਇਹ ਪਾਬੰਦੀ ਹਟਾਓ
+
+en: Primary keys and unique constraints over one or more fields. A primary key of whole fields can also be set with the PK column of the Fields tab.
+pa: ਇੱਕ ਜਾਂ ਵੱਧ ਫੀਲਡਾਂ ਉੱਤੇ ਪ੍ਰਾਇਮਰੀ ਕੁੰਜੀਆਂ ਅਤੇ ਵਿਲੱਖਣ ਪਾਬੰਦੀਆਂ। ਪੂਰੇ ਫੀਲਡਾਂ ਦੀ ਪ੍ਰਾਇਮਰੀ ਕੁੰਜੀ ਫੀਲਡ ਟੈਬ ਦੇ PK ਕਾਲਮ ਨਾਲ ਵੀ ਸੈੱਟ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ।
+
+en: Add Primary Key
+pa: ਪ੍ਰਾਇਮਰੀ ਕੁੰਜੀ ਜੋੜੋ
+
+en: Add Unique
+pa: ਵਿਲੱਖਣ ਜੋੜੋ
+
+en: Columns
+pa: ਕਾਲਮ
+
+en: The fields of the constraint, e.g. a, b DESC
+pa: ਪਾਬੰਦੀ ਦੇ ਫੀਲਡ, ਜਿਵੇਂ a, b DESC
+
+en: Optional constraint name
+pa: ਵਿਕਲਪਿਕ ਪਾਬੰਦੀ ਨਾਮ
+
+en: On Conflict
+pa: On Conflict
+
+en: Conflict algorithm
+pa: ਟਕਰਾਅ ਐਲਗੋਰਿਦਮ
+
+en: Primary Key
+pa: ਪ੍ਰਾਇਮਰੀ ਕੁੰਜੀ
+
+en: Foreign keys over one or more fields. A foreign key of a single field can also be set in the Foreign Key column of the Fields tab.
+pa: ਇੱਕ ਜਾਂ ਵੱਧ ਫੀਲਡਾਂ ਉੱਤੇ ਫੌਰਨ ਕੁੰਜੀਆਂ। ਇੱਕੋ ਫੀਲਡ ਦੀ ਫੌਰਨ ਕੁੰਜੀ ਫੀਲਡ ਟੈਬ ਦੇ ਫੌਰਨ ਕੁੰਜੀ ਕਾਲਮ ਵਿੱਚ ਵੀ ਸੈੱਟ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ।
+
+en: Add Foreign Key
+pa: ਫੌਰਨ ਕੁੰਜੀ ਜੋੜੋ
+
+en: The fields of this table
+pa: ਇਸ ਟੇਬਲ ਦੇ ਫੀਲਡ
+
+en: Referenced Table
+pa: ਹਵਾਲਾ ਦਿੱਤਾ ਟੇਬਲ
+
+en: Referenced Columns
+pa: ਹਵਾਲਾ ਦਿੱਤੇ ਕਾਲਮ
+
+en: Empty: the primary key of the referenced table
+pa: ਖਾਲੀ: ਹਵਾਲਾ ਦਿੱਤੇ ਟੇਬਲ ਦੀ ਪ੍ਰਾਇਮਰੀ ਕੁੰਜੀ
+
+en: Clause
+pa: ਧਾਰਾ
+
+en: e.g. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+pa: ਜਿਵੇਂ ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+
+en: Conditions that every row must meet, e.g. a < b.
+pa: ਸ਼ਰਤਾਂ ਜੋ ਹਰ ਕਤਾਰ ਨੂੰ ਪੂਰੀਆਂ ਕਰਨੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ, ਜਿਵੇਂ a < b।
+
+en: Add Check
+pa: CHECK ਜੋੜੋ
+
+en: The condition
+pa: ਸ਼ਰਤ
+
+en: This constraint is edited as SQL text
+pa: ਇਹ ਪਾਬੰਦੀ SQL ਟੈਕਸਟ ਵਜੋਂ ਸੋਧੀ ਜਾਂਦੀ ਹੈ
+
+en: Edit table definition
+pa: ਟੇਬਲ ਪਰਿਭਾਸ਼ਾ ਸੋਧੋ
+
+en: Table name
+pa: ਟੇਬਲ ਨਾਮ
+
+en: Schema:
+pa: ਸਕੀਮਾ:
+
+en: Fields ({n})
+pa: ਫੀਲਡ ({n})
+
+en: Index Constraints ({n})
+pa: ਇੰਡੈਕਸ ਪਾਬੰਦੀਆਂ ({n})
+
+en: Foreign Keys ({n})
+pa: ਫੌਰਨ ਕੁੰਜੀਆਂ ({n})
+
+en: Check Constraints ({n})
+pa: CHECK ਪਾਬੰਦੀਆਂ ({n})
+
+en: Without Rowid
+pa: Rowid ਤੋਂ ਬਿਨਾਂ
+
+en: Make this a 'WITHOUT ROWID' table
+pa: ਇਸਨੂੰ 'WITHOUT ROWID' ਟੇਬਲ ਬਣਾਓ
+
+en: Strict
+pa: ਸਖ਼ਤ
+
+en: Make this a 'STRICT' table: values must match the column types (INT, INTEGER, REAL, TEXT, BLOB or ANY)
+pa: ਇਸਨੂੰ 'STRICT' ਟੇਬਲ ਬਣਾਓ: ਮੁੱਲ ਕਾਲਮ ਕਿਸਮਾਂ ਨਾਲ ਮੇਲ ਖਾਣੇ ਚਾਹੀਦੇ ਹਨ (INT, INTEGER, REAL, TEXT, BLOB ਜਾਂ ANY)
+
+en: On Conflict:
+pa: On Conflict:
+
+en: What happens when an insert or update would give two rows the same primary key
+pa: ਕੀ ਹੁੰਦਾ ਹੈ ਜਦੋਂ ਕੋਈ ਪਾਉਣਾ ਜਾਂ ਅੱਪਡੇਟ ਦੋ ਕਤਾਰਾਂ ਨੂੰ ਇੱਕੋ ਪ੍ਰਾਇਮਰੀ ਕੁੰਜੀ ਦੇਵੇਗਾ
+
+en: SQL statement:
+pa: SQL ਕਥਨ:
+
+en: OK
+pa: ਠੀਕ ਹੈ
+
+en: Attach Database
+pa: ਡਾਟਾਬੇਸ ਜੋੜੋ
+
+en: Please specify the database name under which you want to access the attached database:
+pa: ਕਿਰਪਾ ਕਰਕੇ ਉਹ ਡਾਟਾਬੇਸ ਨਾਮ ਦੱਸੋ ਜਿਸ ਹੇਠ ਤੁਸੀਂ ਜੋੜੇ ਗਏ ਡਾਟਾਬੇਸ ਤੱਕ ਪਹੁੰਚ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ:
+
+en: Database '{path}' attached as '{name}'.
+pa: ਡਾਟਾਬੇਸ '{path}' ਨੂੰ '{name}' ਵਜੋਂ ਜੋੜਿਆ ਗਿਆ।
+
+en: Display format
+pa: ਡਿਸਪਲੇ ਫਾਰਮੈਟ
+
+en: Choose a display format for the column '{column}'. It is applied to each value before it is shown; the stored data does not change.
+pa: ਕਾਲਮ '{column}' ਲਈ ਡਿਸਪਲੇ ਫਾਰਮੈਟ ਚੁਣੋ। ਇਹ ਹਰ ਮੁੱਲ ਨੂੰ ਦਿਖਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ; ਸਟੋਰ ਕੀਤਾ ਡਾਟਾ ਨਹੀਂ ਬਦਲਦਾ।
+
+en: Custom
+pa: ਕਸਟਮ
+
+en: SQL expression (refer to the column by its name):
+pa: SQL ਸਮੀਕਰਨ (ਕਾਲਮ ਨੂੰ ਉਸਦੇ ਨਾਮ ਨਾਲ ਦਰਸਾਓ):
+
+en: Cells of a column with a display format cannot be edited in the grid.
+pa: ਡਿਸਪਲੇ ਫਾਰਮੈਟ ਵਾਲੇ ਕਾਲਮ ਦੇ ਸੈੱਲ ਗਰਿੱਡ ਵਿੱਚ ਸੋਧੇ ਨਹੀਂ ਜਾ ਸਕਦੇ।
+
+en: Conditional formats
+pa: ਸ਼ਰਤੀਆ ਫਾਰਮੈਟ
+
+en: Formats for the cells of the column '{column}' whose value meets a condition. The first matching condition applies. Conditions use the filter syntax, e.g. >100, =0, /^A/ or a text that must be contained.
+pa: ਕਾਲਮ '{column}' ਦੇ ਉਹਨਾਂ ਸੈੱਲਾਂ ਲਈ ਫਾਰਮੈਟ ਜਿਨ੍ਹਾਂ ਦਾ ਮੁੱਲ ਕਿਸੇ ਸ਼ਰਤ ਨੂੰ ਪੂਰਾ ਕਰਦਾ ਹੈ। ਪਹਿਲੀ ਮੇਲ ਖਾਂਦੀ ਸ਼ਰਤ ਲਾਗੂ ਹੁੰਦੀ ਹੈ। ਸ਼ਰਤਾਂ ਫਿਲਟਰ ਸਿੰਟੈਕਸ ਵਰਤਦੀਆਂ ਹਨ, ਜਿਵੇਂ >100, =0, /^A/ ਜਾਂ ਕੋਈ ਟੈਕਸਟ ਜੋ ਸ਼ਾਮਲ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।
+
+en: Condition
+pa: ਸ਼ਰਤ
+
+en: Text colour
+pa: ਟੈਕਸਟ ਦਾ ਰੰਗ
+
+en: Background
+pa: ਪਿਛੋਕੜ
+
+en: Alignment
+pa: ਇਕਸਾਰਤਾ
+
+en: e.g. >100
+pa: ਜਿਵੇਂ >100
+
+en: Condition {n} is empty.
+pa: ਸ਼ਰਤ {n} ਖਾਲੀ ਹੈ।
+
+en: Center
+pa: ਵਿਚਕਾਰ
+
+en: Justify
+pa: ਦੋਵੇਂ ਪਾਸੇ ਇਕਸਾਰ
+
+en: Please enter a name for the index.
+pa: ਕਿਰਪਾ ਕਰਕੇ ਇੰਡੈਕਸ ਲਈ ਨਾਮ ਦਿਓ।
+
+en: Please select at least one column.
+pa: ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਕਾਲਮ ਚੁਣੋ।
+
+en: The partial index condition must not contain ';'.
+pa: ਅੰਸ਼ਕ ਇੰਡੈਕਸ ਸ਼ਰਤ ਵਿੱਚ ';' ਨਹੀਂ ਹੋਣਾ ਚਾਹੀਦਾ।
+
+en: Create New Index
+pa: ਨਵਾਂ ਇੰਡੈਕਸ ਬਣਾਓ
+
+en: Index name:
+pa: ਇੰਡੈਕਸ ਨਾਮ:
+
+en: Unique:
+pa: ਵਿਲੱਖਣ:
+
+en: Index columns
+pa: ਇੰਡੈਕਸ ਕਾਲਮ
+
+en: Partial index clause (WHERE):
+pa: ਅੰਸ਼ਕ ਇੰਡੈਕਸ ਧਾਰਾ (WHERE):
+
+en: optional
+pa: ਵਿਕਲਪਿਕ
+
+en: Create Index
+pa: ਇੰਡੈਕਸ ਬਣਾਓ
+
+en: Index '{name}' created.
+pa: ਇੰਡੈਕਸ '{name}' ਬਣਾਇਆ ਗਿਆ।
+
+en: Tab
+pa: ਟੈਬ
+
+en: Import CSV file
+pa: CSV ਫ਼ਾਈਲ ਆਯਾਤ ਕਰੋ
+
+en: Import CSV data from the clipboard
+pa: ਕਲਿੱਪਬੋਰਡ ਤੋਂ CSV ਡਾਟਾ ਆਯਾਤ ਕਰੋ
+
+en: Paste the CSV data here (Ctrl+V):
+pa: CSV ਡਾਟਾ ਇੱਥੇ ਚਿਪਕਾਓ (Ctrl+V):
+
+en: The pasted data is too large and was cut off; import it from a file instead.
+pa: ਚਿਪਕਾਇਆ ਡਾਟਾ ਬਹੁਤ ਵੱਡਾ ਹੈ ਅਤੇ ਕੱਟ ਦਿੱਤਾ ਗਿਆ; ਇਸਦੀ ਬਜਾਏ ਇਸਨੂੰ ਫ਼ਾਈਲ ਤੋਂ ਆਯਾਤ ਕਰੋ।
+
+en: Table name:
+pa: ਟੇਬਲ ਨਾਮ:
+
+en: Column names in first line:
+pa: ਪਹਿਲੀ ਲਾਈਨ ਵਿੱਚ ਕਾਲਮ ਨਾਮ:
+
+en: Field separator:
+pa: ਫੀਲਡ ਵੱਖਰਾ ਕਰਨ ਵਾਲਾ:
+
+en: Quote character:
+pa: ਕੋਟ ਅੱਖਰ:
+
+en: Trim fields:
+pa: ਫੀਲਡ ਛਾਂਟੋ:
+
+en: A table named '{name}' already exists. The data will be appended to it.
+pa: '{name}' ਨਾਮ ਦਾ ਟੇਬਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਡਾਟਾ ਇਸ ਵਿੱਚ ਜੋੜਿਆ ਜਾਵੇਗਾ।
+
+en: Import CSV
+pa: CSV ਆਯਾਤ ਕਰੋ
+
+en: Imported {n} rows into '{table}'.
+pa: '{table}' ਵਿੱਚ {n} ਕਤਾਰਾਂ ਆਯਾਤ ਕੀਤੀਆਂ।
+
+en: {format} files
+pa: {format} ਫ਼ਾਈਲਾਂ
+
+en: All files
+pa: ਸਾਰੀਆਂ ਫ਼ਾਈਲਾਂ
+
+en: Exported {n} rows to {path}.
+pa: {n} ਕਤਾਰਾਂ {path} ਵਿੱਚ ਨਿਰਯਾਤ ਕੀਤੀਆਂ।
+
+en: Database exported to {path}.
+pa: ਡਾਟਾਬੇਸ {path} ਵਿੱਚ ਨਿਰਯਾਤ ਕੀਤਾ ਗਿਆ।
+
+en: Exported {n} tables to {dir}.
+pa: {n} ਟੇਬਲ {dir} ਵਿੱਚ ਨਿਰਯਾਤ ਕੀਤੇ।
+
+en: Export results
+pa: ਨਤੀਜੇ ਨਿਰਯਾਤ ਕਰੋ
+
+en: Save the data in a CSV file
+pa: ਡਾਟਾ ਨੂੰ CSV ਫਾਈਲ ਵਿੱਚ ਸੰਭਾਲੋ
+
+en: Save the data in a JSON file
+pa: ਡਾਟਾ ਨੂੰ JSON ਫਾਈਲ ਵਿੱਚ ਸੰਭਾਲੋ
+
+en: Export SQL
+pa: SQL ਨਿਰਯਾਤ ਕਰੋ
+
+en: Format:
+pa: ਫਾਰਮੈਟ:
+
+en: Tables
+pa: ਟੇਬਲ
+
+en: Select All
+pa: ਸਭ ਚੁਣੋ
+
+en: Deselect All
+pa: ਸਭ ਅਣਚੁਣੋ
+
+en: New line characters:
+pa: ਨਵੀਂ ਲਾਈਨ ਦੇ ਅੱਖਰ:
+
+en: Pretty print
+pa: ਸੁੰਦਰ ਛਪਾਈ
+
+en: Name the columns in each INSERT
+pa: ਹਰ INSERT ਵਿੱਚ ਕਾਲਮਾਂ ਦੇ ਨਾਂ ਲਿਖੋ
+
+en: Export
+pa: ਨਿਰਯਾਤ ਕਰੋ
+
+en: Everything
+pa: ਸਭ ਕੁਝ
+
+en: Schema only
+pa: ਸਿਰਫ਼ ਸਕੀਮਾ
+
+en: Data only
+pa: ਸਿਰਫ਼ ਡਾਟਾ
+
+en: Leave existing tables in place (CREATE TABLE IF NOT EXISTS)
+pa: ਮੌਜੂਦਾ ਟੇਬਲਾਂ ਨੂੰ ਰਹਿਣ ਦਿਓ (CREATE TABLE IF NOT EXISTS)
+
+en: Replace existing tables (DROP TABLE before CREATE TABLE)
+pa: ਮੌਜੂਦਾ ਟੇਬਲਾਂ ਨੂੰ ਬਦਲੋ (CREATE TABLE ਤੋਂ ਪਹਿਲਾਂ DROP TABLE)
+
+en: Save
+pa: ਸੰਭਾਲੋ
+
+en: Value
+pa: ਮੁੱਲ
+
+en: Insert Values
+pa: ਮੁੱਲ ਪਾਓ
+
+en: Record inserted.
+pa: ਰਿਕਾਰਡ ਪਾਇਆ ਗਿਆ।
+
+en: Save as View
+pa: ਵਿਊ ਵਜੋਂ ਸੰਭਾਲੋ
+
+en: View name:
+pa: ਵਿਊ ਨਾਮ:
+
+en: Please enter a name for the view.
+pa: ਕਿਰਪਾ ਕਰਕੇ ਵਿਊ ਲਈ ਨਾਮ ਦਿਓ।
+
+en: An object named '{name}' already exists.
+pa: '{name}' ਨਾਮ ਦਾ ਆਬਜੈਕਟ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ।
+
+en: View '{name}' created.
+pa: ਵਿਊ '{name}' ਬਣਾਇਆ ਗਿਆ।
+
+en: Preferences
+pa: ਤਰਜੀਹਾਂ
+
+en: Application style:
+pa: ਐਪਲੀਕੇਸ਼ਨ ਸ਼ੈਲੀ:
+
+en: Language:
+pa: ਭਾਸ਼ਾ:
+
+en: System
+pa: ਸਿਸਟਮ
+
+en: Zoom:
+pa: ਜ਼ੂਮ:
+
+en: Text for NULL values:
+pa: NULL ਮੁੱਲਾਂ ਲਈ ਟੈਕਸਟ:
+
+en: Prefetch block size:
+pa: ਪਹਿਲਾਂ ਲਿਆਉਣ ਵਾਲੇ ਬਲਾਕ ਦਾ ਆਕਾਰ:
+
+en: SQL editor font size:
+pa: SQL ਸੰਪਾਦਕ ਫੌਂਟ ਆਕਾਰ:
+
+en: Restore Defaults
+pa: ਡਿਫਾਲਟ ਮੁੜ-ਬਹਾਲ ਕਰੋ
+
+en: Clear recent files list
+pa: ਹਾਲੀਆ ਫ਼ਾਈਲਾਂ ਦੀ ਸੂਚੀ ਸਾਫ਼ ਕਰੋ
+
+en: Version {version}
+pa: ਵਰਜਨ {version}
+
+en: View, create and edit SQLite databases.
+pa: SQLite ਡਾਟਾਬੇਸ ਵੇਖੋ, ਬਣਾਓ ਅਤੇ ਸੋਧੋ।
+
+en: Written in Rust.
+pa: Rust ਵਿੱਚ ਲਿਖਿਆ ਗਿਆ।
+
+en: SQLite version {version}
+pa: SQLite ਵਰਜਨ {version}
+
+en: Built with egui/eframe and rusqlite.
+pa: egui/eframe ਅਤੇ rusqlite ਨਾਲ ਬਣਾਇਆ ਗਿਆ।
+
+en: Licensed under the MIT license.
+pa: MIT ਲਾਇਸੈਂਸ ਅਧੀਨ ਲਾਇਸੈਂਸਸ਼ੁਦਾ।
+
+# --- Docks (gui/docks.rs) ---
+
+en: Text
+pa: ਟੈਕਸਟ
+
+en: Binary
+pa: ਬਾਈਨਰੀ
+
+en: Image
+pa: ਚਿੱਤਰ
+
+en: Binary data cannot be shown as text. Use the Binary or Image mode.
+pa: ਬਾਈਨਰੀ ਡਾਟਾ ਟੈਕਸਟ ਵਜੋਂ ਨਹੀਂ ਦਿਖਾਇਆ ਜਾ ਸਕਦਾ। ਬਾਈਨਰੀ ਜਾਂ ਚਿੱਤਰ ਮੋਡ ਵਰਤੋ।
+
+en: … ({n} more bytes)
+pa: … ({n} ਹੋਰ ਬਾਈਟ)
+
+en: Values larger than {n} MiB cannot be edited as hex. Use Import and Export.
+pa: {n} MiB ਤੋਂ ਵੱਡੇ ਮੁੱਲ ਹੈਕਸ ਵਜੋਂ ਸੋਧੇ ਨਹੀਂ ਜਾ ਸਕਦੇ। ਆਯਾਤ ਅਤੇ ਨਿਰਯਾਤ ਵਰਤੋ।
+
+en: Invalid JSON: {e}
+pa: ਅਵੈਧ JSON: {e}
+
+en: Invalid XML: {e}
+pa: ਅਵੈਧ XML: {e}
+
+en: Invalid hex data: {e}
+pa: ਅਵੈਧ ਹੈਕਸ ਡਾਟਾ: {e}
+
+en: Image: {w} × {h} pixels
+pa: ਚਿੱਤਰ: {w} × {h} ਪਿਕਸਲ
+
+en: Type of data currently in cell: NULL
+pa: ਸੈੱਲ ਵਿੱਚ ਮੌਜੂਦਾ ਡਾਟਾ ਦੀ ਕਿਸਮ: NULL
+
+en: Type of data currently in cell: Numeric\n{n} characters
+pa: ਸੈੱਲ ਵਿੱਚ ਮੌਜੂਦਾ ਡਾਟਾ ਦੀ ਕਿਸਮ: ਸੰਖਿਆਤਮਕ\n{n} ਅੱਖਰ
+
+en: Type of data currently in cell: Text / Numeric\n{n} characters
+pa: ਸੈੱਲ ਵਿੱਚ ਮੌਜੂਦਾ ਡਾਟਾ ਦੀ ਕਿਸਮ: ਟੈਕਸਟ / ਸੰਖਿਆਤਮਕ\n{n} ਅੱਖਰ
+
+en: Type of data currently in cell: Binary\n{n} bytes
+pa: ਸੈੱਲ ਵਿੱਚ ਮੌਜੂਦਾ ਡਾਟਾ ਦੀ ਕਿਸਮ: ਬਾਈਨਰੀ\n{n} ਬਾਈਟ
+
+en: Select a cell in Browse Data or in the results of Execute SQL.
+pa: ਡਾਟਾ ਬ੍ਰਾਊਜ਼ ਕਰੋ ਵਿੱਚ ਜਾਂ SQL ਚਲਾਓ ਦੇ ਨਤੀਜਿਆਂ ਵਿੱਚ ਇੱਕ ਸੈੱਲ ਚੁਣੋ।
+
+en: Mode:
+pa: ਮੋਡ:
+
+en: Correct it or undo the edit before switching the mode.
+pa: ਮੋਡ ਬਦਲਣ ਤੋਂ ਪਹਿਲਾਂ ਇਸਨੂੰ ਠੀਕ ਕਰੋ ਜਾਂ ਸੋਧ ਵਾਪਸ ਲਓ।
+
+en: Auto-switch
+pa: ਆਟੋ-ਸਵਿੱਚ
+
+en: Choose the mode that fits the data of each cell (text, binary, image, JSON or XML)
+pa: ਉਹ ਮੋਡ ਚੁਣੋ ਜੋ ਹਰ ਸੈੱਲ ਦੇ ਡਾਟਾ ਲਈ ਢੁਕਵਾਂ ਹੋਵੇ (ਟੈਕਸਟ, ਬਾਈਨਰੀ, ਚਿੱਤਰ, JSON ਜਾਂ XML)
+
+en: Auto-format
+pa: ਆਟੋ-ਫਾਰਮੈਟ
+
+en: Indent the data when it is loaded and remove the indentation when it is saved
+pa: ਡਾਟਾ ਲੋਡ ਹੋਣ 'ਤੇ ਇੰਡੈਂਟ ਕਰੋ ਅਤੇ ਸੰਭਾਲਣ 'ਤੇ ਇੰਡੈਂਟੇਸ਼ਨ ਹਟਾਓ
+
+en: Import…
+pa: ਆਯਾਤ ਕਰੋ…
+
+en: Import a file into this cell
+pa: ਇਸ ਸੈੱਲ ਵਿੱਚ ਇੱਕ ਫ਼ਾਈਲ ਆਯਾਤ ਕਰੋ
+
+en: Images
+pa: ਚਿੱਤਰ
+
+en: The file is too large to be imported into a cell.
+pa: ਫ਼ਾਈਲ ਸੈੱਲ ਵਿੱਚ ਆਯਾਤ ਕਰਨ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੈ।
+
+en: Export the contents of this cell to a file
+pa: ਇਸ ਸੈੱਲ ਦੀ ਸਮੱਗਰੀ ਨੂੰ ਫ਼ਾਈਲ ਵਿੱਚ ਨਿਰਯਾਤ ਕਰੋ
+
+en: Word wrap
+pa: ਸ਼ਬਦ ਲਪੇਟ
+
+en: The cell does not contain an image.
+pa: ਸੈੱਲ ਵਿੱਚ ਕੋਈ ਚਿੱਤਰ ਨਹੀਂ ਹੈ।
+
+en: Apply
+pa: ਲਾਗੂ ਕਰੋ
+
+en: Apply the changes to the cell (Ctrl+Return)
+pa: ਬਦਲਾਅ ਸੈੱਲ 'ਤੇ ਲਾਗੂ ਕਰੋ (Ctrl+Return)
+
+en: Submitted by:
+pa: ਦੁਆਰਾ ਭੇਜਿਆ ਗਿਆ:
+
+en: All
+pa: ਸਾਰੇ
+
+en: User
+pa: ਯੂਜ਼ਰ
+
+en: Application
+pa: ਐਪਲੀਕੇਸ਼ਨ
+
+en: Clear
+pa: ਸਾਫ਼ ਕਰੋ
+
+en: -- User
+pa: -- ਯੂਜ਼ਰ
+
+en: -- Application
+pa: -- ਐਪਲੀਕੇਸ਼ਨ
+
+en: Move to: {place}
+pa: ਇੱਥੇ ਲਿਜਾਓ: {place}
+
+en: Hide
+pa: ਲੁਕਾਓ
+
+en: Move or hide these docks
+pa: ਇਹਨਾਂ ਡੌਕਾਂ ਨੂੰ ਲਿਜਾਓ ਜਾਂ ਲੁਕਾਓ
+
+en: Floating dock
+pa: ਤੈਰਦਾ ਡੌਕ
+
+# --- Execute SQL (gui/execute.rs) ---
+
+en: Could not save '{file}': {e}
+pa: '{file}' ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ: {e}
+
+en: SQL files
+pa: SQL ਫ਼ਾਈਲਾਂ
+
+en: Open SQL File
+pa: SQL ਫ਼ਾਈਲ ਖੋਲ੍ਹੋ
+
+en: The file is too large to be opened in the editor ({n} MiB).
+pa: ਫ਼ਾਈਲ ਸੰਪਾਦਕ ਵਿੱਚ ਖੋਲ੍ਹਣ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੈ ({n} MiB)।
+
+en: Could not read '{path}':\n{e}
+pa: '{path}' ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ:\n{e}
+
+en: Could not write '{path}':\n{e}
+pa: '{path}' ਲਿਖੀ ਨਹੀਂ ਜਾ ਸਕੀ:\n{e}
+
+en: No SQL statement to execute.
+pa: ਚਲਾਉਣ ਲਈ ਕੋਈ SQL ਕਥਨ ਨਹੀਂ ਹੈ।
+
+en: Executing…
+pa: ਚਲਾਇਆ ਜਾ ਰਿਹਾ ਹੈ…
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms, {n} rows affected\nAt line {line}:\n{sql}
+pa: ਚਲਾਉਣਾ ਬਿਨਾਂ ਗਲਤੀਆਂ ਦੇ ਪੂਰਾ ਹੋਇਆ।\nਨਤੀਜਾ: ਪੁੱਛਗਿੱਛ ਸਫਲਤਾਪੂਰਵਕ ਚਲਾਈ ਗਈ। {ms}ms ਲੱਗੇ, {n} ਕਤਾਰਾਂ ਪ੍ਰਭਾਵਿਤ ਹੋਈਆਂ\nਲਾਈਨ {line} 'ਤੇ:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned (truncated) in {ms}ms\nAt line {line}:\n{sql}
+pa: ਚਲਾਉਣਾ ਬਿਨਾਂ ਗਲਤੀਆਂ ਦੇ ਪੂਰਾ ਹੋਇਆ।\nਨਤੀਜਾ: {ms}ms ਵਿੱਚ {n} ਕਤਾਰਾਂ ਵਾਪਸ ਆਈਆਂ (ਕੱਟੀਆਂ ਗਈਆਂ)\nਲਾਈਨ {line} 'ਤੇ:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned in {ms}ms\nAt line {line}:\n{sql}
+pa: ਚਲਾਉਣਾ ਬਿਨਾਂ ਗਲਤੀਆਂ ਦੇ ਪੂਰਾ ਹੋਇਆ।\nਨਤੀਜਾ: {ms}ms ਵਿੱਚ {n} ਕਤਾਰਾਂ ਵਾਪਸ ਆਈਆਂ\nਲਾਈਨ {line} 'ਤੇ:\n{sql}
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms\nAt line {line}:\n{sql}
+pa: ਚਲਾਉਣਾ ਬਿਨਾਂ ਗਲਤੀਆਂ ਦੇ ਪੂਰਾ ਹੋਇਆ।\nਨਤੀਜਾ: ਪੁੱਛਗਿੱਛ ਸਫਲਤਾਪੂਰਵਕ ਚਲਾਈ ਗਈ। {ms}ms ਲੱਗੇ\nਲਾਈਨ {line} 'ਤੇ:\n{sql}
+
+en: (line {line}, column {col})
+pa: (ਲਾਈਨ {line}, ਕਾਲਮ {col})
+
+en: Execution aborted by errors.\nResult: {e}{position}\nAt line {line}:\n{sql}
+pa: ਚਲਾਉਣਾ ਗਲਤੀਆਂ ਕਾਰਨ ਰੋਕਿਆ ਗਿਆ।\nਨਤੀਜਾ: {e}{position}\nਲਾਈਨ {line} 'ਤੇ:\n{sql}
+
+en: {count} statements executed in {ms}ms.
+pa: {count} ਕਥਨ {ms}ms ਵਿੱਚ ਚਲਾਏ ਗਏ।
+
+en: Open tab (Ctrl+T)
+pa: ਟੈਬ ਖੋਲ੍ਹੋ (Ctrl+T)
+
+en: Open SQL file(s)
+pa: SQL ਫ਼ਾਈਲ(ਆਂ) ਖੋਲ੍ਹੋ
+
+en: Open one or more SQL files in new tabs (Ctrl+Shift+T)
+pa: ਇੱਕ ਜਾਂ ਵੱਧ SQL ਫ਼ਾਈਲਾਂ ਨਵੀਆਂ ਟੈਬਾਂ ਵਿੱਚ ਖੋਲ੍ਹੋ (Ctrl+Shift+T)
+
+en: Save SQL file
+pa: SQL ਫ਼ਾਈਲ ਸੰਭਾਲੋ
+
+en: Save SQL file as…
+pa: SQL ਫ਼ਾਈਲ ਇਸ ਵਜੋਂ ਸੰਭਾਲੋ…
+
+en: Execute all
+pa: ਸਭ ਚਲਾਓ
+
+en: Execute all/selected SQL (F5, Ctrl+Return)
+pa: ਸਾਰਾ/ਚੁਣਿਆ SQL ਚਲਾਓ (F5, Ctrl+Return)
+
+en: Execute current line
+pa: ਮੌਜੂਦਾ ਲਾਈਨ ਚਲਾਓ
+
+en: Execute the statement under the cursor (Shift+F5)
+pa: ਕਰਸਰ ਹੇਠਲਾ ਕਥਨ ਚਲਾਓ (Shift+F5)
+
+en: Un/comment
+pa: ਟਿੱਪਣੀ/ਅਣ-ਟਿੱਪਣੀ
+
+en: Comment or uncomment the selected lines (Ctrl+/)
+pa: ਚੁਣੀਆਂ ਲਾਈਨਾਂ ਨੂੰ ਟਿੱਪਣੀ ਜਾਂ ਅਣ-ਟਿੱਪਣੀ ਕਰੋ (Ctrl+/)
+
+en: Find
+pa: ਲੱਭੋ
+
+en: Find text in the SQL editor (Ctrl+F)
+pa: SQL ਸੰਪਾਦਕ ਵਿੱਚ ਟੈਕਸਟ ਲੱਭੋ (Ctrl+F)
+
+en: Find or replace text in the SQL editor (Ctrl+H)
+pa: SQL ਸੰਪਾਦਕ ਵਿੱਚ ਟੈਕਸਟ ਲੱਭੋ ਜਾਂ ਬਦਲੋ (Ctrl+H)
+
+en: Save these results
+pa: ਇਹ ਨਤੀਜੇ ਸੰਭਾਲੋ
+
+en: Export to CSV or JSON…
+pa: CSV ਜਾਂ JSON ਵਿੱਚ ਨਿਰਯਾਤ ਕਰੋ…
+
+en: Save as view…
+pa: ਵਿਊ ਵਜੋਂ ਸੰਭਾਲੋ…
+
+en: Only SELECT results can be saved as a view
+pa: ਸਿਰਫ਼ SELECT ਨਤੀਜੇ ਵਿਊ ਵਜੋਂ ਸੰਭਾਲੇ ਜਾ ਸਕਦੇ ਹਨ
+
+en: Close tab
+pa: ਟੈਬ ਬੰਦ ਕਰੋ
+
+en: Type SQL here, then press F5 or Ctrl+Return to execute it.
+pa: ਇੱਥੇ SQL ਲਿਖੋ, ਫਿਰ ਇਸਨੂੰ ਚਲਾਉਣ ਲਈ F5 ਜਾਂ Ctrl+Return ਦਬਾਓ।
+
+en: Save SQL File
+pa: SQL ਫ਼ਾਈਲ ਸੰਭਾਲੋ
+
+# --- Display formats (gui/format.rs) ---
+
+en: Decimal number
+pa: ਦਸ਼ਮਲਵ ਸੰਖਿਆ
+
+en: Exponent notation
+pa: ਘਾਤ ਅੰਕਨ
+
+en: Hex blob
+pa: ਹੈਕਸ blob
+
+en: Hex number
+pa: ਹੈਕਸ ਸੰਖਿਆ
+
+en: Octal number
+pa: ਅਸ਼ਟਕ ਸੰਖਿਆ
+
+en: Round number
+pa: ਸੰਖਿਆ ਨੂੰ ਪੂਰਨ ਕਰੋ
+
+en: Seconds since 2001 to date
+pa: 2001 ਤੋਂ ਬਾਅਦ ਦੇ ਸਕਿੰਟਾਂ ਤੋਂ ਮਿਤੀ
+
+en: Milliseconds since 1970 to date
+pa: 1970 ਤੋਂ ਬਾਅਦ ਦੇ ਮਿਲੀਸਕਿੰਟਾਂ ਤੋਂ ਮਿਤੀ
+
+en: Ticks (100 ns) since year 1 to date
+pa: ਸਾਲ 1 ਤੋਂ ਬਾਅਦ ਦੇ ਟਿੱਕਾਂ (100 ns) ਤੋਂ ਮਿਤੀ
+
+en: Julian day number to date
+pa: ਜੂਲੀਅਨ ਦਿਨ ਨੰਬਰ ਤੋਂ ਮਿਤੀ
+
+en: Seconds since 1970 to date
+pa: 1970 ਤੋਂ ਬਾਅਦ ਦੇ ਸਕਿੰਟਾਂ ਤੋਂ ਮਿਤੀ
+
+en: Seconds since 1970 to local time
+pa: 1970 ਤੋਂ ਬਾਅਦ ਦੇ ਸਕਿੰਟਾਂ ਤੋਂ ਸਥਾਨਕ ਸਮਾਂ
+
+en: Days since 1899-12-30 to date
+pa: 1899-12-30 ਤੋਂ ਬਾਅਦ ਦੇ ਦਿਨਾਂ ਤੋਂ ਮਿਤੀ
+
+en: Date as dd/mm/yyyy
+pa: ਮਿਤੀ dd/mm/yyyy ਵਜੋਂ
+
+en: Lower case
+pa: ਛੋਟੇ ਅੱਖਰ
+
+en: Upper case
+pa: ਵੱਡੇ ਅੱਖਰ
+
+en: Please enter an SQL expression.
+pa: ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ SQL ਸਮੀਕਰਨ ਦਿਓ।
+
+en: The expression must not contain ';'.
+pa: ਸਮੀਕਰਨ ਵਿੱਚ ';' ਨਹੀਂ ਹੋਣਾ ਚਾਹੀਦਾ।
+
+# --- Data grid (gui/grid.rs) ---
+
+en: text: contains the text\n=value, <>value, >value, >=value, <value, <=value: compare\nlow~high: between two values\n/pattern/: matches the regular expression\n=NULL, <>NULL: is (not) NULL; =: is empty
+pa: ਟੈਕਸਟ: ਟੈਕਸਟ ਸ਼ਾਮਲ ਹੈ\n=ਮੁੱਲ, <>ਮੁੱਲ, >ਮੁੱਲ, >=ਮੁੱਲ, <ਮੁੱਲ, <=ਮੁੱਲ: ਤੁਲਨਾ ਕਰੋ\nਘੱਟ~ਵੱਧ: ਦੋ ਮੁੱਲਾਂ ਦੇ ਵਿਚਕਾਰ\n/ਪੈਟਰਨ/: ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਹੈ\n=NULL, <>NULL: NULL ਹੈ (ਨਹੀਂ ਹੈ); =: ਖਾਲੀ ਹੈ
+
+en: Error: {err}
+pa: ਗਲਤੀ: {err}
+
+en: The rowid of each record (read-only)
+pa: ਹਰ ਰਿਕਾਰਡ ਦਾ rowid (ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ)
+
+en: Filter
+pa: ਫਿਲਟਰ
+
+en: Click to sort by this column, Ctrl+click to add it to the sort order
+pa: ਇਸ ਕਾਲਮ ਅਨੁਸਾਰ ਛਾਂਟਣ ਲਈ ਕਲਿੱਕ ਕਰੋ, ਛਾਂਟੀ ਕ੍ਰਮ ਵਿੱਚ ਜੋੜਨ ਲਈ Ctrl+ਕਲਿੱਕ ਕਰੋ
+
+en: Display format: {format} (cells cannot be edited in the grid)
+pa: ਡਿਸਪਲੇ ਫਾਰਮੈਟ: {format} (ਸੈੱਲ ਗਰਿੱਡ ਵਿੱਚ ਸੋਧੇ ਨਹੀਂ ਜਾ ਸਕਦੇ)
+
+en: Hide Column
+pa: ਕਾਲਮ ਲੁਕਾਓ
+
+en: Show All Columns
+pa: ਸਾਰੇ ਕਾਲਮ ਦਿਖਾਓ
+
+en: Show rowid column
+pa: rowid ਕਾਲਮ ਦਿਖਾਓ
+
+en: Freeze columns
+pa: ਕਾਲਮ ਸਥਿਰ ਕਰੋ
+
+en: Keep the columns up to this one in place when scrolling sideways
+pa: ਪਾਸੇ ਵੱਲ ਸਕ੍ਰੋਲ ਕਰਦੇ ਸਮੇਂ ਇਸ ਕਾਲਮ ਤੱਕ ਦੇ ਕਾਲਮ ਆਪਣੀ ਥਾਂ ਰੱਖੋ
+
+en: Unfreeze columns
+pa: ਕਾਲਮ ਅਸਥਿਰ ਕਰੋ
+
+en: Set Encoding
+pa: ਐਨਕੋਡਿੰਗ ਸੈੱਟ ਕਰੋ
+
+en: Encoding of the text stored in this table
+pa: ਇਸ ਟੇਬਲ ਵਿੱਚ ਸਟੋਰ ਕੀਤੇ ਟੈਕਸਟ ਦੀ ਐਨਕੋਡਿੰਗ
+
+en: Use for all tables
+pa: ਸਾਰੇ ਟੇਬਲਾਂ ਲਈ ਵਰਤੋ
+
+en: Use this encoding for every table shown from now on
+pa: ਹੁਣ ਤੋਂ ਦਿਖਾਏ ਜਾਣ ਵਾਲੇ ਹਰ ਟੇਬਲ ਲਈ ਇਹ ਐਨਕੋਡਿੰਗ ਵਰਤੋ
+
+en: Edit Display Format…
+pa: ਡਿਸਪਲੇ ਫਾਰਮੈਟ ਸੋਧੋ…
+
+en: Edit Conditional Formats…
+pa: ਸ਼ਰਤੀਆ ਫਾਰਮੈਟ ਸੋਧੋ…
+
+en: Copy
+pa: ਕਾਪੀ ਕਰੋ
+
+en: Copy with Headers
+pa: ਸਿਰਲੇਖਾਂ ਸਮੇਤ ਕਾਪੀ ਕਰੋ
+
+en: Copy as SQL
+pa: SQL ਵਜੋਂ ਕਾਪੀ ਕਰੋ
+
+en: Delete Record(s)
+pa: ਰਿਕਾਰਡ ਮਿਟਾਓ
+
+# --- Main window (gui/mod.rs) ---
+
+en: Database Structure
+pa: ਡਾਟਾਬੇਸ ਢਾਂਚਾ
+
+en: Browse Data
+pa: ਡਾਟਾ ਬ੍ਰਾਊਜ਼ ਕਰੋ
+
+en: Edit Pragmas
+pa: ਪ੍ਰਾਗਮਾ ਸੋਧੋ
+
+en: Execute SQL
+pa: SQL ਚਲਾਓ
+
+en: Created new database {path}
+pa: ਨਵਾਂ ਡਾਟਾਬੇਸ {path} ਬਣਾਇਆ ਗਿਆ
+
+en: Create Database
+pa: ਡਾਟਾਬੇਸ ਬਣਾਓ
+
+en: Could not create the database file:\n{e}
+pa: ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਬਣਾਈ ਨਹੀਂ ਜਾ ਸਕੀ:\n{e}
+
+en: Created a new in-memory database. Use File > Save Database As to keep it.
+pa: ਨਵਾਂ ਮੈਮੋਰੀ ਵਿਚਲਾ ਡਾਟਾਬੇਸ ਬਣਾਇਆ ਗਿਆ। ਇਸਨੂੰ ਰੱਖਣ ਲਈ ਫ਼ਾਈਲ > ਡਾਟਾਬੇਸ ਇਸ ਵਜੋਂ ਸੰਭਾਲੋ ਵਰਤੋ।
+
+en: New In-Memory Database
+pa: ਨਵਾਂ ਮੈਮੋਰੀ ਵਿਚਲਾ ਡਾਟਾਬੇਸ
+
+en: Opened {path} (read only)
+pa: {path} ਖੋਲ੍ਹਿਆ ਗਿਆ (ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ)
+
+en: Opened {path}
+pa: {path} ਖੋਲ੍ਹਿਆ ਗਿਆ
+
+en: Open Database
+pa: ਡਾਟਾਬੇਸ ਖੋਲ੍ਹੋ
+
+en: Open Project
+pa: ਪ੍ਰੋਜੈਕਟ ਖੋਲ੍ਹੋ
+
+en: The database of the project could not be opened:\n{e}
+pa: ਪ੍ਰੋਜੈਕਟ ਦਾ ਡਾਟਾਬੇਸ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ:\n{e}
+
+en: Could not attach '{file}' as '{schema}': {e}
+pa: '{file}' ਨੂੰ '{schema}' ਵਜੋਂ ਜੋੜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: {e}
+
+en: Opened project {path}
+pa: ਪ੍ਰੋਜੈਕਟ {path} ਖੋਲ੍ਹਿਆ ਗਿਆ
+
+en: Save Project
+pa: ਪ੍ਰੋਜੈਕਟ ਸੰਭਾਲੋ
+
+en: A project needs a database file. Save the in-memory database with Save Database As first.
+pa: ਪ੍ਰੋਜੈਕਟ ਨੂੰ ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਚਾਹੀਦੀ ਹੈ। ਪਹਿਲਾਂ ਮੈਮੋਰੀ ਵਿਚਲੇ ਡਾਟਾਬੇਸ ਨੂੰ ਡਾਟਾਬੇਸ ਇਸ ਵਜੋਂ ਸੰਭਾਲੋ ਨਾਲ ਸੰਭਾਲੋ।
+
+en: Project saved to {path}
+pa: ਪ੍ਰੋਜੈਕਟ {path} ਵਿੱਚ ਸੰਭਾਲਿਆ ਗਿਆ
+
+en: Save All
+pa: ਸਭ ਸੰਭਾਲੋ
+
+en: All changes saved.
+pa: ਸਾਰੇ ਬਦਲਾਅ ਸੰਭਾਲੇ ਗਏ।
+
+en: Database saved as {path}
+pa: ਡਾਟਾਬੇਸ {path} ਵਜੋਂ ਸੰਭਾਲਿਆ ਗਿਆ
+
+en: Save Database As
+pa: ਡਾਟਾਬੇਸ ਇਸ ਵਜੋਂ ਸੰਭਾਲੋ
+
+en: Changes written to disk.
+pa: ਬਦਲਾਅ ਡਿਸਕ 'ਤੇ ਲਿਖੇ ਗਏ।
+
+en: Write Changes
+pa: ਬਦਲਾਅ ਲਿਖੋ
+
+en: Undone: {label}
+pa: ਵਾਪਸ ਲਿਆ: {label}
+
+en: Undo
+pa: ਵਾਪਸ ਲਓ
+
+en: All changes reverted.
+pa: ਸਾਰੇ ਬਦਲਾਅ ਵਾਪਸ ਕੀਤੇ ਗਏ।
+
+en: Revert Changes
+pa: ਬਦਲਾਅ ਵਾਪਸ ਕਰੋ
+
+en: Schema
+pa: ਸਕੀਮਾ
+
+en: Could not read the database schema:\n{e}
+pa: ਡਾਟਾਬੇਸ ਸਕੀਮਾ ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ:\n{e}
+
+en: The first {shown} of {total} rows.
+pa: {total} ਵਿੱਚੋਂ ਪਹਿਲੀਆਂ {shown} ਕਤਾਰਾਂ।
+
+en: Data
+pa: ਡਾਟਾ
+
+en: Print
+pa: ਛਾਪੋ
+
+en: The page to print was opened in the web browser.
+pa: ਛਾਪਣ ਵਾਲਾ ਪੰਨਾ ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹਿਆ ਗਿਆ।
+
+en: (no table)
+pa: (ਕੋਈ ਟੇਬਲ ਨਹੀਂ)
+
+en: Could not save settings: {e}
+pa: ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ: {e}
+
+en: Please open a database first.
+pa: ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਇੱਕ ਡਾਟਾਬੇਸ ਖੋਲ੍ਹੋ।
+
+en: Execution aborted: internal error.
+pa: ਚਲਾਉਣਾ ਰੋਕਿਆ ਗਿਆ: ਅੰਦਰੂਨੀ ਗਲਤੀ।
+
+en: Executing SQL…
+pa: SQL ਚਲਾਇਆ ਜਾ ਰਿਹਾ ਹੈ…
+
+en: Execution stopped.
+pa: ਚਲਾਉਣਾ ਰੋਕਿਆ ਗਿਆ।
+
+en: Execution finished in {secs} s.
+pa: ਚਲਾਉਣਾ {secs} s ਵਿੱਚ ਪੂਰਾ ਹੋਇਆ।
+
+en: The SQL execution failed unexpectedly and the database was closed. Unsaved changes were lost.
+pa: SQL ਚਲਾਉਣਾ ਅਚਾਨਕ ਅਸਫਲ ਹੋ ਗਿਆ ਅਤੇ ਡਾਟਾਬੇਸ ਬੰਦ ਕਰ ਦਿੱਤਾ ਗਿਆ। ਨਾ ਸੰਭਾਲੇ ਬਦਲਾਅ ਗੁਆਚ ਗਏ।
+
+en: Stopping SQL execution…
+pa: SQL ਚਲਾਉਣਾ ਰੋਕਿਆ ਜਾ ਰਿਹਾ ਹੈ…
+
+en: Stop SQL execution
+pa: SQL ਚਲਾਉਣਾ ਰੋਕੋ
+
+en: The database cannot be used until the execution has finished or was stopped.
+pa: ਜਦੋਂ ਤੱਕ ਚਲਾਉਣਾ ਪੂਰਾ ਨਹੀਂ ਹੁੰਦਾ ਜਾਂ ਰੋਕਿਆ ਨਹੀਂ ਜਾਂਦਾ, ਡਾਟਾਬੇਸ ਵਰਤਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।
+
+en: This is DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer does not connect to the internet by itself. The releases page, which lists the newest version, is opened in the web browser:\n{url}
+pa: ਇਹ DB Viewer {version} (SQLite {sqlite}) ਹੈ।\n\nDB Viewer ਆਪਣੇ-ਆਪ ਇੰਟਰਨੈੱਟ ਨਾਲ ਨਹੀਂ ਜੁੜਦਾ। ਰਿਲੀਜ਼ਾਂ ਵਾਲਾ ਪੰਨਾ, ਜੋ ਨਵੀਨਤਮ ਵਰਜਨ ਦੱਸਦਾ ਹੈ, ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਖੋਲ੍ਹਿਆ ਜਾਂਦਾ ਹੈ:\n{url}
+
+en: Check for Updates
+pa: ਅੱਪਡੇਟਾਂ ਲਈ ਜਾਂਚ ਕਰੋ
+
+en: Choose a database file to attach
+pa: ਜੋੜਨ ਲਈ ਇੱਕ ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਚੁਣੋ
+
+en: Database '{name}' detached.
+pa: ਡਾਟਾਬੇਸ '{name}' ਵੱਖ ਕੀਤਾ ਗਿਆ।
+
+en: Detach Database
+pa: ਡਾਟਾਬੇਸ ਵੱਖ ਕਰੋ
+
+en: {kind} '{name}' deleted.
+pa: {kind} '{name}' ਮਿਟਾਇਆ ਗਿਆ।
+
+en: Delete
+pa: ਮਿਟਾਓ
+
+en: File
+pa: ਫ਼ਾਈਲ
+
+en: New Database…
+pa: ਨਵਾਂ ਡਾਟਾਬੇਸ…
+
+en: Open Database…
+pa: ਡਾਟਾਬੇਸ ਖੋਲ੍ਹੋ…
+
+en: Open Database Read Only…
+pa: ਡਾਟਾਬੇਸ ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ ਖੋਲ੍ਹੋ…
+
+en: Attach Database…
+pa: ਡਾਟਾਬੇਸ ਜੋੜੋ…
+
+en: Open another database file in addition, under a schema name
+pa: ਇੱਕ ਹੋਰ ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਵਾਧੂ ਤੌਰ 'ਤੇ, ਇੱਕ ਸਕੀਮਾ ਨਾਮ ਹੇਠ ਖੋਲ੍ਹੋ
+
+en: Recent Files
+pa: ਹਾਲੀਆ ਫ਼ਾਈਲਾਂ
+
+en: No recent files
+pa: ਕੋਈ ਹਾਲੀਆ ਫ਼ਾਈਲ ਨਹੀਂ
+
+en: Save Database As…
+pa: ਡਾਟਾਬੇਸ ਇਸ ਵਜੋਂ ਸੰਭਾਲੋ…
+
+en: Write a copy of the database to a new file and continue with it
+pa: ਡਾਟਾਬੇਸ ਦੀ ਕਾਪੀ ਨਵੀਂ ਫ਼ਾਈਲ ਵਿੱਚ ਲਿਖੋ ਅਤੇ ਉਸ ਨਾਲ ਜਾਰੀ ਰੱਖੋ
+
+en: Close Database
+pa: ਡਾਟਾਬੇਸ ਬੰਦ ਕਰੋ
+
+en: Open Project…
+pa: ਪ੍ਰੋਜੈਕਟ ਖੋਲ੍ਹੋ…
+
+en: Open a project file (.sqbpro): database, settings and SQL tabs
+pa: ਇੱਕ ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ (.sqbpro) ਖੋਲ੍ਹੋ: ਡਾਟਾਬੇਸ, ਸੈਟਿੰਗਾਂ ਅਤੇ SQL ਟੈਬਾਂ
+
+en: Save the database file name, Browse Data settings and SQL tabs as a project
+pa: ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਦਾ ਨਾਮ, ਡਾਟਾ ਬ੍ਰਾਊਜ਼ ਕਰੋ ਸੈਟਿੰਗਾਂ ਅਤੇ SQL ਟੈਬਾਂ ਨੂੰ ਪ੍ਰੋਜੈਕਟ ਵਜੋਂ ਸੰਭਾਲੋ
+
+en: Save Project As…
+pa: ਪ੍ਰੋਜੈਕਟ ਇਸ ਵਜੋਂ ਸੰਭਾਲੋ…
+
+en: Print…
+pa: ਛਾਪੋ…
+
+en: Write changes, save changed SQL files and the project
+pa: ਬਦਲਾਅ ਲਿਖੋ, ਬਦਲੀਆਂ SQL ਫ਼ਾਈਲਾਂ ਅਤੇ ਪ੍ਰੋਜੈਕਟ ਸੰਭਾਲੋ
+
+en: Close Project
+pa: ਪ੍ਰੋਜੈਕਟ ਬੰਦ ਕਰੋ
+
+en: Close the project and its database
+pa: ਪ੍ਰੋਜੈਕਟ ਅਤੇ ਉਸਦਾ ਡਾਟਾਬੇਸ ਬੰਦ ਕਰੋ
+
+en: Import
+pa: ਆਯਾਤ ਕਰੋ
+
+en: Database from SQL file…
+pa: SQL ਫ਼ਾਈਲ ਤੋਂ ਡਾਟਾਬੇਸ…
+
+en: Table from CSV file…
+pa: CSV ਫ਼ਾਈਲ ਤੋਂ ਟੇਬਲ…
+
+en: Text files
+pa: ਟੈਕਸਟ ਫ਼ਾਈਲਾਂ
+
+en: Table from CSV data in Clipboard…
+pa: ਕਲਿੱਪਬੋਰਡ ਵਿਚਲੇ CSV ਡਾਟਾ ਤੋਂ ਟੇਬਲ…
+
+en: Database to SQL file…
+pa: ਡਾਟਾਬੇਸ ਨੂੰ SQL ਫ਼ਾਈਲ ਵਿੱਚ…
+
+en: Table(s) as CSV file…
+pa: ਟੇਬਲ CSV ਫ਼ਾਈਲ ਵਜੋਂ…
+
+en: Table(s) to JSON…
+pa: ਟੇਬਲ JSON ਵਿੱਚ…
+
+en: Exit
+pa: ਬਾਹਰ ਜਾਓ
+
+en: Edit
+pa: ਸੋਧੋ
+
+en: Undo {l}
+pa: {l} ਵਾਪਸ ਲਓ
+
+en: Create Table…
+pa: ਟੇਬਲ ਬਣਾਓ…
+
+en: Modify Table…
+pa: ਟੇਬਲ ਸੋਧੋ…
+
+en: Delete Table…
+pa: ਟੇਬਲ ਮਿਟਾਓ…
+
+en: Create Index…
+pa: ਇੰਡੈਕਸ ਬਣਾਓ…
+
+en: Preferences…
+pa: ਤਰਜੀਹਾਂ…
+
+en: Dock Positions
+pa: ਡੌਕ ਸਥਿਤੀਆਂ
+
+en: Reset Dock Positions
+pa: ਡੌਕ ਸਥਿਤੀਆਂ ਰੀਸੈੱਟ ਕਰੋ
+
+en: All docks on the right, as at the start
+pa: ਸਾਰੇ ਡੌਕ ਸੱਜੇ ਪਾਸੇ, ਸ਼ੁਰੂਆਤ ਵਾਂਗ
+
+en: New Data Browser
+pa: ਨਵਾਂ ਡਾਟਾ ਬ੍ਰਾਊਜ਼ਰ
+
+en: Open another Browse Data tab
+pa: ਇੱਕ ਹੋਰ ਡਾਟਾ ਬ੍ਰਾਊਜ਼ ਕਰੋ ਟੈਬ ਖੋਲ੍ਹੋ
+
+en: Toolbars
+pa: ਟੂਲਬਾਰ
+
+en: DB Toolbar
+pa: DB ਟੂਲਬਾਰ
+
+en: Extra DB Toolbar
+pa: ਵਾਧੂ DB ਟੂਲਬਾਰ
+
+en: Project Toolbar
+pa: ਪ੍ਰੋਜੈਕਟ ਟੂਲਬਾਰ
+
+en: Format Toolbar
+pa: ਫਾਰਮੈਟ ਟੂਲਬਾਰ
+
+en: The Format toolbar of the Browse Data tab
+pa: ਡਾਟਾ ਬ੍ਰਾਊਜ਼ ਕਰੋ ਟੈਬ ਦਾ ਫਾਰਮੈਟ ਟੂਲਬਾਰ
+
+en: Zoom In
+pa: ਜ਼ੂਮ ਵਧਾਓ
+
+en: Zoom Out
+pa: ਜ਼ੂਮ ਘਟਾਓ
+
+en: Reset Zoom
+pa: ਜ਼ੂਮ ਰੀਸੈੱਟ ਕਰੋ
+
+en: Tools
+pa: ਟੂਲ
+
+en: Compact Database…
+pa: ਡਾਟਾਬੇਸ ਸੰਖੇਪ ਕਰੋ…
+
+en: Integrity Check
+pa: ਇਕਸਾਰਤਾ ਜਾਂਚ
+
+en: Quick Integrity Check
+pa: ਤੇਜ਼ ਇਕਸਾਰਤਾ ਜਾਂਚ
+
+en: Foreign-Key Check
+pa: ਫੌਰਨ-ਕੁੰਜੀ ਜਾਂਚ
+
+en: Optimize
+pa: ਅਨੁਕੂਲ ਬਣਾਓ
+
+en: Show Row Counts
+pa: ਕਤਾਰਾਂ ਦੀ ਗਿਣਤੀ ਦਿਖਾਓ
+
+en: Show the number of rows of each table and view in the schema tree
+pa: ਸਕੀਮਾ ਰੁੱਖ ਵਿੱਚ ਹਰ ਟੇਬਲ ਅਤੇ ਵਿਊ ਦੀਆਂ ਕਤਾਰਾਂ ਦੀ ਗਿਣਤੀ ਦਿਖਾਓ
+
+en: Help
+pa: ਮਦਦ
+
+en: Open Link
+pa: ਲਿੰਕ ਖੋਲ੍ਹੋ
+
+en: What's This?
+pa: ਇਹ ਕੀ ਹੈ?
+
+en: Show what the buttons and fields do when the mouse is over them
+pa: ਜਦੋਂ ਮਾਊਸ ਬਟਨਾਂ ਅਤੇ ਫੀਲਡਾਂ ਉੱਤੇ ਹੋਵੇ ਤਾਂ ਦਿਖਾਓ ਕਿ ਉਹ ਕੀ ਕਰਦੇ ਹਨ
+
+en: Bug Report…
+pa: ਬੱਗ ਰਿਪੋਰਟ…
+
+en: Report a problem on the project page (opens the web browser)
+pa: ਪ੍ਰੋਜੈਕਟ ਪੰਨੇ 'ਤੇ ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ ਕਰੋ (ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ ਖੋਲ੍ਹਦਾ ਹੈ)
+
+en: Bug Report
+pa: ਬੱਗ ਰਿਪੋਰਟ
+
+en: Feature Request…
+pa: ਵਿਸ਼ੇਸ਼ਤਾ ਬੇਨਤੀ…
+
+en: Suggest a feature on the project page (opens the web browser)
+pa: ਪ੍ਰੋਜੈਕਟ ਪੰਨੇ 'ਤੇ ਵਿਸ਼ੇਸ਼ਤਾ ਦਾ ਸੁਝਾਅ ਦਿਓ (ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ ਖੋਲ੍ਹਦਾ ਹੈ)
+
+en: Feature Request
+pa: ਵਿਸ਼ੇਸ਼ਤਾ ਬੇਨਤੀ
+
+en: Check for Updates…
+pa: ਅੱਪਡੇਟਾਂ ਲਈ ਜਾਂਚ ਕਰੋ…
+
+en: About…
+pa: ਇਸ ਬਾਰੇ…
+
+en: Open another database file under a schema name
+pa: ਇੱਕ ਹੋਰ ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਸਕੀਮਾ ਨਾਮ ਹੇਠ ਖੋਲ੍ਹੋ
+
+en: Open a project file (.sqbpro)
+pa: ਇੱਕ ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ (.sqbpro) ਖੋਲ੍ਹੋ
+
+en: Save the project
+pa: ਪ੍ਰੋਜੈਕਟ ਸੰਭਾਲੋ
+
+en: New Database
+pa: ਨਵਾਂ ਡਾਟਾਬੇਸ
+
+en: Create a new database file (Ctrl+N)
+pa: ਨਵੀਂ ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਬਣਾਓ (Ctrl+N)
+
+en: Open an existing database file (Ctrl+O)
+pa: ਮੌਜੂਦਾ ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਖੋਲ੍ਹੋ (Ctrl+O)
+
+en: Write changes to the database file (Ctrl+S)
+pa: ਬਦਲਾਅ ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਵਿੱਚ ਲਿਖੋ (Ctrl+S)
+
+en: Revert the database to the last saved state
+pa: ਡਾਟਾਬੇਸ ਨੂੰ ਆਖਰੀ ਸੰਭਾਲੀ ਸਥਿਤੀ ਵਿੱਚ ਵਾਪਸ ਲਿਆਓ
+
+en: Undo the last change: {l} (Ctrl+Z)
+pa: ਆਖਰੀ ਬਦਲਾਅ ਵਾਪਸ ਲਓ: {l} (Ctrl+Z)
+
+en: Nothing to undo
+pa: ਵਾਪਸ ਲੈਣ ਲਈ ਕੁਝ ਨਹੀਂ
+
+en: Switch to the light style
+pa: ਹਲਕੀ ਸ਼ੈਲੀ 'ਤੇ ਜਾਓ
+
+en: Switch to the dark style
+pa: ਗੂੜ੍ਹੀ ਸ਼ੈਲੀ 'ਤੇ ਜਾਓ
+
+en: Read only
+pa: ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ
+
+en: Unsaved changes
+pa: ਨਾ ਸੰਭਾਲੇ ਬਦਲਾਅ
+
+en: In-Memory Database
+pa: ਮੈਮੋਰੀ ਵਿਚਲਾ ਡਾਟਾਬੇਸ
+
+en:  [read only]
+pa:  [ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ]
+
+en: Do you want to save the changes made to the database file?
+pa: ਕੀ ਤੁਸੀਂ ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਵਿੱਚ ਕੀਤੇ ਬਦਲਾਅ ਸੰਭਾਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?
+
+en: Discard
+pa: ਤਿਆਗੋ
+
+en: The in-memory database will be lost. Do you want to save it to a file first?
+pa: ਮੈਮੋਰੀ ਵਿਚਲਾ ਡਾਟਾਬੇਸ ਗੁਆਚ ਜਾਵੇਗਾ। ਕੀ ਤੁਸੀਂ ਪਹਿਲਾਂ ਇਸਨੂੰ ਫ਼ਾਈਲ ਵਿੱਚ ਸੰਭਾਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?
+
+en: Save As…
+pa: ਇਸ ਵਜੋਂ ਸੰਭਾਲੋ…
+
+en: Are you sure you want to delete the {kind} '{name}'?\nAll data associated with it will be lost.
+pa: ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ 'ਤੇ {kind} '{name}' ਨੂੰ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?\nਇਸ ਨਾਲ ਜੁੜਿਆ ਸਾਰਾ ਡਾਟਾ ਗੁਆਚ ਜਾਵੇਗਾ।
+
+en: Yes
+pa: ਹਾਂ
+
+en: No
+pa: ਨਹੀਂ
+
+en: Compact Database
+pa: ਡਾਟਾਬੇਸ ਸੰਖੇਪ ਕਰੋ
+
+en: Compacting the database rebuilds the file to reclaim unused space (VACUUM). This may take a while for large databases.
+pa: ਡਾਟਾਬੇਸ ਨੂੰ ਸੰਖੇਪ ਕਰਨਾ ਨਾ ਵਰਤੀ ਥਾਂ ਮੁੜ ਪ੍ਰਾਪਤ ਕਰਨ ਲਈ ਫ਼ਾਈਲ ਨੂੰ ਦੁਬਾਰਾ ਬਣਾਉਂਦਾ ਹੈ (VACUUM)। ਵੱਡੇ ਡਾਟਾਬੇਸਾਂ ਲਈ ਇਸ ਵਿੱਚ ਕੁਝ ਸਮਾਂ ਲੱਗ ਸਕਦਾ ਹੈ।
+
+en: Database compacted.
+pa: ਡਾਟਾਬੇਸ ਸੰਖੇਪ ਕੀਤਾ ਗਿਆ।
+
+en: Delete Table
+pa: ਟੇਬਲ ਮਿਟਾਓ
+
+en: Delete View
+pa: ਵਿਊ ਮਿਟਾਓ
+
+en: Delete Index
+pa: ਇੰਡੈਕਸ ਮਿਟਾਓ
+
+en: Delete Trigger
+pa: ਟ੍ਰਿਗਰ ਮਿਟਾਓ
+
+en: SQLite Documentation
+pa: SQLite ਦਸਤਾਵੇਜ਼
+
+en: SQLite SQL Syntax
+pa: SQLite SQL ਸਿੰਟੈਕਸ
+
+en: Refusing to open '{path}'.
+pa: '{path}' ਨੂੰ ਖੋਲ੍ਹਣ ਤੋਂ ਇਨਕਾਰ ਕੀਤਾ।
+
+en: Could not start the web browser (xdg-open): {e}
+pa: ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ (xdg-open): {e}
+
+en: Refusing to open the link '{url}'.
+pa: ਲਿੰਕ '{url}' ਨੂੰ ਖੋਲ੍ਹਣ ਤੋਂ ਇਨਕਾਰ ਕੀਤਾ।
+
+en: Project files
+pa: ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲਾਂ
+
+en: SQLite database files
+pa: SQLite ਡਾਟਾਬੇਸ ਫ਼ਾਈਲਾਂ
+
+en: Move the mouse over a button or field to see what it does. Click or press Escape to leave.
+pa: ਮਾਊਸ ਨੂੰ ਕਿਸੇ ਬਟਨ ਜਾਂ ਫੀਲਡ ਉੱਤੇ ਲਿਜਾਓ ਇਹ ਦੇਖਣ ਲਈ ਕਿ ਇਹ ਕੀ ਕਰਦਾ ਹੈ। ਬਾਹਰ ਆਉਣ ਲਈ ਕਲਿੱਕ ਕਰੋ ਜਾਂ Escape ਦਬਾਓ।
+
+# --- Plot dock (gui/plot.rs) ---
+
+en: None
+pa: ਕੋਈ ਨਹੀਂ
+
+en: Line
+pa: ਲਾਈਨ
+
+en: Impulse
+pa: ਇੰਪਲਸ
+
+en: Plot saved to {path}
+pa: ਪਲਾਟ {path} ਵਿੱਚ ਸੰਭਾਲਿਆ ਗਿਆ
+
+en: The plot could not be saved: {e}
+pa: ਪਲਾਟ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: {e}
+
+en: Browse a table or run a query to plot its data.
+pa: ਇਸਦਾ ਡਾਟਾ ਪਲਾਟ ਕਰਨ ਲਈ ਇੱਕ ਟੇਬਲ ਬ੍ਰਾਊਜ਼ ਕਰੋ ਜਾਂ ਪੁੱਛਗਿੱਛ ਚਲਾਓ।
+
+en: Column
+pa: ਕਾਲਮ
+
+en: Colour
+pa: ਰੰਗ
+
+en: (row number)
+pa: (ਕਤਾਰ ਨੰਬਰ)
+
+en: Line type:
+pa: ਲਾਈਨ ਦੀ ਕਿਸਮ:
+
+en: Point shape:
+pa: ਬਿੰਦੂ ਦਾ ਆਕਾਰ:
+
+en: Load all data
+pa: ਸਾਰਾ ਡਾਟਾ ਲੋਡ ਕਰੋ
+
+en: Plot up to {max} rows instead of the first {first}
+pa: ਪਹਿਲੀਆਂ {first} ਦੀ ਬਜਾਏ {max} ਤੱਕ ਕਤਾਰਾਂ ਪਲਾਟ ਕਰੋ
+
+en: Save current plot…
+pa: ਮੌਜੂਦਾ ਪਲਾਟ ਸੰਭਾਲੋ…
+
+en: PNG image
+pa: PNG ਚਿੱਤਰ
+
+en: Choose one or more Y columns.
+pa: ਇੱਕ ਜਾਂ ਵੱਧ Y ਕਾਲਮ ਚੁਣੋ।
+
+en: Showing the first {shown} of {total} rows.
+pa: {total} ਵਿੱਚੋਂ ਪਹਿਲੀਆਂ {shown} ਕਤਾਰਾਂ ਦਿਖਾਈਆਂ ਜਾ ਰਹੀਆਂ ਹਨ।
+
+en: row number
+pa: ਕਤਾਰ ਨੰਬਰ
+
+en: The plot could not be captured.
+pa: ਪਲਾਟ ਕੈਪਚਰ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।
+
+en: Circle
+pa: ਚੱਕਰ
+
+en: Diamond
+pa: ਹੀਰਾ
+
+en: Square
+pa: ਵਰਗ
+
+en: Cross
+pa: ਕਰਾਸ
+
+en: Plus
+pa: ਪਲੱਸ
+
+# --- Edit Pragmas (gui/pragmas.rs) ---
+
+en: not available
+pa: ਉਪਲਬਧ ਨਹੀਂ
+
+en: Discard the edited values
+pa: ਸੋਧੇ ਮੁੱਲਾਂ ਨੂੰ ਤਿਆਗੋ
+
+en: Pragmas saved.
+pa: ਪ੍ਰਾਗਮਾ ਸੰਭਾਲੇ ਗਏ।
+
+# --- Printing (gui/print.rs) ---
+
+en: Could not create the print file: {e}
+pa: ਛਪਾਈ ਫ਼ਾਈਲ ਬਣਾਈ ਨਹੀਂ ਜਾ ਸਕੀ: {e}
+
+en: Could not write the print file: {e}
+pa: ਛਪਾਈ ਫ਼ਾਈਲ ਲਿਖੀ ਨਹੀਂ ਜਾ ਸਕੀ: {e}
+
+# --- Database Structure (gui/structure.rs) ---
+
+en: temporary
+pa: ਅਸਥਾਈ
+
+en: attached
+pa: ਜੋੜਿਆ ਗਿਆ
+
+en: {name} ({n} rows)
+pa: {name} ({n} ਕਤਾਰਾਂ)
+
+en: on {table}
+pa: {table} ਉੱਤੇ
+
+en: Clear the filter
+pa: ਫਿਲਟਰ ਸਾਫ਼ ਕਰੋ
+
+en: Filter tables and columns
+pa: ਟੇਬਲ ਅਤੇ ਕਾਲਮ ਫਿਲਟਰ ਕਰੋ
+
+en: Detach this database (DETACH DATABASE)
+pa: ਇਸ ਡਾਟਾਬੇਸ ਨੂੰ ਵੱਖ ਕਰੋ (DETACH DATABASE)
+
+en: Browse Table
+pa: ਟੇਬਲ ਬ੍ਰਾਊਜ਼ ਕਰੋ
+
+en: Export as CSV file…
+pa: CSV ਫ਼ਾਈਲ ਵਜੋਂ ਨਿਰਯਾਤ ਕਰੋ…
+
+en: Copy Name
+pa: ਨਾਮ ਕਾਪੀ ਕਰੋ
+
+en: Copy Create statement
+pa: Create ਕਥਨ ਕਾਪੀ ਕਰੋ
+
+en: No database opened.\nUse File > New Database or File > Open Database, or drop a file here.
+pa: ਕੋਈ ਡਾਟਾਬੇਸ ਨਹੀਂ ਖੋਲ੍ਹਿਆ ਗਿਆ।\nਫ਼ਾਈਲ > ਨਵਾਂ ਡਾਟਾਬੇਸ ਜਾਂ ਫ਼ਾਈਲ > ਡਾਟਾਬੇਸ ਖੋਲ੍ਹੋ ਵਰਤੋ, ਜਾਂ ਇੱਥੇ ਕੋਈ ਫ਼ਾਈਲ ਸੁੱਟੋ।
+
+# --- Import and export (import_export.rs) ---
+
+en: The CSV file does not contain any data.
+pa: CSV ਫ਼ਾਈਲ ਵਿੱਚ ਕੋਈ ਡਾਟਾ ਨਹੀਂ ਹੈ।
+
+en: The table '{table}' has {n} columns but the CSV file has {width}.
+pa: ਟੇਬਲ '{table}' ਵਿੱਚ {n} ਕਾਲਮ ਹਨ ਪਰ CSV ਫ਼ਾਈਲ ਵਿੱਚ {width} ਹਨ।
+
+# --- Project files (project.rs) ---
+
+en: The project file is not valid XML: {e}
+pa: ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ ਵੈਧ XML ਨਹੀਂ ਹੈ: {e}
+
+en: This is not a DB Viewer project file.
+pa: ਇਹ DB Viewer ਦੀ ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ।
+
+en: The project names no database.
+pa: ਪ੍ਰੋਜੈਕਟ ਵਿੱਚ ਕਿਸੇ ਡਾਟਾਬੇਸ ਦਾ ਨਾਮ ਨਹੀਂ ਹੈ।
+
+en: Could not save the project '{path}': {e}
+pa: ਪ੍ਰੋਜੈਕਟ '{path}' ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: {e}
+
+en: The project file is too large.
+pa: ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ ਬਹੁਤ ਵੱਡੀ ਹੈ।
+
+en: Could not read '{path}': {e}
+pa: '{path}' ਪੜ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ: {e}
+
+# --- Added: texts in calls that span several lines ---
+
+en: menu|View
+pa: ਵੇਖੋ
+
+en: Views
+pa: ਵਿਊ
+
+en: Indices
+pa: ਇੰਡੈਕਸ
+
+en: Triggers
+pa: ਟ੍ਰਿਗਰ
+
+en: This change requires rebuilding the table, but the table is referenced by foreign keys of {tables} and Foreign Keys are enabled, so rows in those tables could be deleted.
+pa: ਇਸ ਬਦਲਾਅ ਲਈ ਟੇਬਲ ਨੂੰ ਦੁਬਾਰਾ ਬਣਾਉਣਾ ਪਵੇਗਾ, ਪਰ ਟੇਬਲ ਦਾ ਹਵਾਲਾ {tables} ਦੀਆਂ ਫੌਰਨ ਕੁੰਜੀਆਂ ਦਿੰਦੀਆਂ ਹਨ ਅਤੇ ਫੌਰਨ ਕੁੰਜੀਆਂ ਚਾਲੂ ਹਨ, ਇਸ ਲਈ ਉਹਨਾਂ ਟੇਬਲਾਂ ਦੀਆਂ ਕਤਾਰਾਂ ਮਿਟਾਈਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ।
+
+en: {keyword} cannot be executed while there are pending changes. Please write or revert your changes first.
+pa: ਬਕਾਇਆ ਬਦਲਾਅ ਹੋਣ ਦੌਰਾਨ {keyword} ਨਹੀਂ ਚਲਾਇਆ ਜਾ ਸਕਦਾ। ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਆਪਣੇ ਬਦਲਾਅ ਲਿਖੋ ਜਾਂ ਵਾਪਸ ਲਓ।
+
+en: -- The table is rebuilt: a new table is created, the data is copied and\n-- indices, triggers and views are recreated.
+pa: -- ਟੇਬਲ ਦੁਬਾਰਾ ਬਣਾਇਆ ਜਾਂਦਾ ਹੈ: ਨਵਾਂ ਟੇਬਲ ਬਣਾਇਆ ਜਾਂਦਾ ਹੈ, ਡਾਟਾ ਕਾਪੀ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ\n-- ਇੰਡੈਕਸ, ਟ੍ਰਿਗਰ ਅਤੇ ਵਿਊ ਦੁਬਾਰਾ ਬਣਾਏ ਜਾਂਦੇ ਹਨ।
+
+en: Foreign keys of {tables} refer to this table. OK first writes all pending changes to the database file, then rebuilds the table with Foreign Keys switched off and writes the result. It cannot be undone.
+pa: {tables} ਦੀਆਂ ਫੌਰਨ ਕੁੰਜੀਆਂ ਇਸ ਟੇਬਲ ਦਾ ਹਵਾਲਾ ਦਿੰਦੀਆਂ ਹਨ। ਠੀਕ ਹੈ ਪਹਿਲਾਂ ਸਾਰੇ ਬਕਾਇਆ ਬਦਲਾਅ ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਵਿੱਚ ਲਿਖਦਾ ਹੈ, ਫਿਰ ਫੌਰਨ ਕੁੰਜੀਆਂ ਬੰਦ ਕਰਕੇ ਟੇਬਲ ਦੁਬਾਰਾ ਬਣਾਉਂਦਾ ਹੈ ਅਤੇ ਨਤੀਜਾ ਲਿਖਦਾ ਹੈ। ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆ ਜਾ ਸਕਦਾ।
+
+en: These changes rebuild the table: a new table is created, the data is copied and indices, triggers and views are recreated. Indices on removed fields are deleted.
+pa: ਇਹ ਬਦਲਾਅ ਟੇਬਲ ਨੂੰ ਦੁਬਾਰਾ ਬਣਾਉਂਦੇ ਹਨ: ਨਵਾਂ ਟੇਬਲ ਬਣਾਇਆ ਜਾਂਦਾ ਹੈ, ਡਾਟਾ ਕਾਪੀ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਇੰਡੈਕਸ, ਟ੍ਰਿਗਰ ਅਤੇ ਵਿਊ ਦੁਬਾਰਾ ਬਣਾਏ ਜਾਂਦੇ ਹਨ। ਹਟਾਏ ਫੀਲਡਾਂ ਦੇ ਇੰਡੈਕਸ ਮਿਟਾਏ ਜਾਂਦੇ ਹਨ।
+
+# --- Browse Data: toolbar, find bar, column search and cell menu ---
+
+en: Between this and…
+pa: ਇਸ ਅਤੇ… ਦੇ ਵਿਚਕਾਰ
+
+en: Case Sensitive
+pa: ਕੇਸ ਸੰਵੇਦਨਸ਼ੀਲ
+
+en: Click here to jump to the specified record
+pa: ਦਿੱਤੇ ਰਿਕਾਰਡ 'ਤੇ ਜਾਣ ਲਈ ਇੱਥੇ ਕਲਿੱਕ ਕਰੋ
+
+en: Close Find Bar
+pa: ਲੱਭਣ ਵਾਲੀ ਪੱਟੀ ਬੰਦ ਕਰੋ
+
+en: Close column search
+pa: ਕਾਲਮ ਖੋਜ ਬੰਦ ਕਰੋ
+
+en: Containing
+pa: ਸ਼ਾਮਲ ਹੈ
+
+en: Cut
+pa: ਕੱਟੋ
+
+en: Duplicate record
+pa: ਰਿਕਾਰਡ ਦੀ ਨਕਲ ਬਣਾਓ
+
+en: Enter column name
+pa: ਕਾਲਮ ਦਾ ਨਾਮ ਦਿਓ
+
+en: Row number to go to
+pa: ਜਿਸ ਕਤਾਰ ਨੰਬਰ ਉੱਤੇ ਜਾਣਾ ਹੈ
+
+en: Save the rows that pass the filters as CSV
+pa: ਫਿਲਟਰਾਂ ਵਿੱਚੋਂ ਲੰਘਣ ਵਾਲੀਆਂ ਕਤਾਰਾਂ ਨੂੰ CSV ਵਜੋਂ ਸੰਭਾਲੋ
+
+en: Save the rows that pass the filters as JSON
+pa: ਫਿਲਟਰਾਂ ਵਿੱਚੋਂ ਲੰਘਣ ਵਾਲੀਆਂ ਕਤਾਰਾਂ ਨੂੰ JSON ਵਜੋਂ ਸੰਭਾਲੋ
+
+en: Export to CSV
+pa: CSV ਵਿੱਚ ਨਿਰਯਾਤ ਕਰੋ
+
+en: Export to JSON
+pa: JSON ਵਿੱਚ ਨਿਰਯਾਤ ਕਰੋ
+
+en: Find Column
+pa: ਕਾਲਮ ਲੱਭੋ
+
+en: Find a column by its name (Ctrl+Shift+F)
+pa: ਕਾਲਮ ਨੂੰ ਉਸਦੇ ਨਾਮ ਨਾਲ ਲੱਭੋ (Ctrl+Shift+F)
+
+en: Find in cells (Ctrl+F)
+pa: ਸੈੱਲਾਂ ਵਿੱਚ ਲੱਭੋ (Ctrl+F)
+
+en: Find in table
+pa: ਟੇਬਲ ਵਿੱਚ ਲੱਭੋ
+
+en: Find next column
+pa: ਅਗਲਾ ਕਾਲਮ ਲੱਭੋ
+
+en: Next match (Enter, F3)
+pa: ਅਗਲਾ ਮੇਲ (Enter, F3)
+
+en: Find previous column
+pa: ਪਿਛਲਾ ਕਾਲਮ ਲੱਭੋ
+
+en: Previous match (Shift+F3)
+pa: ਪਿਛਲਾ ਮੇਲ (Shift+F3)
+
+en: Greater or equal
+pa: ਵੱਧ ਜਾਂ ਬਰਾਬਰ
+
+en: Greater than
+pa: ਤੋਂ ਵੱਧ
+
+en: Add a row with the default values to the table shown
+pa: ਦਿਖਾਈ ਗਈ ਟੇਬਲ ਵਿੱਚ ਡਿਫਾਲਟ ਮੁੱਲਾਂ ਵਾਲੀ ਕਤਾਰ ਜੋੜੋ
+
+en: Interpret the search pattern as a regular expression
+pa: ਖੋਜ ਪੈਟਰਨ ਨੂੰ ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ ਵਜੋਂ ਸਮਝੋ
+
+en: Invalid regular expression: {e}
+pa: ਅਵੈਧ ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ: {e}
+
+en: Less or equal
+pa: ਘੱਟ ਜਾਂ ਬਰਾਬਰ
+
+en: Less than
+pa: ਤੋਂ ਘੱਟ
+
+en: No column found
+pa: ਕੋਈ ਕਾਲਮ ਨਹੀਂ ਲੱਭਿਆ
+
+en: Not containing
+pa: ਸ਼ਾਮਲ ਨਹੀਂ ਹੈ
+
+en: Not equal to
+pa: ਬਰਾਬਰ ਨਹੀਂ
+
+en: Type the values of a new row in a dialog
+pa: ਨਵੀਂ ਕਤਾਰ ਦੇ ਮੁੱਲ ਡਾਇਲਾਗ ਵਿੱਚ ਲਿਖੋ
+
+en: Open a new data browser for another table
+pa: ਕਿਸੇ ਹੋਰ ਟੇਬਲ ਲਈ ਨਵਾਂ ਡਾਟਾ ਬ੍ਰਾਊਜ਼ਰ ਖੋਲ੍ਹੋ
+
+en: Print currently browsed table data (Ctrl+P)
+pa: ਮੌਜੂਦਾ ਬ੍ਰਾਊਜ਼ ਕੀਤੇ ਟੇਬਲ ਦਾ ਡਾਟਾ ਛਾਪੋ (Ctrl+P)
+
+en: Refresh the data in the selected table (F5, Ctrl+R)
+pa: ਚੁਣੇ ਟੇਬਲ ਦਾ ਡਾਟਾ ਤਾਜ਼ਾ ਕਰੋ (F5, Ctrl+R)
+
+en: Regular Expression
+pa: ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ
+
+en: Regular expression
+pa: ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ
+
+en: Replace all
+pa: ਸਭ ਬਦਲੋ
+
+en: Replace all matches
+pa: ਸਾਰੇ ਮੇਲ ਬਦਲੋ
+
+en: Replace next match
+pa: ਅਗਲਾ ਮੇਲ ਬਦਲੋ
+
+en: Replace text in cells (Ctrl+H)
+pa: ਸੈੱਲਾਂ ਵਿੱਚ ਟੈਕਸਟ ਬਦਲੋ (Ctrl+H)
+
+en: Replace with
+pa: ਇਸ ਨਾਲ ਬਦਲੋ
+
+en: Show the rows in their stored order again
+pa: ਕਤਾਰਾਂ ਨੂੰ ਫਿਰ ਸੰਭਾਲੇ ਕ੍ਰਮ ਵਿੱਚ ਦਿਖਾਓ
+
+en: Save Table As…
+pa: ਟੇਬਲ ਇਸ ਵਜੋਂ ਸੰਭਾਲੋ…
+
+en: Save as view
+pa: ਵਿਊ ਵਜੋਂ ਸੰਭਾਲੋ
+
+en: Create a view with the filters, sorting and display formats shown here
+pa: ਇੱਥੇ ਦਿਖਾਏ ਫਿਲਟਰਾਂ, ਛਾਂਟੀ ਅਤੇ ਡਿਸਪਲੇ ਫਾਰਮੈਟਾਂ ਨਾਲ ਇੱਕ ਵਿਊ ਬਣਾਓ
+
+en: Save the table as it is shown now
+pa: ਟੇਬਲ ਨੂੰ ਜਿਵੇਂ ਹੁਣ ਦਿਖਾਈ ਗਈ ਹੈ ਉਵੇਂ ਸੰਭਾਲੋ
+
+en: Table or view whose data is shown
+pa: ਟੇਬਲ ਜਾਂ ਵਿਊ ਜਿਸ ਦਾ ਡਾਟਾ ਦਿਖਾਇਆ ਗਿਆ ਹੈ
+
+en: Text to search for, using the options next to it
+pa: ਲੱਭਣ ਵਾਲਾ ਟੈਕਸਟ, ਨਾਲ ਦੀਆਂ ਚੋਣਾਂ ਨਾਲ
+
+en: Replacement text
+pa: ਬਦਲਵਾਂ ਟੈਕਸਟ
+
+en: Upper and lower case must match
+pa: ਵੱਡੇ ਅਤੇ ਛੋਟੇ ਅੱਖਰ ਮਿਲਣੇ ਚਾਹੀਦੇ ਹਨ
+
+en: The found pattern must match the whole cell
+pa: ਲੱਭਿਆ ਪੈਟਰਨ ਪੂਰੇ ਸੈੱਲ ਨਾਲ ਮੇਲ ਖਾਣਾ ਚਾਹੀਦਾ ਹੈ
+
+en: Filter by This Exact Value
+pa: ਬਿਲਕੁਲ ਇਸ ਮੁੱਲ ਨਾਲ ਫਿਲਟਰ ਕਰੋ
+
+en: Whole Cell
+pa: ਪੂਰਾ ਸੈੱਲ
+
+# --- Browse Data: selection in the status bar ---
+
+en: . Sum: {sum}; Average: {average}; Min: {min}; Max: {max}
+pa: । ਜੋੜ: {sum}; ਔਸਤ: {average}; ਘੱਟੋ-ਘੱਟ: {min}; ਵੱਧ ਤੋਂ ਵੱਧ: {max}
+
+en: {rows} row(s), {columns} column(s)
+pa: {rows} ਕਤਾਰ(ਆਂ), {columns} ਕਾਲਮ
+
+# --- Execute SQL: tabs, find bar, editor menu, collations ---
+
+en: -- EXECUTING ALL IN '{tab}'\n--
+pa: -- '{tab}' ਵਿੱਚ ਸਭ ਚਲਾਇਆ ਜਾ ਰਿਹਾ ਹੈ\n--
+
+en: -- EXECUTING LINE IN '{tab}'\n--
+pa: -- '{tab}' ਵਿੱਚ ਲਾਈਨ ਚਲਾਈ ਜਾ ਰਹੀ ਹੈ\n--
+
+en: -- EXECUTING SELECTION IN '{tab}'\n--
+pa: -- '{tab}' ਵਿੱਚ ਚੋਣ ਚਲਾਈ ਜਾ ਰਹੀ ਹੈ\n--
+
+en: Close Tab
+pa: ਟੈਬ ਬੰਦ ਕਰੋ
+
+en: Close the database file (Ctrl+F4)
+pa: ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਬੰਦ ਕਰੋ (Ctrl+F4)
+
+en: Do you want to save the changes made to the SQL file {file}?
+pa: ਕੀ ਤੁਸੀਂ SQL ਫ਼ਾਈਲ {file} ਵਿੱਚ ਕੀਤੇ ਬਦਲਾਅ ਸੰਭਾਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?
+
+en: This SQL tab has changes. Save them in a new project file?
+pa: ਇਸ SQL ਟੈਬ ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਹਨ। ਕੀ ਉਨ੍ਹਾਂ ਨੂੰ ਨਵੀਂ ਪ੍ਰੋਜੈਕਟ ਫਾਈਲ ਵਿੱਚ ਸੰਭਾਲਣਾ ਹੈ?
+
+en: Do you want to save the changes made to this SQL tab in the project file '{file}'?
+pa: ਕੀ ਤੁਸੀਂ ਇਸ SQL ਟੈਬ ਵਿੱਚ ਕੀਤੇ ਬਦਲਾਅ ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ '{file}' ਵਿੱਚ ਸੰਭਾਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?
+
+en: Duplicate Tab
+pa: ਟੈਬ ਦੀ ਨਕਲ ਬਣਾਓ
+
+en: Find and Replace…
+pa: ਲੱਭੋ ਅਤੇ ਬਦਲੋ…
+
+en: Find…
+pa: ਲੱਭੋ…
+
+en: Rename Tab
+pa: ਟੈਬ ਦਾ ਨਾਮ ਬਦਲੋ
+
+en: Some SQL tabs have unsaved changes. Do you want to save them? SQL files are saved to their files, the other tabs in the project file.
+pa: ਕੁਝ SQL ਟੈਬਾਂ ਵਿੱਚ ਨਾ ਸੰਭਾਲੇ ਬਦਲਾਅ ਹਨ। ਕੀ ਤੁਸੀਂ ਉਹਨਾਂ ਨੂੰ ਸੰਭਾਲਣਾ ਚਾਹੁੰਦੇ ਹੋ? SQL ਫ਼ਾਈਲਾਂ ਆਪਣੀਆਂ ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਸੰਭਾਲੀਆਂ ਜਾਂਦੀਆਂ ਹਨ, ਬਾਕੀ ਟੈਬਾਂ ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ ਵਿੱਚ।
+
+en: The file "{file}" was modified by another program. Do you want to reload it?
+pa: ਫ਼ਾਈਲ "{file}" ਨੂੰ ਕਿਸੇ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਨੇ ਬਦਲਿਆ ਹੈ। ਕੀ ਤੁਸੀਂ ਇਸਨੂੰ ਦੁਬਾਰਾ ਲੋਡ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?
+
+en: Matches must be whole words
+pa: ਮੇਲ ਪੂਰੇ ਸ਼ਬਦ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ
+
+en: Whole Words
+pa: ਪੂਰੇ ਸ਼ਬਦ
+
+en: Reloading discards your changes.
+pa: ਮੁੜ ਲੋਡ ਕਰਨ ਨਾਲ ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ ਰੱਦ ਹੋ ਜਾਂਦੀਆਂ ਹਨ।
+
+# --- Main window: tabs, window layout, recent files, status bar ---
+
+en: All tabs are closed. Show them again from the View menu.
+pa: ਸਾਰੀਆਂ ਟੈਬਾਂ ਬੰਦ ਹਨ। ਉਹਨਾਂ ਨੂੰ ਵੇਖੋ ਮੀਨੂ ਤੋਂ ਦੁਬਾਰਾ ਦਿਖਾਓ।
+
+en: Busy
+pa: ਰੁੱਝਿਆ
+
+en: Clear List
+pa: ਸੂਚੀ ਸਾਫ਼ ਕਰੋ
+
+en: Close Edit Pragmas and hide all docks
+pa: ਪ੍ਰਾਗਮਾ ਸੋਧੋ ਬੰਦ ਕਰੋ ਅਤੇ ਸਾਰੇ ਡੌਕ ਲੁਕਾਓ
+
+en: Ctrl+Shift+{n}: open read-only
+pa: Ctrl+Shift+{n}: ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ ਖੋਲ੍ਹੋ
+
+en: Docks at the Bottom
+pa: ਡੌਕ ਹੇਠਾਂ
+
+en: Docks on the Left
+pa: ਡੌਕ ਖੱਬੇ
+
+en: Docks on the Right
+pa: ਡੌਕ ਸੱਜੇ
+
+en: Docks at the Top
+pa: ਡੌਕ ਉੱਪਰ
+
+en: Reset Window Layout
+pa: ਵਿੰਡੋ ਲੇਆਉਟ ਰੀਸੈੱਟ ਕਰੋ
+
+en: SQL is being executed
+pa: SQL ਚਲਾਇਆ ਜਾ ਰਿਹਾ ਹੈ
+
+en: Simplify Window Layout
+pa: ਵਿੰਡੋ ਲੇਆਉਟ ਸਰਲ ਬਣਾਓ
+
+en: The database file was changed by another program; the data was refreshed.
+pa: ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਨੂੰ ਕਿਸੇ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਨੇ ਬਦਲਿਆ; ਡਾਟਾ ਤਾਜ਼ਾ ਕੀਤਾ ਗਿਆ।
+
+en: The text encoding of the database
+pa: ਡਾਟਾਬੇਸ ਦੀ ਟੈਕਸਟ ਐਨਕੋਡਿੰਗ
+
+en: Top
+pa: ਉੱਪਰ
+
+en: Window Layout
+pa: ਵਿੰਡੋ ਲੇਆਉਟ
+
+# --- Preferences ---
+
+en: "Double quotes" (standard SQL, recommended)
+pa: "ਦੋਹਰੇ ਕੋਟਸ" (ਮਿਆਰੀ SQL, ਸਿਫ਼ਾਰਸ਼ੀ)
+
+en: Always start in this folder
+pa: ਹਮੇਸ਼ਾ ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਸ਼ੁਰੂ ਕਰੋ
+
+en: Ask whether to save changed SQL tabs that are not linked to a file in a project file when quitting
+pa: ਬਾਹਰ ਜਾਣ ਵੇਲੇ ਪੁੱਛੋ ਕਿ ਕੀ ਬਦਲੀਆਂ SQL ਟੈਬਾਂ, ਜੋ ਕਿਸੇ ਫ਼ਾਈਲ ਨਾਲ ਨਹੀਂ ਜੁੜੀਆਂ, ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲ ਵਿੱਚ ਸੰਭਾਲਣੀਆਂ ਹਨ
+
+en: At character boundaries
+pa: ਅੱਖਰਾਂ ਦੀਆਂ ਹੱਦਾਂ 'ਤੇ
+
+en: At whitespace boundaries
+pa: ਖਾਲੀ ਥਾਂ ਦੀਆਂ ਹੱਦਾਂ 'ਤੇ
+
+en: At word boundaries
+pa: ਸ਼ਬਦਾਂ ਦੀਆਂ ਹੱਦਾਂ 'ਤੇ
+
+en: Open the most recent database when DB Viewer starts
+pa: DB Viewer ਸ਼ੁਰੂ ਹੋਣ 'ਤੇ ਸਭ ਤੋਂ ਨਵਾਂ ਡਾਟਾਬੇਸ ਖੋਲ੍ਹੋ
+
+en: Choose a folder
+pa: ਇੱਕ ਫੋਲਡਰ ਚੁਣੋ
+
+en: Show a close button on each tab
+pa: ਹਰ ਟੈਬ ਉੱਤੇ ਬੰਦ ਕਰੋ ਬਟਨ ਦਿਖਾਓ
+
+en: Code completion
+pa: ਕੋਡ ਪੂਰਤੀ
+
+en: DB file extensions:
+pa: DB ਫ਼ਾਈਲ ਐਕਸਟੈਂਸ਼ਨ:
+
+en: Data Browser
+pa: ਡਾਟਾ ਬ੍ਰਾਊਜ਼ਰ
+
+en: Database
+pa: ਡਾਟਾਬੇਸ
+
+en: Database encoding
+pa: ਡਾਟਾਬੇਸ ਐਨਕੋਡਿੰਗ
+
+en: Font size of the Database Structure tab
+pa: ਡਾਟਾਬੇਸ ਢਾਂਚਾ ਟੈਬ ਦਾ ਫੌਂਟ ਆਕਾਰ
+
+en: Default field type
+pa: ਡਿਫਾਲਟ ਫੀਲਡ ਕਿਸਮ
+
+en: Default location
+pa: ਡਿਫਾਲਟ ਟਿਕਾਣਾ
+
+en: Delay time (ms)
+pa: ਦੇਰੀ ਦਾ ਸਮਾਂ (ms)
+
+en: Turn off the REGEXP function
+pa: REGEXP ਫੰਕਸ਼ਨ ਬੰਦ ਕਰੋ
+
+en: Do not provide the REGEXP function (also used by /pattern/ filters). Takes effect when a database is opened.
+pa: REGEXP ਫੰਕਸ਼ਨ ਪ੍ਰਦਾਨ ਨਾ ਕਰੋ (ਜੋ /ਪੈਟਰਨ/ ਫਿਲਟਰਾਂ ਦੁਆਰਾ ਵੀ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ)। ਡਾਟਾਬੇਸ ਖੋਲ੍ਹਣ 'ਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।
+
+en: Error indicators
+pa: ਗਲਤੀ ਸੂਚਕ
+
+en: Escape character
+pa: ਐਸਕੇਪ ਅੱਖਰ
+
+en: Export Settings…
+pa: ਸੈਟਿੰਗਾਂ ਨਿਰਯਾਤ ਕਰੋ…
+
+en: Extensions
+pa: ਐਕਸਟੈਂਸ਼ਨ
+
+en: File name patterns of the Open Database dialog, separated by spaces, e.g. *.db *.sqlite
+pa: ਡਾਟਾਬੇਸ ਖੋਲ੍ਹੋ ਡਾਇਲਾਗ ਦੇ ਫ਼ਾਈਲ ਨਾਮ ਪੈਟਰਨ, ਖਾਲੀ ਥਾਂ ਨਾਲ ਵੱਖ ਕੀਤੇ, ਜਿਵੇਂ *.db *.sqlite
+
+en: Font size
+pa: ਫੌਂਟ ਆਕਾਰ
+
+en: Foreign keys
+pa: ਫੌਰਨ ਕੁੰਜੀਆਂ
+
+en: Formatted
+pa: ਫਾਰਮੈਟ ਕੀਤਾ
+
+en: General
+pa: ਆਮ
+
+en: Horizontal tiling
+pa: ਲੇਟਵੀਂ ਟਾਈਲਿੰਗ
+
+en: Import Settings…
+pa: ਸੈਟਿੰਗਾਂ ਆਯਾਤ ਕਰੋ…
+
+en: Write SQL keywords in capitals
+pa: SQL ਕੀਵਰਡ ਵੱਡੇ ਅੱਖਰਾਂ ਵਿੱਚ ਲਿਖੋ
+
+en: Loading other extensions is not supported for security reasons.
+pa: ਸੁਰੱਖਿਆ ਕਾਰਨਾਂ ਕਰਕੇ ਹੋਰ ਐਕਸਟੈਂਸ਼ਨਾਂ ਲੋਡ ਕਰਨਾ ਸਮਰਥਿਤ ਨਹੀਂ ਹੈ।
+
+en: Max Recent Files:
+pa: ਵੱਧ ਤੋਂ ਵੱਧ ਹਾਲੀਆ ਫ਼ਾਈਲਾਂ:
+
+en: Most characters shown in a cell of the grid
+pa: ਗਰਿੱਡ ਦੇ ਇੱਕ ਸੈੱਲ ਵਿੱਚ ਦਿਖਾਏ ਜਾਣ ਵਾਲੇ ਵੱਧ ਤੋਂ ਵੱਧ ਅੱਖਰ
+
+en: NULL
+pa: NULL
+
+en: Never
+pa: ਕਦੇ ਨਹੀਂ
+
+en: Normal size
+pa: ਆਮ ਆਕਾਰ
+
+en: Show just the icon
+pa: ਸਿਰਫ਼ ਆਈਕਨ ਦਿਖਾਓ
+
+en: Show just the text
+pa: ਸਿਰਫ਼ ਟੈਕਸਟ ਦਿਖਾਓ
+
+en: Ask whether to keep SQL tabs in a new project file
+pa: ਪੁੱਛੋ ਕਿ ਕੀ SQL ਟੈਬਾਂ ਨੂੰ ਨਵੀਂ ਪ੍ਰੋਜੈਕਟ ਫਾਈਲ ਵਿੱਚ ਰੱਖਣਾ ਹੈ
+
+en: Quotes for identifiers
+pa: ਪਛਾਣਕਰਤਿਆਂ ਲਈ ਕੋਟਸ
+
+en: Regular
+pa: ਆਮ ਮੁੱਲ
+
+en: Remember last location
+pa: ਆਖਰੀ ਟਿਕਾਣਾ ਯਾਦ ਰੱਖੋ
+
+en: Remember last location for current session only
+pa: ਆਖਰੀ ਟਿਕਾਣਾ ਸਿਰਫ਼ ਮੌਜੂਦਾ ਸੈਸ਼ਨ ਲਈ ਯਾਦ ਰੱਖੋ
+
+en: Show schema statements on one line
+pa: ਸਕੀਮਾ ਸਟੇਟਮੈਂਟਾਂ ਇੱਕ ਲਾਈਨ ਵਿੱਚ ਦਿਖਾਓ
+
+en: Results font size
+pa: ਨਤੀਜਿਆਂ ਦਾ ਫੌਂਟ ਆਕਾਰ
+
+en: SQL
+pa: SQL
+
+en: SQL run each time a database is opened
+pa: ਹਰ ਵਾਰ ਡਾਟਾਬੇਸ ਖੋਲ੍ਹਣ 'ਤੇ ਚੱਲਣ ਵਾਲਾ SQL
+
+en: Save these settings to a file
+pa: ਇਹ ਸੈਟਿੰਗਾਂ ਇੱਕ ਫ਼ਾਈਲ ਵਿੱਚ ਸੰਭਾਲੋ
+
+en: Settings exported to {path}.
+pa: ਸੈਟਿੰਗਾਂ {path} ਵਿੱਚ ਨਿਰਯਾਤ ਕੀਤੀਆਂ।
+
+en: Settings files
+pa: ਸੈਟਿੰਗ ਫ਼ਾਈਲਾਂ
+
+en: Settings imported. Press OK to use them.
+pa: ਸੈਟਿੰਗਾਂ ਆਯਾਤ ਕੀਤੀਆਂ। ਉਹਨਾਂ ਨੂੰ ਵਰਤਣ ਲਈ ਠੀਕ ਹੈ ਦਬਾਓ।
+
+en: Draw images inside cells
+pa: ਸੈੱਲਾਂ ਦੇ ਅੰਦਰ ਚਿੱਤਰ ਬਣਾਓ
+
+en: Show the data again when another program changes a database that is opened read-only
+pa: ਜਦੋਂ ਕੋਈ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਸਿਰਫ਼-ਪੜ੍ਹਨ ਲਈ ਖੋਲ੍ਹੇ ਡਾਟਾਬੇਸ ਨੂੰ ਬਦਲਦਾ ਹੈ ਤਾਂ ਡਾਟਾ ਦੁਬਾਰਾ ਦਿਖਾਓ
+
+en: Show the editor and the results side by side
+pa: ਸੰਪਾਦਕ ਅਤੇ ਨਤੀਜਿਆਂ ਨੂੰ ਨਾਲ-ਨਾਲ ਦਿਖਾਓ
+
+en: Most characters shown per cell
+pa: ਹਰ ਸੈੱਲ ਵਿੱਚ ਦਿਖਾਏ ਜਾਣ ਵਾਲੇ ਵੱਧ ਤੋਂ ਵੱਧ ਅੱਖਰ
+
+en: Tab size
+pa: ਟੈਬ ਆਕਾਰ
+
+en: The file is not a DB Viewer settings file.
+pa: ਫ਼ਾਈਲ DB Viewer ਸੈਟਿੰਗ ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ।
+
+en: The file is too large to be a settings file.
+pa: ਫ਼ਾਈਲ ਸੈਟਿੰਗ ਫ਼ਾਈਲ ਹੋਣ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੈ।
+
+en: The image could not be read.
+pa: ਚਿੱਤਰ ਪੜ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।
+
+en: The quotes that auto-completion writes around names that need them
+pa: ਉਹ ਕੋਟਸ ਜੋ ਆਟੋ-ਪੂਰਤੀ ਉਹਨਾਂ ਨਾਵਾਂ ਦੇ ਦੁਆਲੇ ਲਿਖਦੀ ਹੈ ਜਿਨ੍ਹਾਂ ਨੂੰ ਇਹਨਾਂ ਦੀ ਲੋੜ ਹੈ
+
+en: Text to the right of the icon
+pa: ਆਈਕਨ ਦੇ ਸੱਜੇ ਟੈਕਸਟ
+
+en: Text below the icon
+pa: ਆਈਕਨ ਦੇ ਹੇਠਾਂ ਟੈਕਸਟ
+
+en: Row limit for auto-completion and selection totals
+pa: ਆਟੋ-ਪੂਰਤੀ ਅਤੇ ਚੋਣ ਦੇ ਜੋੜਾਂ ਲਈ ਕਤਾਰ ਸੀਮਾ
+
+en: Time after the last key press before a filter is applied
+pa: ਆਖਰੀ ਕੁੰਜੀ ਦਬਾਉਣ ਤੋਂ ਬਾਅਦ ਫਿਲਟਰ ਲਾਗੂ ਹੋਣ ਤੱਕ ਦਾ ਸਮਾਂ
+
+en: Toolbar style:
+pa: ਟੂਲਬਾਰ ਸ਼ੈਲੀ:
+
+en: Turn on foreign key checks when a database is opened
+pa: ਡਾਟਾਬੇਸ ਖੋਲ੍ਹਣ 'ਤੇ ਫੌਰਨ ਕੁੰਜੀ ਜਾਂਚਾਂ ਚਾਲੂ ਕਰੋ
+
+en: Underline the part of the SQL that caused an error
+pa: SQL ਦੇ ਉਸ ਹਿੱਸੇ ਹੇਠਾਂ ਲਕੀਰ ਲਗਾਓ ਜਿਸ ਕਾਰਨ ਗਲਤੀ ਹੋਈ
+
+en: Use Ctrl+Shift+1 … 9 to open recent files read-only
+pa: ਹਾਲੀਆ ਫ਼ਾਈਲਾਂ ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ ਖੋਲ੍ਹਣ ਲਈ Ctrl+Shift+1 … 9 ਵਰਤੋ
+
+en: Indent with tab characters
+pa: ਟੈਬ ਅੱਖਰਾਂ ਨਾਲ ਇੰਡੈਂਟ ਕਰੋ
+
+en: When off, the Tab key inserts spaces up to the next tab stop
+pa: ਬੰਦ ਹੋਣ 'ਤੇ, Tab ਕੁੰਜੀ ਅਗਲੇ ਟੈਬ ਸਟਾਪ ਤੱਕ ਖਾਲੀ ਥਾਂਵਾਂ ਪਾਉਂਦੀ ਹੈ
+
+en: When read-only, refresh on changed file
+pa: ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ ਹੋਣ 'ਤੇ, ਬਦਲੀ ਫ਼ਾਈਲ 'ਤੇ ਤਾਜ਼ਾ ਕਰੋ
+
+en: Wrap lines
+pa: ਲਾਈਨਾਂ ਲਪੇਟੋ
+
+en: Write it before an operator character to search for that character, e.g. \\=1
+pa: ਉਸ ਅੱਖਰ ਨੂੰ ਲੱਭਣ ਲਈ ਇਸਨੂੰ ਕਿਸੇ ਓਪਰੇਟਰ ਅੱਖਰ ਤੋਂ ਪਹਿਲਾਂ ਲਿਖੋ, ਜਿਵੇਂ \\=1
+
+en: [Square brackets]
+pa: [ਵਰਗ ਬਰੈਕਟ]
+
+en: `Grave accents`
+pa: `ਗ੍ਰੇਵ ਐਕਸੈਂਟ`
+
+en: {kind}: text / background colour
+pa: {kind}: ਟੈਕਸਟ / ਪਿਛੋਕੜ ਦਾ ਰੰਗ
+
+# --- Database Structure and DB Schema dock ---
+
+en: Browsables
+pa: ਬ੍ਰਾਊਜ਼ ਕਰਨਯੋਗ
+
+en: Clipboard/Drop Options
+pa: ਕਲਿੱਪਬੋਰਡ/ਸੁੱਟਣ ਦੇ ਵਿਕਲਪ
+
+en: Copy as set in Clipboard/Drop Options
+pa: ਕਲਿੱਪਬੋਰਡ/ਸੁੱਟਣ ਦੇ ਵਿਕਲਪਾਂ ਅਨੁਸਾਰ ਕਾਪੀ ਕਰੋ
+
+en: Edit Index {name}
+pa: ਇੰਡੈਕਸ {name} ਸੋਧੋ
+
+en: Edit Trigger {name}
+pa: ਟ੍ਰਿਗਰ {name} ਸੋਧੋ
+
+en: Edit View {name}
+pa: ਵਿਊ {name} ਸੋਧੋ
+
+en: Edit the statements and execute them to change the object.
+pa: ਆਬਜੈਕਟ ਨੂੰ ਬਦਲਣ ਲਈ ਕਥਨਾਂ ਨੂੰ ਸੋਧੋ ਅਤੇ ਚਲਾਓ।
+
+en: Enquoted Names
+pa: ਕੋਟਸ ਵਿੱਚ ਨਾਮ
+
+en: INSERT Statement
+pa: INSERT ਕਥਨ
+
+en: Just Names
+pa: ਸਿਰਫ਼ ਨਾਮ
+
+en: Modify Index
+pa: ਇੰਡੈਕਸ ਸੋਧੋ
+
+en: Modify Trigger
+pa: ਟ੍ਰਿਗਰ ਸੋਧੋ
+
+en: Modify View
+pa: ਵਿਊ ਸੋਧੋ
+
+en: Print the structure of the database (Ctrl+P)
+pa: ਡਾਟਾਬੇਸ ਦਾ ਢਾਂਚਾ ਛਾਪੋ (Ctrl+P)
+
+en: Printing is available in the Database Structure, Browse Data and Execute SQL tabs.
+pa: ਛਪਾਈ ਡਾਟਾਬੇਸ ਢਾਂਚਾ, ਡਾਟਾ ਬ੍ਰਾਊਜ਼ ਕਰੋ ਅਤੇ SQL ਚਲਾਓ ਟੈਬਾਂ ਵਿੱਚ ਉਪਲਬਧ ਹੈ।
+
+en: Qualified Names
+pa: ਪੂਰੇ ਨਾਮ
+
+en: Reload the database structure (F5)
+pa: ਡਾਟਾਬੇਸ ਢਾਂਚਾ ਦੁਬਾਰਾ ਲੋਡ ਕਰੋ (F5)
+
+en: SELECT Statement
+pa: SELECT ਕਥਨ
+
+en: Write names in quotes
+pa: ਨਾਮ ਕੋਟਸ ਵਿੱਚ ਲਿਖੋ
+
+en: Write names with their table (and database)
+pa: ਨਾਮ ਉਹਨਾਂ ਦੇ ਟੇਬਲ (ਅਤੇ ਡਾਟਾਬੇਸ) ਸਮੇਤ ਲਿਖੋ
+
+# --- Dialogs: import, export, index, compact ---
+
+en: Abort import
+pa: ਆਯਾਤ ਰੋਕੋ
+
+en: Add expression column
+pa: ਸਮੀਕਰਨ ਕਾਲਮ ਜੋੜੋ
+
+en: Advanced
+pa: ਉੱਨਤ
+
+en: An expression column must not contain ';'.
+pa: ਸਮੀਕਰਨ ਕਾਲਮ ਵਿੱਚ ';' ਨਹੀਂ ਹੋਣਾ ਚਾਹੀਦਾ।
+
+en: File to import
+pa: ਇੰਪੋਰਟ ਕਰਨ ਵਾਲੀ ਫਾਈਲ
+
+en: Name of the file to write
+pa: ਲਿਖੀ ਜਾਣ ਵਾਲੀ ਫਾਈਲ ਦਾ ਨਾਂ
+
+en: Conflict strategy:
+pa: ਟਕਰਾਅ ਰਣਨੀਤੀ:
+
+en: Data type detection
+pa: ਡਾਟਾ ਕਿਸਮ ਦੀ ਪਛਾਣ
+
+en: Import the SQL file into a new database file?\nChoose No to run it on the database that is open now.
+pa: ਕੀ SQL ਫਾਈਲ ਨੂੰ ਨਵੀਂ ਡਾਟਾਬੇਸ ਫਾਈਲ ਵਿੱਚ ਇੰਪੋਰਟ ਕਰਨਾ ਹੈ?\nਇਸ ਸਮੇਂ ਖੁੱਲ੍ਹੇ ਡਾਟਾਬੇਸ ਉੱਤੇ ਚਲਾਉਣ ਲਈ ਨਹੀਂ ਚੁਣੋ।
+
+en: Encoding:
+pa: ਐਨਕੋਡਿੰਗ:
+
+en: Stop when a value is missing
+pa: ਜਦੋਂ ਕੋਈ ਮੁੱਲ ਗੁੰਮ ਹੋਵੇ ਤਾਂ ਰੁਕੋ
+
+en: File {file} already exists. Please choose a different name.
+pa: ਫ਼ਾਈਲ {file} ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੋਈ ਵੱਖਰਾ ਨਾਮ ਚੁਣੋ।
+
+en: Ignore default values
+pa: ਡਿਫਾਲਟ ਮੁੱਲਾਂ ਨੂੰ ਅਣਡਿੱਠਾ ਕਰੋ
+
+en: Ignore row
+pa: ਕਤਾਰ ਨੂੰ ਅਣਡਿੱਠਾ ਕਰੋ
+
+en: Index an SQL expression instead of a column
+pa: ਕਾਲਮ ਦੀ ਬਜਾਏ ਇੱਕ SQL ਸਮੀਕਰਨ ਨੂੰ ਇੰਡੈਕਸ ਕਰੋ
+
+en: Missing value for the NOT NULL column '{column}' in line {line}.
+pa: ਲਾਈਨ {line} ਵਿੱਚ NOT NULL ਕਾਲਮ '{column}' ਲਈ ਮੁੱਲ ਗੁੰਮ ਹੈ।
+
+en: Several rows in each INSERT (VALUES lists)
+pa: ਹਰ INSERT ਵਿੱਚ ਕਈ ਕਤਾਰਾਂ (VALUES ਸੂਚੀਆਂ)
+
+en: Other
+pa: ਹੋਰ
+
+en: Please write or revert the changes of the open database first.
+pa: ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਖੁੱਲ੍ਹੇ ਡਾਟਾਬੇਸ ਦੇ ਬਦਲਾਅ ਲਿਖੋ ਜਾਂ ਵਾਪਸ ਲਓ।
+
+en: Read numbers with a decimal comma, like 1 234,5
+pa: ਦਸ਼ਮਲਵ ਕੌਮੇ ਵਾਲੇ ਨੰਬਰ ਪੜ੍ਹੋ, ਜਿਵੇਂ 1 234,5
+
+en: Remove this expression column
+pa: ਇਹ ਸਮੀਕਰਨ ਕਾਲਮ ਹਟਾਓ
+
+en: Replace existing row
+pa: ਮੌਜੂਦਾ ਕਤਾਰ ਬਦਲੋ
+
+en: Replace non-alphanumeric characters in column names
+pa: ਕਾਲਮ ਨਾਵਾਂ ਵਿੱਚ ਗੈਰ-ਅੱਖਰ-ਅੰਕੀ ਅੱਖਰ ਬਦਲੋ
+
+en: Select the databases to compact:
+pa: ਸੰਖੇਪ ਕਰਨ ਲਈ ਡਾਟਾਬੇਸ ਚੁਣੋ:
+
+en: Stop the import at an empty field of a NOT NULL column without default value
+pa: ਡਿਫਾਲਟ ਮੁੱਲ ਤੋਂ ਬਿਨਾਂ NOT NULL ਕਾਲਮ ਦੇ ਖਾਲੀ ਫੀਲਡ 'ਤੇ ਆਯਾਤ ਰੋਕੋ
+
+en: The file is too large to be converted from its encoding.
+pa: ਫ਼ਾਈਲ ਆਪਣੀ ਐਨਕੋਡਿੰਗ ਤੋਂ ਬਦਲਣ ਲਈ ਬਹੁਤ ਵੱਡੀ ਹੈ।
+
+en: Use INTEGER and REAL for columns with numbers; when off, all columns of a new table are TEXT
+pa: ਨੰਬਰਾਂ ਵਾਲੇ ਕਾਲਮਾਂ ਲਈ INTEGER ਅਤੇ REAL ਵਰਤੋ; ਬੰਦ ਹੋਣ 'ਤੇ, ਨਵੇਂ ਟੇਬਲ ਦੇ ਸਾਰੇ ਕਾਲਮ TEXT ਹੁੰਦੇ ਹਨ
+
+en: Read numbers in the local format
+pa: ਨੰਬਰਾਂ ਨੂੰ ਸਥਾਨਕ ਫਾਰਮੈਟ ਵਿੱਚ ਪੜ੍ਹੋ
+
+en: Compacting writes all pending changes to the database first.
+pa: ਸੰਖੇਪ ਕਰਨਾ ਪਹਿਲਾਂ ਸਾਰੀਆਂ ਬਾਕੀ ਤਬਦੀਲੀਆਂ ਡਾਟਾਬੇਸ ਵਿੱਚ ਲਿਖਦਾ ਹੈ।
+
+en: When importing into an existing table, empty fields stay empty instead of getting the default value of the column
+pa: ਮੌਜੂਦਾ ਟੇਬਲ ਵਿੱਚ ਆਯਾਤ ਕਰਦੇ ਸਮੇਂ, ਖਾਲੀ ਫੀਲਡ ਕਾਲਮ ਦਾ ਡਿਫਾਲਟ ਮੁੱਲ ਲੈਣ ਦੀ ਬਜਾਏ ਖਾਲੀ ਰਹਿੰਦੇ ਹਨ
+
+en: expression, e.g. lower(name)
+pa: ਸਮੀਕਰਨ, ਜਿਵੇਂ lower(name)
+
+# --- Edit Database Cell additions ---
+
+en: Copy Hex and Characters
+pa: ਹੈਕਸ ਅਤੇ ਅੱਖਰ ਕਾਪੀ ਕਰੋ
+
+en: Editing row={row}, column={column}
+pa: ਸੋਧ ਜਾਰੀ: ਕਤਾਰ={row}, ਕਾਲਮ={column}
+
+en: Evaluation
+pa: ਮੁਲਾਂਕਣ
+
+en: Fit to window
+pa: ਵਿੰਡੋ ਵਿੱਚ ਫਿੱਟ ਕਰੋ
+
+en: Open in default application
+pa: ਡਿਫਾਲਟ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਖੋਲ੍ਹੋ
+
+en: Original size
+pa: ਅਸਲ ਆਕਾਰ
+
+en: RTL Text
+pa: RTL ਟੈਕਸਟ
+
+en: Save file reference…
+pa: ਫ਼ਾਈਲ ਹਵਾਲਾ ਸੰਭਾਲੋ…
+
+en: Store the name of a file in this cell instead of its contents
+pa: ਇਸ ਸੈੱਲ ਵਿੱਚ ਫ਼ਾਈਲ ਦੀ ਸਮੱਗਰੀ ਦੀ ਬਜਾਏ ਉਸਦਾ ਨਾਮ ਸਟੋਰ ਕਰੋ
+
+en: The cell editor contains data that has not been applied to the database yet.\nDo you want to apply the edited data to the cell it came from?
+pa: ਸੈੱਲ ਸੰਪਾਦਕ ਵਿੱਚ ਅਜਿਹਾ ਡਾਟਾ ਹੈ ਜੋ ਅਜੇ ਡਾਟਾਬੇਸ 'ਤੇ ਲਾਗੂ ਨਹੀਂ ਕੀਤਾ ਗਿਆ।\nਕੀ ਤੁਸੀਂ ਸੋਧਿਆ ਡਾਟਾ ਉਸ ਸੈੱਲ 'ਤੇ ਲਾਗੂ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ ਜਿੱਥੋਂ ਇਹ ਆਇਆ ਸੀ?
+
+en: The data is not valid. Do you really want to apply it to the cell?
+pa: ਡਾਟਾ ਵੈਧ ਨਹੀਂ ਹੈ। ਕੀ ਤੁਸੀਂ ਸੱਚਮੁੱਚ ਇਸਨੂੰ ਸੈੱਲ 'ਤੇ ਲਾਗੂ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?
+
+en: The expression could not be evaluated: {e}
+pa: ਸਮੀਕਰਨ ਦਾ ਮੁਲਾਂਕਣ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ: {e}
+
+en: The cell editor has changes that are not applied
+pa: ਸੈੱਲ ਐਡੀਟਰ ਵਿੱਚ ਲਾਗੂ ਨਾ ਕੀਤੀਆਂ ਤਬਦੀਲੀਆਂ ਹਨ
+
+en: Zoom
+pa: ਜ਼ੂਮ
+
+# --- Plot dock additions ---
+
+en: Automatic
+pa: ਆਟੋਮੈਟਿਕ
+
+en: BMP image
+pa: BMP ਚਿੱਤਰ
+
+en: Bars of a label X axis are stacked instead of side by side
+pa: ਲੇਬਲ X ਧੁਰੇ ਦੀਆਂ ਪੱਟੀਆਂ ਨਾਲ-ਨਾਲ ਦੀ ਬਜਾਏ ਇੱਕ ਦੂਜੇ ਉੱਤੇ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ ਹਨ
+
+en: Date/Time
+pa: ਮਿਤੀ/ਸਮਾਂ
+
+en: Fixed number format
+pa: ਸਥਿਰ ਨੰਬਰ ਫਾਰਮੈਟ
+
+en: JPEG image
+pa: JPEG ਚਿੱਤਰ
+
+en: Label
+pa: ਲੇਬਲ
+
+en: Logarithmic scale (X)
+pa: ਲਘੂਗਣਕੀ ਪੈਮਾਨਾ (X)
+
+en: Logarithmic scale (Y)
+pa: ਲਘੂਗਣਕੀ ਪੈਮਾਨਾ (Y)
+
+en: Numeric
+pa: ਸੰਖਿਆਤਮਕ
+
+en: Open the plot as an image to print it
+pa: ਛਾਪਣ ਲਈ ਪਲਾਟ ਨੂੰ ਚਿੱਤਰ ਵਜੋਂ ਖੋਲ੍ਹੋ
+
+en: Show legend
+pa: ਲੀਜੈਂਡ ਦਿਖਾਓ
+
+en: Stacked bars
+pa: ਢੇਰ ਪੱਟੀਆਂ
+
+en: Write the axis numbers without abbreviations
+pa: ਧੁਰੇ ਦੇ ਨੰਬਰ ਸੰਖੇਪ ਰੂਪਾਂ ਤੋਂ ਬਿਨਾਂ ਲਿਖੋ
+
+en: X axis:
+pa: X ਧੁਰਾ:
+
+# --- Browse Data grid additions ---
+
+en: Align Left
+pa: ਖੱਬੇ ਇਕਸਾਰ ਕਰੋ
+
+en: Align Right
+pa: ਸੱਜੇ ਇਕਸਾਰ ਕਰੋ
+
+en: 16-byte GUID to text
+pa: 16-ਬਾਈਟ GUID ਤੋਂ ਟੈਕਸਟ
+
+en: Bold (Ctrl+B)
+pa: ਮੋਟਾ (Ctrl+B)
+
+en: Center Horizontally
+pa: ਲੇਟਵੇਂ ਵਿਚਕਾਰ ਕਰੋ
+
+en: Remove All Conditional Formats
+pa: ਸਾਰੇ ਸ਼ਰਤੀਆ ਫਾਰਮੈਟ ਹਟਾਓ
+
+en: Copy column name
+pa: ਕਾਲਮ ਦਾ ਨਾਮ ਕਾਪੀ ਕਰੋ
+
+en: Equal to
+pa: ਬਰਾਬਰ
+
+en: Hide Columns
+pa: ਕਾਲਮ ਲੁਕਾਓ
+
+en: In range
+pa: ਸੀਮਾ ਵਿੱਚ
+
+en: Is NULL
+pa: NULL ਹੈ
+
+en: Is empty
+pa: ਖਾਲੀ ਹੈ
+
+en: Is not NULL
+pa: NULL ਨਹੀਂ ਹੈ
+
+en: Is not empty
+pa: ਖਾਲੀ ਨਹੀਂ ਹੈ
+
+en: Opening '{value}'…
+pa: '{value}' ਖੋਲ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ…
+
+en: Select column
+pa: ਕਾਲਮ ਚੁਣੋ
+
+en: Set Filter Expression
+pa: ਫਿਲਟਰ ਸਮੀਕਰਨ ਸੈੱਟ ਕਰੋ
+
+en: Underline (Ctrl+U)
+pa: ਹੇਠਾਂ ਲਕੀਰ (Ctrl+U)
+
+en: Base a Conditional Format on This
+pa: ਇਸ ਉੱਤੇ ਅਧਾਰਤ ਸ਼ਰਤੀਆ ਫਾਰਮੈਟ ਬਣਾਓ
+
+en: Value is not a valid URL or filename: {value}
+pa: ਮੁੱਲ ਵੈਧ URL ਜਾਂ ਫ਼ਾਈਲ ਨਾਮ ਨਹੀਂ ਹੈ: {value}
+
+en: Microseconds since 1601 to date
+pa: 1601 ਤੋਂ ਬਾਅਦ ਦੇ ਮਾਈਕ੍ਰੋਸਕਿੰਟਾਂ ਤੋਂ ਮਿਤੀ
+
+en: Microseconds since 1601 to local time
+pa: 1601 ਤੋਂ ਬਾਅਦ ਦੇ ਮਾਈਕ੍ਰੋਸਕਿੰਟਾਂ ਤੋਂ ਸਥਾਨਕ ਸਮਾਂ
+
+# --- Foreign key values ---
+
+en: No matching value
+pa: ਕੋਈ ਮੇਲ ਖਾਂਦਾ ਮੁੱਲ ਨਹੀਂ
+
+# --- Unlock view editing ---
+
+en: Edit this view, using this column to identify the rows. The view needs INSTEAD OF triggers.
+pa: ਇਹ ਵਿਊ ਸੋਧੋ, ਕਤਾਰਾਂ ਦੀ ਪਛਾਣ ਲਈ ਇਹ ਕਾਲਮ ਵਰਤ ਕੇ। ਵਿਊ ਨੂੰ INSTEAD OF ਟ੍ਰਿਗਰਾਂ ਦੀ ਲੋੜ ਹੈ।
+
+en: Lock view editing
+pa: ਵਿਊ ਸੋਧਣਾ ਲੌਕ ਕਰੋ
+
+en: The view can be edited now; rows are identified by '{key}'. Editing needs INSTEAD OF triggers on the view.
+pa: ਵਿਊ ਹੁਣ ਸੋਧਿਆ ਜਾ ਸਕਦਾ ਹੈ; ਕਤਾਰਾਂ ਦੀ ਪਛਾਣ '{key}' ਦੁਆਰਾ ਹੁੰਦੀ ਹੈ। ਸੋਧਣ ਲਈ ਵਿਊ ਉੱਤੇ INSTEAD OF ਟ੍ਰਿਗਰ ਚਾਹੀਦੇ ਹਨ।
+
+en: Unlock view editing
+pa: ਵਿਊ ਸੋਧਣਾ ਅਨਲੌਕ ਕਰੋ
+
+# --- Find All ---
+
+en: Find All
+pa: ਸਭ ਲੱਭੋ
+
+en: Mark all matches
+pa: ਸਾਰੇ ਮੇਲ ਚਿੰਨ੍ਹਿਤ ਕਰੋ
+
+en: {n} found
+pa: {n} ਲੱਭੇ
+
+# --- Font sizes, Sort Keys, reloading SQL files ---
+
+en: Font size:
+pa: ਫੌਂਟ ਆਕਾਰ:
+
+en: Ignore any external change of the file without asking
+pa: ਫ਼ਾਈਲ ਦੇ ਕਿਸੇ ਵੀ ਬਾਹਰੀ ਬਦਲਾਅ ਨੂੰ ਬਿਨਾਂ ਪੁੱਛੇ ਅਣਡਿੱਠਾ ਕਰੋ
+
+en: Asking resumes once the file is changed and saved.
+pa: ਫਾਈਲ ਬਦਲਣ ਅਤੇ ਸੰਭਾਲਣ ਤੋਂ ਬਾਅਦ ਫਿਰ ਪੁੱਛਿਆ ਜਾਵੇਗਾ।
+
+en: No to All
+pa: ਸਭ ਲਈ ਨਹੀਂ
+
+en: Reload the file on any external change without asking
+pa: ਕਿਸੇ ਵੀ ਬਾਹਰੀ ਬਦਲਾਅ 'ਤੇ ਫ਼ਾਈਲ ਬਿਨਾਂ ਪੁੱਛੇ ਦੁਬਾਰਾ ਲੋਡ ਕਰੋ
+
+en: Sort Keys
+pa: ਕੁੰਜੀਆਂ ਛਾਂਟੋ
+
+en: Sort the keys of JSON objects when the data is formatted
+pa: ਡਾਟਾ ਫਾਰਮੈਟ ਹੋਣ 'ਤੇ JSON ਆਬਜੈਕਟਾਂ ਦੀਆਂ ਕੁੰਜੀਆਂ ਛਾਂਟੋ
+
+en: Use an own font size
+pa: ਆਪਣਾ ਫੌਂਟ ਆਕਾਰ ਵਰਤੋ
+
+en: Yes to All
+pa: ਸਭ ਲਈ ਹਾਂ
+
+# --- Several CSV files ---
+
+en: Each file is imported into a table named after it
+pa: ਹਰ ਫ਼ਾਈਲ ਉਸਦੇ ਨਾਮ ਵਾਲੇ ਟੇਬਲ ਵਿੱਚ ਆਯਾਤ ਕੀਤੀ ਜਾਂਦੀ ਹੈ
+
+en: Import each file into a table named after it
+pa: ਹਰ ਫ਼ਾਈਲ ਨੂੰ ਉਸਦੇ ਨਾਮ ਵਾਲੇ ਟੇਬਲ ਵਿੱਚ ਆਯਾਤ ਕਰੋ
+
+en: Imported {n} rows from {files} files.
+pa: {files} ਫ਼ਾਈਲਾਂ ਤੋਂ {n} ਕਤਾਰਾਂ ਆਯਾਤ ਕੀਤੀਆਂ।
+
+en: Match Similar
+pa: ਮਿਲਦੀਆਂ-ਜੁਲਦੀਆਂ ਚੁਣੋ
+
+en: Select the files with the same columns as the shown one
+pa: ਦਿਖਾਈ ਗਈ ਫ਼ਾਈਲ ਵਾਲੇ ਕਾਲਮਾਂ ਵਾਲੀਆਂ ਫ਼ਾਈਲਾਂ ਚੁਣੋ
+
+en: Separate tables
+pa: ਵੱਖਰੇ ਟੇਬਲ
+
+# --- Row heights ---
+
+en: Fit row heights to contents
+pa: ਕਤਾਰਾਂ ਦੀ ਉਚਾਈ ਸਮੱਗਰੀ ਅਨੁਸਾਰ ਕਰੋ
+
+en: Make the rows tall enough for values with several lines
+pa: ਕਤਾਰਾਂ ਨੂੰ ਕਈ ਲਾਈਨਾਂ ਵਾਲੇ ਮੁੱਲਾਂ ਲਈ ਕਾਫ਼ੀ ਉੱਚਾ ਬਣਾਓ
+
+# --- Plot: Date, Time and PDF ---
+
+en: Date
+pa: ਮਿਤੀ
+
+en: PDF document
+pa: PDF ਦਸਤਾਵੇਜ਼
+
+en: Time
+pa: ਸਮਾਂ
+
+# --- Edit Index ---
+
+en: Edit Index Definition
+pa: ਇੰਡੈਕਸ ਪਰਿਭਾਸ਼ਾ ਸੋਧੋ
+
+en: Index '{name}' changed.
+pa: ਇੰਡੈਕਸ '{name}' ਬਦਲਿਆ ਗਿਆ।
+
+en: Move down
+pa: ਹੇਠਾਂ ਲਿਜਾਓ
+
+en: Move up
+pa: ਉੱਪਰ ਲਿਜਾਓ
+
+# --- Selection only ---
+
+en: Search and replace only in the text that was selected when this was checked
+pa: ਸਿਰਫ਼ ਉਸ ਟੈਕਸਟ ਵਿੱਚ ਲੱਭੋ ਅਤੇ ਬਦਲੋ ਜੋ ਇਸਨੂੰ ਚੁਣਨ ਵੇਲੇ ਚੁਣਿਆ ਹੋਇਆ ਸੀ
+
+en: Select the text to search in first.
+pa: ਪਹਿਲਾਂ ਖੋਜਣ ਲਈ ਟੈਕਸਟ ਚੁਣੋ।
+
+en: Selection only
+pa: ਸਿਰਫ਼ ਚੋਣ
+
+# --- Printing cell images ---
+
+en: Text is printed from the web browser; images are opened in the image viewer to print them
+pa: ਟੈਕਸਟ ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ ਤੋਂ ਛਾਪਿਆ ਜਾਂਦਾ ਹੈ; ਚਿੱਤਰਾਂ ਨੂੰ ਛਾਪਣ ਲਈ ਚਿੱਤਰ ਦਰਸ਼ਕ ਵਿੱਚ ਖੋਲ੍ਹਿਆ ਜਾਂਦਾ ਹੈ
+
+# --- Word wrap in cells ---
+
+en: Wrap long text in cells
+pa: ਸੈੱਲਾਂ ਵਿੱਚ ਲੰਮਾ ਟੈਕਸਟ ਲਪੇਟੋ
+
+en: Long text in a cell continues on the next line.
+pa: ਸੈੱਲ ਵਿੱਚ ਲੰਮਾ ਟੈਕਸਟ ਅਗਲੀ ਲਾਈਨ ਉੱਤੇ ਜਾਰੀ ਰਹਿੰਦਾ ਹੈ।
+
+# --- Wrap around in the SQL find bar ---
+
+en: Wrap around
+pa: ਮੁੜ ਸ਼ੁਰੂ ਤੋਂ
+
+en: At the end of the text, continue searching from the other end
+pa: ਟੈਕਸਟ ਦੇ ਅੰਤ ਉੱਤੇ, ਦੂਜੇ ਸਿਰੇ ਤੋਂ ਖੋਜ ਜਾਰੀ ਰੱਖੋ
+
+# --- CSV export: other line ends ---
+
+en: The characters written at the end of each line
+pa: ਹਰ ਲਾਈਨ ਦੇ ਅੰਤ ਵਿੱਚ ਲਿਖੇ ਜਾਣ ਵਾਲੇ ਅੱਖਰ
+
+# --- Export SQL: Keep original CREATE statements ---
+
+en: Write CREATE statements as stored
+pa: CREATE ਸਟੇਟਮੈਂਟਾਂ ਜਿਵੇਂ ਸੰਭਾਲੀਆਂ ਹਨ ਉਵੇਂ ਲਿਖੋ
+
+en: Write the statements as they were written when the objects were created (with comments) instead of in DB Viewer's layout
+pa: ਕਥਨਾਂ ਨੂੰ DB Viewer ਦੇ ਲੇਆਉਟ ਦੀ ਬਜਾਏ ਉਸੇ ਤਰ੍ਹਾਂ ਲਿਖੋ ਜਿਵੇਂ ਉਹ ਆਬਜੈਕਟ ਬਣਾਉਣ ਵੇਲੇ ਲਿਖੇ ਗਏ ਸਨ (ਟਿੱਪਣੀਆਂ ਸਮੇਤ)
+
+# --- Plot: axis type per column ---
+
+en: Axis Type
+pa: ਧੁਰੇ ਦੀ ਕਿਸਮ
+
+en: Only columns with numbers can be plotted on a Y axis
+pa: Y ਧੁਰੇ 'ਤੇ ਸਿਰਫ਼ ਨੰਬਰਾਂ ਵਾਲੇ ਕਾਲਮ ਪਲਾਟ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ
+
+# --- Custom display format checks ---
+
+en: Custom display format must contain a function call applied to {column}
+pa: ਕਸਟਮ ਡਿਸਪਲੇ ਫਾਰਮੈਟ ਵਿੱਚ {column} 'ਤੇ ਲਾਗੂ ਫੰਕਸ਼ਨ ਕਾਲ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ
+
+en: Custom display format must return only one column but it returned {n}.
+pa: ਕਸਟਮ ਡਿਸਪਲੇ ਫਾਰਮੈਟ ਨੂੰ ਸਿਰਫ਼ ਇੱਕ ਕਾਲਮ ਵਾਪਸ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ ਪਰ ਇਸਨੇ {n} ਵਾਪਸ ਕੀਤੇ।
+
+en: Error in custom display format. Message from database engine:\n\n{e}
+pa: ਕਸਟਮ ਡਿਸਪਲੇ ਫਾਰਮੈਟ ਵਿੱਚ ਗਲਤੀ। ਡਾਟਾਬੇਸ ਇੰਜਣ ਦਾ ਸੁਨੇਹਾ:\n\n{e}
+
+# --- Find and Replace dialog (Execute SQL) ---
+
+en: Find and Replace
+pa: ਲੱਭੋ ਅਤੇ ਬਦਲੋ
+
+en: Find text:
+pa: ਟੈਕਸਟ ਲੱਭੋ:
+
+en: Replace with:
+pa: ਇਸ ਨਾਲ ਬਦਲੋ:
+
+en: Match exact case
+pa: ਕੇਸ ਸਟੀਕ ਮਿਲਾਓ
+
+en: Whole words only
+pa: ਸਿਰਫ਼ ਪੂਰੇ ਸ਼ਬਦ
+
+en: Search backwards
+pa: ਪਿੱਛੇ ਵੱਲ ਖੋਜੋ
+
+en: Search towards the start of the text instead of towards the end
+pa: ਟੈਕਸਟ ਦੇ ਅੰਤ ਦੀ ਬਜਾਏ ਸ਼ੁਰੂ ਵੱਲ ਖੋਜੋ
+
+en: When checked, the pattern to find is searched only in the current selection.
+pa: ਚੁਣੇ ਜਾਣ 'ਤੇ, ਲੱਭਣ ਵਾਲਾ ਪੈਟਰਨ ਸਿਰਫ਼ ਮੌਜੂਦਾ ਚੋਣ ਵਿੱਚ ਖੋਜਿਆ ਜਾਂਦਾ ਹੈ।
+
+en: Use regular expressions
+pa: ਰੈਗੂਲਰ ਐਕਸਪ੍ਰੈਸ਼ਨ ਵਰਤੋ
+
+en: Find Next
+pa: ਅਗਲਾ ਲੱਭੋ
+
+en: Go to the next match after the cursor (or before it, when searching backwards)
+pa: ਕਰਸਰ ਤੋਂ ਬਾਅਦ ਅਗਲੇ ਮੇਲ ਉੱਤੇ ਜਾਓ (ਜਾਂ ਪਿੱਛੇ ਖੋਜਣ ਵੇਲੇ ਉਸ ਤੋਂ ਪਹਿਲਾਂ)
+
+en: Mark every match in the text
+pa: ਟੈਕਸਟ ਵਿੱਚ ਹਰ ਮੇਲ ਉੱਤੇ ਨਿਸ਼ਾਨ ਲਾਓ
+
+en: Replace every match in the text
+pa: ਟੈਕਸਟ ਵਿੱਚ ਹਰ ਮੇਲ ਬਦਲੋ
+
+# --- Collation needed ---
+
+en: Ask before creating unknown collations
+pa: ਅਣਜਾਣ ਕੋਲੇਸ਼ਨ ਬਣਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਪੁੱਛੋ
+
+en: A database can need a collation function that DB Viewer does not know; it can then be replaced by a simple text comparison
+pa: ਡਾਟਾਬੇਸ ਨੂੰ ਅਜਿਹੇ ਕੋਲੇਸ਼ਨ ਫੰਕਸ਼ਨ ਦੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ ਜਿਸਨੂੰ DB Viewer ਨਹੀਂ ਜਾਣਦਾ; ਫਿਰ ਇਸਦੀ ਥਾਂ ਸਧਾਰਨ ਟੈਕਸਟ ਤੁਲਨਾ ਵਰਤੀ ਜਾ ਸਕਦੀ ਹੈ
+
+en: Collation needed! Proceed?
+pa: ਕੋਲੇਸ਼ਨ ਦੀ ਲੋੜ ਹੈ! ਜਾਰੀ ਰੱਖਣਾ ਹੈ?
+
+en: A table in this database requires a special collation function '{name}' that this application can't provide without further knowledge.\nIf you choose to proceed, be aware bad things can happen to your database.\nCreate a backup!
+pa: ਇਸ ਡਾਟਾਬੇਸ ਦੇ ਇੱਕ ਟੇਬਲ ਨੂੰ ਇੱਕ ਵਿਸ਼ੇਸ਼ ਕੋਲੇਸ਼ਨ ਫੰਕਸ਼ਨ '{name}' ਦੀ ਲੋੜ ਹੈ ਜੋ ਇਹ ਐਪਲੀਕੇਸ਼ਨ ਹੋਰ ਜਾਣਕਾਰੀ ਤੋਂ ਬਿਨਾਂ ਪ੍ਰਦਾਨ ਨਹੀਂ ਕਰ ਸਕਦੀ।\nਜੇ ਤੁਸੀਂ ਜਾਰੀ ਰੱਖਣਾ ਚੁਣਦੇ ਹੋ, ਤਾਂ ਧਿਆਨ ਰੱਖੋ ਕਿ ਤੁਹਾਡੇ ਡਾਟਾਬੇਸ ਨਾਲ ਕੁਝ ਬੁਰਾ ਹੋ ਸਕਦਾ ਹੈ।\nਬੈਕਅੱਪ ਬਣਾਓ!
+
+en: Yes, and don't ask again
+pa: ਹਾਂ, ਅਤੇ ਫਿਰ ਨਾ ਪੁੱਛੋ
+
+en: Create unknown collations without asking (Preferences > Database)
+pa: ਬਿਨਾਂ ਪੁੱਛੇ ਅਣਜਾਣ ਕੋਲੇਸ਼ਨ ਬਣਾਓ (ਤਰਜੀਹਾਂ > ਡਾਟਾਬੇਸ)
+
+# --- Edit Table: constraint columns ---
+
+en: Available
+pa: ਉਪਲਬਧ
+
+en: Selected
+pa: ਚੁਣੇ ਗਏ
+
+en: Add this column
+pa: ਇਹ ਕਾਲਮ ਜੋੜੋ
+
+en: Remove this column
+pa: ਇਹ ਕਾਲਮ ਹਟਾਓ
+
+# --- Toolbar styles per area ---
+
+en: Main Window
+pa: ਮੁੱਖ ਵਿੰਡੋ
+
+# --- Row count ---
+
+en: determining row count…
+pa: ਕਤਾਰਾਂ ਦੀ ਗਿਣਤੀ ਨਿਰਧਾਰਤ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ…
+
+en: {first} – {last} of ≥ {total}
+pa: {first} – {last} / ≥ {total}
+
+en: {first} – {last} of {total} (clipped at {limit} rows)
+pa: {first} – {last} / {total} ({limit} ਕਤਾਰਾਂ 'ਤੇ ਕੱਟਿਆ ਗਿਆ)
+
+# --- Edit Database Cell: open with ---
+
+en: Open the contents of this cell in the default application; changes saved there can be applied to the cell
+pa: ਇਸ ਸੈੱਲ ਦੀ ਸਮੱਗਰੀ ਡਿਫਾਲਟ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਖੋਲ੍ਹੋ; ਉੱਥੇ ਸੰਭਾਲੇ ਬਦਲਾਅ ਸੈੱਲ 'ਤੇ ਲਾਗੂ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ
+
+en: Open with
+pa: ਇਸ ਨਾਲ ਖੋਲ੍ਹੋ
+
+en: Open the contents of this cell in an application you choose
+pa: ਇਸ ਸੈੱਲ ਦੀ ਸਮੱਗਰੀ ਤੁਹਾਡੀ ਚੁਣੀ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਖੋਲ੍ਹੋ
+
+en: No application for this kind of data
+pa: ਇਸ ਕਿਸਮ ਦੇ ਡਾਟਾ ਲਈ ਕੋਈ ਐਪਲੀਕੇਸ਼ਨ ਨਹੀਂ
+
+en: Other Application
+pa: ਹੋਰ ਐਪਲੀਕੇਸ਼ਨ
+
+en: Open in application
+pa: ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਖੋਲ੍ਹੋ
+
+en: Open the link (http, https, ftp, mailto) or the file named in this cell
+pa: ਇਸ ਸੈੱਲ ਵਿੱਚ ਦਿੱਤਾ ਲਿੰਕ (http, https, ftp, mailto) ਜਾਂ ਫ਼ਾਈਲ ਖੋਲ੍ਹੋ
+
+en: The data of this cell is open in another application. Save it there, then apply it to the cell.
+pa: ਇਸ ਸੈੱਲ ਦਾ ਡਾਟਾ ਕਿਸੇ ਹੋਰ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਖੁੱਲ੍ਹਾ ਹੈ। ਇਸਨੂੰ ਉੱਥੇ ਸੰਭਾਲੋ, ਫਿਰ ਸੈੱਲ 'ਤੇ ਲਾਗੂ ਕਰੋ।
+
+en: Apply Saved Data
+pa: ਸੰਭਾਲਿਆ ਡਾਟਾ ਲਾਗੂ ਕਰੋ
+
+en: Store the file saved in the other application in this cell
+pa: ਹੋਰ ਐਪਲੀਕੇਸ਼ਨ ਵਿੱਚ ਸੰਭਾਲੀ ਫ਼ਾਈਲ ਇਸ ਸੈੱਲ ਵਿੱਚ ਸਟੋਰ ਕਰੋ
+
+en: Keep the cell as it is
+pa: ਸੈੱਲ ਨੂੰ ਜਿਵੇਂ ਹੈ ਰੱਖੋ
+
+en: '{name}' has no program to start.
+pa: '{name}' ਕੋਲ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕੋਈ ਪ੍ਰੋਗਰਾਮ ਨਹੀਂ ਹੈ।
+
+en: Could not start '{name}': {e}
+pa: '{name}' ਸ਼ੁਰੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ: {e}
+
+en: The command of '{name}' has an unclosed quote.
+pa: '{name}' ਦੀ ਕਮਾਂਡ ਵਿੱਚ ਇੱਕ ਬੰਦ ਨਾ ਕੀਤਾ ਕੋਟ ਹੈ।
+
+# --- Display format: geometry ---
+
+en: SpatiaLite geometry as an SVG picture
+pa: SpatiaLite ਜਿਓਮੈਟਰੀ SVG ਤਸਵੀਰ ਵਜੋਂ
+
+# --- Font families ---
+
+en: Font
+pa: ਫੌਂਟ
+
+en: Font:
+pa: ਫੌਂਟ:
+
+en: SQL editor font
+pa: SQL ਸੰਪਾਦਕ ਫੌਂਟ
+
+en: Finding the installed fonts…
+pa: ਸਥਾਪਤ ਫੌਂਟ ਲੱਭੇ ਜਾ ਰਹੇ ਹਨ…
+
+en: Rename Data Browser
+pa: ਡਾਟਾ ਬ੍ਰਾਊਜ਼ਰ ਦਾ ਨਾਮ ਬਦਲੋ
+
+en: Close Data Browser
+pa: ਡਾਟਾ ਬ੍ਰਾਊਜ਼ਰ ਬੰਦ ਕਰੋ
+
+en: Set a new name for the data browser. An empty name shows the table name again.
+pa: ਡਾਟਾ ਬ੍ਰਾਊਜ਼ਰ ਲਈ ਨਵਾਂ ਨਾਮ ਸੈੱਟ ਕਰੋ। ਖਾਲੀ ਨਾਮ ਦੁਬਾਰਾ ਟੇਬਲ ਦਾ ਨਾਮ ਦਿਖਾਉਂਦਾ ਹੈ।
+
+en: The clipboard holds more cells than are selected.\nPaste all of them anyway?
+pa: ਕਲਿੱਪਬੋਰਡ ਵਿੱਚ ਚੁਣੇ ਗਏ ਨਾਲੋਂ ਵੱਧ ਸੈੱਲ ਹਨ।\nਕੀ ਫਿਰ ਵੀ ਸਾਰੇ ਪੇਸਟ ਕਰਨੇ ਹਨ?
+
+en: Add to Filter
+pa: ਫਿਲਟਰ ਵਿੱਚ ਜੋੜੋ
+
+en: Set to NULL
+pa: NULL 'ਤੇ ਸੈੱਟ ਕਰੋ
+
+en: Copy the CREATE statement and, for a table, INSERT statements with its data
+pa: CREATE ਕਥਨ ਅਤੇ, ਟੇਬਲ ਲਈ, ਉਸਦੇ ਡਾਟਾ ਵਾਲੇ INSERT ਕਥਨ ਕਾਪੀ ਕਰੋ
+
+en: Add New Record
+pa: ਨਵਾਂ ਰਿਕਾਰਡ ਜੋੜੋ
+
+en: Replace all the values you typed with the defaults?
+pa: ਕੀ ਤੁਹਾਡੇ ਲਿਖੇ ਸਾਰੇ ਮੁੱਲਾਂ ਨੂੰ ਡਿਫਾਲਟ ਨਾਲ ਬਦਲਣਾ ਹੈ?
+
+en: Auto-increment
+pa: ਆਟੋ-ਵਾਧਾ
+
+en: Type the values of the new row. Bold fields must have a value.
+pa: ਨਵੀਂ ਕਤਾਰ ਦੇ ਮੁੱਲ ਲਿਖੋ। ਗੂੜ੍ਹੇ ਖੇਤਰਾਂ ਵਿੱਚ ਮੁੱਲ ਹੋਣਾ ਲਾਜ਼ਮੀ ਹੈ।
+
+en: Error adding record. Message from database engine:\n\n{e}
+pa: ਰਿਕਾਰਡ ਜੋੜਨ ਵਿੱਚ ਗਲਤੀ। ਡਾਟਾਬੇਸ ਇੰਜਣ ਦਾ ਸੁਨੇਹਾ:\n\n{e}
+
+en: Unique constraint
+pa: ਵਿਲੱਖਣ ਪਾਬੰਦੀ
+
+en: The values of the new row. Default values that are left unchanged are filled in by the database.
+pa: ਨਵੀਂ ਕਤਾਰ ਦੇ ਮੁੱਲ। ਨਾ ਬਦਲੇ ਗਏ ਡਿਫਾਲਟ ਮੁੱਲ ਡਾਟਾਬੇਸ ਭਰਦਾ ਹੈ।
+
+en: Check constraint: {check}
+pa: CHECK ਪਾਬੰਦੀ: {check}
+
+en: Default value: {default}
+pa: ਡਿਫਾਲਟ ਮੁੱਲ: {default}
+
+en: Foreign key: {fk}
+pa: ਫੌਰਨ ਕੁੰਜੀ: {fk}
+
+en: A table with the name '{table}' already exists in schema '{schema}'.
+pa: '{table}' ਨਾਮ ਦਾ ਟੇਬਲ ਸਕੀਮਾ '{schema}' ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ।
+
+en: Choose another database to move the table there, with its indices and triggers
+pa: ਟੇਬਲ ਨੂੰ ਉਸਦੇ ਇੰਡੈਕਸਾਂ ਅਤੇ ਟ੍ਰਿਗਰਾਂ ਸਮੇਤ ਉੱਥੇ ਲਿਜਾਣ ਲਈ ਕੋਈ ਹੋਰ ਡਾਟਾਬੇਸ ਚੁਣੋ
+
+en: The database the table is created in
+pa: ਉਹ ਡਾਟਾਬੇਸ ਜਿਸ ਵਿੱਚ ਟੇਬਲ ਬਣਾਇਆ ਜਾਂਦਾ ਹੈ
+
+en: Import CSV file(s)…
+pa: CSV ਫ਼ਾਈਲ(ਆਂ) ਆਯਾਤ ਕਰੋ…
+
+en: Open a Database or Project
+pa: ਡਾਟਾਬੇਸ ਜਾਂ ਪ੍ਰੋਜੈਕਟ ਖੋਲ੍ਹੋ
+
+en: Select the action to apply to the dropped file(s).\nNote: only 'Import' will process more than one file.
+pa: ਸੁੱਟੀਆਂ ਫ਼ਾਈਲਾਂ 'ਤੇ ਲਾਗੂ ਕਰਨ ਲਈ ਕਾਰਵਾਈ ਚੁਣੋ।\nਨੋਟ: ਸਿਰਫ਼ 'ਆਯਾਤ' ਇੱਕ ਤੋਂ ਵੱਧ ਫ਼ਾਈਲਾਂ 'ਤੇ ਕਾਰਵਾਈ ਕਰੇਗਾ।
+
+en: Opened '{name}' from recent file list
+pa: ਹਾਲੀਆ ਫ਼ਾਈਲਾਂ ਦੀ ਸੂਚੀ ਤੋਂ '{name}' ਖੋਲ੍ਹੀ ਗਈ
+
+en: Opened '{name}' in read-only mode from recent file list
+pa: ਹਾਲੀਆ ਫ਼ਾਈਲਾਂ ਦੀ ਸੂਚੀ ਤੋਂ '{name}' ਸਿਰਫ਼-ਪੜ੍ਹਨ ਮੋਡ ਵਿੱਚ ਖੋਲ੍ਹੀ ਗਈ
+
+en: StepLeft
+pa: ਪੌੜੀ ਖੱਬੇ
+
+en: StepRight
+pa: ਪੌੜੀ ਸੱਜੇ
+
+en: StepCenter
+pa: ਪੌੜੀ ਵਿਚਕਾਰ
+
+en: Disc
+pa: ਡਿਸਕ
+
+en: Star
+pa: ਤਾਰਾ
+
+en: Triangle
+pa: ਤਿਕੋਣ
+
+en: TriangleInverted
+pa: ਉਲਟਾ ਤਿਕੋਣ
+
+en: CrossSquare
+pa: ਕਰਾਸ ਵਾਲਾ ਵਰਗ
+
+en: PlusSquare
+pa: ਪਲੱਸ ਵਾਲਾ ਵਰਗ
+
+en: CrossCircle
+pa: ਕਰਾਸ ਵਾਲਾ ਚੱਕਰ
+
+en: PlusCircle
+pa: ਪਲੱਸ ਵਾਲਾ ਚੱਕਰ
+
+en: Peace
+pa: ਸ਼ਾਂਤੀ ਚਿੰਨ੍ਹ
+
+en: Other (code)
+pa: ਹੋਰ (ਕੋਡ)
+
+en: Other (printable)
+pa: ਹੋਰ (ਛਾਪਣਯੋਗ)
+
+en: The Unicode code of the character, e.g. 9 for a tab
+pa: ਅੱਖਰ ਦਾ ਯੂਨੀਕੋਡ ਕੋਡ, ਜਿਵੇਂ ਟੈਬ ਲਈ 9
+
+en: The data contains too many control characters to read it with this separator or quote character.
+pa: ਡਾਟਾ ਵਿੱਚ ਇਸ ਵੱਖਰਾ ਕਰਨ ਵਾਲੇ ਜਾਂ ਕੋਟ ਅੱਖਰ ਨਾਲ ਪੜ੍ਹਨ ਲਈ ਬਹੁਤ ਜ਼ਿਆਦਾ ਕੰਟਰੋਲ ਅੱਖਰ ਹਨ।
+
+# --- Syntax highlighting and INI settings files ---
+
+en: Syntax highlighting
+pa: ਸਿੰਟੈਕਸ ਹਾਈਲਾਈਟਿੰਗ
+
+en: Context
+pa: ਸੰਦਰਭ
+
+en: Keyword
+pa: ਕੀਵਰਡ
+
+en: Function
+pa: ਫੰਕਸ਼ਨ
+
+en: Comment
+pa: ਟਿੱਪਣੀ
+
+en: Identifier
+pa: ਪਛਾਣਕਰਤਾ
+
+en: String
+pa: ਸਤਰ
+
+en: Current line
+pa: ਮੌਜੂਦਾ ਲਾਈਨ
+
+en: Foreground
+pa: ਅਗਲਾ ਹਿੱਸਾ
+
+en: Selection background
+pa: ਚੋਣ ਦਾ ਪਿਛੋਕੜ
+
+en: Selection foreground
+pa: ਚੋਣ ਦਾ ਅਗਲਾ ਹਿੱਸਾ
+
+en: Highlight
+pa: ਉਜਾਗਰ
+
+en: Use the colour of the application style
+pa: ਐਪਲੀਕੇਸ਼ਨ ਸ਼ੈਲੀ ਦਾ ਰੰਗ ਵਰਤੋ
+
+en: Initialization File (*.ini)
+pa: ਸ਼ੁਰੂਆਤੀ ਫ਼ਾਈਲ (*.ini)
+
+en: Read settings from a file written by Export Settings or from an INI settings file
+pa: ਸੈਟਿੰਗਾਂ ਨਿਰਯਾਤ ਕਰੋ ਦੁਆਰਾ ਲਿਖੀ ਫ਼ਾਈਲ ਜਾਂ INI ਸੈਟਿੰਗ ਫ਼ਾਈਲ ਤੋਂ ਸੈਟਿੰਗਾਂ ਪੜ੍ਹੋ
+
+en: Nothing was changed: the column(s) {columns} only take numbers (type INTEGER or REAL), but the new value is not a number.
+pa: ਕੁਝ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ: ਕਾਲਮ {columns} ਸਿਰਫ਼ ਨੰਬਰ ਲੈਂਦੇ ਹਨ (ਕਿਸਮ INTEGER ਜਾਂ REAL), ਪਰ ਨਵਾਂ ਮੁੱਲ ਨੰਬਰ ਨਹੀਂ ਹੈ।
+
+en: Changing pragmas or compacting first writes all pending changes to the database.\nContinue?
+pa: ਪ੍ਰੈਗਮਾ ਬਦਲਣਾ ਜਾਂ ਸੰਖੇਪ ਕਰਨਾ ਪਹਿਲਾਂ ਸਾਰੀਆਂ ਬਾਕੀ ਤਬਦੀਲੀਆਂ ਡਾਟਾਬੇਸ ਵਿੱਚ ਲਿਖਦਾ ਹੈ।\nਕੀ ਜਾਰੀ ਰੱਖਣਾ ਹੈ?
+
+en: Execution stopped by the user
+pa: ਵਰਤੋਂਕਾਰ ਨੇ ਚਲਾਉਣਾ ਰੋਕ ਦਿੱਤਾ
+
+en: The content of the clipboard is smaller than the range selected.\nDo you want to insert it anyway?
+pa: ਕਲਿੱਪਬੋਰਡ ਦੀ ਸਮੱਗਰੀ ਚੁਣੀ ਗਈ ਸੀਮਾ ਤੋਂ ਛੋਟੀ ਹੈ।\nਕੀ ਤੁਸੀਂ ਫਿਰ ਵੀ ਇਸਨੂੰ ਪਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?
+
+en: The field '{name}' cannot be removed while it is used by: {sql}\nChange or remove that constraint first.
+pa: ਖੇਤਰ '{name}' ਨੂੰ ਹਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਜਦੋਂ ਤੱਕ ਇਸਨੂੰ ਇਹ ਵਰਤਦਾ ਹੈ: {sql}\nਪਹਿਲਾਂ ਉਸ ਪਾਬੰਦੀ ਨੂੰ ਬਦਲੋ ਜਾਂ ਹਟਾਓ।
+
+en: The field '{name}' is NOT NULL, but {n} row(s) have no value for it. Give it a default value, or fill in these rows first.
+pa: ਖੇਤਰ '{name}' NOT NULL ਹੈ, ਪਰ {n} ਕਤਾਰਾਂ ਵਿੱਚ ਇਸਦਾ ਕੋਈ ਮੁੱਲ ਨਹੀਂ ਹੈ। ਇਸਨੂੰ ਡਿਫਾਲਟ ਮੁੱਲ ਦਿਓ, ਜਾਂ ਪਹਿਲਾਂ ਇਹ ਕਤਾਰਾਂ ਭਰੋ।
+
+en: The database '{path}' of the project was not found. Where is it?
+pa: ਪ੍ਰੋਜੈਕਟ ਦਾ ਡਾਟਾਬੇਸ '{path}' ਨਹੀਂ ਮਿਲਿਆ। ਇਹ ਕਿੱਥੇ ਹੈ?
+
+en: The database '{path}' of the project was not found. Only the SQL tabs of the project were opened.
+pa: ਪ੍ਰੋਜੈਕਟ ਦਾ ਡਾਟਾਬੇਸ '{path}' ਨਹੀਂ ਮਿਲਿਆ। ਸਿਰਫ਼ ਪ੍ਰੋਜੈਕਟ ਦੀਆਂ SQL ਟੈਬਾਂ ਖੋਲ੍ਹੀਆਂ ਗਈਆਂ।
+
+en: Page Size: SQLite kept the old value. The page size cannot be changed while the journal mode is WAL.
+pa: ਪੰਨਾ ਆਕਾਰ: SQLite ਨੇ ਪੁਰਾਣਾ ਮੁੱਲ ਰੱਖਿਆ। ਜਦੋਂ ਜਰਨਲ ਮੋਡ WAL ਹੋਵੇ ਤਾਂ ਪੰਨਾ ਆਕਾਰ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।
+
+en: -- EXECUTING FILE '{file}'\n--
+pa: -- ਫ਼ਾਈਲ '{file}' ਚਲਾਈ ਜਾ ਰਹੀ ਹੈ\n--
+
+en: Line {line}: {e}
+pa: ਲਾਈਨ {line}: {e}
+
+en: The table '{table}' does not exist.
+pa: ਟੇਬਲ '{table}' ਮੌਜੂਦ ਨਹੀਂ ਹੈ।
+
+en: The database file was replaced by another program; it was opened again.
+pa: ਡਾਟਾਬੇਸ ਫ਼ਾਈਲ ਨੂੰ ਕਿਸੇ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਨੇ ਬਦਲ ਦਿੱਤਾ; ਇਸਨੂੰ ਦੁਬਾਰਾ ਖੋਲ੍ਹਿਆ ਗਿਆ।
+
+en: Nothing was changed: the column(s) {columns} are NOT NULL and need a value; an empty value is not allowed there.
+pa: ਕੁਝ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ: ਕਾਲਮ {columns} NOT NULL ਹਨ ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਮੁੱਲ ਚਾਹੀਦਾ ਹੈ; ਉੱਥੇ ਖਾਲੀ ਮੁੱਲ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ।
+
+en: The field '{name}' is NOT NULL, so it needs a default value: rows added without a value for it would be refused. Enter a default value, e.g. {example}.
+pa: ਖੇਤਰ '{name}' NOT NULL ਹੈ, ਇਸ ਲਈ ਇਸਨੂੰ ਮੂਲ ਮੁੱਲ ਚਾਹੀਦਾ ਹੈ: ਇਸਦੇ ਮੁੱਲ ਤੋਂ ਬਿਨਾਂ ਜੋੜੀਆਂ ਕਤਾਰਾਂ ਰੱਦ ਹੋ ਜਾਣਗੀਆਂ। ਮੂਲ ਮੁੱਲ ਦਿਓ, ਜਿਵੇਂ {example}।
+
+en: This is one of SQLite's own tables, which SQLite manages and does not let you change or delete. sqlite_sequence keeps the largest AUTOINCREMENT value of each table, so that values are never used twice; it is created when a table has AUTOINCREMENT. Its rows can be edited to reset a counter.
+pa: ਇਹ SQLite ਦੇ ਆਪਣੇ ਟੇਬਲਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ, ਜਿਸਨੂੰ SQLite ਸੰਭਾਲਦਾ ਹੈ ਅਤੇ ਬਦਲਣ ਜਾਂ ਮਿਟਾਉਣ ਨਹੀਂ ਦਿੰਦਾ। sqlite_sequence ਹਰ ਟੇਬਲ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ AUTOINCREMENT ਮੁੱਲ ਰੱਖਦਾ ਹੈ, ਤਾਂ ਜੋ ਮੁੱਲ ਕਦੇ ਦੋ ਵਾਰ ਨਾ ਵਰਤੇ ਜਾਣ; ਇਹ ਉਦੋਂ ਬਣਦਾ ਹੈ ਜਦੋਂ ਕਿਸੇ ਟੇਬਲ ਵਿੱਚ AUTOINCREMENT ਹੋਵੇ। ਕਾਊਂਟਰ ਰੀਸੈੱਟ ਕਰਨ ਲਈ ਇਸ ਦੀਆਂ ਕਤਾਰਾਂ ਸੋਧੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ।
+
+en: Clear the search
+pa: ਖੋਜ ਸਾਫ਼ ਕਰੋ

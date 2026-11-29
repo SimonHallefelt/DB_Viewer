@@ -1,0 +1,3425 @@
+# Ukrainian translation of DB Viewer.
+#
+# Format: pairs of lines, "en: <English text>" followed by "uk: <Ukrainian
+# text>". In the texts, \n is a line break and \\ a backslash. Names in
+# braces, such as {path}, are filled in by the program and must be kept.
+# See README.md in this folder.
+
+# --- JSON and XML checks (cell_format.rs) ---
+
+en: {message} (line {line}, column {column})
+uk: {message} (рядок {line}, стовпець {column})
+
+en: Expected '{c}'
+uk: Очікувалося '{c}'
+
+en: Too deeply nested
+uk: Занадто глибока вкладеність
+
+en: Expected a string as object key
+uk: Очікувався рядок як ключ об'єкта
+
+en: Expected ',' or '}'
+uk: Очікувалося ',' або '}'
+
+en: Expected ',' or ']'
+uk: Очікувалося ',' або ']'
+
+en: Expected a JSON value
+uk: Очікувалося значення JSON
+
+en: Unexpected end of the text
+uk: Неочікуваний кінець тексту
+
+en: Unterminated string
+uk: Незавершений рядок
+
+en: Invalid \\u escape
+uk: Недійсна escape-послідовність \\u
+
+en: Invalid escape sequence
+uk: Недійсна escape-послідовність
+
+en: Control character in string
+uk: Керівний символ у рядку
+
+en: Invalid number
+uk: Недійсне число
+
+en: '&' must start a reference such as &amp;
+uk: '&' має починати посилання, наприклад &amp;
+
+en: Unknown reference '&{name};'
+uk: Невідоме посилання '&{name};'
+
+en: Attributes must be separated by white space
+uk: Атрибути мають бути розділені пробілами
+
+en: Invalid attribute name
+uk: Недійсне ім'я атрибута
+
+en: Duplicate attribute '{name}'
+uk: Повторений атрибут '{name}'
+
+en: Attribute '{name}' needs a value
+uk: Атрибуту '{name}' потрібне значення
+
+en: Attribute values must be quoted
+uk: Значення атрибутів мають бути в лапках
+
+en: '<' is not allowed in attribute values
+uk: '<' не допускається у значеннях атрибутів
+
+en: Unterminated attribute value
+uk: Незавершене значення атрибута
+
+en: ']]>' is not allowed in text
+uk: ']]>' не допускається в тексті
+
+en: '<' inside a tag
+uk: '<' усередині тега
+
+en: Unterminated markup
+uk: Незавершена розмітка
+
+en: Invalid end tag
+uk: Недійсний закривальний тег
+
+en: Invalid element name
+uk: Недійсне ім'я елемента
+
+en: '--' is not allowed inside a comment
+uk: '--' не допускається всередині коментаря
+
+en: There must be exactly one root element
+uk: Має бути рівно один кореневий елемент
+
+en: Expected </{open}>
+uk: Очікувалося </{open}>
+
+en: Text outside the root element
+uk: Текст поза кореневим елементом
+
+en: CDATA outside the root element
+uk: CDATA поза кореневим елементом
+
+en: There is no root element
+uk: Немає кореневого елемента
+
+en: The data is not a supported image (PNG, JPEG, GIF, BMP or ICO).
+uk: Дані не є підтримуваним зображенням (PNG, JPEG, GIF, BMP або ICO).
+
+en: The image could not be read: {e}
+uk: Не вдалося прочитати зображення: {e}
+
+en: Each byte needs two hex digits
+uk: Кожному байту потрібні дві шістнадцяткові цифри
+
+# --- Settings (config.rs) ---
+
+en: Follow desktop style
+uk: Як у стільниці
+
+en: Light style
+uk: Світлий стиль
+
+en: Dark style
+uk: Темний стиль
+
+en: Edit Database Cell
+uk: Редагування комірки
+
+en: SQL Log
+uk: Журнал SQL
+
+en: DB Schema
+uk: Схема БД
+
+en: Plot
+uk: Графік
+
+en: Right
+uk: Праворуч
+
+en: Left
+uk: Ліворуч
+
+en: Bottom
+uk: Знизу
+
+en: Floating window
+uk: Плаваюче вікно
+
+# --- Database (db.rs) ---
+
+en: Table
+uk: Таблиця
+
+en: View
+uk: Подання
+
+en: Index
+uk: Індекс
+
+en: Trigger
+uk: Тригер
+
+en: Analysis Limit
+uk: Межа аналізу
+
+en: Auto Vacuum
+uk: Auto Vacuum
+
+en: Automatic Index
+uk: Автоматичний індекс
+
+en: Case Sensitive Like
+uk: Like з урахуванням регістру
+
+en: Checkpoint Full FSYNC
+uk: Checkpoint Full FSYNC
+
+en: Foreign Keys
+uk: Зовнішні ключі
+
+en: Full FSYNC
+uk: Full FSYNC
+
+en: Ignore Check Constraints
+uk: Ігнорувати обмеження CHECK
+
+en: Journal Mode
+uk: Режим журналу
+
+en: Journal Size Limit
+uk: Обмеження розміру журналу
+
+en: Locking Mode
+uk: Режим блокування
+
+en: Max Page Count
+uk: Максимальна кількість сторінок
+
+en: Page Size
+uk: Розмір сторінки
+
+en: Query Only
+uk: Лише запити (Query Only)
+
+en: Recursive Triggers
+uk: Рекурсивні тригери
+
+en: Secure Delete
+uk: Безпечне видалення
+
+en: Synchronous
+uk: Синхронізація
+
+en: Temp Store
+uk: Тимчасове сховище
+
+en: User Version
+uk: Версія користувача
+
+en: WAL Auto Checkpoint
+uk: Автоматична контрольна точка WAL
+
+en: The file '{path}' does not exist.
+uk: Файл '{path}' не існує.
+
+en: Could not open '{path}': {e}
+uk: Не вдалося відкрити '{path}': {e}
+
+en: The database is opened read-only.
+uk: Базу даних відкрито лише для читання.
+
+en: There is nothing to undo.
+uk: Немає чого скасовувати.
+
+en: The change can no longer be undone: {e}
+uk: Зміну вже не можна скасувати: {e}
+
+en: The change was not made: afterwards, {n} row(s) would break foreign keys (e.g. a row of '{table}' that refers to '{parent}').
+uk: Зміну не виконано: після неї {n} рядк(ів) порушили б зовнішні ключі (наприклад, рядок '{table}', що посилається на '{parent}').
+
+en: Please enter a schema name for the attached database.
+uk: Введіть ім'я схеми для приєднаної бази даних.
+
+en: Please write or revert the pending changes first: SQLite cannot attach a database inside a transaction.
+uk: Спочатку запишіть або скасуйте очікувані зміни: SQLite не може приєднати базу даних усередині транзакції.
+
+en: The file name is not valid UTF-8.
+uk: Ім'я файлу не є коректним UTF-8.
+
+en: Please write or revert the pending changes first: SQLite cannot detach a database inside a transaction.
+uk: Спочатку запишіть або скасуйте очікувані зміни: SQLite не може від'єднати базу даних усередині транзакції.
+
+en: The row could not be found. It may have been changed or deleted.
+uk: Рядок не знайдено. Можливо, його було змінено або видалено.
+
+en: Invalid value '{value}' for {pragma}
+uk: Недійсне значення '{value}' для {pragma}
+
+en: Pragmas cannot be changed while there are pending changes. Please write or revert your changes first.
+uk: Прагми не можна змінювати, поки є очікувані зміни. Спочатку запишіть або скасуйте зміни.
+
+en: Please write or revert pending changes first.
+uk: Спочатку запишіть або скасуйте очікувані зміни.
+
+en: Please choose a different file than the current database.
+uk: Виберіть файл, відмінний від поточної бази даних.
+
+en: Please write or revert pending changes before compacting the database.
+uk: Запишіть або скасуйте очікувані зміни перед стисненням бази даних.
+
+# --- Browse Data (gui/browse.rs) ---
+
+en: Not found in the next {limit} cells
+uk: Не знайдено в наступних {limit} комірках
+
+en: Not found
+uk: Не знайдено
+
+en: Replace
+uk: Замінити
+
+en: Replace All
+uk: Замінити все
+
+en: {n} replaced (stopped after {max} cells)
+uk: Замінено: {n} (зупинено після {max} комірок)
+
+en: {n} replaced
+uk: Замінено: {n}
+
+en: Close
+uk: Закрити
+
+en: Edit Cell
+uk: Редагувати комірку
+
+en: Set as NULL
+uk: Встановити NULL
+
+en: Text encoding for all tables: {encoding}
+uk: Кодування тексту для всіх таблиць: {encoding}
+
+en: Paste
+uk: Вставити
+
+en: {n} cell(s) pasted.
+uk: Вставлено комірок: {n}.
+
+en: No cells were changed: an empty value is not valid in the number columns {columns}. Leave these columns out of the selection, or use Set as NULL (Alt+Delete) if they allow NULL.
+uk: Жодну комірку не змінено: порожнє значення неприпустиме в числових стовпцях {columns}. Виключіть ці стовпці з виділення або скористайтеся «Встановити NULL» (Alt+Delete), якщо вони допускають NULL.
+
+en: The foreign key is NULL; there is no referenced record.
+uk: Зовнішній ключ дорівнює NULL; пов'язаного запису немає.
+
+en: Jump to referenced record
+uk: Перейти до пов'язаного запису
+
+en: The table '{target}' has no primary key to look up.
+uk: Таблиця '{target}' не має первинного ключа для пошуку.
+
+en: The referenced table '{target}' does not exist.
+uk: Пов'язана таблиця '{target}' не існує.
+
+en: Showing the record of '{target}' referenced by '{column}'.
+uk: Показано запис '{target}', на який посилається '{column}'.
+
+en: Duplicate Record
+uk: Дублювати запис
+
+en: Record duplicated.
+uk: Запис продубльовано.
+
+en: Delete Record
+uk: Видалити запис
+
+en: {n} record(s) deleted.
+uk: Видалено записів: {n}.
+
+en: New Record
+uk: Новий запис
+
+en: New record inserted.
+uk: Новий запис вставлено.
+
+en: New record inserted. The filters were cleared to show it.
+uk: Новий запис вставлено. Фільтри скинуто, щоб показати його.
+
+en: Could not insert a new record:\n{e}\n\nA CHECK, UNIQUE or foreign key constraint may require values that cannot be chosen automatically. Use Execute SQL to insert the record.
+uk: Не вдалося вставити новий запис:\n{e}\n\nОбмеження CHECK, UNIQUE або зовнішнього ключа може вимагати значень, які не можна вибрати автоматично. Скористайтеся «Виконати SQL», щоб вставити запис.
+
+en: No database opened.
+uk: Немає відкритої бази даних.
+
+en: Table:
+uk: Таблиця:
+
+en: Clear Filters
+uk: Скинути фільтри
+
+en: Clear all filters
+uk: Скинути всі фільтри
+
+en: Clear Sorting
+uk: Скинути сортування
+
+en: Filter on every column
+uk: Фільтр за всіма стовпцями
+
+en: Show only rows where any column matches:
+uk: Показувати лише рядки, у яких збігається будь-який стовпець:
+
+en: Add a row to the table shown
+uk: Додати рядок до показаної таблиці
+
+en: Insert Values…
+uk: Вставити значення…
+
+en: Delete the selected record(s)
+uk: Видалити вибрані записи
+
+en: Export…
+uk: Експорт…
+
+en: Format
+uk: Формат
+
+en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
+uk: Показати панель форматування: шрифт, кольори та вирівнювання вибраних стовпців, формати відображення та умовні формати
+
+en: (read only)
+uk: (лише читання)
+
+en: Scroll to the beginning
+uk: Прокрутити на початок
+
+en: Go up one page
+uk: На сторінку вгору
+
+en: 0 – 0 of 0
+uk: 0 – 0 з 0
+
+en: {first} – {last} of {total}
+uk: {first} – {last} з {total}
+
+en: Go down one page
+uk: На сторінку вниз
+
+en: Go to the last row
+uk: До останнього рядка
+
+en: Go to:
+uk: Перейти до:
+
+en: The database does not contain any tables or views.
+uk: База даних не містить таблиць і подань.
+
+en: B
+uk: Ж
+
+en: Bold
+uk: Жирний
+
+en: I
+uk: К
+
+en: Italic
+uk: Курсив
+
+en: U
+uk: П
+
+en: Underline
+uk: Підкреслений
+
+en: Text colour:
+uk: Колір тексту:
+
+en: Background:
+uk: Тло:
+
+en: Clear Format
+uk: Очистити формат
+
+en: Remove the style, display format and conditional formats of the selected columns
+uk: Прибрати стиль, формат відображення й умовні формати вибраних стовпців
+
+en: Display Format…
+uk: Формат відображення…
+
+en: Conditional Formats…
+uk: Умовні формати…
+
+en: Select cells to format their columns.
+uk: Виділіть комірки, щоб відформатувати їхні стовпці.
+
+en: The character '{c}' cannot be stored in the encoding {encoding}.
+uk: Символ '{c}' не можна зберегти в кодуванні {encoding}.
+
+en: Close this data browser
+uk: Закрити цей переглядач даних
+
+# --- Dialogs (gui/dialogs.rs) ---
+
+en: Cancel
+uk: Скасувати
+
+en: Other type:
+uk: Інший тип:
+
+en: e.g. VARCHAR(255)
+uk: наприклад, VARCHAR(255)
+
+en: (none)
+uk: (немає)
+
+en: Choose the columns
+uk: Вибрати стовпці
+
+en: must not contain ';'
+uk: не має містити ';'
+
+en: is empty
+uk: порожнє
+
+en: has no columns
+uk: не має стовпців
+
+en: has no referenced table
+uk: не має пов'язаної таблиці
+
+en: has no condition
+uk: не має умови
+
+en: Index Constraints
+uk: Обмеження індексу
+
+en: Check Constraints
+uk: Обмеження CHECK
+
+en: {tab}: constraint {n} {problem}.
+uk: {tab}: обмеження {n} {problem}.
+
+en: Unknown conflict algorithm.
+uk: Невідомий алгоритм розв'язання конфліктів.
+
+en: Please enter a name for the table.
+uk: Введіть ім'я таблиці.
+
+en: Table names starting with 'sqlite_' are reserved for internal use.
+uk: Імена таблиць, що починаються з 'sqlite_', зарезервовано для внутрішнього використання.
+
+en: The table needs at least one field.
+uk: Таблиця має мати принаймні одне поле.
+
+en: Field {n} has no name.
+uk: Поле {n} не має імені.
+
+en: There is more than one field named '{name}'.
+uk: Є кілька полів з іменем '{name}'.
+
+en: The type of field '{name}' contains invalid characters.
+uk: Тип поля '{name}' містить недійсні символи.
+
+en: The collation of field '{name}' is not a valid name.
+uk: Зіставлення поля '{name}' не є дійсним іменем.
+
+en: Default value, check constraint and foreign key of field '{name}' must not contain ';'.
+uk: Значення за замовчуванням, обмеження CHECK і зовнішній ключ поля '{name}' не мають містити ';'.
+
+en: A table can have only one primary key: use either the PK column of the fields or one primary key constraint.
+uk: Таблиця може мати лише один первинний ключ: використовуйте або стовпець ПК полів, або одне обмеження первинного ключа.
+
+en: On Conflict needs a primary key field.
+uk: Для On Conflict потрібне поле первинного ключа.
+
+en: AUTOINCREMENT is only allowed for a single INTEGER primary key field.
+uk: AUTOINCREMENT допускається лише для єдиного поля первинного ключа INTEGER.
+
+en: AUTOINCREMENT cannot be used in WITHOUT ROWID tables.
+uk: AUTOINCREMENT не можна використовувати в таблицях WITHOUT ROWID.
+
+en: WITHOUT ROWID tables need a primary key.
+uk: Таблицям WITHOUT ROWID потрібен первинний ключ.
+
+en: The definition of this table could not be read, so only renaming the table and renaming, adding and removing fields are possible.
+uk: Не вдалося прочитати визначення цієї таблиці, тож можливі лише перейменування таблиці та перейменування, додавання і видалення полів.
+
+en: -- No changes
+uk: -- Без змін
+
+en: The table could not be found.
+uk: Таблицю не знайдено.
+
+en: The table definition could not be read.
+uk: Не вдалося прочитати визначення таблиці.
+
+en: Modify Table
+uk: Змінити таблицю
+
+en: Create Table
+uk: Створити таблицю
+
+en: Table '{name}' saved.
+uk: Таблицю '{name}' збережено.
+
+en: Table '{name}' saved. Indices on removed fields were deleted: {indices}
+uk: Таблицю '{name}' збережено. Індекси видалених полів видалено: {indices}
+
+en: ➕ Add
+uk: ➕ Додати
+
+en: ➖ Remove
+uk: ➖ Видалити
+
+en: ⏫ Move to top
+uk: ⏫ На початок
+
+en: ⏶ Move up
+uk: ⏶ Вгору
+
+en: ⏷ Move down
+uk: ⏷ Вниз
+
+en: ⏬ Move to bottom
+uk: ⏬ У кінець
+
+en: Name
+uk: Ім'я
+
+en: Field name
+uk: Ім'я поля
+
+en: Type
+uk: Тип
+
+en: Field type
+uk: Тип поля
+
+en: Not null
+uk: Не NULL
+
+en: Primary key
+uk: Первинний ключ
+
+en: Autoincrement
+uk: Автоінкремент
+
+en: Unique
+uk: Унікальне
+
+en: Default
+uk: За замовчуванням
+
+en: Default value
+uk: Значення за замовчуванням
+
+en: Check
+uk: Check
+
+en: Check constraint
+uk: Обмеження CHECK
+
+en: Collation
+uk: Зіставлення
+
+en: Foreign Key
+uk: Зовнішній ключ
+
+en: Referenced table and column, e.g. customers(id), optionally with actions such as ON DELETE CASCADE
+uk: Пов'язана таблиця та стовпець, наприклад customers(id), за потреби з діями на кшталт ON DELETE CASCADE
+
+en: table(column)
+uk: таблиця(стовпець)
+
+en: Remove this constraint
+uk: Видалити це обмеження
+
+en: Primary keys and unique constraints over one or more fields. A primary key of whole fields can also be set with the PK column of the Fields tab.
+uk: Первинні ключі та обмеження унікальності за одним або кількома полями. Первинний ключ із цілих полів можна також задати стовпцем ПК на вкладці «Поля».
+
+en: Add Primary Key
+uk: Додати первинний ключ
+
+en: Add Unique
+uk: Додати Unique
+
+en: Columns
+uk: Стовпці
+
+en: The fields of the constraint, e.g. a, b DESC
+uk: Поля обмеження, наприклад a, b DESC
+
+en: Optional constraint name
+uk: Необов'язкове ім'я обмеження
+
+en: On Conflict
+uk: On Conflict
+
+en: Conflict algorithm
+uk: Алгоритм розв'язання конфліктів
+
+en: Primary Key
+uk: Первинний ключ
+
+en: Foreign keys over one or more fields. A foreign key of a single field can also be set in the Foreign Key column of the Fields tab.
+uk: Зовнішні ключі за одним або кількома полями. Зовнішній ключ одного поля можна також задати у стовпці «Зовнішній ключ» на вкладці «Поля».
+
+en: Add Foreign Key
+uk: Додати зовнішній ключ
+
+en: The fields of this table
+uk: Поля цієї таблиці
+
+en: Referenced Table
+uk: Пов'язана таблиця
+
+en: Referenced Columns
+uk: Пов'язані стовпці
+
+en: Empty: the primary key of the referenced table
+uk: Порожньо: первинний ключ пов'язаної таблиці
+
+en: Clause
+uk: Умова зв'язку
+
+en: e.g. ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+uk: наприклад, ON DELETE CASCADE, ON UPDATE SET NULL, DEFERRABLE INITIALLY DEFERRED
+
+en: Conditions that every row must meet, e.g. a < b.
+uk: Умови, яким має відповідати кожен рядок, наприклад a < b.
+
+en: Add Check
+uk: Додати CHECK
+
+en: The condition
+uk: Умова
+
+en: This constraint is edited as SQL text
+uk: Це обмеження редагується як текст SQL
+
+en: Edit table definition
+uk: Редагувати визначення таблиці
+
+en: Table name
+uk: Ім'я таблиці
+
+en: Schema:
+uk: Схема:
+
+en: Fields ({n})
+uk: Поля ({n})
+
+en: Index Constraints ({n})
+uk: Обмеження індексу ({n})
+
+en: Foreign Keys ({n})
+uk: Зовнішні ключі ({n})
+
+en: Check Constraints ({n})
+uk: Обмеження CHECK ({n})
+
+en: Without Rowid
+uk: Без rowid
+
+en: Make this a 'WITHOUT ROWID' table
+uk: Зробити таблицю таблицею 'WITHOUT ROWID'
+
+en: Strict
+uk: Strict
+
+en: Make this a 'STRICT' table: values must match the column types (INT, INTEGER, REAL, TEXT, BLOB or ANY)
+uk: Зробити таблицю таблицею 'STRICT': значення мають відповідати типам стовпців (INT, INTEGER, REAL, TEXT, BLOB або ANY)
+
+en: On Conflict:
+uk: On Conflict:
+
+en: What happens when an insert or update would give two rows the same primary key
+uk: Що відбувається, коли вставлення або оновлення дали б двом рядкам однаковий первинний ключ
+
+en: SQL statement:
+uk: Інструкція SQL:
+
+en: OK
+uk: OK
+
+en: Attach Database
+uk: Приєднати базу даних
+
+en: Please specify the database name under which you want to access the attached database:
+uk: Вкажіть ім'я, під яким ви хочете звертатися до приєднаної бази даних:
+
+en: Database '{path}' attached as '{name}'.
+uk: Базу даних '{path}' приєднано як '{name}'.
+
+en: Display format
+uk: Формат відображення
+
+en: Choose a display format for the column '{column}'. It is applied to each value before it is shown; the stored data does not change.
+uk: Виберіть формат відображення для стовпця '{column}'. Він застосовується до кожного значення перед показом; збережені дані не змінюються.
+
+en: Custom
+uk: Власний
+
+en: SQL expression (refer to the column by its name):
+uk: Вираз SQL (звертайтеся до стовпця за іменем):
+
+en: Cells of a column with a display format cannot be edited in the grid.
+uk: Комірки стовпця з форматом відображення не можна редагувати в таблиці.
+
+en: Conditional formats
+uk: Умовні формати
+
+en: Formats for the cells of the column '{column}' whose value meets a condition. The first matching condition applies. Conditions use the filter syntax, e.g. >100, =0, /^A/ or a text that must be contained.
+uk: Формати для комірок стовпця '{column}', значення яких задовольняє умову. Застосовується перша виконана умова. Умови використовують синтаксис фільтрів, наприклад >100, =0, /^A/ або текст, який має міститися.
+
+en: Condition
+uk: Умова
+
+en: Text colour
+uk: Колір тексту
+
+en: Background
+uk: Тло
+
+en: Alignment
+uk: Вирівнювання
+
+en: e.g. >100
+uk: наприклад, >100
+
+en: Condition {n} is empty.
+uk: Умова {n} порожня.
+
+en: Center
+uk: По центру
+
+en: Justify
+uk: За шириною
+
+en: Please enter a name for the index.
+uk: Введіть ім'я індексу.
+
+en: Please select at least one column.
+uk: Виберіть принаймні один стовпець.
+
+en: The partial index condition must not contain ';'.
+uk: Умова часткового індексу не має містити ';'.
+
+en: Create New Index
+uk: Створити новий індекс
+
+en: Index name:
+uk: Ім'я індексу:
+
+en: Unique:
+uk: Унікальний:
+
+en: Index columns
+uk: Стовпці індексу
+
+en: Partial index clause (WHERE):
+uk: Умова часткового індексу (WHERE):
+
+en: optional
+uk: необов'язково
+
+en: Create Index
+uk: Створити індекс
+
+en: Index '{name}' created.
+uk: Індекс '{name}' створено.
+
+en: Tab
+uk: Табуляція
+
+en: Import CSV file
+uk: Імпорт файлу CSV
+
+en: Import CSV data from the clipboard
+uk: Імпорт даних CSV з буфера обміну
+
+en: Paste the CSV data here (Ctrl+V):
+uk: Вставте сюди дані CSV (Ctrl+V):
+
+en: The pasted data is too large and was cut off; import it from a file instead.
+uk: Вставлені дані завеликі й були обрізані; імпортуйте їх із файлу.
+
+en: Table name:
+uk: Ім'я таблиці:
+
+en: Column names in first line:
+uk: Імена стовпців у першому рядку:
+
+en: Field separator:
+uk: Роздільник полів:
+
+en: Quote character:
+uk: Символ лапок:
+
+en: Trim fields:
+uk: Обрізати пробіли в полях:
+
+en: A table named '{name}' already exists. The data will be appended to it.
+uk: Таблиця з іменем '{name}' уже існує. Дані буде додано до неї.
+
+en: Import CSV
+uk: Імпорт CSV
+
+en: Imported {n} rows into '{table}'.
+uk: Імпортовано рядків у '{table}': {n}.
+
+en: {format} files
+uk: Файли {format}
+
+en: All files
+uk: Усі файли
+
+en: Exported {n} rows to {path}.
+uk: Експортовано рядків у {path}: {n}.
+
+en: Database exported to {path}.
+uk: Базу даних експортовано в {path}.
+
+en: Exported {n} tables to {dir}.
+uk: Експортовано таблиць у {dir}: {n}.
+
+en: Export results
+uk: Експорт результатів
+
+en: Save the data in a CSV file
+uk: Зберегти дані у файл CSV
+
+en: Save the data in a JSON file
+uk: Зберегти дані у файл JSON
+
+en: Export SQL
+uk: Експорт у SQL
+
+en: Format:
+uk: Формат:
+
+en: Tables
+uk: Таблиці
+
+en: Select All
+uk: Вибрати все
+
+en: Deselect All
+uk: Зняти вибір
+
+en: New line characters:
+uk: Символи нового рядка:
+
+en: Pretty print
+uk: Зручне форматування
+
+en: Name the columns in each INSERT
+uk: Вказувати імена стовпців у кожному INSERT
+
+en: Export
+uk: Експорт
+
+en: Everything
+uk: Усе
+
+en: Schema only
+uk: Лише схема
+
+en: Data only
+uk: Лише дані
+
+en: Leave existing tables in place (CREATE TABLE IF NOT EXISTS)
+uk: Залишити наявні таблиці (CREATE TABLE IF NOT EXISTS)
+
+en: Replace existing tables (DROP TABLE before CREATE TABLE)
+uk: Замінити наявні таблиці (DROP TABLE перед CREATE TABLE)
+
+en: Save
+uk: Зберегти
+
+en: Value
+uk: Значення
+
+en: Insert Values
+uk: Вставити значення
+
+en: Record inserted.
+uk: Запис вставлено.
+
+en: Save as View
+uk: Зберегти як подання
+
+en: View name:
+uk: Ім'я подання:
+
+en: Please enter a name for the view.
+uk: Введіть ім'я подання.
+
+en: An object named '{name}' already exists.
+uk: Об'єкт з іменем '{name}' уже існує.
+
+en: View '{name}' created.
+uk: Подання '{name}' створено.
+
+en: Preferences
+uk: Налаштування
+
+en: Application style:
+uk: Стиль програми:
+
+en: Language:
+uk: Мова:
+
+en: System
+uk: Системна
+
+en: Zoom:
+uk: Масштаб:
+
+en: Text for NULL values:
+uk: Текст для значень NULL:
+
+en: Prefetch block size:
+uk: Розмір блоку попередньої вибірки:
+
+en: SQL editor font size:
+uk: Розмір шрифту редактора SQL:
+
+en: Restore Defaults
+uk: Відновити значення за замовчуванням
+
+en: Clear recent files list
+uk: Очистити список недавніх файлів
+
+en: Version {version}
+uk: Версія {version}
+
+en: View, create and edit SQLite databases.
+uk: Перегляд, створення та редагування баз даних SQLite.
+
+en: Written in Rust.
+uk: Написано мовою Rust.
+
+en: SQLite version {version}
+uk: SQLite версії {version}
+
+en: Built with egui/eframe and rusqlite.
+uk: Створено за допомогою egui/eframe і rusqlite.
+
+en: Licensed under the MIT license.
+uk: Поширюється за ліцензією MIT.
+
+# --- Docks (gui/docks.rs) ---
+
+en: Text
+uk: Текст
+
+en: Binary
+uk: Двійкові
+
+en: Image
+uk: Зображення
+
+en: Binary data cannot be shown as text. Use the Binary or Image mode.
+uk: Двійкові дані не можна показати як текст. Використовуйте режим «Двійкові» або «Зображення».
+
+en: … ({n} more bytes)
+uk: … (ще {n} байт)
+
+en: Values larger than {n} MiB cannot be edited as hex. Use Import and Export.
+uk: Значення понад {n} МіБ не можна редагувати в шістнадцятковому вигляді. Використовуйте імпорт і експорт.
+
+en: Invalid JSON: {e}
+uk: Недійсний JSON: {e}
+
+en: Invalid XML: {e}
+uk: Недійсний XML: {e}
+
+en: Invalid hex data: {e}
+uk: Недійсні шістнадцяткові дані: {e}
+
+en: Image: {w} × {h} pixels
+uk: Зображення: {w} × {h} пікселів
+
+en: Type of data currently in cell: NULL
+uk: Тип даних у комірці: NULL
+
+en: Type of data currently in cell: Numeric\n{n} characters
+uk: Тип даних у комірці: число\nСимволів: {n}
+
+en: Type of data currently in cell: Text / Numeric\n{n} characters
+uk: Тип даних у комірці: текст / число\nСимволів: {n}
+
+en: Type of data currently in cell: Binary\n{n} bytes
+uk: Тип даних у комірці: двійкові\nБайтів: {n}
+
+en: Select a cell in Browse Data or in the results of Execute SQL.
+uk: Виберіть комірку в «Перегляді даних» або в результатах «Виконати SQL».
+
+en: Mode:
+uk: Режим:
+
+en: Correct it or undo the edit before switching the mode.
+uk: Виправте це або скасуйте редагування перед зміною режиму.
+
+en: Auto-switch
+uk: Автоперемикання
+
+en: Choose the mode that fits the data of each cell (text, binary, image, JSON or XML)
+uk: Вибирати режим, що відповідає даним кожної комірки (текст, двійкові, зображення, JSON або XML)
+
+en: Auto-format
+uk: Автоформатування
+
+en: Indent the data when it is loaded and remove the indentation when it is saved
+uk: Додавати відступи під час завантаження даних і прибирати їх під час збереження
+
+en: Import…
+uk: Імпорт…
+
+en: Import a file into this cell
+uk: Імпортувати файл у цю комірку
+
+en: Images
+uk: Зображення
+
+en: The file is too large to be imported into a cell.
+uk: Файл завеликий для імпорту в комірку.
+
+en: Export the contents of this cell to a file
+uk: Експортувати вміст цієї комірки у файл
+
+en: Word wrap
+uk: Перенесення слів
+
+en: The cell does not contain an image.
+uk: Комірка не містить зображення.
+
+en: Apply
+uk: Застосувати
+
+en: Apply the changes to the cell (Ctrl+Return)
+uk: Застосувати зміни до комірки (Ctrl+Enter)
+
+en: Submitted by:
+uk: Джерело:
+
+en: All
+uk: Усі
+
+en: User
+uk: Користувач
+
+en: Application
+uk: Програма
+
+en: Clear
+uk: Очистити
+
+en: -- User
+uk: -- Користувач
+
+en: -- Application
+uk: -- Програма
+
+en: Move to: {place}
+uk: Перемістити: {place}
+
+en: Hide
+uk: Сховати
+
+en: Move or hide these docks
+uk: Перемістити або сховати ці панелі
+
+en: Floating dock
+uk: Плаваюча панель
+
+# --- Execute SQL (gui/execute.rs) ---
+
+en: Could not save '{file}': {e}
+uk: Не вдалося зберегти '{file}': {e}
+
+en: SQL files
+uk: Файли SQL
+
+en: Open SQL File
+uk: Відкрити файл SQL
+
+en: The file is too large to be opened in the editor ({n} MiB).
+uk: Файл завеликий для відкриття в редакторі ({n} МіБ).
+
+en: Could not read '{path}':\n{e}
+uk: Не вдалося прочитати '{path}':\n{e}
+
+en: Could not write '{path}':\n{e}
+uk: Не вдалося записати '{path}':\n{e}
+
+en: No SQL statement to execute.
+uk: Немає інструкцій SQL для виконання.
+
+en: Executing…
+uk: Виконання…
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms, {n} rows affected\nAt line {line}:\n{sql}
+uk: Виконання завершено без помилок.\nРезультат: запит успішно виконано. Тривало {ms} мс, змінено рядків: {n}\nУ рядку {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned (truncated) in {ms}ms\nAt line {line}:\n{sql}
+uk: Виконання завершено без помилок.\nРезультат: повернуто рядків: {n} (обрізано) за {ms} мс\nУ рядку {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: {n} rows returned in {ms}ms\nAt line {line}:\n{sql}
+uk: Виконання завершено без помилок.\nРезультат: повернуто рядків: {n} за {ms} мс\nУ рядку {line}:\n{sql}
+
+en: Execution finished without errors.\nResult: query executed successfully. Took {ms}ms\nAt line {line}:\n{sql}
+uk: Виконання завершено без помилок.\nРезультат: запит успішно виконано. Тривало {ms} мс\nУ рядку {line}:\n{sql}
+
+en: (line {line}, column {col})
+uk: (рядок {line}, стовпець {col})
+
+en: Execution aborted by errors.\nResult: {e}{position}\nAt line {line}:\n{sql}
+uk: Виконання перервано через помилки.\nРезультат: {e}{position}\nУ рядку {line}:\n{sql}
+
+en: {count} statements executed in {ms}ms.
+uk: Виконано інструкцій: {count} за {ms} мс.
+
+en: Open tab (Ctrl+T)
+uk: Відкрити вкладку (Ctrl+T)
+
+en: Open SQL file(s)
+uk: Відкрити файли SQL
+
+en: Open one or more SQL files in new tabs (Ctrl+Shift+T)
+uk: Відкрити один або кілька файлів SQL у нових вкладках (Ctrl+Shift+T)
+
+en: Save SQL file
+uk: Зберегти файл SQL
+
+en: Save SQL file as…
+uk: Зберегти файл SQL як…
+
+en: Execute all
+uk: Виконати все
+
+en: Execute all/selected SQL (F5, Ctrl+Return)
+uk: Виконати весь SQL або виділене (F5, Ctrl+Enter)
+
+en: Execute current line
+uk: Виконати поточний рядок
+
+en: Execute the statement under the cursor (Shift+F5)
+uk: Виконати інструкцію під курсором (Shift+F5)
+
+en: Un/comment
+uk: Закоментувати/розкоментувати
+
+en: Comment or uncomment the selected lines (Ctrl+/)
+uk: Закоментувати або розкоментувати виділені рядки (Ctrl+/)
+
+en: Find
+uk: Знайти
+
+en: Find text in the SQL editor (Ctrl+F)
+uk: Знайти текст у редакторі SQL (Ctrl+F)
+
+en: Find or replace text in the SQL editor (Ctrl+H)
+uk: Знайти або замінити текст у редакторі SQL (Ctrl+H)
+
+en: Save these results
+uk: Зберегти ці результати
+
+en: Export to CSV or JSON…
+uk: Експорт у CSV або JSON…
+
+en: Save as view…
+uk: Зберегти як подання…
+
+en: Only SELECT results can be saved as a view
+uk: Як подання можна зберегти лише результати SELECT
+
+en: Close tab
+uk: Закрити вкладку
+
+en: Type SQL here, then press F5 or Ctrl+Return to execute it.
+uk: Введіть тут SQL, потім натисніть F5 або Ctrl+Enter, щоб виконати його.
+
+en: Save SQL File
+uk: Зберегти файл SQL
+
+# --- Display formats (gui/format.rs) ---
+
+en: Decimal number
+uk: Десяткове число
+
+en: Exponent notation
+uk: Експоненційний запис
+
+en: Hex blob
+uk: Шістнадцятковий blob
+
+en: Hex number
+uk: Шістнадцяткове число
+
+en: Octal number
+uk: Вісімкове число
+
+en: Round number
+uk: Округлене число
+
+en: Seconds since 2001 to date
+uk: Секунди з 2001 року в дату
+
+en: Milliseconds since 1970 to date
+uk: Мілісекунди з 1970 року в дату
+
+en: Ticks (100 ns) since year 1 to date
+uk: Такти (100 нс) з 1 року в дату
+
+en: Julian day number to date
+uk: Номер юліанського дня у дату
+
+en: Seconds since 1970 to date
+uk: Секунди з 1970 року в дату
+
+en: Seconds since 1970 to local time
+uk: Секунди з 1970 року в місцевий час
+
+en: Days since 1899-12-30 to date
+uk: Дні з 30.12.1899 у дату
+
+en: Date as dd/mm/yyyy
+uk: Дата у форматі дд/мм/рррр
+
+en: Lower case
+uk: Нижній регістр
+
+en: Upper case
+uk: Верхній регістр
+
+en: Please enter an SQL expression.
+uk: Введіть вираз SQL.
+
+en: The expression must not contain ';'.
+uk: Вираз не має містити ';'.
+
+# --- Data grid (gui/grid.rs) ---
+
+en: text: contains the text\n=value, <>value, >value, >=value, <value, <=value: compare\nlow~high: between two values\n/pattern/: matches the regular expression\n=NULL, <>NULL: is (not) NULL; =: is empty
+uk: текст: містить текст\n=значення, <>значення, >значення, >=значення, <значення, <=значення: порівняння\nвід~до: між двома значеннями\n/шаблон/: відповідає регулярному виразу\n=NULL, <>NULL: є (не є) NULL; =: порожнє
+
+en: Error: {err}
+uk: Помилка: {err}
+
+en: The rowid of each record (read-only)
+uk: rowid кожного запису (лише читання)
+
+en: Filter
+uk: Фільтр
+
+en: Click to sort by this column, Ctrl+click to add it to the sort order
+uk: Клацніть, щоб сортувати за цим стовпцем, Ctrl+клацання — додати його до порядку сортування
+
+en: Display format: {format} (cells cannot be edited in the grid)
+uk: Формат відображення: {format} (комірки не можна редагувати в таблиці)
+
+en: Hide Column
+uk: Сховати стовпець
+
+en: Show All Columns
+uk: Показати всі стовпці
+
+en: Show rowid column
+uk: Показати стовпець rowid
+
+en: Freeze columns
+uk: Закріпити стовпці
+
+en: Keep the columns up to this one in place when scrolling sideways
+uk: Не прокручувати стовпці до цього включно під час горизонтальної прокрутки
+
+en: Unfreeze columns
+uk: Відкріпити стовпці
+
+en: Set Encoding
+uk: Встановити кодування
+
+en: Encoding of the text stored in this table
+uk: Кодування тексту, що зберігається в цій таблиці
+
+en: Use for all tables
+uk: Використовувати для всіх таблиць
+
+en: Use this encoding for every table shown from now on
+uk: Використовувати це кодування для всіх таблиць, що показуються відтепер
+
+en: Edit Display Format…
+uk: Змінити формат відображення…
+
+en: Edit Conditional Formats…
+uk: Змінити умовні формати…
+
+en: Copy
+uk: Копіювати
+
+en: Copy with Headers
+uk: Копіювати із заголовками
+
+en: Copy as SQL
+uk: Копіювати як SQL
+
+en: Delete Record(s)
+uk: Видалити записи
+
+# --- Main window (gui/mod.rs) ---
+
+en: Database Structure
+uk: Структура бази даних
+
+en: Browse Data
+uk: Перегляд даних
+
+en: Edit Pragmas
+uk: Редагування прагм
+
+en: Execute SQL
+uk: Виконати SQL
+
+en: Created new database {path}
+uk: Створено нову базу даних {path}
+
+en: Create Database
+uk: Створити базу даних
+
+en: Could not create the database file:\n{e}
+uk: Не вдалося створити файл бази даних:\n{e}
+
+en: Created a new in-memory database. Use File > Save Database As to keep it.
+uk: Створено нову базу даних у пам'яті. Використовуйте «Файл > Зберегти базу даних як», щоб зберегти її.
+
+en: New In-Memory Database
+uk: Нова база даних у пам'яті
+
+en: Opened {path} (read only)
+uk: Відкрито {path} (лише читання)
+
+en: Opened {path}
+uk: Відкрито {path}
+
+en: Open Database
+uk: Відкрити базу даних
+
+en: Open Project
+uk: Відкрити проєкт
+
+en: The database of the project could not be opened:\n{e}
+uk: Не вдалося відкрити базу даних проєкту:\n{e}
+
+en: Could not attach '{file}' as '{schema}': {e}
+uk: Не вдалося приєднати '{file}' як '{schema}': {e}
+
+en: Opened project {path}
+uk: Відкрито проєкт {path}
+
+en: Save Project
+uk: Зберегти проєкт
+
+en: A project needs a database file. Save the in-memory database with Save Database As first.
+uk: Проєкту потрібен файл бази даних. Спочатку збережіть базу даних у пам'яті за допомогою «Зберегти базу даних як».
+
+en: Project saved to {path}
+uk: Проєкт збережено в {path}
+
+en: Save All
+uk: Зберегти все
+
+en: All changes saved.
+uk: Усі зміни збережено.
+
+en: Database saved as {path}
+uk: Базу даних збережено як {path}
+
+en: Save Database As
+uk: Зберегти базу даних як
+
+en: Changes written to disk.
+uk: Зміни записано на диск.
+
+en: Write Changes
+uk: Записати зміни
+
+en: Undone: {label}
+uk: Скасовано: {label}
+
+en: Undo
+uk: Скасувати
+
+en: All changes reverted.
+uk: Усі зміни скасовано.
+
+en: Revert Changes
+uk: Скасувати зміни
+
+en: Schema
+uk: Схема
+
+en: Could not read the database schema:\n{e}
+uk: Не вдалося прочитати схему бази даних:\n{e}
+
+en: The first {shown} of {total} rows.
+uk: Перші {shown} з {total} рядків.
+
+en: Data
+uk: Дані
+
+en: Print
+uk: Друк
+
+en: The page to print was opened in the web browser.
+uk: Сторінку для друку відкрито у веббраузері.
+
+en: (no table)
+uk: (немає таблиці)
+
+en: Could not save settings: {e}
+uk: Не вдалося зберегти налаштування: {e}
+
+en: Please open a database first.
+uk: Спочатку відкрийте базу даних.
+
+en: Execution aborted: internal error.
+uk: Виконання перервано: внутрішня помилка.
+
+en: Executing SQL…
+uk: Виконання SQL…
+
+en: Execution stopped.
+uk: Виконання зупинено.
+
+en: Execution finished in {secs} s.
+uk: Виконання завершено за {secs} с.
+
+en: The SQL execution failed unexpectedly and the database was closed. Unsaved changes were lost.
+uk: Виконання SQL несподівано завершилося збоєм, і базу даних було закрито. Незбережені зміни втрачено.
+
+en: Stopping SQL execution…
+uk: Зупинка виконання SQL…
+
+en: Stop SQL execution
+uk: Зупинити виконання SQL
+
+en: The database cannot be used until the execution has finished or was stopped.
+uk: Базою даних не можна користуватися, доки виконання не завершиться або не буде зупинене.
+
+en: This is DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer does not connect to the internet by itself. The releases page, which lists the newest version, is opened in the web browser:\n{url}
+uk: Це DB Viewer {version} (SQLite {sqlite}).\n\nDB Viewer сам не підключається до інтернету. Сторінку випусків з найновішою версією відкрито у веббраузері:\n{url}
+
+en: Check for Updates
+uk: Перевірити оновлення
+
+en: Choose a database file to attach
+uk: Виберіть файл бази даних для приєднання
+
+en: Database '{name}' detached.
+uk: Базу даних '{name}' від'єднано.
+
+en: Detach Database
+uk: Від'єднати базу даних
+
+en: {kind} '{name}' deleted.
+uk: {kind} '{name}' видалено.
+
+en: Delete
+uk: Видалити
+
+en: File
+uk: Файл
+
+en: New Database…
+uk: Нова база даних…
+
+en: Open Database…
+uk: Відкрити базу даних…
+
+en: Open Database Read Only…
+uk: Відкрити базу даних лише для читання…
+
+en: Attach Database…
+uk: Приєднати базу даних…
+
+en: Open another database file in addition, under a schema name
+uk: Додатково відкрити інший файл бази даних під іменем схеми
+
+en: Recent Files
+uk: Недавні файли
+
+en: No recent files
+uk: Немає недавніх файлів
+
+en: Save Database As…
+uk: Зберегти базу даних як…
+
+en: Write a copy of the database to a new file and continue with it
+uk: Записати копію бази даних у новий файл і продовжити роботу з нею
+
+en: Close Database
+uk: Закрити базу даних
+
+en: Open Project…
+uk: Відкрити проєкт…
+
+en: Open a project file (.sqbpro): database, settings and SQL tabs
+uk: Відкрити файл проєкту (.sqbpro): база даних, налаштування та вкладки SQL
+
+en: Save the database file name, Browse Data settings and SQL tabs as a project
+uk: Зберегти ім'я файлу бази даних, налаштування «Перегляду даних» і вкладки SQL як проєкт
+
+en: Save Project As…
+uk: Зберегти проєкт як…
+
+en: Print…
+uk: Друк…
+
+en: Write changes, save changed SQL files and the project
+uk: Записати зміни, зберегти змінені файли SQL і проєкт
+
+en: Close Project
+uk: Закрити проєкт
+
+en: Close the project and its database
+uk: Закрити проєкт і його базу даних
+
+en: Import
+uk: Імпорт
+
+en: Database from SQL file…
+uk: Базу даних із файлу SQL…
+
+en: Table from CSV file…
+uk: Таблицю з файлу CSV…
+
+en: Text files
+uk: Текстові файли
+
+en: Table from CSV data in Clipboard…
+uk: Таблицю з даних CSV у буфері обміну…
+
+en: Database to SQL file…
+uk: Базу даних у файл SQL…
+
+en: Table(s) as CSV file…
+uk: Таблиці у файл CSV…
+
+en: Table(s) to JSON…
+uk: Таблиці в JSON…
+
+en: Exit
+uk: Вихід
+
+en: Edit
+uk: Редагування
+
+en: Undo {l}
+uk: Скасувати {l}
+
+en: Create Table…
+uk: Створити таблицю…
+
+en: Modify Table…
+uk: Змінити таблицю…
+
+en: Delete Table…
+uk: Видалити таблицю…
+
+en: Create Index…
+uk: Створити індекс…
+
+en: Preferences…
+uk: Налаштування…
+
+en: Dock Positions
+uk: Розташування панелей
+
+en: Reset Dock Positions
+uk: Скинути розташування панелей
+
+en: All docks on the right, as at the start
+uk: Усі панелі праворуч, як на початку
+
+en: New Data Browser
+uk: Новий переглядач даних
+
+en: Open another Browse Data tab
+uk: Відкрити ще одну вкладку «Перегляд даних»
+
+en: Toolbars
+uk: Панелі інструментів
+
+en: DB Toolbar
+uk: Панель БД
+
+en: Extra DB Toolbar
+uk: Додаткова панель БД
+
+en: Project Toolbar
+uk: Панель проєкту
+
+en: Format Toolbar
+uk: Панель форматування
+
+en: The Format toolbar of the Browse Data tab
+uk: Панель форматування вкладки «Перегляд даних»
+
+en: Zoom In
+uk: Збільшити
+
+en: Zoom Out
+uk: Зменшити
+
+en: Reset Zoom
+uk: Скинути масштаб
+
+en: Tools
+uk: Інструменти
+
+en: Compact Database…
+uk: Стиснути базу даних…
+
+en: Integrity Check
+uk: Перевірка цілісності
+
+en: Quick Integrity Check
+uk: Швидка перевірка цілісності
+
+en: Foreign-Key Check
+uk: Перевірка зовнішніх ключів
+
+en: Optimize
+uk: Оптимізувати
+
+en: Show Row Counts
+uk: Показувати кількість рядків
+
+en: Show the number of rows of each table and view in the schema tree
+uk: Показувати кількість рядків кожної таблиці та подання в дереві схеми
+
+en: Help
+uk: Довідка
+
+en: Open Link
+uk: Відкрити посилання
+
+en: What's This?
+uk: Що це?
+
+en: Show what the buttons and fields do when the mouse is over them
+uk: Показувати, що роблять кнопки й поля, коли над ними миша
+
+en: Bug Report…
+uk: Повідомити про помилку…
+
+en: Report a problem on the project page (opens the web browser)
+uk: Повідомити про проблему на сторінці проєкту (відкриває веббраузер)
+
+en: Bug Report
+uk: Звіт про помилку
+
+en: Feature Request…
+uk: Запропонувати функцію…
+
+en: Suggest a feature on the project page (opens the web browser)
+uk: Запропонувати функцію на сторінці проєкту (відкриває веббраузер)
+
+en: Feature Request
+uk: Пропозиція функції
+
+en: Check for Updates…
+uk: Перевірити оновлення…
+
+en: About…
+uk: Про програму…
+
+en: Open another database file under a schema name
+uk: Відкрити інший файл бази даних під іменем схеми
+
+en: Open a project file (.sqbpro)
+uk: Відкрити файл проєкту (.sqbpro)
+
+en: Save the project
+uk: Зберегти проєкт
+
+en: New Database
+uk: Нова база даних
+
+en: Create a new database file (Ctrl+N)
+uk: Створити новий файл бази даних (Ctrl+N)
+
+en: Open an existing database file (Ctrl+O)
+uk: Відкрити наявний файл бази даних (Ctrl+O)
+
+en: Write changes to the database file (Ctrl+S)
+uk: Записати зміни у файл бази даних (Ctrl+S)
+
+en: Revert the database to the last saved state
+uk: Повернути базу даних до останнього збереженого стану
+
+en: Undo the last change: {l} (Ctrl+Z)
+uk: Скасувати останню зміну: {l} (Ctrl+Z)
+
+en: Nothing to undo
+uk: Немає чого скасовувати
+
+en: Switch to the light style
+uk: Перейти до світлого стилю
+
+en: Switch to the dark style
+uk: Перейти до темного стилю
+
+en: Read only
+uk: Лише читання
+
+en: Unsaved changes
+uk: Незбережені зміни
+
+en: In-Memory Database
+uk: База даних у пам'яті
+
+en:  [read only]
+uk:  [лише читання]
+
+en: Do you want to save the changes made to the database file?
+uk: Зберегти зміни, внесені у файл бази даних?
+
+en: Discard
+uk: Не зберігати
+
+en: The in-memory database will be lost. Do you want to save it to a file first?
+uk: Базу даних у пам'яті буде втрачено. Спочатку зберегти її у файл?
+
+en: Save As…
+uk: Зберегти як…
+
+en: Are you sure you want to delete the {kind} '{name}'?\nAll data associated with it will be lost.
+uk: Ви справді хочете видалити {kind} '{name}'?\nУсі пов'язані дані буде втрачено.
+
+en: Yes
+uk: Так
+
+en: No
+uk: Ні
+
+en: Compact Database
+uk: Стиснути базу даних
+
+en: Compacting the database rebuilds the file to reclaim unused space (VACUUM). This may take a while for large databases.
+uk: Стиснення бази даних перебудовує файл, щоб звільнити невикористане місце (VACUUM). Для великих баз даних це може тривати якийсь час.
+
+en: Database compacted.
+uk: Базу даних стиснуто.
+
+en: Delete Table
+uk: Видалити таблицю
+
+en: Delete View
+uk: Видалити подання
+
+en: Delete Index
+uk: Видалити індекс
+
+en: Delete Trigger
+uk: Видалити тригер
+
+en: SQLite Documentation
+uk: Документація SQLite
+
+en: SQLite SQL Syntax
+uk: Синтаксис SQL у SQLite
+
+en: Refusing to open '{path}'.
+uk: Відмовлено у відкритті '{path}'.
+
+en: Could not start the web browser (xdg-open): {e}
+uk: Не вдалося запустити веббраузер (xdg-open): {e}
+
+en: Refusing to open the link '{url}'.
+uk: Відмовлено у відкритті посилання '{url}'.
+
+en: Project files
+uk: Файли проєктів
+
+en: SQLite database files
+uk: Файли баз даних SQLite
+
+en: Move the mouse over a button or field to see what it does. Click or press Escape to leave.
+uk: Наведіть мишу на кнопку чи поле, щоб дізнатися, що воно робить. Клацніть або натисніть Escape для виходу.
+
+# --- Plot dock (gui/plot.rs) ---
+
+en: None
+uk: Немає
+
+en: Line
+uk: Лінія
+
+en: Impulse
+uk: Імпульси
+
+en: Plot saved to {path}
+uk: Графік збережено в {path}
+
+en: The plot could not be saved: {e}
+uk: Не вдалося зберегти графік: {e}
+
+en: Browse a table or run a query to plot its data.
+uk: Відкрийте таблицю або виконайте запит, щоб побудувати графік за її даними.
+
+en: Column
+uk: Стовпець
+
+en: Colour
+uk: Колір
+
+en: (row number)
+uk: (номер рядка)
+
+en: Line type:
+uk: Тип лінії:
+
+en: Point shape:
+uk: Форма точок:
+
+en: Load all data
+uk: Завантажити всі дані
+
+en: Plot up to {max} rows instead of the first {first}
+uk: Будувати до {max} рядків замість перших {first}
+
+en: Save current plot…
+uk: Зберегти поточний графік…
+
+en: PNG image
+uk: Зображення PNG
+
+en: Choose one or more Y columns.
+uk: Виберіть один або кілька стовпців Y.
+
+en: Showing the first {shown} of {total} rows.
+uk: Показано перші {shown} з {total} рядків.
+
+en: row number
+uk: номер рядка
+
+en: The plot could not be captured.
+uk: Не вдалося захопити графік.
+
+en: Circle
+uk: Коло
+
+en: Diamond
+uk: Ромб
+
+en: Square
+uk: Квадрат
+
+en: Cross
+uk: Хрестик
+
+en: Plus
+uk: Плюс
+
+# --- Edit Pragmas (gui/pragmas.rs) ---
+
+en: not available
+uk: недоступно
+
+en: Discard the edited values
+uk: Скасувати змінені значення
+
+en: Pragmas saved.
+uk: Прагми збережено.
+
+# --- Printing (gui/print.rs) ---
+
+en: Could not create the print file: {e}
+uk: Не вдалося створити файл для друку: {e}
+
+en: Could not write the print file: {e}
+uk: Не вдалося записати файл для друку: {e}
+
+# --- Database Structure (gui/structure.rs) ---
+
+en: temporary
+uk: тимчасова
+
+en: attached
+uk: приєднана
+
+en: {name} ({n} rows)
+uk: {name} (рядків: {n})
+
+en: on {table}
+uk: для {table}
+
+en: Clear the filter
+uk: Скинути фільтр
+
+en: Filter tables and columns
+uk: Фільтр таблиць і стовпців
+
+en: Detach this database (DETACH DATABASE)
+uk: Від'єднати цю базу даних (DETACH DATABASE)
+
+en: Browse Table
+uk: Переглянути таблицю
+
+en: Export as CSV file…
+uk: Експорт у файл CSV…
+
+en: Copy Name
+uk: Копіювати ім'я
+
+en: Copy Create statement
+uk: Копіювати інструкцію CREATE
+
+en: No database opened.\nUse File > New Database or File > Open Database, or drop a file here.
+uk: Немає відкритої бази даних.\nВикористовуйте «Файл > Нова база даних» або «Файл > Відкрити базу даних» чи перетягніть сюди файл.
+
+# --- Import and export (import_export.rs) ---
+
+en: The CSV file does not contain any data.
+uk: Файл CSV не містить даних.
+
+en: The table '{table}' has {n} columns but the CSV file has {width}.
+uk: У таблиці '{table}' {n} стовпців, а у файлі CSV — {width}.
+
+# --- Project files (project.rs) ---
+
+en: The project file is not valid XML: {e}
+uk: Файл проєкту не є коректним XML: {e}
+
+en: This is not a DB Viewer project file.
+uk: Це не файл проєкту DB Viewer.
+
+en: The project names no database.
+uk: У проєкті не вказано базу даних.
+
+en: Could not save the project '{path}': {e}
+uk: Не вдалося зберегти проєкт '{path}': {e}
+
+en: The project file is too large.
+uk: Файл проєкту завеликий.
+
+en: Could not read '{path}': {e}
+uk: Не вдалося прочитати '{path}': {e}
+
+# --- Added: texts in calls that span several lines ---
+
+en: menu|View
+uk: Вигляд
+
+en: Views
+uk: Подання
+
+en: Indices
+uk: Індекси
+
+en: Triggers
+uk: Тригери
+
+en: This change requires rebuilding the table, but the table is referenced by foreign keys of {tables} and Foreign Keys are enabled, so rows in those tables could be deleted.
+uk: Для цієї зміни потрібно перебудувати таблицю, але на неї посилаються зовнішні ключі {tables}, і зовнішні ключі ввімкнено, тож рядки цих таблиць можуть бути видалені.
+
+en: {keyword} cannot be executed while there are pending changes. Please write or revert your changes first.
+uk: {keyword} не можна виконати, поки є очікувані зміни. Спочатку запишіть або скасуйте зміни.
+
+en: -- The table is rebuilt: a new table is created, the data is copied and\n-- indices, triggers and views are recreated.
+uk: -- Таблиця перебудовується: створюється нова таблиця, дані копіюються, а\n-- індекси, тригери й подання створюються заново.
+
+en: Foreign keys of {tables} refer to this table. OK first writes all pending changes to the database file, then rebuilds the table with Foreign Keys switched off and writes the result. It cannot be undone.
+uk: На цю таблицю посилаються зовнішні ключі {tables}. OK спочатку записує всі очікувані зміни у файл бази даних, потім перебудовує таблицю з вимкненими зовнішніми ключами й записує результат. Це не можна скасувати.
+
+en: These changes rebuild the table: a new table is created, the data is copied and indices, triggers and views are recreated. Indices on removed fields are deleted.
+uk: Ці зміни перебудовують таблицю: створюється нова таблиця, дані копіюються, а індекси, тригери й подання створюються заново. Індекси видалених полів видаляються.
+
+# --- Browse Data: toolbar, find bar, column search and cell menu ---
+
+en: Between this and…
+uk: Між цим і…
+
+en: Case Sensitive
+uk: З урахуванням регістру
+
+en: Click here to jump to the specified record
+uk: Клацніть тут, щоб перейти до вказаного запису
+
+en: Close Find Bar
+uk: Закрити панель пошуку
+
+en: Close column search
+uk: Закрити пошук стовпців
+
+en: Containing
+uk: Містить
+
+en: Cut
+uk: Вирізати
+
+en: Duplicate record
+uk: Дублювати запис
+
+en: Enter column name
+uk: Введіть ім'я стовпця
+
+en: Row number to go to
+uk: Номер рядка для переходу
+
+en: Save the rows that pass the filters as CSV
+uk: Зберегти рядки, що пройшли фільтри, як CSV
+
+en: Save the rows that pass the filters as JSON
+uk: Зберегти рядки, що пройшли фільтри, як JSON
+
+en: Export to CSV
+uk: Експорт у CSV
+
+en: Export to JSON
+uk: Експорт у JSON
+
+en: Find Column
+uk: Знайти стовпець
+
+en: Find a column by its name (Ctrl+Shift+F)
+uk: Знайти стовпець за іменем (Ctrl+Shift+F)
+
+en: Find in cells (Ctrl+F)
+uk: Знайти в комірках (Ctrl+F)
+
+en: Find in table
+uk: Знайти в таблиці
+
+en: Find next column
+uk: Наступний стовпець
+
+en: Next match (Enter, F3)
+uk: Наступний збіг (Enter, F3)
+
+en: Find previous column
+uk: Попередній стовпець
+
+en: Previous match (Shift+F3)
+uk: Попередній збіг (Shift+F3)
+
+en: Greater or equal
+uk: Більше або дорівнює
+
+en: Greater than
+uk: Більше
+
+en: Add a row with the default values to the table shown
+uk: Додати рядок зі стандартними значеннями до показаної таблиці
+
+en: Interpret the search pattern as a regular expression
+uk: Тлумачити шаблон пошуку як регулярний вираз
+
+en: Invalid regular expression: {e}
+uk: Недійсний регулярний вираз: {e}
+
+en: Less or equal
+uk: Менше або дорівнює
+
+en: Less than
+uk: Менше
+
+en: No column found
+uk: Стовпець не знайдено
+
+en: Not containing
+uk: Не містить
+
+en: Not equal to
+uk: Не дорівнює
+
+en: Type the values of a new row in a dialog
+uk: Ввести значення нового рядка в діалозі
+
+en: Open a new data browser for another table
+uk: Відкрити новий переглядач даних для іншої таблиці
+
+en: Print currently browsed table data (Ctrl+P)
+uk: Надрукувати дані переглянутої таблиці (Ctrl+P)
+
+en: Refresh the data in the selected table (F5, Ctrl+R)
+uk: Оновити дані вибраної таблиці (F5, Ctrl+R)
+
+en: Regular Expression
+uk: Регулярний вираз
+
+en: Regular expression
+uk: Регулярний вираз
+
+en: Replace all
+uk: Замінити все
+
+en: Replace all matches
+uk: Замінити всі збіги
+
+en: Replace next match
+uk: Замінити наступний збіг
+
+en: Replace text in cells (Ctrl+H)
+uk: Замінити текст у комірках (Ctrl+H)
+
+en: Replace with
+uk: Замінити на
+
+en: Show the rows in their stored order again
+uk: Знову показати рядки в порядку зберігання
+
+en: Save Table As…
+uk: Зберегти таблицю як…
+
+en: Save as view
+uk: Зберегти як подання
+
+en: Create a view with the filters, sorting and display formats shown here
+uk: Створити представлення з показаними тут фільтрами, сортуванням і форматами відображення
+
+en: Save the table as it is shown now
+uk: Зберегти таблицю так, як її показано зараз
+
+en: Table or view whose data is shown
+uk: Таблиця або представлення, дані якого показано
+
+en: Text to search for, using the options next to it
+uk: Шуканий текст, з параметрами поруч
+
+en: Replacement text
+uk: Текст заміни
+
+en: Upper and lower case must match
+uk: Великі й малі літери мають збігатися
+
+en: The found pattern must match the whole cell
+uk: Знайдений шаблон має збігатися з усією коміркою
+
+en: Filter by This Exact Value
+uk: Фільтр за точно цим значенням
+
+en: Whole Cell
+uk: Уся комірка
+
+# --- Browse Data: selection in the status bar ---
+
+en: . Sum: {sum}; Average: {average}; Min: {min}; Max: {max}
+uk: . Сума: {sum}; середнє: {average}; мін.: {min}; макс.: {max}
+
+en: {rows} row(s), {columns} column(s)
+uk: Рядків: {rows}, стовпців: {columns}
+
+# --- Execute SQL: tabs, find bar, editor menu, collations ---
+
+en: -- EXECUTING ALL IN '{tab}'\n--
+uk: -- ВИКОНАННЯ ВСЬОГО В '{tab}'\n--
+
+en: -- EXECUTING LINE IN '{tab}'\n--
+uk: -- ВИКОНАННЯ РЯДКА В '{tab}'\n--
+
+en: -- EXECUTING SELECTION IN '{tab}'\n--
+uk: -- ВИКОНАННЯ ВИДІЛЕНОГО В '{tab}'\n--
+
+en: Close Tab
+uk: Закрити вкладку
+
+en: Close the database file (Ctrl+F4)
+uk: Закрити файл бази даних (Ctrl+F4)
+
+en: Do you want to save the changes made to the SQL file {file}?
+uk: Зберегти зміни у файлі SQL {file}?
+
+en: This SQL tab has changes. Save them in a new project file?
+uk: На цій вкладці SQL є зміни. Зберегти їх у новому файлі проєкту?
+
+en: Do you want to save the changes made to this SQL tab in the project file '{file}'?
+uk: Зберегти зміни цієї вкладки SQL у файлі проєкту '{file}'?
+
+en: Duplicate Tab
+uk: Дублювати вкладку
+
+en: Find and Replace…
+uk: Знайти й замінити…
+
+en: Find…
+uk: Знайти…
+
+en: Rename Tab
+uk: Перейменувати вкладку
+
+en: Some SQL tabs have unsaved changes. Do you want to save them? SQL files are saved to their files, the other tabs in the project file.
+uk: Деякі вкладки SQL мають незбережені зміни. Зберегти їх? Файли SQL зберігаються у свої файли, інші вкладки — у файл проєкту.
+
+en: The file "{file}" was modified by another program. Do you want to reload it?
+uk: Файл «{file}» змінено іншою програмою. Завантажити його знову?
+
+en: Matches must be whole words
+uk: Збіги мають бути цілими словами
+
+en: Whole Words
+uk: Слова цілком
+
+en: Reloading discards your changes.
+uk: Перезавантаження скасує ваші зміни.
+
+# --- Main window: tabs, window layout, recent files, status bar ---
+
+en: All tabs are closed. Show them again from the View menu.
+uk: Усі вкладки закрито. Їх можна знову показати через меню «Вигляд».
+
+en: Busy
+uk: Зайнято
+
+en: Clear List
+uk: Очистити список
+
+en: Close Edit Pragmas and hide all docks
+uk: Закрити «Редагування прагм» і сховати всі панелі
+
+en: Ctrl+Shift+{n}: open read-only
+uk: Ctrl+Shift+{n}: відкрити лише для читання
+
+en: Docks at the Bottom
+uk: Панелі внизу
+
+en: Docks on the Left
+uk: Панелі ліворуч
+
+en: Docks on the Right
+uk: Панелі праворуч
+
+en: Docks at the Top
+uk: Панелі вгорі
+
+en: Reset Window Layout
+uk: Скинути розташування вікон
+
+en: SQL is being executed
+uk: Виконується SQL
+
+en: Simplify Window Layout
+uk: Спростити розташування вікон
+
+en: The database file was changed by another program; the data was refreshed.
+uk: Файл бази даних змінено іншою програмою; дані оновлено.
+
+en: The text encoding of the database
+uk: Кодування тексту бази даних
+
+en: Top
+uk: Згори
+
+en: Window Layout
+uk: Розташування вікон
+
+# --- Preferences ---
+
+en: "Double quotes" (standard SQL, recommended)
+uk: "Подвійні лапки" (стандартний SQL, рекомендовано)
+
+en: Always start in this folder
+uk: Завжди починати в цій теці
+
+en: Ask whether to save changed SQL tabs that are not linked to a file in a project file when quitting
+uk: Під час виходу питати, чи зберігати у файл проєкту змінені вкладки SQL, не пов'язані з файлом
+
+en: At character boundaries
+uk: На межах символів
+
+en: At whitespace boundaries
+uk: На межах пробілів
+
+en: At word boundaries
+uk: На межах слів
+
+en: Open the most recent database when DB Viewer starts
+uk: Відкривати останню базу даних під час запуску DB Viewer
+
+en: Choose a folder
+uk: Вибрати теку
+
+en: Show a close button on each tab
+uk: Показувати кнопку закриття на кожній вкладці
+
+en: Code completion
+uk: Автодоповнення коду
+
+en: DB file extensions:
+uk: Розширення файлів БД:
+
+en: Data Browser
+uk: Перегляд даних
+
+en: Database
+uk: База даних
+
+en: Database encoding
+uk: Кодування бази даних
+
+en: Font size of the Database Structure tab
+uk: Розмір шрифту вкладки «Структура бази даних»
+
+en: Default field type
+uk: Тип поля за замовчуванням
+
+en: Default location
+uk: Розташування за замовчуванням
+
+en: Delay time (ms)
+uk: Затримка (мс)
+
+en: Turn off the REGEXP function
+uk: Вимкнути функцію REGEXP
+
+en: Do not provide the REGEXP function (also used by /pattern/ filters). Takes effect when a database is opened.
+uk: Не надавати функцію REGEXP (її використовують і фільтри /шаблон/). Діє під час відкриття бази даних.
+
+en: Error indicators
+uk: Індикатори помилок
+
+en: Escape character
+uk: Екранувальний символ
+
+en: Export Settings…
+uk: Експорт налаштувань…
+
+en: Extensions
+uk: Розширення
+
+en: File name patterns of the Open Database dialog, separated by spaces, e.g. *.db *.sqlite
+uk: Шаблони імен файлів діалогу «Відкрити базу даних», через пробіл, наприклад *.db *.sqlite
+
+en: Font size
+uk: Розмір шрифту
+
+en: Foreign keys
+uk: Зовнішні ключі
+
+en: Formatted
+uk: Форматовані
+
+en: General
+uk: Загальні
+
+en: Horizontal tiling
+uk: Горизонтальне розміщення
+
+en: Import Settings…
+uk: Імпорт налаштувань…
+
+en: Write SQL keywords in capitals
+uk: Писати ключові слова SQL великими літерами
+
+en: Loading other extensions is not supported for security reasons.
+uk: Завантаження інших розширень не підтримується з міркувань безпеки.
+
+en: Max Recent Files:
+uk: Макс. недавніх файлів:
+
+en: Most characters shown in a cell of the grid
+uk: Найбільша кількість символів, що показуються в комірці таблиці
+
+en: NULL
+uk: NULL
+
+en: Never
+uk: Ніколи
+
+en: Normal size
+uk: Звичайний розмір
+
+en: Show just the icon
+uk: Показувати лише значок
+
+en: Show just the text
+uk: Показувати лише текст
+
+en: Ask whether to keep SQL tabs in a new project file
+uk: Питати, чи зберігати вкладки SQL у новому файлі проєкту
+
+en: Quotes for identifiers
+uk: Лапки для ідентифікаторів
+
+en: Regular
+uk: Звичайні
+
+en: Remember last location
+uk: Запам'ятовувати останнє розташування
+
+en: Remember last location for current session only
+uk: Запам'ятовувати останнє розташування лише в поточному сеансі
+
+en: Show schema statements on one line
+uk: Показувати інструкції схеми в один рядок
+
+en: Results font size
+uk: Розмір шрифту результатів
+
+en: SQL
+uk: SQL
+
+en: SQL run each time a database is opened
+uk: SQL, що виконується під час кожного відкриття бази даних
+
+en: Save these settings to a file
+uk: Зберегти ці налаштування у файл
+
+en: Settings exported to {path}.
+uk: Налаштування експортовано в {path}.
+
+en: Settings files
+uk: Файли налаштувань
+
+en: Settings imported. Press OK to use them.
+uk: Налаштування імпортовано. Натисніть OK, щоб застосувати їх.
+
+en: Draw images inside cells
+uk: Малювати зображення в клітинках
+
+en: Show the data again when another program changes a database that is opened read-only
+uk: Знову показувати дані, коли інша програма змінює базу даних, відкриту лише для читання
+
+en: Show the editor and the results side by side
+uk: Показувати редактор і результати поруч
+
+en: Most characters shown per cell
+uk: Найбільша кількість символів у клітинці
+
+en: Tab size
+uk: Розмір табуляції
+
+en: The file is not a DB Viewer settings file.
+uk: Файл не є файлом налаштувань DB Viewer.
+
+en: The file is too large to be a settings file.
+uk: Файл завеликий для файлу налаштувань.
+
+en: The image could not be read.
+uk: Не вдалося прочитати зображення.
+
+en: The quotes that auto-completion writes around names that need them
+uk: Лапки, які автодоповнення ставить навколо імен, що їх потребують
+
+en: Text to the right of the icon
+uk: Текст праворуч від значка
+
+en: Text below the icon
+uk: Текст під значком
+
+en: Row limit for auto-completion and selection totals
+uk: Межа рядків для автодоповнення й підсумків виділення
+
+en: Time after the last key press before a filter is applied
+uk: Час після останнього натискання клавіші до застосування фільтра
+
+en: Toolbar style:
+uk: Стиль панелі інструментів:
+
+en: Turn on foreign key checks when a database is opened
+uk: Вмикати перевірку зовнішніх ключів під час відкриття бази даних
+
+en: Underline the part of the SQL that caused an error
+uk: Підкреслювати частину SQL, що спричинила помилку
+
+en: Use Ctrl+Shift+1 … 9 to open recent files read-only
+uk: Використовувати Ctrl+Shift+1 … 9 для відкриття недавніх файлів лише для читання
+
+en: Indent with tab characters
+uk: Відступ символами табуляції
+
+en: When off, the Tab key inserts spaces up to the next tab stop
+uk: Якщо вимкнено, клавіша Tab вставляє пробіли до наступної позиції табуляції
+
+en: When read-only, refresh on changed file
+uk: У режимі лише для читання оновлювати після зміни файлу
+
+en: Wrap lines
+uk: Перенесення рядків
+
+en: Write it before an operator character to search for that character, e.g. \\=1
+uk: Пишіть його перед символом оператора, щоб шукати цей символ, наприклад \\=1
+
+en: [Square brackets]
+uk: [Квадратні дужки]
+
+en: `Grave accents`
+uk: `Зворотні апострофи`
+
+en: {kind}: text / background colour
+uk: {kind}: колір тексту / тла
+
+# --- Database Structure and DB Schema dock ---
+
+en: Browsables
+uk: Доступні для перегляду
+
+en: Clipboard/Drop Options
+uk: Параметри копіювання/перетягування
+
+en: Copy as set in Clipboard/Drop Options
+uk: Копіювати згідно з параметрами копіювання/перетягування
+
+en: Edit Index {name}
+uk: Редагування індексу {name}
+
+en: Edit Trigger {name}
+uk: Редагування тригера {name}
+
+en: Edit View {name}
+uk: Редагування подання {name}
+
+en: Edit the statements and execute them to change the object.
+uk: Змініть інструкції та виконайте їх, щоб змінити об'єкт.
+
+en: Enquoted Names
+uk: Імена в лапках
+
+en: INSERT Statement
+uk: Інструкція INSERT
+
+en: Just Names
+uk: Лише імена
+
+en: Modify Index
+uk: Змінити індекс
+
+en: Modify Trigger
+uk: Змінити тригер
+
+en: Modify View
+uk: Змінити подання
+
+en: Print the structure of the database (Ctrl+P)
+uk: Надрукувати структуру бази даних (Ctrl+P)
+
+en: Printing is available in the Database Structure, Browse Data and Execute SQL tabs.
+uk: Друк доступний на вкладках «Структура бази даних», «Перегляд даних» і «Виконати SQL».
+
+en: Qualified Names
+uk: Повні імена
+
+en: Reload the database structure (F5)
+uk: Перезавантажити структуру бази даних (F5)
+
+en: SELECT Statement
+uk: Інструкція SELECT
+
+en: Write names in quotes
+uk: Писати імена в лапках
+
+en: Write names with their table (and database)
+uk: Писати імена з їхньою таблицею (і базою даних)
+
+# --- Dialogs: import, export, index, compact ---
+
+en: Abort import
+uk: Перервати імпорт
+
+en: Add expression column
+uk: Додати стовпець-вираз
+
+en: Advanced
+uk: Додатково
+
+en: An expression column must not contain ';'.
+uk: Стовпець-вираз не має містити ';'.
+
+en: File to import
+uk: Файл для імпорту
+
+en: Name of the file to write
+uk: Ім'я файлу для запису
+
+en: Conflict strategy:
+uk: Стратегія при конфлікті:
+
+en: Data type detection
+uk: Визначення типів даних
+
+en: Import the SQL file into a new database file?\nChoose No to run it on the database that is open now.
+uk: Імпортувати файл SQL у новий файл бази даних?\nВиберіть «Ні», щоб виконати його у відкритій зараз базі даних.
+
+en: Encoding:
+uk: Кодування:
+
+en: Stop when a value is missing
+uk: Зупинятися, якщо значення бракує
+
+en: File {file} already exists. Please choose a different name.
+uk: Файл {file} уже існує. Виберіть інше ім'я.
+
+en: Ignore default values
+uk: Ігнорувати значення за замовчуванням
+
+en: Ignore row
+uk: Пропустити рядок
+
+en: Index an SQL expression instead of a column
+uk: Індексувати вираз SQL замість стовпця
+
+en: Missing value for the NOT NULL column '{column}' in line {line}.
+uk: Немає значення для стовпця NOT NULL '{column}' у рядку {line}.
+
+en: Several rows in each INSERT (VALUES lists)
+uk: Кілька рядків у кожному INSERT (списки VALUES)
+
+en: Other
+uk: Інший
+
+en: Please write or revert the changes of the open database first.
+uk: Спочатку запишіть або скасуйте зміни відкритої бази даних.
+
+en: Read numbers with a decimal comma, like 1 234,5
+uk: Читати числа з десятковою комою, наприклад 1 234,5
+
+en: Remove this expression column
+uk: Видалити цей стовпець-вираз
+
+en: Replace existing row
+uk: Замінити наявний рядок
+
+en: Replace non-alphanumeric characters in column names
+uk: Замінювати не буквено-цифрові символи в іменах стовпців
+
+en: Select the databases to compact:
+uk: Виберіть бази даних для стиснення:
+
+en: Stop the import at an empty field of a NOT NULL column without default value
+uk: Переривати імпорт на порожньому полі стовпця NOT NULL без значення за замовчуванням
+
+en: The file is too large to be converted from its encoding.
+uk: Файл завеликий для перекодування.
+
+en: Use INTEGER and REAL for columns with numbers; when off, all columns of a new table are TEXT
+uk: Використовувати INTEGER і REAL для стовпців із числами; якщо вимкнено, усі стовпці нової таблиці мають тип TEXT
+
+en: Read numbers in the local format
+uk: Читати числа в місцевому форматі
+
+en: Compacting writes all pending changes to the database first.
+uk: Стискання спочатку записує до бази даних усі незбережені зміни.
+
+en: When importing into an existing table, empty fields stay empty instead of getting the default value of the column
+uk: Під час імпорту в наявну таблицю порожні поля лишаються порожніми, а не отримують значення стовпця за замовчуванням
+
+en: expression, e.g. lower(name)
+uk: вираз, наприклад lower(name)
+
+# --- Edit Database Cell additions ---
+
+en: Copy Hex and Characters
+uk: Копіювати hex і символи
+
+en: Editing row={row}, column={column}
+uk: Редагування: рядок={row}, стовпець={column}
+
+en: Evaluation
+uk: Обчислення
+
+en: Fit to window
+uk: За розміром вікна
+
+en: Open in default application
+uk: Відкрити в програмі за замовчуванням
+
+en: Original size
+uk: Початковий розмір
+
+en: RTL Text
+uk: Текст справа наліво
+
+en: Save file reference…
+uk: Зберегти посилання на файл…
+
+en: Store the name of a file in this cell instead of its contents
+uk: Зберегти в цій комірці ім'я файлу замість його вмісту
+
+en: The cell editor contains data that has not been applied to the database yet.\nDo you want to apply the edited data to the cell it came from?
+uk: Редактор комірки містить дані, ще не застосовані до бази даних.\nЗастосувати змінені дані до комірки, з якої їх узято?
+
+en: The data is not valid. Do you really want to apply it to the cell?
+uk: Дані недійсні. Усе одно застосувати їх до комірки?
+
+en: The expression could not be evaluated: {e}
+uk: Не вдалося обчислити вираз: {e}
+
+en: The cell editor has changes that are not applied
+uk: У редакторі клітинки є незастосовані зміни
+
+en: Zoom
+uk: Масштаб
+
+# --- Plot dock additions ---
+
+en: Automatic
+uk: Автоматично
+
+en: BMP image
+uk: Зображення BMP
+
+en: Bars of a label X axis are stacked instead of side by side
+uk: Стовпчики осі X з мітками розташовуються один над одним, а не поруч
+
+en: Date/Time
+uk: Дата/час
+
+en: Fixed number format
+uk: Фіксований формат чисел
+
+en: JPEG image
+uk: Зображення JPEG
+
+en: Label
+uk: Мітка
+
+en: Logarithmic scale (X)
+uk: Логарифмічна шкала (X)
+
+en: Logarithmic scale (Y)
+uk: Логарифмічна шкала (Y)
+
+en: Numeric
+uk: Числовий
+
+en: Open the plot as an image to print it
+uk: Відкрити графік як зображення для друку
+
+en: Show legend
+uk: Показувати легенду
+
+en: Stacked bars
+uk: Стовпчики з накопиченням
+
+en: Write the axis numbers without abbreviations
+uk: Писати числа осей без скорочень
+
+en: X axis:
+uk: Вісь X:
+
+# --- Browse Data grid additions ---
+
+en: Align Left
+uk: За лівим краєм
+
+en: Align Right
+uk: За правим краєм
+
+en: 16-byte GUID to text
+uk: 16-байтовий GUID у текст
+
+en: Bold (Ctrl+B)
+uk: Жирний (Ctrl+B)
+
+en: Center Horizontally
+uk: По центру горизонтально
+
+en: Remove All Conditional Formats
+uk: Вилучити всі умовні формати
+
+en: Copy column name
+uk: Копіювати ім'я стовпця
+
+en: Equal to
+uk: Дорівнює
+
+en: Hide Columns
+uk: Сховати стовпці
+
+en: In range
+uk: У діапазоні
+
+en: Is NULL
+uk: Є NULL
+
+en: Is empty
+uk: Порожнє
+
+en: Is not NULL
+uk: Не є NULL
+
+en: Is not empty
+uk: Не порожнє
+
+en: Opening '{value}'…
+uk: Відкриття '{value}'…
+
+en: Select column
+uk: Вибрати стовпець
+
+en: Set Filter Expression
+uk: Задати вираз фільтра
+
+en: Underline (Ctrl+U)
+uk: Підкреслений (Ctrl+U)
+
+en: Base a Conditional Format on This
+uk: Створити умовний формат на основі цього
+
+en: Value is not a valid URL or filename: {value}
+uk: Значення не є коректною URL-адресою або ім'ям файлу: {value}
+
+en: Microseconds since 1601 to date
+uk: Мікросекунди з 1601 року в дату
+
+en: Microseconds since 1601 to local time
+uk: Мікросекунди з 1601 року в місцевий час
+
+# --- Foreign key values ---
+
+en: No matching value
+uk: Немає відповідного значення
+
+# --- Unlock view editing ---
+
+en: Edit this view, using this column to identify the rows. The view needs INSTEAD OF triggers.
+uk: Редагувати це подання, використовуючи цей стовпець для визначення рядків. Поданню потрібні тригери INSTEAD OF.
+
+en: Lock view editing
+uk: Заборонити редагування подання
+
+en: The view can be edited now; rows are identified by '{key}'. Editing needs INSTEAD OF triggers on the view.
+uk: Тепер подання можна редагувати; рядки визначаються за '{key}'. Для редагування потрібні тригери INSTEAD OF на поданні.
+
+en: Unlock view editing
+uk: Дозволити редагування подання
+
+# --- Find All ---
+
+en: Find All
+uk: Знайти все
+
+en: Mark all matches
+uk: Позначити всі збіги
+
+en: {n} found
+uk: Знайдено: {n}
+
+# --- Font sizes, Sort Keys, reloading SQL files ---
+
+en: Font size:
+uk: Розмір шрифту:
+
+en: Ignore any external change of the file without asking
+uk: Ігнорувати будь-які зовнішні зміни файлу без запитань
+
+en: Asking resumes once the file is changed and saved.
+uk: Питання повернеться, коли файл буде змінено й збережено.
+
+en: No to All
+uk: Ні для всіх
+
+en: Reload the file on any external change without asking
+uk: Перезавантажувати файл після будь-якої зовнішньої зміни без запитань
+
+en: Sort Keys
+uk: Сортувати ключі
+
+en: Sort the keys of JSON objects when the data is formatted
+uk: Сортувати ключі об'єктів JSON під час форматування даних
+
+en: Use an own font size
+uk: Використовувати власний розмір шрифту
+
+en: Yes to All
+uk: Так для всіх
+
+# --- Several CSV files ---
+
+en: Each file is imported into a table named after it
+uk: Кожен файл імпортується в таблицю з його іменем
+
+en: Import each file into a table named after it
+uk: Імпортувати кожен файл у таблицю з його іменем
+
+en: Imported {n} rows from {files} files.
+uk: Імпортовано рядків: {n} з файлів: {files}.
+
+en: Match Similar
+uk: Вибрати схожі
+
+en: Select the files with the same columns as the shown one
+uk: Вибрати файли з такими самими стовпцями, як у показаного
+
+en: Separate tables
+uk: Окремі таблиці
+
+# --- Row heights ---
+
+en: Fit row heights to contents
+uk: Припасувати висоту рядків до вмісту
+
+en: Make the rows tall enough for values with several lines
+uk: Робити рядки достатньо високими для багаторядкових значень
+
+# --- Plot: Date, Time and PDF ---
+
+en: Date
+uk: Дата
+
+en: PDF document
+uk: Документ PDF
+
+en: Time
+uk: Час
+
+# --- Edit Index ---
+
+en: Edit Index Definition
+uk: Редагувати визначення індексу
+
+en: Index '{name}' changed.
+uk: Індекс '{name}' змінено.
+
+en: Move down
+uk: Вниз
+
+en: Move up
+uk: Вгору
+
+# --- Selection only ---
+
+en: Search and replace only in the text that was selected when this was checked
+uk: Шукати й замінювати лише в тексті, який був виділений, коли позначено цей прапорець
+
+en: Select the text to search in first.
+uk: Спочатку виділіть текст для пошуку.
+
+en: Selection only
+uk: Лише виділене
+
+# --- Printing cell images ---
+
+en: Text is printed from the web browser; images are opened in the image viewer to print them
+uk: Текст друкується з веббраузера; зображення відкриваються в переглядачі зображень для друку
+
+# --- Word wrap in cells ---
+
+en: Wrap long text in cells
+uk: Переносити довгий текст у клітинках
+
+en: Long text in a cell continues on the next line.
+uk: Довгий текст у клітинці продовжується на наступному рядку.
+
+# --- Wrap around in the SQL find bar ---
+
+en: Wrap around
+uk: Продовжувати з початку
+
+en: At the end of the text, continue searching from the other end
+uk: Наприкінці тексту продовжувати пошук з іншого кінця
+
+# --- CSV export: other line ends ---
+
+en: The characters written at the end of each line
+uk: Символи, що записуються в кінці кожного рядка
+
+# --- Export SQL: Keep original CREATE statements ---
+
+en: Write CREATE statements as stored
+uk: Записувати інструкції CREATE у збереженому вигляді
+
+en: Write the statements as they were written when the objects were created (with comments) instead of in DB Viewer's layout
+uk: Записувати інструкції так, як їх було написано під час створення об'єктів (з коментарями), а не в оформленні DB Viewer
+
+# --- Plot: axis type per column ---
+
+en: Axis Type
+uk: Тип осі
+
+en: Only columns with numbers can be plotted on a Y axis
+uk: На осі Y можна будувати лише стовпці з числами
+
+# --- Custom display format checks ---
+
+en: Custom display format must contain a function call applied to {column}
+uk: Власний формат відображення має містити виклик функції, застосованої до {column}
+
+en: Custom display format must return only one column but it returned {n}.
+uk: Власний формат відображення має повертати лише один стовпець, але повернув {n}.
+
+en: Error in custom display format. Message from database engine:\n\n{e}
+uk: Помилка у власному форматі відображення. Повідомлення рушія бази даних:\n\n{e}
+
+# --- Find and Replace dialog (Execute SQL) ---
+
+en: Find and Replace
+uk: Знайти й замінити
+
+en: Find text:
+uk: Знайти текст:
+
+en: Replace with:
+uk: Замінити на:
+
+en: Match exact case
+uk: З урахуванням регістру
+
+en: Whole words only
+uk: Лише цілі слова
+
+en: Search backwards
+uk: Шукати назад
+
+en: Search towards the start of the text instead of towards the end
+uk: Шукати до початку тексту, а не до кінця
+
+en: When checked, the pattern to find is searched only in the current selection.
+uk: Якщо позначено, шаблон шукається лише в поточному виділенні.
+
+en: Use regular expressions
+uk: Використовувати регулярні вирази
+
+en: Find Next
+uk: Знайти далі
+
+en: Go to the next match after the cursor (or before it, when searching backwards)
+uk: Перейти до наступного збігу після курсора (або перед ним під час пошуку назад)
+
+en: Mark every match in the text
+uk: Позначити кожен збіг у тексті
+
+en: Replace every match in the text
+uk: Замінити кожен збіг у тексті
+
+# --- Collation needed ---
+
+en: Ask before creating unknown collations
+uk: Питати перед створенням невідомих зіставлень
+
+en: A database can need a collation function that DB Viewer does not know; it can then be replaced by a simple text comparison
+uk: Базі даних може знадобитися функція зіставлення, якої DB Viewer не знає; тоді її можна замінити простим порівнянням тексту
+
+en: Collation needed! Proceed?
+uk: Потрібне зіставлення! Продовжити?
+
+en: A table in this database requires a special collation function '{name}' that this application can't provide without further knowledge.\nIf you choose to proceed, be aware bad things can happen to your database.\nCreate a backup!
+uk: Таблиця цієї бази даних потребує особливої функції зіставлення '{name}', яку ця програма не може надати без додаткових відомостей.\nЯкщо ви продовжите, з вашою базою даних може статися щось погане.\nЗробіть резервну копію!
+
+en: Yes, and don't ask again
+uk: Так, і більше не питати
+
+en: Create unknown collations without asking (Preferences > Database)
+uk: Створювати невідомі зіставлення без запитань (Налаштування > База даних)
+
+# --- Edit Table: constraint columns ---
+
+en: Available
+uk: Доступні
+
+en: Selected
+uk: Вибрані
+
+en: Add this column
+uk: Додати цей стовпець
+
+en: Remove this column
+uk: Видалити цей стовпець
+
+# --- Toolbar styles per area ---
+
+en: Main Window
+uk: Головне вікно
+
+# --- Row count ---
+
+en: determining row count…
+uk: підрахунок рядків…
+
+en: {first} – {last} of ≥ {total}
+uk: {first} – {last} з ≥ {total}
+
+en: {first} – {last} of {total} (clipped at {limit} rows)
+uk: {first} – {last} з {total} (обмежено {limit} рядками)
+
+# --- Edit Database Cell: open with ---
+
+en: Open the contents of this cell in the default application; changes saved there can be applied to the cell
+uk: Відкрити вміст цієї комірки в програмі за замовчуванням; збережені там зміни можна застосувати до комірки
+
+en: Open with
+uk: Відкрити за допомогою
+
+en: Open the contents of this cell in an application you choose
+uk: Відкрити вміст цієї комірки у вибраній вами програмі
+
+en: No application for this kind of data
+uk: Немає програми для даних цього типу
+
+en: Other Application
+uk: Інша програма
+
+en: Open in application
+uk: Відкрити в програмі
+
+en: Open the link (http, https, ftp, mailto) or the file named in this cell
+uk: Відкрити посилання (http, https, ftp, mailto) або файл, вказаний у цій комірці
+
+en: The data of this cell is open in another application. Save it there, then apply it to the cell.
+uk: Дані цієї комірки відкрито в іншій програмі. Збережіть їх там, потім застосуйте до комірки.
+
+en: Apply Saved Data
+uk: Застосувати збережені дані
+
+en: Store the file saved in the other application in this cell
+uk: Зберегти в цій комірці файл, збережений в іншій програмі
+
+en: Keep the cell as it is
+uk: Залишити комірку як є
+
+en: '{name}' has no program to start.
+uk: '{name}' не має програми для запуску.
+
+en: Could not start '{name}': {e}
+uk: Не вдалося запустити '{name}': {e}
+
+en: The command of '{name}' has an unclosed quote.
+uk: У команді '{name}' є незакрита лапка.
+
+# --- Display format: geometry ---
+
+en: SpatiaLite geometry as an SVG picture
+uk: Геометрія SpatiaLite як зображення SVG
+
+# --- Font families ---
+
+en: Font
+uk: Шрифт
+
+en: Font:
+uk: Шрифт:
+
+en: SQL editor font
+uk: Шрифт редактора SQL
+
+en: Finding the installed fonts…
+uk: Пошук установлених шрифтів…
+
+en: Rename Data Browser
+uk: Перейменувати оглядач даних
+
+en: Close Data Browser
+uk: Закрити оглядач даних
+
+en: Set a new name for the data browser. An empty name shows the table name again.
+uk: Задати нову назву оглядача даних. За порожньої назви знову показується назва таблиці.
+
+en: The clipboard holds more cells than are selected.\nPaste all of them anyway?
+uk: У буфері обміну більше клітинок, ніж виділено.\nУсе одно вставити їх усі?
+
+en: Add to Filter
+uk: Додати до фільтра
+
+en: Set to NULL
+uk: Встановити NULL
+
+en: Copy the CREATE statement and, for a table, INSERT statements with its data
+uk: Копіювати оператор CREATE, а для таблиці також оператори INSERT з її даними
+
+en: Add New Record
+uk: Додати новий запис
+
+en: Replace all the values you typed with the defaults?
+uk: Замінити всі введені значення стандартними?
+
+en: Auto-increment
+uk: Автоінкремент
+
+en: Type the values of the new row. Bold fields must have a value.
+uk: Введіть значення нового рядка. Поля, виділені жирним, мають містити значення.
+
+en: Error adding record. Message from database engine:\n\n{e}
+uk: Помилка додавання запису. Повідомлення рушія бази даних:\n\n{e}
+
+en: Unique constraint
+uk: Обмеження унікальності
+
+en: The values of the new row. Default values that are left unchanged are filled in by the database.
+uk: Значення нового рядка. Незмінені стандартні значення заповнює база даних.
+
+en: Check constraint: {check}
+uk: Обмеження CHECK: {check}
+
+en: Default value: {default}
+uk: Типове значення: {default}
+
+en: Foreign key: {fk}
+uk: Зовнішній ключ: {fk}
+
+en: A table with the name '{table}' already exists in schema '{schema}'.
+uk: Таблиця з назвою «{table}» вже існує у схемі «{schema}».
+
+en: Choose another database to move the table there, with its indices and triggers
+uk: Виберіть іншу базу даних, щоб перемістити туди таблицю разом з індексами й тригерами
+
+en: The database the table is created in
+uk: База даних, у якій створюється таблиця
+
+en: Import CSV file(s)…
+uk: Імпортувати файл(и) CSV…
+
+en: Open a Database or Project
+uk: Відкрити базу даних або проєкт
+
+en: Select the action to apply to the dropped file(s).\nNote: only 'Import' will process more than one file.
+uk: Виберіть дію для перетягнутих файлів.\nПримітка: лише «Імпорт» обробляє більше одного файлу.
+
+en: Opened '{name}' from recent file list
+uk: «{name}» відкрито зі списку останніх файлів
+
+en: Opened '{name}' in read-only mode from recent file list
+uk: «{name}» відкрито лише для читання зі списку останніх файлів
+
+en: StepLeft
+uk: Сходинка ліворуч
+
+en: StepRight
+uk: Сходинка праворуч
+
+en: StepCenter
+uk: Сходинка по центру
+
+en: Disc
+uk: Диск
+
+en: Star
+uk: Зірка
+
+en: Triangle
+uk: Трикутник
+
+en: TriangleInverted
+uk: Перевернутий трикутник
+
+en: CrossSquare
+uk: Хрестик у квадраті
+
+en: PlusSquare
+uk: Плюс у квадраті
+
+en: CrossCircle
+uk: Хрестик у колі
+
+en: PlusCircle
+uk: Плюс у колі
+
+en: Peace
+uk: Пацифік
+
+en: Other (code)
+uk: Інший (код)
+
+en: Other (printable)
+uk: Інший (друкований)
+
+en: The Unicode code of the character, e.g. 9 for a tab
+uk: Код символу в Unicode, наприклад 9 для табуляції
+
+en: The data contains too many control characters to read it with this separator or quote character.
+uk: Дані містять забагато керівних символів, щоб прочитати їх з цим роздільником або символом лапок.
+
+# --- Syntax highlighting and INI settings files ---
+
+en: Syntax highlighting
+uk: Підсвічування синтаксису
+
+en: Context
+uk: Контекст
+
+en: Keyword
+uk: Ключове слово
+
+en: Function
+uk: Функція
+
+en: Comment
+uk: Коментар
+
+en: Identifier
+uk: Ідентифікатор
+
+en: String
+uk: Рядок
+
+en: Current line
+uk: Поточний рядок
+
+en: Foreground
+uk: Передній план
+
+en: Selection background
+uk: Тло виділення
+
+en: Selection foreground
+uk: Передній план виділення
+
+en: Highlight
+uk: Підсвічування
+
+en: Use the colour of the application style
+uk: Використовувати колір стилю програми
+
+en: Initialization File (*.ini)
+uk: Файл ініціалізації (*.ini)
+
+en: Read settings from a file written by Export Settings or from an INI settings file
+uk: Прочитати налаштування з файлу, записаного «Експортом налаштувань», або з файлу налаштувань INI
+
+en: Nothing was changed: the column(s) {columns} only take numbers (type INTEGER or REAL), but the new value is not a number.
+uk: Нічого не змінено: стовпці {columns} приймають лише числа (тип INTEGER або REAL), але нове значення не є числом.
+
+en: Changing pragmas or compacting first writes all pending changes to the database.\nContinue?
+uk: Зміна прагм або стискання спочатку записує до бази даних усі незбережені зміни.\nПродовжити?
+
+en: Execution stopped by the user
+uk: Виконання зупинено користувачем
+
+en: The content of the clipboard is smaller than the range selected.\nDo you want to insert it anyway?
+uk: Вміст буфера обміну менший за виділений діапазон.\nВсе одно вставити його?
+
+en: The field '{name}' cannot be removed while it is used by: {sql}\nChange or remove that constraint first.
+uk: Поле '{name}' не можна видалити, доки його використовує: {sql}\nСпочатку змініть або видаліть це обмеження.
+
+en: The field '{name}' is NOT NULL, but {n} row(s) have no value for it. Give it a default value, or fill in these rows first.
+uk: Поле '{name}' має NOT NULL, але в {n} рядк(ах) для нього немає значення. Задайте значення за замовчуванням або спершу заповніть ці рядки.
+
+en: The database '{path}' of the project was not found. Where is it?
+uk: Базу даних проєкту '{path}' не знайдено. Де вона?
+
+en: The database '{path}' of the project was not found. Only the SQL tabs of the project were opened.
+uk: Базу даних проєкту '{path}' не знайдено. Відкрито лише вкладки SQL проєкту.
+
+en: Page Size: SQLite kept the old value. The page size cannot be changed while the journal mode is WAL.
+uk: Розмір сторінки: SQLite зберіг старе значення. Розмір сторінки не можна змінити, поки режим журналу — WAL.
+
+en: -- EXECUTING FILE '{file}'\n--
+uk: -- ВИКОНАННЯ ФАЙЛУ '{file}'\n--
+
+en: Line {line}: {e}
+uk: Рядок {line}: {e}
+
+en: The table '{table}' does not exist.
+uk: Таблиця '{table}' не існує.
+
+en: The database file was replaced by another program; it was opened again.
+uk: Файл бази даних замінила інша програма; його відкрито знову.
+
+en: Nothing was changed: the column(s) {columns} are NOT NULL and need a value; an empty value is not allowed there.
+uk: Нічого не змінено: стовпці {columns} мають обмеження NOT NULL і потребують значення; порожнє значення там не дозволено.
+
+en: The field '{name}' is NOT NULL, so it needs a default value: rows added without a value for it would be refused. Enter a default value, e.g. {example}.
+uk: Поле '{name}' має обмеження NOT NULL, тому йому потрібне типове значення: рядки, додані без значення для нього, буде відхилено. Введіть типове значення, наприклад {example}.
+
+en: This is one of SQLite's own tables, which SQLite manages and does not let you change or delete. sqlite_sequence keeps the largest AUTOINCREMENT value of each table, so that values are never used twice; it is created when a table has AUTOINCREMENT. Its rows can be edited to reset a counter.
+uk: Це одна з власних таблиць SQLite, якою керує SQLite і яку не можна змінити чи видалити. sqlite_sequence зберігає найбільше значення AUTOINCREMENT кожної таблиці, щоб значення ніколи не використовувалися двічі; її створено, коли таблиця має AUTOINCREMENT. Її рядки можна редагувати, щоб скинути лічильник.
+
+en: Clear the search
+uk: Очистити пошук
