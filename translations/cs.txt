@@ -2289,16 +2289,16 @@ en: Ctrl+Shift+{n}: open read-only
 cs: Ctrl+Shift+{n}: otevřít pouze pro čtení
 
 en: Docks at the Bottom
-cs: Doky dole
+cs: Panely dole
 
 en: Docks on the Left
-cs: Doky vlevo
+cs: Panely vlevo
 
 en: Docks on the Right
-cs: Doky vpravo
+cs: Panely vpravo
 
 en: Docks at the Top
-cs: Doky nahoře
+cs: Panely nahoře
 
 en: Reset Window Layout
 cs: Obnovit rozložení oken
@@ -2706,7 +2706,7 @@ en: Read numbers in the local format
 cs: Číst čísla v místním formátu
 
 en: Compacting writes all pending changes to the database first.
-cs: Zhutnění nejprve zapíše do databáze všechny čekající změny.
+cs: Zhuštění nejprve zapíše do databáze všechny čekající změny.
 
 en: When importing into an existing table, empty fields stay empty instead of getting the default value of the column
 cs: Při importu do existující tabulky zůstanou prázdná pole prázdná místo výchozí hodnoty sloupce
@@ -3377,7 +3377,7 @@ en: Nothing was changed: the column(s) {columns} only take numbers (type INTEGER
 cs: Nic nebylo změněno: sloupce {columns} přijímají pouze čísla (typ INTEGER nebo REAL), ale nová hodnota není číslo.
 
 en: Changing pragmas or compacting first writes all pending changes to the database.\nContinue?
-cs: Změna pragmat nebo zhutnění nejprve zapíše do databáze všechny čekající změny.\nPokračovat?
+cs: Změna pragmat nebo zhuštění nejprve zapíše do databáze všechny čekající změny.\nPokračovat?
 
 en: Execution stopped by the user
 cs: Provádění zastaveno uživatelem

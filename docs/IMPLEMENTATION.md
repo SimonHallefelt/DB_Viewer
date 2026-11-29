@@ -11,6 +11,7 @@ in Rust. This document describes the architecture and the important design decis
 | SQLite | `rusqlite` 0.43 (`bundled`, `collation`, `column_decltype`, `functions`) | Compiles a current SQLite into the binary; `functions` for REGEXP, `collation` for UTF16/UTF16CI and the fallback for unknown collations |
 | File dialogs | `rfd` 0.18 (`xdg-portal`, `wayland`) | Uses the XDG desktop portal, so no GTK is needed |
 | CSV | `csv` 1.4 | Import and export |
+| Text encodings | `encoding_rs` 0.8.44 | The encodings of Set Encoding and Import CSV beyond UTF-8/16, Latin-1/9 and Windows-1252 (no advisories in OSV on 2026-11-14) |
 | Plot dock | `egui_plot` 0.38.0 (pinned exactly) | Made for egui 0.37 by the egui authors; adds no other crates (no advisories in OSV on 2026-11-13). Needs Rust 1.95. |
 | Regular expressions | `regex` 1.13 (`std`, `unicode`; no `perf`) | The REGEXP function; adds `regex-automata` and `regex-syntax` (no advisories in OSV on 2026-11-13) |
 | CLI | `clap` 4 (`derive`) | Command line options and subcommands |
@@ -19,7 +20,7 @@ in Rust. This document describes the architecture and the important design decis
 Default features of eframe and egui are switched off and only the needed
 ones are enabled (see the comments in `Cargo.toml`). `Cargo.lock` contains
 341 packages in total (340 from crates.io, none with advisories in
-OSV on 2026-11-14). The release profile uses thin LTO, one codegen
+OSV on 2026-11-29). The release profile uses thin LTO, one codegen
 unit and strips the binary.
 
 ### Why not GPUI?
@@ -58,12 +59,18 @@ src/
     dialogs.rs      Edit Table, Create Index, Import CSV, Export, Save as View, Preferences, About
     theme.rs        Light and dark styles, syntax colours
     print.rs        Print: HTML page opened in the web browser
-    plot.rs         Plot dock: series from a grid, date axes, line and point styles, PNG export
+    plot.rs         Plot dock: series from a grid, date axes, line, point and bar charts, PNG/JPEG/BMP/PDF export
     format.rs       Display formats, cell styles and conditional formats of grid columns
     icons.rs        Toolbar and tree icons (embedded PNGs from images/)
     menu_keys.rs    Mnemonics (underlined letters) of the menu items
+    tabs.rs         One look for all rows of tabs and the toolbar bands
     open_with.rs    Open with: installed applications from desktop entries
     fonts.rs        Installed font families: finding them and loading them into egui
+    regression_tests.rs  GUI regression tests
+    usability_tests.rs   Tests of the requested usability changes
+tests/
+  regressions.rs    Regression tests through the library interface
+  performance.rs    Timing checks (ignored by default, see Testing)
 translations/
   <code>.txt        The 19 translations, built into the binary (see translations/README.md)
 images/
@@ -75,7 +82,7 @@ images/
 
 `App` (in `gui/mod.rs`) owns the open `Database`, the cached `Schema`, the
 settings and the state of every tab and dock. Each frame draws the menu bar,
-toolbar and status bar, the dock panel on the right, the active main tab and
+toolbar and status bar, the dock panel (right, left, top, bottom or floating), the active main tab and
 finally at most one modal dialog (`app.dialog`), confirmation
 (`app.confirm`) and message box (`app.message`). Keyboard shortcuts and
 dropped files are ignored while a modal is open.
@@ -256,8 +263,10 @@ visible one is moved into `App::browse`, so all other code works with one
 `DataGrid` never loads a whole table. It counts the rows once and then
 fetches the visible rows in chunks (`LIMIT/OFFSET`, chunk size configurable
 as "prefetch block size", default 512). At most 64 chunks are cached; then
-the cache is cleared. Cells show at most 256 characters and only the first
-line of multi-line values. Filters and sorting are translated into a
+the cache is cleared. Cells show at most the symbol limit (Preferences >
+Data Browser, 5000 characters by default) and only the first line of
+multi-line values, unless the row has been made taller (Fit row heights to
+contents). Filters and sorting are translated into a
 `WHERE`/`ORDER BY` clause with bound parameters. Rows are identified for
 editing by `_rowid_` (`rowid` for virtual tables), or by the primary key for
 `WITHOUT ROWID` tables; views and tables of read-only databases are
@@ -283,8 +292,6 @@ Results of `SELECT`/`WITH`/`VALUES` statements in Execute SQL are paged the
 same way by wrapping the statement as a sub-query. Results of other
 statements that return rows (e.g. `PRAGMA`) are collected up to 100,000 rows.
 
-Statements are executed on the GUI thread, so a long-running statement blocks
-the window until it finishes (see Roadmap.txt).
 
 ## New Record
 
@@ -316,7 +323,8 @@ instead of breaking anything:
 
 The translations are plain text files (`translations/<code>.txt`) embedded
 with `include_str!`, so no files are read at run time and no dependency is
-needed. The language is stored in the settings (`language=system|en|sv`);
+needed. The language is stored in the settings (`language=system` or a language
+code such as `en_GB`, `sv` or `zh_TW`);
 "System" uses `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` and `LANG` like gettext.
 Changing it in Preferences takes effect on the next frame.
 
@@ -375,13 +383,14 @@ changes the placeholders of a message. Tests always run in English.
 `cargo audit` can be used if installed. Without it, all locked crates can be
 checked against the OSV database (which includes RustSec) by sending the
 names and versions from `Cargo.lock` to `https://api.osv.dev/v1/querybatch`.
-At the last check (2026-11-14, 340 locked crates, after adding encoding_rs)
-no advisories affected the locked versions.
+At the last check (2026-11-29, 340 locked crates) no advisories affected
+the locked versions.
 Check again whenever `Cargo.lock` changes.
 
 ## Testing
 
-`cargo test` runs 140 unit tests (the list below names the main areas);
+`cargo test` runs 232 tests (211 in the library, 21 in
+`tests/regressions.rs`; the list below names the main areas);
 `cargo test --release -- --ignored` also runs the performance tests and
 the checks against the fonts and applications installed on the computer:
 
@@ -431,6 +440,12 @@ the checks against the fonts and applications installed on the computer:
 * `gui/icons.rs`: every embedded icon decodes to a non-empty 32×32 image
 * `gui/menu_keys.rs`: choosing the letters, a letter chooses its item, a
   submenu's letter opens it and then its items get the letters
+* `gui/regression_tests.rs` and `tests/regressions.rs`: behaviour that
+  once was or easily could be wrong (sorting, paste, filters, exports,
+  protected SQLite tables, project files and more)
+* `gui/usability_tests.rs`: the usability changes of
+  Additional_Feature_Requests.txt (requests 6 to 14)
+* `i18n.rs`: every translation file is complete and has no unused texts
 
 ### Performance tests
 
@@ -467,7 +482,8 @@ Tests never read or write the user's settings file (`Settings::load` and
 `save` do nothing under `cfg!(test)`). Use the `test_db/` folder for all databases used for testing. Tests that
 need files create them in their own folder `test_db/tmp_<name>_<process
 id>` (`crate::test_dir`) and remove it afterwards; such folders are ignored
-by git. `test_db/test.db` is the database for trying the program by hand.
+by git. `test_db/test.db` can hold a database for trying the program by
+hand; it is ignored by git as well.
 
 `cargo clippy --all-targets` should report no warnings.
 

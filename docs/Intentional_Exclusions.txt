@@ -30,7 +30,7 @@ Reasons:
   files, missing integrity checks) would give users a false sense of
   security.
 
-Behavior in DB Viewer: encrypted databases cannot be opened; SQLite reports
+Behaviour in DB Viewer: encrypted databases cannot be opened; SQLite reports
 "file is not a database".
 
 Alternative for users: keep the database file inside an encrypted container
@@ -50,7 +50,7 @@ used to trick a user into running malicious code. rusqlite is built
 without the `load_extension` feature, so extension loading is disabled in
 SQLite itself.
 
-Behavior in DB Viewer: the menu item and the extension preferences are not
+Behaviour in DB Viewer: the menu item and the extension preferences are not
 shown.
 
 ## Automatic update checks and proxy settings
@@ -62,7 +62,7 @@ Reasons: DB Viewer makes no network connections by itself. Help > Check
 for Updates… opens the releases page in the web browser instead, so no
 proxy settings are needed.
 
-Behavior in DB Viewer: these preferences are not shown.
+Behaviour in DB Viewer: these preferences are not shown.
 
 ## Features the GUI toolkit cannot provide
 
@@ -82,7 +82,7 @@ dragged out and docked again. Working around this would mean writing
 platform code outside the toolkit, which conflicts with keeping the code
 small and safe.
 
-Behavior in DB Viewer: copying puts tab-separated text on the clipboard;
+Behaviour in DB Viewer: copying puts tab-separated text on the clipboard;
 a dropped database, SQL or CSV file is opened or imported as a whole;
 names can be dragged into DB Viewer's own SQL editor; docks are moved with
 their ⏷ menu or View > Window Layout (right, left, top, bottom or a
@@ -105,7 +105,7 @@ keeping that guarantee is worth more than these mostly technical
 messages. Errors of statements are still shown where they happen
 (message boxes, the Execute SQL message area).
 
-Behavior in DB Viewer: the SQL Log offers User and Application.
+Behaviour in DB Viewer: the SQL Log offers User and Application.
 
 Reconsider if rusqlite offers a safe way to receive the error log.
 
@@ -118,7 +118,7 @@ crates that RustSec lists as unmaintained (RUSTSEC-2026-0370, -0371 and
 -0372, see IMPLEMENTATION.md). Security is the top priority of the
 project, so the feature stays off.
 
-Behavior in DB Viewer: no screen reader support.
+Behaviour in DB Viewer: no screen reader support.
 
 Reconsider when accesskit no longer depends on these crates; check with
 OSV whenever eframe is updated.
@@ -136,7 +136,7 @@ the windows would be shown wrongly. The few texts
 that egui draws itself (for example the context menu of text fields)
 cannot be translated from outside egui.
 
-Behavior in DB Viewer: see translations/README.md for the languages;
+Behaviour in DB Viewer: see translations/README.md for the languages;
 English (United Kingdom) shows the English texts, which use British
 spelling.
 Arabic and Persian text in data cells is shown with an installed font, but

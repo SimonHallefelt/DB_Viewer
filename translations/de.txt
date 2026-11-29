@@ -2289,16 +2289,16 @@ en: Ctrl+Shift+{n}: open read-only
 de: Strg+Umschalt+{n}: schreibgeschützt öffnen
 
 en: Docks at the Bottom
-de: Docks unten
+de: Dock-Fenster unten
 
 en: Docks on the Left
-de: Docks links
+de: Dock-Fenster links
 
 en: Docks on the Right
-de: Docks rechts
+de: Dock-Fenster rechts
 
 en: Docks at the Top
-de: Docks oben
+de: Dock-Fenster oben
 
 en: Reset Window Layout
 de: Fensteranordnung zurücksetzen

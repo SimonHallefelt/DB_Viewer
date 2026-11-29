@@ -2297,7 +2297,7 @@ impl App {
 }
 
 /// The project page (Bug Report, Feature Request, Check for Updates).
-pub const REPOSITORY_URL: &str = "https://github.com/SimonHallefelt/DB-Viewer";
+pub const REPOSITORY_URL: &str = "https://github.com/SimonHallefelt/DB_Viewer";
 
 /// The title of the Delete dialog (and the Undo label) of an object kind.
 /// The labels of the main menus and their mnemonic letters (Alt+letter
@@ -3345,7 +3345,7 @@ mod tests {
         assert_eq!(input.events.len(), 2, "later clicks work normally");
 
         let url = issue_url("bug");
-        assert!(url.starts_with("https://github.com/SimonHallefelt/DB-Viewer/issues/new?labels=bug&body=DB%20Viewer%20"));
+        assert!(url.starts_with("https://github.com/SimonHallefelt/DB_Viewer/issues/new?labels=bug&body=DB%20Viewer%20"));
         assert!(!url.chars().any(char::is_whitespace));
     }
 

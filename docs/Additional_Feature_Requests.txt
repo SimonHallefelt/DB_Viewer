@@ -98,15 +98,13 @@ Requests of 2026-11-19 (after using DB Viewer with test_db/test.db):
 
 12. The filter boxes should have a small ✖ that removes the text and puts
     the cursor in the box, so the next filter can be typed at once.
-    Status: done (2026-11-19). The filter box of every column and "Filter
-    in any column" show a ✖ while they hold text.
+    Status: done (2026-11-19). The filter box of every column and "Filter on every column" show a ✖ while they hold text.
 
 13. The rows of buttons in Browse Data are hard to tell apart; make them
     visually different (and keep it looking good).
     Status: done (2026-11-19). The buttons are in three framed bands with
     their own shade, in light and dark mode: the table band (table, new
-    data browser, refresh, clear filters and sorting, Filter in any
-    column), the action band (Save Table As, print, records, Format and
+    data browser, refresh, clear filters and sorting, Filter on every column), the action band (Save Table As, print, records, Format and
     the searches) and the Format toolbar (tinted, starting with
     "Format:"). A band that wraps on a narrow window keeps its buttons
     inside its frame.
@@ -132,7 +130,7 @@ Requests of 2026-11-19 (after using DB Viewer with test_db/test.db):
       browsers above the Browse Data toolbar (the toolbar acts on the
       shown tab);
     - a dock that is alone in its area (Edit Database Cell) has the same
-      header as tabbed docks: a tab with its name and the ▾ menu to move
+      header as tabbed docks: a tab with its name and the ⏷ menu to move
       it at the right;
     - the "Filter tables and columns" box (Database Structure and the DB
       Schema dock) has its ✖ inside the box, like all other filter and

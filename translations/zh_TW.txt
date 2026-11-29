@@ -2289,16 +2289,16 @@ en: Ctrl+Shift+{n}: open read-only
 zh_TW: Ctrl+Shift+{n}：以唯讀方式開啟
 
 en: Docks at the Bottom
-zh_TW: 停駐面板在底部
+zh_TW: 停駐窗格在底部
 
 en: Docks on the Left
-zh_TW: 停駐面板在左側
+zh_TW: 停駐窗格在左側
 
 en: Docks on the Right
-zh_TW: 停駐面板在右側
+zh_TW: 停駐窗格在右側
 
 en: Docks at the Top
-zh_TW: 停駐面板在頂部
+zh_TW: 停駐窗格在頂部
 
 en: Reset Window Layout
 zh_TW: 重設視窗配置

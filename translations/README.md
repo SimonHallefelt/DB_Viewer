@@ -55,7 +55,8 @@ sv: Öppna databas…
    the language (for example `de` for German), and replace the `sv:`
    lines with translations (keeping the `en:` lines unchanged).
 2. In `src/i18n.rs`, add the language to `Language` (`ALL`, `code`,
-   `native_name`, `source`, `index`, `from_index` and `table`).
+   `native_name`, `source` and `index`); `table` and `from_index` work for
+   every language in `ALL` without changes.
 3. Run `cargo test`. The test `translations_are_complete` reports texts
    that are missing, duplicated, no longer used or have wrong placeholders.
 

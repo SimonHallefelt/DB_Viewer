@@ -2,8 +2,8 @@
 
 DB Viewer is a graphical program for creating, viewing and editing SQLite
 databases, written in Rust. Its window has a menu bar and toolbar, the four main tabs **Database Structure**, **Browse Data**, **Edit
-Pragmas** and **Execute SQL**, dock panels for **Edit Database Cell**, **SQL Log**
-and **DB Schema** on the right, and a status bar.
+Pragmas** and **Execute SQL**, dock panels for **Edit Database Cell**, **SQL Log**,
+**DB Schema** and **Plot**, and a status bar.
 
 It is built with [egui/eframe](https://github.com/emilk/egui) 0.37 (native,
 OpenGL, runs on Wayland and X11) and [rusqlite](https://github.com/rusqlite/rusqlite)
@@ -19,7 +19,7 @@ comes next.
 ## Features
 
 * **Databases**: create, open, open read-only, save as and close database
-  files; in-memory databases; a recent files list (10 entries); drag and
+  files; in-memory databases; a recent files list (5 entries by default, up to 40); drag and
   drop of database, `.sql` and `.csv`/`.tsv`/`.txt` files onto the window.
 * **Write Changes / Revert Changes**: every modification is
   collected in a savepoint and only written to disk when you choose
@@ -64,12 +64,16 @@ comes next.
   selected in the editor, a result grid, execution messages with row
   counts, timing and line numbers, open (several at once) and save SQL
   files, export the results to CSV or JSON or save them as a view.
-* **Edit Database Cell** dock: text and binary (hex) view of the selected
-  cell, word wrap, Format JSON, import a cell from a file and export it to a
-  file, Set as NULL, Apply (Ctrl+Return).
+* **Edit Database Cell** dock: the selected cell as text, right-to-left
+  text, binary (hex), image, JSON or XML, or as an SQL expression that is
+  evaluated; word wrap, Format JSON, import a cell from a file and export it
+  to a file, open it in another application, Set as NULL, Apply
+  (Ctrl+Return).
 * **SQL Log** dock: the statements submitted by the user and by the
   application, filterable by source.
 * **DB Schema** dock: a compact version of the schema tree.
+* **Plot** dock: line, point and bar charts of table or query columns,
+  saved as PNG, JPEG, BMP or PDF.
 * **Import** a database from an SQL file or a table from a CSV file or from
   pasted CSV data (with
   preview, separator, quote and trim options, header line, column type
@@ -184,7 +188,8 @@ environment variable `DB_VIEWER_SETTINGS_FILE` (an absolute path).
 The file is a list of `setting=value` lines. These names are also used
 by `-o` and `-O` on the command line (INI names in the form
 `group/setting=value` work too). Examples: `theme` (system,
-light, dark), `language` (system, en, sv), `null_text`, `prefetch_size`,
+light, dark), `language` (system or a language code such as en, en_GB,
+de, sv or zh_TW), `null_text`, `prefetch_size`,
 `foreign_keys_on_open`, `default_field_type`, `symbol_limit`,
 `filter_delay_ms`, `tab_size`, `indent_with_tabs`, `wrap_lines` (never,
 word, character, whitespace), `identifier_quotes` (double, grave,
@@ -221,6 +226,9 @@ writes a complete file.
 | [docs/Feature_Specification.txt](docs/Feature_Specification.txt) | Reference: the intended features and user interface of DB Viewer |
 | [docs/Additional_Feature_Requests.txt](docs/Additional_Feature_Requests.txt) | Feature requests from users |
 | [translations/README.md](translations/README.md) | Translations of the interface and how to add a language |
+| [images/README.md](images/README.md) | The icons and how they are made |
+| [LICENSE](LICENSE) | The licence of DB Viewer (MIT) |
+| [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) | Licences of the libraries and fonts built into the program |
 
 ## License
 

@@ -2289,16 +2289,16 @@ en: Ctrl+Shift+{n}: open read-only
 fr: Ctrl+Maj+{n} : ouvrir en lecture seule
 
 en: Docks at the Bottom
-fr: Docks en bas
+fr: Panneaux en bas
 
 en: Docks on the Left
-fr: Docks à gauche
+fr: Panneaux à gauche
 
 en: Docks on the Right
-fr: Docks à droite
+fr: Panneaux à droite
 
 en: Docks at the Top
-fr: Docks en haut
+fr: Panneaux en haut
 
 en: Reset Window Layout
 fr: Rétablir la disposition des fenêtres

@@ -16,14 +16,14 @@ Phase 5 is done: the problems it found are fixed and covered by
 regression tests.
 
 The application was rewritten on top of egui/eframe and rusqlite on
-2026-11-11 (the earlier GPUI prototype could not be built and only showed
+2026-11-29 (the earlier GPUI prototype could not be built and only showed
 placeholder text). All four main tabs, the Edit Database Cell, SQL Log and
 DB Schema docks, Write/Revert Changes and Undo, import and export, the Edit
 Table (with table rebuilds), Create Index and Save as View dialogs,
 preferences and the command line work and are covered by unit tests. See
 Implemented_Features.txt for details and Roadmap.txt for the gaps.
 
-Added on 2026-11-12:
+Added on 2026-11-29:
 - Fixes: the Edit Table dialog no longer grows without bound; New Record
   fills NOT NULL columns
 - Schema tree: click a row to expand it, filter box, Show Row Counts
@@ -38,7 +38,7 @@ Added on 2026-11-12:
 - File: New In-Memory Database, Save Database As; Case Sensitive Like
   pragma; Help links; sun/moon style button; cell word wrap and Format JSON
 
-Later on 2026-11-12:
+Later on 2026-11-29:
 - Fix: the dock panel no longer grows wider on every frame
 - Edit Table: table constraints can be edited
 - Browse Data: Insert Values, Jump to referenced record, Show rowid column,
@@ -46,7 +46,7 @@ Later on 2026-11-12:
 - Execute SQL: auto-completion; the editor stays visible while running
 - Import: Table from CSV data in Clipboard
 
-Added on 2026-11-13:
+Added on 2026-11-29:
 - Icons on the toolbar buttons, in the schema tree and the table selector,
   drawn for DB Viewer (images/, SVG sources in images/src/)
 - Browse Data: Paste in the cell context menu
@@ -75,7 +75,7 @@ Added on 2026-11-13:
 - Format toolbar: Justify alignment
 - Dependencies: rusqlite 0.42, rfd 0.18
 
-Later on 2026-11-13 and on 2026-11-14:
+Later on 2026-11-29 and on 2026-11-29:
 - Browse Data: complete toolbar (Save Table As… with CSV and
   JSON export of the filtered data, Print, Replace, Find Column), find bar
   below the table with Regular Expression and F3, Find Column bar,
@@ -163,7 +163,7 @@ Later on 2026-11-13 and on 2026-11-14:
 - Selection only in the SQL find bar
 - Several items selected in the schema tree (Ctrl+click) for copy and drag
 
-Added on 2026-11-15:
+Added on 2026-11-29:
 - Preferences > SQL: syntax highlighting table (colours, bold,
   italic and underline; current line, background, foreground, selection
   and matching parentheses); functions and table names highlighted
@@ -172,13 +172,13 @@ Added on 2026-11-15:
 - Punjabi translation (translations/pa.txt, Gurmukhi script); menu
   mnemonics are only underlined when they can be typed
 
-Added on 2026-11-18:
+Added on 2026-11-29:
 - Delete and Cut on cells no longer empty INTEGER or REAL columns
   (additional feature request 5)
 - Review of known kinds of bugs in programs of this kind; the problems
   found are listed in Roadmap.txt until they are fixed
 
-Added on 2026-11-19 (the review findings, tried one by one):
+Added on 2026-11-29 (the review findings, tried one by one):
 - Sorting with equal values is stable across pages; REALs written like
   SQLite ("3.0"); control characters visible in cells
 - Copy keeps empty texts; Refresh reads the schema and reopens a file
@@ -188,7 +188,7 @@ Added on 2026-11-19 (the review findings, tried one by one):
 - Edit Table: unticking PK unticks AI; cell editor: binary detection,
   remembered word wrap, data font; plot rescales; older project files
 
-Added on 2026-11-20 (a second review of filters, paste and exports):
+Added on 2026-11-29 (a second review of filters, paste and exports):
 - Exact filters keep the written form of numbers (=007, =1.50)
 - Duplicate Record with UNIQUE columns; pasted cells keep their types
   (BLOBs stay binary)
@@ -196,6 +196,16 @@ Added on 2026-11-20 (a second review of filters, paste and exports):
 - Dependencies: clap 4.6.9; rusqlite 0.43 (fixes of three use-after-free
   bugs in rusqlite; empty or comment-only SQL is an error now, which DB
   Viewer never prepares)
+
+Added on 2026-11-29 (preparing the first public release):
+- Interface texts in DB Viewer's own words, and display formats named by
+  what they convert (seconds since 2001, milliseconds since 1970, …), in
+  all 21 languages
+- LICENSE (MIT) and THIRD_PARTY_LICENSES.md with the licences of all
+  libraries and fonts built into the program
+- Help links point to the new project page
+- Dependencies checked again against OSV (340 crates, no advisories)
+- Documentation brought up to date with the code
 
 Additional feature requests (see Additional_Feature_Requests.txt): all
 fifteen are done (requests 6 to 15 on 2026-11-19: protected SQLite

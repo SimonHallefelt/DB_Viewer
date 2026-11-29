@@ -2289,16 +2289,16 @@ en: Ctrl+Shift+{n}: open read-only
 sv: Ctrl+Skift+{n}: öppna skrivskyddad
 
 en: Docks at the Bottom
-sv: Dockor längst ned
+sv: Paneler längst ned
 
 en: Docks on the Left
-sv: Dockor till vänster
+sv: Paneler till vänster
 
 en: Docks on the Right
-sv: Dockor till höger
+sv: Paneler till höger
 
 en: Docks at the Top
-sv: Dockor längst upp
+sv: Paneler längst upp
 
 en: Reset Window Layout
 sv: Återställ fönsterlayout

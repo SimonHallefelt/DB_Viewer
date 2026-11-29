@@ -2289,16 +2289,16 @@ en: Ctrl+Shift+{n}: open read-only
 id: Ctrl+Shift+{n}: buka hanya-baca
 
 en: Docks at the Bottom
-id: Panel di bawah
+id: Dok di bawah
 
 en: Docks on the Left
-id: Panel di kiri
+id: Dok di kiri
 
 en: Docks on the Right
-id: Panel di kanan
+id: Dok di kanan
 
 en: Docks at the Top
-id: Panel di atas
+id: Dok di atas
 
 en: Reset Window Layout
 id: Atur ulang tata letak jendela

@@ -2289,16 +2289,16 @@ en: Ctrl+Shift+{n}: open read-only
 ko: Ctrl+Shift+{n}: 읽기 전용으로 열기
 
 en: Docks at the Bottom
-ko: 도크를 아래에
+ko: 도킹 창을 아래에
 
 en: Docks on the Left
-ko: 도크를 왼쪽에
+ko: 도킹 창을 왼쪽에
 
 en: Docks on the Right
-ko: 도크를 오른쪽에
+ko: 도킹 창을 오른쪽에
 
 en: Docks at the Top
-ko: 도크를 위에
+ko: 도킹 창을 위에
 
 en: Reset Window Layout
 ko: 창 배치 초기화

@@ -31,8 +31,7 @@ Last checked against the code: 2026-11-29.
   "Busy" while SQL runs, the SQLite version and the text encoding of the
   database (UTF-8, UTF-16le, UTF-16be)
 - Read-only databases can be refreshed automatically when another program
-  changes the file (setting "refresh_read_only_on_change", off by default
- )
+  changes the file (setting "refresh_read_only_on_change", off by default)
 - Window title: "DB Viewer - <full path>" (or "In-Memory Database"),
   followed by "[read only]" and "*" when there are unsaved changes
 - Drag and drop: .sql files are loaded into Execute SQL tabs. Without an
@@ -60,8 +59,7 @@ As, Close Project | Save All | Exit.
 - File filter: SQLite database files (.db, .sqlite, .sqlite3, .db3, .s3db,
   .sl3) and All files
 - Recent Files: the last opened files (5 by default, setting
-  "max_recent_files"), Ctrl+1 … Ctrl+9, "Automatically load the last
-  opened DB file at startup" (a check box, also in Preferences) and Clear
+  "max_recent_files"), Ctrl+1 … Ctrl+9, "Open the most recent database when DB Viewer starts" (a check box, also in Preferences) and Clear
   List; with the setting "recent_read_only_shortcuts", Ctrl+Shift+1 … 9
   open them read-only. The status bar says "Opened '…' from recent file
   list" (or "in read-only mode").
@@ -132,8 +130,8 @@ As, Close Project | Save All | Exit.
 - Show or hide the Edit Database Cell, SQL Log, Plot and DB Schema docks,
   and the four main tabs
 - Window Layout: Reset Window Layout (Ctrl+0), Simplify Window Layout
-  (Alt+Shift+0: closes Edit Pragmas and hides the docks), Dock Windows at
-  Bottom, at Left Side, at Top, at Right Side
+  (Alt+Shift+0: closes Edit Pragmas and hides the docks), Docks at the Bottom, Docks on the Left,
+  Docks at the Top, Docks on the Right
 - Follow desktop style, Light style, Dark style
 - Zoom In, Zoom Out, Reset Zoom (50 % to 300 %)
 
@@ -156,7 +154,7 @@ Request | About, Check for Updates.
   with the versions of DB Viewer and SQLite filled in
 - Check for Updates…: shows the version and opens the releases page
   (DB Viewer makes no network connections by itself)
-- About… (version, SQLite version, license, link to the project page)
+- About… (version, SQLite version, licence, link to the project page)
 
 ## Database Structure tab
 - Toolbar: Create Table, Create Index, Modify <object>, Delete <object>,
@@ -174,8 +172,7 @@ Request | About, Check for Updates.
   or Copy in the context menu opened there, gives its CREATE statement
   and, for a table, an INSERT statement for every row, with the values as
   SQL literals (NULL, X'…', numbers, quoted text).
-- DB Schema dock: the groups Browsables (all tables and views) and All,
- 
+- DB Schema dock: the groups Browsables (all tables and views) and All
 - Filter box above the tree: matches table, view, index, trigger and column
   names (ignoring case). Objects that are shown because of a matching column
   are expanded and list only the matching columns.
@@ -230,8 +227,8 @@ Request | About, Check for Updates.
   expressions in parentheses are quoted automatically
 - Modify Table can change everything: rename the table and fields, change
   types and constraints, reorder, add and remove fields, and change Without
-  Rowid and Strict. Changes that ALTER TABLE cannot make rebuild the table
- : a new table is created, the data is copied, and indices,
+  Rowid and Strict. Changes that ALTER TABLE cannot make rebuild the
+  table: a new table is created, the data is copied, and indices,
   triggers and views are recreated (indices on removed fields are deleted
   and reported). Constraints that the dialog does not show (conflict
   clauses, named constraints, foreign key actions, table constraints such as
@@ -296,20 +293,21 @@ Request | About, Check for Updates.
   Latin-1 text in a UTF-8 database. Text is shown decoded and edits are
   stored in that encoding again (characters it cannot hold are refused).
   "Use for all tables" makes it the default for tables shown afterwards.
-  (the 36 encodings of the WHATWG Encoding Standard that are useful for
-  stored text)
+  The list holds the 36 encodings of the WHATWG Encoding Standard that are
+  useful for stored text.
 - Text that is not valid UTF-8 is shown with replacement characters
   instead of preventing the table from being shown
 - Freeze columns: the columns up to the chosen one (and the row numbers)
   stay in place when scrolling sideways; both parts scroll up and down
   together
-- Edit Display Format…: Default, Decimal number, Exponent notation, Hex blob,
-  Hex number, Octal number, Round number, seconds since 2001,
-  milliseconds since 1970, ticks (100 ns) since year 1, Julian day, Unix
-  epoch (UTC or local time), days since 1899-12-30, dd/mm/yyyy, Lower case, Upper case, 16-byte GUID to text,
-  SpatiaLite geometry as an SVG picture (DB Viewer reads the SpatiaLite geometry
-  format itself, so the SpatiaLite extension is not needed), JSON, or a
-  custom SQL expression,
+- Edit Display Format…: Default, Decimal number, Exponent notation, Hex
+  blob, Hex number, Octal number, Round number, seconds since 2001,
+  milliseconds since 1970, ticks (100 ns) since year 1, Julian day
+  number, seconds since 1970 (UTC or local time), microseconds since 1601
+  (UTC or local time), days since 1899-12-30, dd/mm/yyyy, Lower case,
+  Upper case, 16-byte GUID to text, SpatiaLite geometry as an SVG picture
+  (DB Viewer reads the SpatiaLite geometry format itself, so the
+  SpatiaLite extension is not needed), JSON, or a custom SQL expression,
   checked first (a function call applied to the column that compiles
   and returns one column; it is only prepared, not run). The values are
   converted by SQLite; filters and sorting use the stored values.
@@ -390,8 +388,7 @@ Request | About, Check for Updates.
   off at the last row and column. All cells are changed as one unit, so a
   constraint error leaves the table unchanged. The pasted cells are selected
   afterwards. When the block does not fit the selection, DB Viewer asks
-  first ("The content of the clipboard is bigger than the range
-  selected."). An empty unquoted field is pasted as NULL; the character
+  first ("The clipboard holds more cells than are selected."). An empty unquoted field is pasted as NULL; the character
   0x01, which some spreadsheets write for a tab inside a cell, becomes a tab.
 - New Record inserts an empty row: columns with a default get
   their default, NOT NULL columns without a default get 0 (number types),
@@ -445,8 +442,7 @@ Request | About, Check for Updates.
 - Closing a tab with unsaved changes asks whether to save it: SQL files
   to their file, other tabs in the project file. Quitting or opening
   another project asks too when SQL tabs have unsaved changes (tabs that
-  are not linked to a file only with the "Prompt to save SQL tabs in new
-  project file" setting, on by default).
+  are not linked to a file only with the "Ask whether to keep SQL tabs in a new project file" setting, on by default).
 - SQL files changed by another program are reloaded; a tab with changes of
   its own asks first ("Reloading discards your changes.")
 - The executed SQL is written to the SQL Log after a header
@@ -506,7 +502,8 @@ Request | About, Check for Updates.
 
 ## Edit Database Cell dock
 - Shows the selected cell of Browse Data or of a query result
-- Mode: Text, Binary, Image, JSON and XML
+- Mode: Text, RTL Text, Binary, Image, JSON, XML and Evaluation (see the
+  additions below)
   - Auto-switch (on by default): the mode follows the data of each cell
     (images, binary data, JSON, XML or text); choosing a mode by hand turns
     it off
@@ -533,7 +530,7 @@ Request | About, Check for Updates.
 - Column table: X (one column or the row number), Y1 and Y2 (any number of
   columns, on the left or the right axis), a colour per series and the
   Axis Type of each column (Numeric, Date, Date/Time, Time or Label, found
-  from its first 1,000 values);, only Numeric columns can be
+  from its first 1,000 values); only Numeric columns can be
   chosen for Y1 and Y2
 - X values: numbers, dates and times (YYYY-MM-DD [HH:MM[:SS]], shown as
   dates with calendar-aligned grid lines) or text (categories)
@@ -544,8 +541,8 @@ Request | About, Check for Updates.
   PlusCircle, Peace. Projects store them as numbers.
 - Legend, zooming and panning with the mouse, double-click to reset
 - The first 10,000 rows are plotted; Load all data plots up to 1,000,000
-- Save current plot… writes the plot as a PNG image (later also JPEG, BMP
-  and PDF, and Print; see below)
+- Save current plot… writes the plot as a PNG, JPEG, BMP or PDF file;
+  Print… opens it as an image (see Plot dock additions)
 
 ## SQL Log dock
 - Lists the statements submitted by the user and by the application
@@ -570,7 +567,7 @@ Request | About, Check for Updates.
 ## Export dialogs
 - Table(s) as CSV: table/view selection (Select All, Deselect All), column
   names in first line, field separator, quote character, new line characters
-  (LF or CR+LF). Several tables are written as one file each into a chosen
+  (LF, CR+LF, CR or other text, see below). Several tables are written as one file each into a chosen
   folder.
 - Table(s) to JSON: table/view selection, pretty print
 - Database to SQL file: table selection, keep column names in INSERT INTO,
@@ -597,15 +594,12 @@ Tabs; OK applies the changes, Cancel discards them.
   icon) for the Main Window, Database Structure, Browse Data, Execute SQL
   and Edit Database Cell toolbars with sensible defaults,
   Max Recent Files, Ctrl+Shift+1 … 9 open recent files read-only,
-  automatically load the last opened DB file at startup, Prompt to save SQL
-  tabs in new project file, DB file extensions (the patterns of the Open
+  Open the most recent database when DB Viewer starts, Ask whether to keep SQL tabs in a new project file, DB file extensions (the patterns of the Open
   Database dialog)
 - Database: Database encoding of new databases (UTF-8, UTF-16), Foreign
   keys (on by default), Show schema statements on one line
   (each line break and the white space around it become one space), When
-  read-only refresh on changed file, Default field type, Database
-  structure font size, prefetch block size, SQL to execute after opening
-  database
+  read-only refresh on changed file, Default field type, Font size of the Database Structure tab, prefetch block size, SQL run each time a database is opened
 - Data Browser: font size, text and background colours for NULL, regular,
   formatted and binary values, text for NULL values, Most characters shown per cell,
   Row limit for auto-completion and selection totals, Draw images
@@ -621,8 +615,7 @@ Tabs; OK applies the changes, Cancel discards them.
   new application style resets the colours to its own. The
   Edit Database Cell dock uses the same colours and font styles for JSON
   and XML.
-  Editor font size, results font size, tab size, Use tabs for
-  indentation (otherwise Tab inserts spaces), Wrap lines (never, at word,
+  Editor font size, results font size, tab size, Indent with tab characters (otherwise Tab inserts spaces), Wrap lines (never, at word,
   character or whitespace boundaries), Quotes for identifiers (written by
   auto-completion), Code completion, Write SQL keywords in capitals, Error
   indicators (the failing part is underlined in red), Horizontal tiling
@@ -630,13 +623,14 @@ Tabs; OK applies the changes, Cancel discards them.
 - Extensions: Turn off the REGEXP function
 - Language: System (the desktop language), English, English (United
   Kingdom) (the same texts, which use British spelling), Bahasa Indonesia
-  (Indonesian), Deutsch (German), Español (Spanish), Français (French),
-  Italiano (Italian), Nederlands (Dutch), Polski (Polish), Português do
-  Brasil (Brazilian Portuguese), Română (Romanian), Svenska (Swedish),
-  Türkçe (Turkish), Čeština (Czech), Русский (Russian), Українська
+  (Indonesian), Čeština (Czech), Deutsch (German), Español (Spanish),
+  Français (French), Italiano (Italian), Nederlands (Dutch), Polski
+  (Polish), Português (Brasil) (Brazilian Portuguese), Română (Romanian),
+  Svenska (Swedish), Türkçe (Turkish), Русский (Russian), Українська
   (Ukrainian), ਪੰਜਾਬੀ (Punjabi, in the Gurmukhi script, drawn with an
-  installed font such as Noto Sans Gurmukhi), 日本語 (Japanese), 简体中文
-  (Simplified Chinese), 繁體中文 (Traditional Chinese), 한국어 (Korean).
+  installed font such as Noto Sans Gurmukhi), 简体中文 (Simplified
+  Chinese), 繁體中文 (Traditional Chinese), 日本語 (Japanese), 한국어
+  (Korean).
   Menu letters (Alt+letter) are underlined only when they are Latin
   letters or digits that can be typed.
   The change takes effect at once, without a restart. See translations/README.md for adding a language.
@@ -696,8 +690,7 @@ Tabs; OK applies the changes, Cancel discards them.
 - "Editing row=…, column=…"; leaving a cell with unapplied edits asks
   whether to apply them ("The cell editor has changes that are not applied")
 - JSON or XML that is not valid can be applied after confirming
-- Binary mode shows the ASCII text next to the hex digits; Copy Hex and
-  ASCII (also Ctrl+Shift+C)
+- Binary mode shows the ASCII text next to the hex digits; Copy Hex and Characters (also Ctrl+Shift+C)
 - Open in default application (a private temporary file with an
   extension that fits the data), Save file reference…, Print…
 - Open with: the installed applications (from their desktop entries, also
@@ -738,16 +731,16 @@ Tabs; OK applies the changes, Cancel discards them.
   and Justify buttons; Bold Ctrl+B and Underline Ctrl+U
 - Editing a foreign key cell shows the values of the referenced column
   that contain the typed text in a drop-down (up to 1000 values)
+- Unlock view editing (header menu of a view): the clicked column
+  identifies the rows and the view can be edited, which needs INSTEAD OF
+  triggers; Lock view editing ends it. The key column is stored in project
+  files (unlock_view_pk).
 
 ## Execute SQL (additions)
 - Call tips: while typing the arguments of a common SQLite function, its
   argument list is shown below the cursor
 - Errors have a Help button that opens the SQLite documentation of the
   failed statement (SELECT, INSERT, CREATE INDEX, PRAGMA, …)
-- Unlock view editing (header menu of a view): the clicked column
-  identifies the rows and the view can be edited, which needs INSTEAD OF
-  triggers; Lock view editing ends it. The key column is stored in project
-  files (unlock_view_pk).
 - Find All in the find bar marks every match in the editor (until the
   text changes or the bar is closed)
 
@@ -840,8 +833,7 @@ by a regression test.
 - Execute SQL: the result of the last query is shown even when
   statements without results follow it
 - Execute SQL: VACUUM and setting a pragma with pending changes ask
-  "Setting PRAGMA values or vacuuming will commit your current
-  transaction. Are you sure?", and write the changes after Yes
+  "Changing pragmas or compacting first writes all pending changes to the database. Continue?", and write the changes after Yes
 - Execute SQL: ATTACH creates a database file that does not exist yet
 - Browse Data: BLOBs that hold text are shown as text and can be edited
   in the grid; they stay BLOBs
@@ -951,7 +943,7 @@ by a regression test.
   table, attached databases and the project are kept
 - Consistent interface (additional request 15): all rows of tabs share
   one tab widget of fixed height; all toolbars are framed bands; SQL tabs
-  above their toolbar; every dock has a tab header with the ▾ menu.
+  above their toolbar; every dock has a tab header with the ⏷ menu.
 
 ## Bugs fixed by the second review (2026-11-20)
 

@@ -5,6 +5,7 @@ edition = "2021"
 rust-version = "1.95"
 description = "DB Viewer - a graphical program for viewing and editing SQLite databases"
 license = "MIT"
+repository = "https://github.com/SimonHallefelt/DB_Viewer"
 readme = "README.md"
 
 [dependencies]
