@@ -208,7 +208,7 @@ Added on 2026-11-29 (preparing the first public release):
 - Documentation brought up to date with the code
 
 Additional feature requests (see Additional_Feature_Requests.txt): all
-fifteen are done (requests 6 to 15 on 2026-11-19: protected SQLite
+fifteen are done (requests 6 to 15 on 2026-11-29: protected SQLite
 tables, NOT NULL columns always get a valid value, whole-column search,
 one search bar at a time, data browser tabs with their close button,
 grid lines end at the last row, clearable filter and search boxes,
@@ -217,30 +217,30 @@ distinct toolbar bands, one look for all tabs, toolbars and docks).
 ## Next steps
 
 ### Phase 1 - Remaining editing features
-- Done (2026-11-13)
+- Done (2026-11-29)
 
 ### Phase 2 - Browse Data enhancements
-- Done (2026-11-14)
+- Done (2026-11-29)
 
 ### Phase 3 - Remaining features
-- Done (2026-11-15): 21 languages (see translations/README.md)
+- Done (2026-11-29): 21 languages (see translations/README.md)
 
 ### Phase 4 - Completing the specification
-- Done (2026-11-15): a review of every menu, dialog and message (Punjabi and
+- Done (2026-11-29): a review of every menu, dialog and message (Punjabi and
   British English, the global filter with several terms, syntax
   highlighting colours, data browser renaming, paste details, the file
   drop dialog, menu order and mnemonics, plot shapes, Insert Values
   details and others); the Error Log is excluded on purpose
 
 ### Phase 5 - Bug review
-- Done (2026-11-19): the bugs found by the review are fixed, and all
+- Done (2026-11-29): the bugs found by the review are fixed, and all
   candidates were tried one by one; those DB Viewer had are fixed (see
   Implemented_Features.txt and the regression tests)
 
 ### Waiting for dependencies
 - Re-enable screen reader support (accesskit) once zvariant, zvariant_derive
   and zbus_names are maintained again (RUSTSEC-2026-0370 to -0372 still
-  apply to all versions as of 2026-11-15)
+  apply to all versions as of 2026-11-29)
 - Arabic and Persian translations once egui lays out bidirectional
   (right-to-left) text
 
