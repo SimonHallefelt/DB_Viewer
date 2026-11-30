@@ -33,7 +33,7 @@ images, which the script downloads or builds by itself the first time.
    images); later runs take a few minutes. It runs all tests first, for
    Linux and for Windows, and stops if one fails.
 
-3. The finished files are in `target/dist/`:
+3. The finished files are in `target/distribution-release-builds/`:
 
    | File | For |
    |---|---|
@@ -76,8 +76,9 @@ target/builds/windows-x86_64/x86_64-pc-windows-gnu/release/db_viewer-cli.exe
 
 4. On GitHub, open the repository's **Releases** page, click **Draft a new
    release**, choose the tag, paste the version's part of `CHANGELOG.md` as
-   the description, drag the four files from `target/dist/` into it and
-   click **Publish release**.
+   the description, drag the four files from
+   `target/distribution-release-builds/` (the two archives and their
+   `.sha256` files) into it and click **Publish release**.
 
 ## If something goes wrong
 

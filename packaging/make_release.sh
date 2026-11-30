@@ -5,8 +5,8 @@
 # with an older Linux (Debian 11, glibc 2.31), so that the program runs on
 # practically all current distributions; Windows with MinGW-w64, its tests
 # run with Wine (image from packaging/windows/Containerfile). It writes
-#   target/dist/db_viewer-<version>-linux-x86_64.tar.gz
-#   target/dist/db_viewer-<version>-windows-x86_64.zip
+#   target/distribution-release-builds/db_viewer-<version>-linux-x86_64.tar.gz
+#   target/distribution-release-builds/db_viewer-<version>-windows-x86_64.zip
 # and a .sha256 file for each. Run it from a clean working tree on the
 # commit that is released.
 set -eu
@@ -17,7 +17,7 @@ cd "$ROOT"
 VERSION=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)
 NAME="db_viewer-$VERSION-linux-x86_64"
 WIN_NAME="db_viewer-$VERSION-windows-x86_64"
-DIST="$ROOT/target/dist"
+DIST="$ROOT/target/distribution-release-builds"
 
 if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
     echo "The working tree has uncommitted changes; commit them first." >&2

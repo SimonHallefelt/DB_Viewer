@@ -339,9 +339,9 @@ impl BrowseState {
 
     /// Reload after data or schema changes, keeping filters and selection.
     pub fn reload(&mut self, db: Option<&Database>, schema: &Schema, chunk: usize) {
-        let Some(name) = self.table.clone() else { return };
-        if schema.find(&name).is_none() {
-            // The table was dropped or renamed.
+        // No table shown yet (a new, empty database got its first table) or
+        // the shown table was dropped or renamed: show the first one.
+        if self.table.as_ref().is_none_or(|name| schema.find(name).is_none()) {
             self.table = None;
             self.grid = None;
             if let Some(first) = schema.browsable().next().map(|o| o.name.clone()) {
@@ -349,6 +349,7 @@ impl BrowseState {
             }
             return;
         }
+        let Some(name) = self.table.clone() else { return };
         let (cursor, anchor) = self.grid.as_ref().map(|g| (g.cursor, g.anchor)).unwrap_or((None, None));
         let structure_changed = match (db, &self.grid) {
             (Some(db), Some(grid)) => self.source(db, schema, &name).as_ref() != Some(&grid.query.source),

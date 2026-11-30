@@ -171,3 +171,18 @@ fn refresh_after_the_file_was_replaced() {
     app.close_database();
     std::fs::remove_dir_all(&dir).unwrap();
 }
+
+/// A new, empty database shows no table in Browse Data; once its first
+/// table is created, Browse Data shows that table.
+#[test]
+fn first_table_of_a_new_database_is_browsed() {
+    let ctx = egui::Context::default();
+    let mut app = test_app(&ctx, "");
+    app.browse.reload(app.db.as_ref(), &app.schema, app.settings.prefetch_size);
+    assert_eq!(app.browse.table, None);
+    app.db.as_ref().unwrap().connection().execute_batch("CREATE TABLE first(a); INSERT INTO first VALUES (1);").unwrap();
+    app.reload_schema();
+    app.browse.reload(app.db.as_ref(), &app.schema, app.settings.prefetch_size);
+    assert_eq!(app.browse.table.as_deref(), Some("first"));
+    assert_eq!(value(&mut app, 0, 0), Some(Value::Integer(1)));
+}

@@ -3,6 +3,19 @@
 All notable changes to DB Viewer are listed here. The version numbers follow
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Browse Data shows the first table of a new database: after creating a
+  new database and its first table, the table is selected when you switch
+  to Browse Data.
+
+### Changed
+
+- The release builds are written to `target/distribution-release-builds`
+  (before: `target/dist`).
+
 ## 1.1.0 – 2026-11-30
 
 DB Viewer now also runs on Windows.

@@ -82,7 +82,7 @@ images/
 packaging/
   db_viewer.desktop Desktop entry (its name matches the Wayland app id "db_viewer")
   install.sh        Installs the program, desktop entry and icon (also --uninstall)
-  make_release.sh   Tests, builds and packs the Linux release archive (target/dist/)
+  make_release.sh   Tests, builds and packs the Linux release archive (target/distribution-release-builds/)
   windows/Containerfile  Build image for Windows: MinGW-w64 and Wine (for the tests)
 ```
 
@@ -102,12 +102,12 @@ and the next one describe how it works.
      1.95, glibc 2.31). A binary built on a newer system would need that
      system's glibc (2.44 on Fedora 45), so the script refuses a binary that
      needs a glibc newer than 2.31. It writes
-     `target/dist/db_viewer-<version>-linux-x86_64.tar.gz` (program, install
+     `target/distribution-release-builds/db_viewer-<version>-linux-x86_64.tar.gz` (program, install
      script, desktop entry, icon, README, CHANGELOG and licences).
    * Windows in the image of `packaging/windows/Containerfile` (built or
      updated by the script), with the tests run by Wine. It checks that
      `db_viewer.exe` is a GUI and `db_viewer-cli.exe` a console program and
-     writes `target/dist/db_viewer-<version>-windows-x86_64.zip` (both
+     writes `target/distribution-release-builds/db_viewer-<version>-windows-x86_64.zip` (both
      programs, README, CHANGELOG and licences).
 
    Each archive gets a `.sha256` checksum file. Both archives are
@@ -182,9 +182,9 @@ using only the standard library. For other systems it does nothing.
 `7z l <file>.exe` lists the embedded resources. To pack them:
 
 ```bash
-V=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml); D=target/dist/db_viewer-$V-windows-x86_64
+V=$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml); D=target/distribution-release-builds/db_viewer-$V-windows-x86_64
 mkdir -p $D && cp $OUT/db_viewer.exe $OUT/db_viewer-cli.exe README.md CHANGELOG.md LICENSE THIRD_PARTY_LICENSES.md $D/
-(cd target/dist && python3 -m zipfile -c db_viewer-$V-windows-x86_64.zip db_viewer-$V-windows-x86_64 \
+(cd target/distribution-release-builds && python3 -m zipfile -c db_viewer-$V-windows-x86_64.zip db_viewer-$V-windows-x86_64 \
     && sha256sum db_viewer-$V-windows-x86_64.zip > db_viewer-$V-windows-x86_64.zip.sha256)
 ```
 
@@ -523,7 +523,7 @@ Check again whenever `Cargo.lock` changes.
 
 ## Testing
 
-`cargo test` runs 235 tests (214 in the library, 21 in
+`cargo test` runs 236 tests (215 in the library, 21 in
 `tests/regressions.rs`; the list below names the main areas);
 `cargo test --release -- --ignored` also runs the performance tests and
 the checks against the fonts and applications installed on the computer:
