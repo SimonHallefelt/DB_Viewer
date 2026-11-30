@@ -3,7 +3,9 @@
 All notable changes to DB Viewer are listed here. The version numbers follow
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.1.0 – 2026-11-30
+
+DB Viewer now also runs on Windows.
 
 ### Added
 

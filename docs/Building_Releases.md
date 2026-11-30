@@ -63,15 +63,15 @@ target/builds/windows-x86_64/x86_64-pc-windows-gnu/release/db_viewer-cli.exe
 
 ## Publish a new version
 
-1. Set the new version in `Cargo.toml` (`version = "1.1.0"`), and in
+1. Set the new version in `Cargo.toml` (`version = "1.2.0"`), and in
    `CHANGELOG.md` rename "Unreleased" to the version and date
-   (`## 1.1.0 – 2026-12-01`). Commit.
+   (`## 1.2.0 – 2026-12-15`). Commit.
 2. Build as above.
 3. Tag the commit and push the tag:
 
    ```bash
-   git tag -a v1.1.0 -m "DB Viewer 1.1.0"
-   git push origin main v1.1.0
+   git tag -a v1.2.0 -m "DB Viewer 1.2.0"
+   git push origin main v1.2.0
    ```
 
 4. On GitHub, open the repository's **Releases** page, click **Draft a new

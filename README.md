@@ -10,7 +10,7 @@ OpenGL, runs on Wayland and X11) and [rusqlite](https://github.com/rusqlite/rusq
 0.43 with a bundled, current SQLite. It runs on Linux and Windows (64-bit);
 development happens on Fedora (GNOME, Wayland).
 
-The current version is 1.0.0; see [CHANGELOG.md](CHANGELOG.md) for what each
+The current version is 1.1.0; see [CHANGELOG.md](CHANGELOG.md) for what each
 release contains. [docs/Implemented_Features.txt](docs/Implemented_Features.txt)
 describes everything DB Viewer does, and [docs/Roadmap.txt](docs/Roadmap.txt)
 lists what is planned and known problems.
@@ -97,8 +97,8 @@ the [releases page](https://github.com/SimonHallefelt/DB_Viewer/releases),
 unpack it and run the install script:
 
 ```bash
-tar xzf db_viewer-1.0.0-linux-x86_64.tar.gz
-cd db_viewer-1.0.0-linux-x86_64
+tar xzf db_viewer-1.1.0-linux-x86_64.tar.gz
+cd db_viewer-1.1.0-linux-x86_64
 ./install.sh                 # installs into ~/.local, no root needed
 ./install.sh --uninstall     # removes it again
 ```

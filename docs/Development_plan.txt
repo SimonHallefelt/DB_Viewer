@@ -9,9 +9,10 @@ Roadmap.txt, Intentional_Exclusions.txt, Additional_Feature_Requests.txt,
 Building_Releases.md,
 IMPLEMENTATION.md.
 
-## Current status (2026-11-29)
+## Current status (2026-11-30)
 
-Version 1.0.0 is the first stable release (see CHANGELOG.md).
+Version 1.1.0 is the current release; it adds the Windows version to the
+first stable release, 1.0.0 (see CHANGELOG.md).
 
 All features of Feature_Specification.txt are implemented, apart from
 those left out on purpose (Intentional_Exclusions.txt). The bug review of
@@ -230,9 +231,11 @@ After 1.0.0 (2026-11-29):
 - packaging/make_release.sh also builds the Windows zip
   (db_viewer-<version>-windows-x86_64.zip, reproducible, with checksum);
   docs/Building_Releases.md explains building and publishing step by step
-- Not done yet: testing on a real Windows computer, macOS
 - Rust edition 2024 (migrated with cargo fix --edition; nested if
   statements collapsed into let chains)
+- Version 1.1.0 (2026-11-30): the Windows version was tested on a real
+  Windows computer and works
+- Not done yet: macOS
 
 Additional feature requests (see Additional_Feature_Requests.txt): all
 fifteen are done (requests 6 to 15 on 2026-11-29: protected SQLite
