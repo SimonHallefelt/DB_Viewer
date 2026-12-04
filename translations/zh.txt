@@ -3434,3 +3434,6 @@ zh: 结果
 
 en: Messages
 zh: 消息
+
+en: The project names a database on another computer ({path}). Project files may only name databases on this computer.
+zh: 项目指定了另一台计算机上的数据库（{path}）。项目文件只能指定本计算机上的数据库。

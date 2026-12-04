@@ -913,7 +913,11 @@ fn open_value(app: &mut App, text: &str) {
         } else {
             app.db.as_ref().and_then(|d| d.path().parent()).map(|dir| dir.join(path)).unwrap_or_else(|| path.to_path_buf())
         };
-        if path.is_file() { super::open_file_in_browser(&path) } else { Err(trf!("Value is not a valid URL or filename: {value}", value = text)) }
+        if crate::platform::is_network_path(&path) {
+            Err(trf!("Refusing to open '{path}'.", path = path.display()))
+        } else if path.is_file() {
+            super::open_file_in_browser(&path)
+        } else { Err(trf!("Value is not a valid URL or filename: {value}", value = text)) }
     };
     match result {
         Ok(()) => app.status = trf!("Opening '{value}'…", value = text),

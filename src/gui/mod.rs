@@ -2376,7 +2376,7 @@ pub const HELP_LINKS: &[(&str, &str)] = &[
 /// Open a local file that DB Viewer wrote (the print page) in the web
 /// browser.
 pub fn open_file_in_browser(path: &Path) -> Result<(), String> {
-    if !path.is_absolute() || !path.is_file() {
+    if !path.is_absolute() || crate::platform::is_network_path(path) || !path.is_file() {
         return Err(trf!("Refusing to open '{path}'.", path = path.display()));
     }
     crate::platform::open_with_default(path.as_os_str()).map_err(|e| trf!("Could not start the web browser ({program}): {e}", program = crate::platform::OPENER, e))

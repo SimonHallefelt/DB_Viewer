@@ -3434,3 +3434,6 @@ ro: Rezultate
 
 en: Messages
 ro: Mesaje
+
+en: The project names a database on another computer ({path}). Project files may only name databases on this computer.
+ro: Proiectul indică o bază de date de pe alt calculator ({path}). Fișierele de proiect pot indica doar baze de date de pe acest calculator.

@@ -3434,3 +3434,6 @@ uk: Результати
 
 en: Messages
 uk: Повідомлення
+
+en: The project names a database on another computer ({path}). Project files may only name databases on this computer.
+uk: Проєкт вказує базу даних на іншому комп’ютері ({path}). Файли проєкту можуть вказувати лише бази даних на цьому комп’ютері.

@@ -3434,3 +3434,6 @@ ko: 결과
 
 en: Messages
 ko: 메시지
+
+en: The project names a database on another computer ({path}). Project files may only name databases on this computer.
+ko: 프로젝트가 다른 컴퓨터의 데이터베이스를 지정합니다({path}). 프로젝트 파일은 이 컴퓨터의 데이터베이스만 지정할 수 있습니다.

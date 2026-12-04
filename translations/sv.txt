@@ -3434,3 +3434,6 @@ sv: Resultat
 
 en: Messages
 sv: Meddelanden
+
+en: The project names a database on another computer ({path}). Project files may only name databases on this computer.
+sv: Projektet anger en databas på en annan dator ({path}). Projektfiler får bara ange databaser på den här datorn.

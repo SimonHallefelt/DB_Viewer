@@ -42,6 +42,29 @@ pub fn font_dirs() -> Vec<PathBuf> {
     dirs
 }
 
+/// Whether `path` names a file on another computer (Windows: `\\server\share`,
+/// `//server/share`, `\\?\UNC\…`) or a device (`\\.\…`). Windows connects
+/// to the server as soon as such a path is merely checked, and may send the
+/// user's sign-in name and password hash to it. Paths that come from data
+/// (cells, project files) are therefore never touched when they are network
+/// paths. On Linux these are ordinary local paths: always `false`.
+pub fn is_network_path(path: &std::path::Path) -> bool {
+    cfg!(windows) && is_windows_network_path(&path.to_string_lossy())
+}
+
+/// [`is_network_path`] for a Windows path given as text: every path that
+/// starts with two slashes or backslashes, except a long local path
+/// (`\\?\C:\…`).
+fn is_windows_network_path(path: &str) -> bool {
+    let p = path.replace('/', "\\");
+    let Some(rest) = p.strip_prefix("\\\\") else { return false };
+    let local = rest.strip_prefix("?\\").is_some_and(|r| {
+        let b = r.as_bytes();
+        b.len() >= 2 && b[0].is_ascii_alphabetic() && b[1] == b':'
+    });
+    !local
+}
+
 /// The program that opens a file or link with its default application, as
 /// named in messages.
 pub const OPENER: &str = if cfg!(windows) { "explorer" } else { "xdg-open" };
@@ -98,6 +121,21 @@ mod tests {
         assert!(!OPENER.is_empty());
         if cfg!(windows) {
             assert!(system_program(&["System32", "rundll32.exe"]).ends_with("rundll32.exe"));
+        }
+    }
+
+    /// Windows network and device paths are recognised; local ones are not.
+    #[test]
+    fn network_paths() {
+        for p in [r"\\server\share\x.db", "//server/share/x.db", r"\\?\UNC\server\share\x.db", r"\\.\pipe\x", r"\/server\share", r"\\?\GLOBALROOT\Device\x"] {
+            assert!(is_windows_network_path(p), "{p}");
+        }
+        for p in [r"C:\data\x.db", "C:/data/x.db", r"\\?\C:\data\x.db", r"\data\x.db", "/home/u/x.db", "x.db", ""] {
+            assert!(!is_windows_network_path(p), "{p}");
+        }
+        // Linux has no network paths of this kind.
+        if !cfg!(windows) {
+            assert!(!is_network_path(std::path::Path::new("//server/share/x.db")));
         }
     }
 }

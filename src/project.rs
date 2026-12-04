@@ -323,6 +323,12 @@ impl Project {
                 }
             }
         }
+        // A project file may come from anyone: a database on another
+        // computer is refused, so that opening the project contacts no
+        // server (see `platform::is_network_path`).
+        if let Some(path) = std::iter::once(&project.db_path).chain(project.attached.iter().map(|(_, p)| p)).find(|p| crate::platform::is_network_path(p)) {
+            return Err(trf!("The project names a database on another computer ({path}). Project files may only name databases on this computer.", path = path.display()));
+        }
         if let Some(tabs) = root.child("window").and_then(|w| w.child("main_tabs")) {
             // `current` counts the open tabs; map it to the tab name.
             let open: Vec<&str> = tabs.attr("open").unwrap_or("structure browser pragmas query").split_whitespace().collect();

@@ -3434,3 +3434,6 @@ ja: 結果
 
 en: Messages
 ja: メッセージ
+
+en: The project names a database on another computer ({path}). Project files may only name databases on this computer.
+ja: プロジェクトが別のコンピューター上のデータベースを指定しています ({path})。プロジェクトファイルで指定できるのは、このコンピューター上のデータベースだけです。

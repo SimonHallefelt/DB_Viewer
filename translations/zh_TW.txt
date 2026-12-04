@@ -3434,3 +3434,6 @@ zh_TW: 結果
 
 en: Messages
 zh_TW: 訊息
+
+en: The project names a database on another computer ({path}). Project files may only name databases on this computer.
+zh_TW: 專案指定了另一台電腦上的資料庫（{path}）。專案檔只能指定本電腦上的資料庫。

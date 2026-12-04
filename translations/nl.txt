@@ -3434,3 +3434,6 @@ nl: Resultaten
 
 en: Messages
 nl: Meldingen
+
+en: The project names a database on another computer ({path}). Project files may only name databases on this computer.
+nl: Het project noemt een database op een andere computer ({path}). Projectbestanden mogen alleen databases op deze computer noemen.

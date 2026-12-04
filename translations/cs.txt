@@ -3434,3 +3434,6 @@ cs: Výsledky
 
 en: Messages
 cs: Zprávy
+
+en: The project names a database on another computer ({path}). Project files may only name databases on this computer.
+cs: Projekt uvádí databázi na jiném počítači ({path}). Soubory projektu smějí uvádět pouze databáze na tomto počítači.

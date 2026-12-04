@@ -3434,3 +3434,6 @@ tr: Sonuçlar
 
 en: Messages
 tr: İletiler
+
+en: The project names a database on another computer ({path}). Project files may only name databases on this computer.
+tr: Proje başka bir bilgisayardaki bir veritabanını belirtiyor ({path}). Proje dosyaları yalnızca bu bilgisayardaki veritabanlarını belirtebilir.

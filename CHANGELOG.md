@@ -11,6 +11,16 @@ All notable changes to DB Viewer are listed here. The version numbers follow
   new database and its first table, the table is selected when you switch
   to Browse Data.
 
+### Security
+
+- **Windows**: file names from data are never checked or opened when they
+  name another computer (`\\server\share\…`, `//server/share/…`) or a
+  device. Before, just showing a cell with such a name in the Edit Database
+  Cell dock made Windows contact that server, which may send the user's
+  sign-in name and password hash. Ctrl+Shift+click on such a cell is
+  refused, and a project file that names a database on another computer is
+  not opened.
+
 ### Changed
 
 - The release builds are written to `target/distribution-release-builds`

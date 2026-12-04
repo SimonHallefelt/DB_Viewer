@@ -1168,7 +1168,9 @@ fn cell_link(text: &str) -> Option<String> {
         return Some(t.to_owned());
     }
     let path = std::path::Path::new(t.strip_prefix("file://").unwrap_or(t));
-    (path.is_absolute() && path.exists()).then(|| path.display().to_string())
+    // This runs while the cell is shown: a network path is not even
+    // checked, so that no other computer is contacted.
+    (path.is_absolute() && !crate::platform::is_network_path(path) && path.exists()).then(|| path.display().to_string())
 }
 
 /// Open a link from [`cell_link`] with the desktop's default application.

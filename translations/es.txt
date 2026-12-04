@@ -3434,3 +3434,6 @@ es: Resultados
 
 en: Messages
 es: Mensajes
+
+en: The project names a database on another computer ({path}). Project files may only name databases on this computer.
+es: El proyecto indica una base de datos en otro equipo ({path}). Los archivos de proyecto solo pueden indicar bases de datos de este equipo.

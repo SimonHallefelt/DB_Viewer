@@ -3434,3 +3434,6 @@ pa: ਨਤੀਜੇ
 
 en: Messages
 pa: ਸੁਨੇਹੇ
+
+en: The project names a database on another computer ({path}). Project files may only name databases on this computer.
+pa: ਪ੍ਰੋਜੈਕਟ ਕਿਸੇ ਹੋਰ ਕੰਪਿਊਟਰ ਉੱਤੇ ਇੱਕ ਡਾਟਾਬੇਸ ਦਾ ਨਾਂ ਲੈਂਦਾ ਹੈ ({path})। ਪ੍ਰੋਜੈਕਟ ਫ਼ਾਈਲਾਂ ਸਿਰਫ਼ ਇਸ ਕੰਪਿਊਟਰ ਉੱਤੇ ਡਾਟਾਬੇਸਾਂ ਦਾ ਨਾਂ ਲੈ ਸਕਦੀਆਂ ਹਨ।
