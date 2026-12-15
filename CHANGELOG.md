@@ -16,6 +16,10 @@ All notable changes to DB Viewer are listed here. The version numbers follow
 
 ### Fixed
 
+- After sorting or filtering, the Edit Database Cell dock still showed the
+  record that was selected before, and Apply wrote to the record that had
+  taken its place. The dock now shows the selected record; edits that were
+  not applied are asked about and go to the record they belong to.
 - Tables and results with more than 10,000,000 rows are shown and searched
   completely; the limit (the setting `rows_limit`) is gone. Going far down
   in a large table that is not sorted or filtered is also much faster.
@@ -44,6 +48,8 @@ All notable changes to DB Viewer are listed here. The version numbers follow
 - Zoom goes from 30 % to 500 % (before: 50 % to 300 %).
 - The list of tables in Browse Data is 50 % taller when there are many
   tables.
+- Sorting and filtering go to the first row, instead of staying at a
+  position where other records are now.
 - Show All Columns is only in the menu when columns are hidden.
 - The release builds are written to `target/distribution-release-builds`
   (before: `target/dist`).

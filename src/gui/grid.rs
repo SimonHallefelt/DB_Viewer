@@ -264,6 +264,10 @@ const MAX_FK_CHOICES: usize = 1000;
 /// The selected rows and columns.
 type CellSelection = Option<(std::ops::RangeInclusive<usize>, std::ops::RangeInclusive<usize>)>;
 
+/// What decides which rows a grid shows and in which order: the sort order,
+/// the column filters and the global filter.
+type RowOrder = (Vec<(usize, SortOrder)>, Vec<String>, String);
+
 pub struct DataGrid {
     salt: u64,
     pub query: DataQuery,
@@ -356,6 +360,8 @@ pub struct DataGrid {
     base_height: f32,
     /// The number of digits that fit the column of the row numbers.
     number_digits: usize,
+    /// The order of the rows read last.
+    row_order: RowOrder,
     /// The row count running on another connection.
     pending_count: Option<PendingCount>,
 }
@@ -567,6 +573,7 @@ impl DataGrid {
             filter_due: None,
             images: HashMap::new(),
             row_count: RowCount::Complete,
+            row_order: Default::default(),
             known_rows: BTreeMap::new(),
             window: 0,
             view_height: 0.0,
@@ -574,13 +581,33 @@ impl DataGrid {
             number_digits: 0,
             pending_count: None,
         };
+        grid.row_order = grid.current_order();
         grid.hidden = vec![false; grid.columns.len()];
         grid.formats = vec![ColumnFormat::default(); grid.columns.len()];
         grid
     }
 
+    fn current_order(&self) -> RowOrder {
+        (self.query.sort.clone(), self.query.filters.clone(), self.query.global_filter.clone())
+    }
+
+    /// Show the first row, and select it if a cell was selected: after
+    /// sorting or filtering, other records are at the old position.
+    fn go_to_top(&mut self) {
+        self.window = 0;
+        self.v_offset = 0.0;
+        self.sync_main = true;
+        self.scroll_to = None;
+        self.whole_rows = false;
+        self.cursor = self.cursor.map(|(_, c)| (0, c));
+        self.anchor = self.cursor;
+        // Columns picked by Shift+click stay picked.
+        self.picked_with = self.selection();
+    }
+
     /// Re-read the row count and drop cached rows (after edits, filter
-    /// changes, ...). Errors are kept in `self.error`.
+    /// changes, ...). When the sort order or a filter changed, the grid goes
+    /// to the first row. Errors are kept in `self.error`.
     pub fn reload(&mut self, db: &Database) {
         self.cache.clear();
         // Values may have changed: measure the rows again.
@@ -588,6 +615,13 @@ impl DataGrid {
         self.images.clear();
         self.filter_due = None;
         self.editing = None;
+        let order = self.current_order();
+        if order != self.row_order {
+            self.row_order = order;
+            // The heights belong to the rows that were there.
+            self.row_heights.clear();
+            self.go_to_top();
+        }
         match self.start_count(db) {
             Ok(()) => self.error = None,
             Err(e) => {

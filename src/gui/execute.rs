@@ -2159,7 +2159,12 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 let events = grid.show(ui, db, &grid_options);
                 for e in events {
                     match e {
-                        GridEvent::QueryChanged => grid.reload(db),
+                        GridEvent::QueryChanged => {
+                            grid.reload(db);
+                            if grid.cursor.is_some() {
+                                app.docks.cell.load_from_grid(db, grid);
+                            }
+                        }
                         GridEvent::SelectionChanged => app.docks.cell.load_from_grid(db, grid),
                         // Query results are read-only.
                         _ => {}

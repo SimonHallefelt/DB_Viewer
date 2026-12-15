@@ -162,6 +162,10 @@ Requests of 2026-11-19 (after using DB Viewer with test_db/test.db):
 21. No limit of 10,000,000 rows in the grid.
     Status: done (2026-12-15).
 
+22. Sorting left the user at a seemingly random place in the table; go to
+    the top instead.
+    Status: done (2026-12-15), also for filters.
+
 Found while working on these (2026-11-19), also done:
 - The Format toolbar squeezed its Display Format… and Conditional
   Formats… buttons into a narrow column, letter by letter, when the row

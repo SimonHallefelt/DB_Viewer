@@ -661,8 +661,22 @@ pub(super) fn arm_undo(app: &mut App, label: &str) {
     }
 }
 
-/// Apply a grid edit event to the database (shared with the cell dock).
-/// The caller arms the undo step.
+/// Show the data again after the sort order, a filter or the encoding
+/// changed. Another record may be at the selected position now, so the Edit
+/// Database Cell dock has to follow: it writes to the position it shows.
+/// Edits in it that were not applied are asked about first.
+pub(super) fn reload_changed_query(app: &mut App) {
+    let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) else { return };
+    let selected = grid.cursor.is_some();
+    if selected {
+        app.docks.cell.keep_unapplied();
+    }
+    grid.reload(db);
+    if selected {
+        app.docks.cell.load_from_browse(app.db.as_ref(), &mut app.browse.grid);
+    }
+}
+
 /// Apply edits that were left in the Edit Database Cell dock to the record
 /// they belong to, found by its key.
 pub(super) fn apply_unsaved(app: &mut App, unsaved: super::docks::UnsavedCell) {
@@ -681,6 +695,8 @@ pub(super) fn apply_unsaved(app: &mut App, unsaved: super::docks::UnsavedCell) {
     }
 }
 
+/// Apply a grid edit event to the database (shared with the cell dock).
+/// The caller arms the undo step.
 pub(super) fn apply_edit(app: &mut App, row: usize, col: usize, value: Value) {
     let (Some(db), Some(grid)) = (app.db.as_mut(), app.browse.grid.as_mut()) else { return };
     let crate::db::DataSource::Table { schema, name, key_columns: Some(keys), columns } = grid.query.source.clone() else { return };
@@ -713,9 +729,7 @@ fn handle_events(app: &mut App, events: Vec<GridEvent>) {
     for event in events {
         match event {
             GridEvent::QueryChanged => {
-                if let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) {
-                    grid.reload(db);
-                }
+                reload_changed_query(app);
             }
             GridEvent::CommitEdit { row, col, value } => {
                 arm_undo(app, tr("Edit Cell"));
@@ -1208,20 +1222,20 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui) -> Option<String> {
         if ui.add(icons::icon_button(ui.ctx(), Icon::Refresh)).on_hover_text(tr("Refresh the data in the selected table (F5, Ctrl+R)")).clicked() {
             refresh(app);
         }
-        if ui.add_enabled(has_filters, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::ClearFilters, tr("Clear Filters"))).on_hover_text(tr("Clear all filters")).clicked() && let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) {
+        if ui.add_enabled(has_filters, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::ClearFilters, tr("Clear Filters"))).on_hover_text(tr("Clear all filters")).clicked() && let Some(grid) = app.browse.grid.as_mut() {
             grid.clear_filters();
-            grid.reload(db);
+            reload_changed_query(app);
         }
-        if ui.add_enabled(has_sort, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::ClearSorting, tr("Clear Sorting"))).on_hover_text(tr("Show the rows in their stored order again")).clicked() && let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) {
+        if ui.add_enabled(has_sort, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::ClearSorting, tr("Clear Sorting"))).on_hover_text(tr("Show the rows in their stored order again")).clicked() && let Some(grid) = app.browse.grid.as_mut() {
             grid.query.sort.clear();
-            grid.reload(db);
+            reload_changed_query(app);
         }
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            if let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) {
+            if let Some(grid) = app.browse.grid.as_mut() {
                 let (resp, cleared) = super::grid::clearable_text_edit(ui, &mut grid.query.global_filter, tr("Filter on every column"), 160.0);
                 let resp = resp.on_hover_text(format!("{}\n\n{}", tr("Show only rows where any column matches:"), tr(super::grid::FILTER_HELP)));
                 if resp.changed() || cleared {
-                    grid.reload(db);
+                    reload_changed_query(app);
                 }
             }
         });

@@ -527,3 +527,60 @@ fn perf_browse_a_huge_table() {
     drop(app);
     std::fs::remove_dir_all(dir).ok();
 }
+
+/// Sorting and filtering go to the first row and keep the column; other
+/// reloads keep the position. The Edit Database Cell dock follows, so that
+/// its edits never go to a record that took the place of another one.
+#[test]
+fn sorting_and_filtering_go_to_the_top() {
+    use rusqlite::types::Value;
+    let ctx = egui::Context::default();
+    // With and without a part of the rows being laid out.
+    for rows in [2_000, 120_000] {
+        let mut app = test_app(&ctx, &format!("CREATE TABLE t(a, b); WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n WHERE x < {rows}) INSERT INTO t SELECT x, 'b' || x FROM n;"));
+        app.browse_table("t");
+        let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(600.0, 500.0));
+        let draw = |app: &mut App| {
+            for _ in 0..40 {
+                ctx.run_ui(egui::RawInput { screen_rect: Some(screen), ..Default::default() }, |ui| {
+                    let options = grid::GridOptions::browse(&app.settings);
+                    app.browse.grid.as_mut().unwrap().show(ui, app.db.as_ref().unwrap(), &options);
+                })
+                .textures_delta
+                .clear();
+            }
+            app.browse.grid.as_ref().unwrap().visible_rows
+        };
+        let select = |app: &mut App, row| {
+            app.browse.grid.as_mut().unwrap().select_cell(row, 1);
+            app.docks.cell.load_from_browse(app.db.as_ref(), &mut app.browse.grid);
+            let shown = draw(app);
+            assert!((shown.0..=shown.1).contains(&row) && shown.0 > 0, "{shown:?}");
+        };
+        let cursor = |app: &App| app.browse.grid.as_ref().unwrap().cursor;
+        draw(&mut app);
+        select(&mut app, rows - 500);
+        browse::refresh(&mut app);
+        assert!(draw(&mut app).0 > 0 && cursor(&app) == Some((rows - 500, 1)), "refreshing keeps the position");
+
+        // An edit in the dock that was not applied belongs to its record.
+        app.docks.cell.test_edit("edited");
+        app.browse.grid.as_mut().unwrap().query.sort = vec![(0, crate::db::SortOrder::Descending)];
+        browse::reload_changed_query(&mut app);
+        assert_eq!((draw(&mut app).0, cursor(&app)), (0, Some((0, 1))));
+        let unsaved = app.docks.cell.unsaved.take().expect("asks");
+        assert_eq!(unsaved.key, [Value::Integer(rows as i64 - 499)]);
+        browse::apply_unsaved(&mut app, unsaved);
+        let changed: Vec<i64> = app.db.as_ref().unwrap().connection().prepare("SELECT a FROM t WHERE b = 'edited'").unwrap().query_map([], |r| r.get(0)).unwrap().map(Result::unwrap).collect();
+        assert_eq!(changed, [rows as i64 - 499]);
+
+        select(&mut app, rows / 2);
+        app.browse.grid.as_mut().unwrap().query.filters[0] = ">5".into();
+        browse::reload_changed_query(&mut app);
+        assert_eq!((draw(&mut app).0, cursor(&app)), (0, Some((0, 1))), "filtering");
+        select(&mut app, rows / 2);
+        app.browse.grid.as_mut().unwrap().clear_filters();
+        browse::reload_changed_query(&mut app);
+        assert_eq!((draw(&mut app).0, cursor(&app)), (0, Some((0, 1))), "clearing the filters");
+    }
+}

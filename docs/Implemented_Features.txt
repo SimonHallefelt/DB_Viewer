@@ -286,7 +286,8 @@ Request | About, Check for Updates.
   expression/ term may contain spaces. Projects store each term.
 - Sorting by clicking anywhere on a column title: ascending, descending,
   none. Ctrl+click adds a column to the sort order (the headers show the
-  position, e.g. ⏶2).
+  position, e.g. ⏶2). Sorting and filtering go to the first row; the columns
+  in view stay the same.
 - Header context menu: Hide Column, Show All Columns, Show rowid column
   (read-only), Freeze columns / Unfreeze columns, Set Encoding, Edit
   Display Format…, Edit Conditional Formats…
