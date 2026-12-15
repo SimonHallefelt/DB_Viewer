@@ -409,6 +409,12 @@ zh: 这是一个视图：它显示表中的数据，无法在此处更改。请�
 en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
 zh: 这是一个视图。要更改其数据，请右键单击能标识行的列的名称，然后选择“{item}”。
 
+en: Choose a file or folder in the dialog that was opened.
+zh: 请在打开的对话框中选择文件或文件夹。
+
+en: Hide this notice; click the lock next to the table to show it again
+zh: 隐藏此通知；单击表旁边的锁可再次显示
+
 en: Open for Editing
 zh: 打开以编辑
 

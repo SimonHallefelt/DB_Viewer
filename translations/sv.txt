@@ -409,6 +409,12 @@ sv: Det här är en vy: den visar data från tabeller och kan inte ändras här.
 en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
 sv: Det här är en vy. För att ändra dess data, högerklicka på namnet på en kolumn som identifierar raderna och välj ”{item}”.
 
+en: Choose a file or folder in the dialog that was opened.
+sv: Välj en fil eller mapp i dialogrutan som öppnades.
+
+en: Hide this notice; click the lock next to the table to show it again
+sv: Dölj meddelandet; klicka på låset bredvid tabellen för att visa det igen
+
 en: Open for Editing
 sv: Öppna för redigering
 

@@ -409,6 +409,12 @@ nl: Dit is een view: deze toont gegevens uit tabellen en kan hier niet worden ge
 en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
 nl: Dit is een view. Om de gegevens te wijzigen, klikt u met rechts op de naam van een kolom die de rijen identificeert en kiest u "{item}".
 
+en: Choose a file or folder in the dialog that was opened.
+nl: Kies een bestand of map in het geopende dialoogvenster.
+
+en: Hide this notice; click the lock next to the table to show it again
+nl: Deze melding verbergen; klik op het slot naast de tabel om haar weer te tonen
+
 en: Open for Editing
 nl: Openen om te bewerken
 

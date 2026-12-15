@@ -409,6 +409,12 @@ tr: Bu bir görünümdür: tabloların verilerini gösterir ve burada değiştir
 en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
 tr: Bu bir görünümdür. Verilerini değiştirmek için satırları tanımlayan bir sütunun adına sağ tıklayın ve "{item}" öğesini seçin.
 
+en: Choose a file or folder in the dialog that was opened.
+tr: Açılan iletişim kutusunda bir dosya veya klasör seçin.
+
+en: Hide this notice; click the lock next to the table to show it again
+tr: Bu bildirimi gizle; yeniden göstermek için tablonun yanındaki kilide tıklayın
+
 en: Open for Editing
 tr: Düzenlemek için aç
 

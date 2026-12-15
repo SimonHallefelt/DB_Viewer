@@ -409,6 +409,12 @@ es: Esto es una vista: muestra datos de tablas y no se puede cambiar aquí. Camb
 en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
 es: Esto es una vista. Para cambiar sus datos, haga clic derecho en el nombre de una columna que identifique las filas y elija «{item}».
 
+en: Choose a file or folder in the dialog that was opened.
+es: Elija un archivo o una carpeta en el diálogo que se abrió.
+
+en: Hide this notice; click the lock next to the table to show it again
+es: Ocultar este aviso; haga clic en el candado junto a la tabla para mostrarlo de nuevo
+
 en: Open for Editing
 es: Abrir para editar
 

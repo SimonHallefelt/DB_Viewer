@@ -409,6 +409,12 @@ pt: Esta é uma visão: ela mostra dados de tabelas e não pode ser alterada aqu
 en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
 pt: Esta é uma visão. Para alterar seus dados, clique com o botão direito no nome de uma coluna que identifique as linhas e escolha "{item}".
 
+en: Choose a file or folder in the dialog that was opened.
+pt: Escolha um arquivo ou uma pasta na caixa de diálogo aberta.
+
+en: Hide this notice; click the lock next to the table to show it again
+pt: Ocultar este aviso; clique no cadeado ao lado da tabela para mostrá-lo novamente
+
 en: Open for Editing
 pt: Abrir para edição
 

@@ -156,6 +156,8 @@ pub struct Running {
 
 pub struct App {
     pub db: Option<Database>,
+    /// The notice above read-only data was closed (for this database).
+    pub hide_read_only_notice: bool,
     /// Set while SQL or a search runs in the background; `db` is `None` meanwhile.
     pub running: Option<Running>,
     pub schema: Schema,
@@ -275,6 +277,7 @@ impl App {
             renaming_browser: None,
             print_file: None,
             swallow_release: false,
+            hide_read_only_notice: false,
             running: None,
             db_encoding: String::new(),
             db_watch: None,
@@ -416,9 +419,7 @@ impl App {
     fn perform(&mut self, action: PendingAction) {
         match action {
             PendingAction::OpenDialog { read_only } => {
-                if let Some(path) = file_dialog::pick_file(file_dialog::Kind::Database, file_dialog::database()) {
-                    self.open_path(&path, read_only);
-                }
+                file_dialog::pick_file(file_dialog::Kind::Database, file_dialog::database(), move |app, path| app.open_path(&path, read_only));
             }
             PendingAction::OpenFile { path, read_only } => self.open_path(&path, read_only),
             PendingAction::OpenRecent { path, read_only } => {
@@ -429,23 +430,21 @@ impl App {
                 }
             }
             PendingAction::OpenProjectDialog => {
-                if let Some(path) = file_dialog::pick_file(file_dialog::Kind::Project, project_file_dialog()) {
-                    self.open_project(&path);
-                }
+                file_dialog::pick_file(file_dialog::Kind::Project, project_file_dialog(), |app, path| app.open_project(&path));
             }
             PendingAction::NewDatabase => {
-                if let Some(path) = file_dialog::save_file(file_dialog::Kind::Database, file_dialog::database().set_file_name("database.db")) {
-                    self.close_database();
-                    match Database::create_with_encoding(&path, self.settings.new_db_utf16) {
+                file_dialog::save_file(file_dialog::Kind::Database, file_dialog::database().set_file_name("database.db"), |app, path| {
+                    app.close_database();
+                    match Database::create_with_encoding(&path, app.settings.new_db_utf16) {
                         Ok(db) => {
-                            self.set_database(db);
-                            self.status = trf!("Created new database {path}", path = path.display());
+                            app.set_database(db);
+                            app.status = trf!("Created new database {path}", path = path.display());
                             // Offer to create the first table right away.
-                            self.dialog = Some(Dialog::EditTable(dialogs::TableEditor::new_table()));
+                            app.dialog = Some(Dialog::EditTable(dialogs::TableEditor::new_table()));
                         }
-                        Err(e) => self.show_error(tr("Create Database"), trf!("Could not create the database file:\n{e}", e)),
+                        Err(e) => app.show_error(tr("Create Database"), trf!("Could not create the database file:\n{e}", e)),
                     }
-                }
+                });
             }
             PendingAction::NewInMemoryDatabase => {
                 self.close_database();
@@ -458,7 +457,7 @@ impl App {
                     Err(e) => self.show_error(tr("New In-Memory Database"), e.to_string()),
                 }
             }
-            PendingAction::SaveDatabaseAs => self.save_database_as(),
+            PendingAction::SaveDatabaseAs => self.save_database_as(None),
             PendingAction::CloseDatabase => self.close_database(),
             PendingAction::Quit => {
                 self.allow_close = true;
@@ -516,6 +515,7 @@ impl App {
         // A new Browse Data state, keeping whether the Format toolbar is shown.
         let format_toolbar = self.browse.show_format_toolbar;
         self.browse = Default::default();
+        self.hide_read_only_notice = false;
         self.browse.show_format_toolbar = format_toolbar;
         // Only one data browser is left.
         self.browsers = vec![None];
@@ -544,18 +544,28 @@ impl App {
             // Ask for the database file; without one,
             // the SQL tabs of the project are still opened.
             let dialog = file_dialog::database().set_title(trf!("The database '{path}' of the project was not found. Where is it?", path = project.db_path.display()));
-            match file_dialog::pick_file(file_dialog::Kind::Database, dialog) {
-                Some(found) => project.db_path = found,
+            let project_path = path.to_path_buf();
+            file_dialog::pick_file_or_cancel(file_dialog::Kind::Database, dialog, move |app, found| match found {
+                Some(found) => {
+                    project.db_path = found;
+                    app.load_project(&project_path, project);
+                }
                 None => {
-                    self.execute.load_project_tabs(&project.sql_tabs, project.current_sql_tab, &mut self.message);
-                    self.tab = MainTab::Execute;
-                    return self.show_error(
+                    app.execute.load_project_tabs(&project.sql_tabs, project.current_sql_tab, &mut app.message);
+                    app.tab = MainTab::Execute;
+                    app.show_error(
                         tr("Open Project"),
                         trf!("The database '{path}' of the project was not found. Only the SQL tabs of the project were opened.", path = project.db_path.display()),
                     );
                 }
-            }
+            });
+            return;
         }
+        self.load_project(path, project);
+    }
+
+    /// Open the database of a project and restore its settings and tabs.
+    fn load_project(&mut self, path: &Path, project: crate::project::Project) {
         self.close_database();
         let db = match Database::open(&project.db_path, project.read_only) {
             Ok(db) => db,
@@ -680,23 +690,37 @@ impl App {
         })
     }
 
-    /// File > Save Project (As…). Returns whether the project was saved.
-    pub fn save_project(&mut self, save_as: bool) -> bool {
+    /// File > Save Project (As…).
+    pub fn save_project(&mut self, save_as: bool) {
+        self.save_project_then(save_as, |_| {});
+    }
+
+    /// Save the project, asking for a file if it has none (or `save_as`).
+    /// `then` is called only if the project was saved.
+    fn save_project_then(&mut self, save_as: bool, then: impl FnOnce(&mut App) + 'static) {
         let Some(project) = self.current_project() else {
             self.show_error(tr("Save Project"), tr("A project needs a database file. Save the in-memory database with Save Database As first."));
-            return false;
+            return;
         };
-        let path = match (&self.project_file, save_as) {
-            (Some(p), false) => p.clone(),
-            _ => {
-                let name = project.db_path.file_stem().map(|s| format!("{}.{}", s.to_string_lossy(), crate::project::EXTENSION)).unwrap_or_default();
-                let Some(mut path) = file_dialog::save_file(file_dialog::Kind::Project, project_file_dialog().set_file_name(name)) else { return false };
-                if path.extension().is_none() {
-                    path.set_extension(crate::project::EXTENSION);
-                }
-                path
+        if let (Some(path), false) = (self.project_file.clone(), save_as) {
+            if self.write_project(&project, path) {
+                then(self);
             }
-        };
+            return;
+        }
+        let name = project.db_path.file_stem().map(|s| format!("{}.{}", s.to_string_lossy(), crate::project::EXTENSION)).unwrap_or_default();
+        file_dialog::save_file(file_dialog::Kind::Project, project_file_dialog().set_file_name(name), move |app, mut path| {
+            if path.extension().is_none() {
+                path.set_extension(crate::project::EXTENSION);
+            }
+            if app.write_project(&project, path) {
+                then(app);
+            }
+        });
+    }
+
+    /// Write the project file. Returns whether that worked.
+    fn write_project(&mut self, project: &crate::project::Project, path: PathBuf) -> bool {
         match project.save(&path) {
             Ok(()) => {
                 self.status = trf!("Project saved to {path}", path = path.display());
@@ -730,21 +754,28 @@ impl App {
         }
     }
 
-    /// File > Save Database As: write a copy and continue with the copy,. Pending changes have been written or reverted by
-    /// `request` before this runs.
-    fn save_database_as(&mut self) {
-        let Some(db) = self.db.as_mut() else { return };
+    /// File > Save Database As: write a copy and continue with the copy.
+    /// Pending changes have been written or reverted by `request` before this
+    /// runs. The action `then` follows only if the copy was made.
+    fn save_database_as(&mut self, then: Option<PendingAction>) {
+        let Some(db) = self.db.as_ref() else { return };
         let name = if db.is_in_memory() { "database.db".to_owned() } else { db.file_name() };
-        let Some(path) = file_dialog::save_file(file_dialog::Kind::Database, file_dialog::database().set_file_name(name)) else { return };
-        match db.save_as(&path) {
-            Ok(()) => {
-                // The copy is a new file of the user's: it opens writable,
-                // also when the original was opened read-only.
-                self.open_path(&path, false);
-                self.status = trf!("Database saved as {path}", path = path.display());
+        file_dialog::save_file(file_dialog::Kind::Database, file_dialog::database().set_file_name(name), move |app, path| {
+            let Some(db) = app.db.as_mut() else { return };
+            match db.save_as(&path) {
+                Ok(()) => {
+                    // The copy is a new file of the user's: it opens writable,
+                    // also when the original was opened read-only.
+                    app.open_path(&path, false);
+                    app.status = trf!("Database saved as {path}", path = path.display());
+                    // Only if the copy could be opened.
+                    if let Some(action) = then.filter(|_| app.db.as_ref().is_some_and(|d| !d.is_in_memory())) {
+                        app.perform(action);
+                    }
+                }
+                Err(e) => app.show_error(tr("Save Database As"), e.to_string()),
             }
-            Err(e) => self.show_error(tr("Save Database As"), e.to_string()),
-        }
+        });
     }
 
     pub fn write_changes(&mut self) {
@@ -1274,9 +1305,9 @@ impl App {
             self.show_error(tr("Attach Database"), tr("Please write or revert the pending changes first: SQLite cannot attach a database inside a transaction."));
             return;
         }
-        if let Some(path) = file_dialog::pick_file(file_dialog::Kind::Database, file_dialog::database().set_title(tr("Choose a database file to attach"))) {
-            self.dialog = Some(Dialog::AttachDatabase(dialogs::AttachDatabase::new(path)));
-        }
+        file_dialog::pick_file(file_dialog::Kind::Database, file_dialog::database().set_title(tr("Choose a database file to attach")), |app, path| {
+            app.dialog = Some(Dialog::AttachDatabase(dialogs::AttachDatabase::new(path)));
+        });
     }
 
     /// Detach an attached database (schema tree context menu).
@@ -1398,7 +1429,7 @@ impl App {
                 }
                 // Ctrl+Shift+T must be checked first: Ctrl+T also matches it.
                 if pressed(sc(ctrl_shift, Key::T)) {
-                    self.execute.open_files_dialog(&mut self.message);
+                    execute::open_files_dialog();
                 } else if pressed(sc(Modifiers::COMMAND, Key::T)) {
                     self.execute.new_tab();
                 }
@@ -1622,13 +1653,14 @@ impl App {
                     if m.hit(&ui.add_enabled(writable, egui::Button::image_and_text(icons::image(ui.ctx(), Icon::Import), m.text(tr("Table from CSV file…"))))) {
                         // Several files are imported one after the other,
                         // each into its own table.
-                        if let Some(paths) = file_dialog::pick_files(
+                        file_dialog::pick_files(
                             file_dialog::Kind::Import,
                             file_dialog::new(file_dialog::Kind::Import).add_filter(tr("Text files"), &["csv", "tsv", "txt"]).add_filter(tr("All files"), &["*"]),
-                        ) {
-                            self.import_target = None;
-                            self.pending_imports = paths;
-                        }
+                            |app, paths| {
+                                app.import_target = None;
+                                app.pending_imports = paths;
+                            },
+                        );
                     }
                     if m.hit(&ui.add_enabled(writable, egui::Button::image_and_text(icons::image(ui.ctx(), Icon::Import), m.text(tr("Table from CSV data in Clipboard…"))))) {
                         self.dialog = Some(Dialog::ImportCsv(dialogs::ImportCsv::from_clipboard()));
@@ -1959,38 +1991,40 @@ impl App {
 
     fn import_sql_file(&mut self) {
         let dialog = file_dialog::new(file_dialog::Kind::Sql).add_filter(tr("SQL files"), &["sql"]).add_filter(tr("Text files"), &["txt"]).add_filter(tr("All files"), &["*"]);
-        let Some(path) = file_dialog::pick_file(file_dialog::Kind::Sql, dialog.set_title(tr("File to import"))) else { return };
-        if self.db.is_some() {
-            // Ask whether to create a new database for the data.
-            self.confirm = Some(Confirm::ImportSql(path));
-        } else {
-            self.import_sql_into_new_database(&path);
-        }
+        file_dialog::pick_file(file_dialog::Kind::Sql, dialog.set_title(tr("File to import")), |app, path| {
+            if app.db.is_some() {
+                // Ask whether to create a new database for the data.
+                app.confirm = Some(Confirm::ImportSql(path));
+            } else {
+                app.import_sql_into_new_database(&path);
+            }
+        });
     }
 
     /// Create a new database file (asking for a name that does not exist
     /// yet) and import the SQL file into it.
     fn import_sql_into_new_database(&mut self, sql: &Path) {
+        Self::ask_for_import_database(sql.to_path_buf(), tr("Name of the file to write").to_owned());
+    }
+
+    fn ask_for_import_database(sql: PathBuf, title: String) {
         let suggested = sql.file_stem().map(|s| format!("{}.db", s.to_string_lossy())).unwrap_or_else(|| "database.db".into());
-        // Ask again until a name that does not exist is chosen.
-        // The message is shown as the title of the next file dialog.
-        let mut title = tr("Name of the file to write").to_owned();
-        let path = loop {
-            let dialog = file_dialog::database().set_title(&title).set_file_name(&suggested);
-            let Some(path) = file_dialog::save_file(file_dialog::Kind::Database, dialog) else { return };
-            if !path.exists() {
-                break path;
+        let dialog = file_dialog::database().set_title(&title).set_file_name(&suggested);
+        file_dialog::save_file(file_dialog::Kind::Database, dialog, move |app, path| {
+            if path.exists() {
+                // Ask again until a name that does not exist is chosen. The
+                // message is shown as the title of the next file dialog.
+                return Self::ask_for_import_database(sql, trf!("File {file} already exists. Please choose a different name.", file = path.display()));
             }
-            title = trf!("File {file} already exists. Please choose a different name.", file = path.display());
-        };
-        self.close_database();
-        match Database::create_with_encoding(&path, self.settings.new_db_utf16) {
-            Ok(db) => {
-                self.set_database(db);
-                self.run_sql_import(sql);
+            app.close_database();
+            match Database::create_with_encoding(&path, app.settings.new_db_utf16) {
+                Ok(db) => {
+                    app.set_database(db);
+                    app.run_sql_import(&sql);
+                }
+                Err(e) => app.show_error(tr("Create Database"), trf!("Could not create the database file:\n{e}", e)),
             }
-            Err(e) => self.show_error(tr("Create Database"), trf!("Could not create the database file:\n{e}", e)),
-        }
+        });
     }
 
     /// Load an SQL file into a new Execute SQL tab and execute it.
@@ -2023,6 +2057,26 @@ impl App {
             ctx.send_viewport_cmd(ViewportCommand::Title(title.clone()));
             self.last_title = title;
         }
+    }
+
+    /// While a file dialog is open: the rest of the window is dimmed and
+    /// cannot be used, so that the answer still fits what was asked for.
+    fn file_dialog_window(&mut self, ctx: &egui::Context) {
+        if !file_dialog::is_open() {
+            return;
+        }
+        // Look for the answer again soon.
+        ctx.request_repaint_after(std::time::Duration::from_millis(100));
+        egui::Modal::new(egui::Id::unique("file_dialog_modal")).show(ctx, |ui| {
+            ui.horizontal(|ui| {
+                ui.spinner();
+                ui.label(tr("Choose a file or folder in the dialog that was opened."));
+            });
+            ui.add_space(6.0);
+            if ui.button(tr("Cancel")).clicked() {
+                file_dialog::give_up();
+            }
+        });
     }
 
     fn confirm_window(&mut self, ctx: &egui::Context) {
@@ -2063,10 +2117,7 @@ impl App {
                                 // Save As needs the changes written (in memory).
                                 let _ = db.write_changes();
                             }
-                            self.save_database_as();
-                            if !self.db.as_ref().is_some_and(Database::is_in_memory) {
-                                self.perform(action.clone());
-                            }
+                            self.save_database_as(Some(action.clone()));
                         }
                         if ui.button(tr("Discard")).clicked() {
                             self.confirm = None;
@@ -2110,16 +2161,18 @@ impl App {
                     ui.horizontal(|ui| {
                         if ui.button(tr("Save")).clicked() {
                             self.confirm = None;
-                            let saved = if has_file {
-                                self.execute.save_tab(index, false).unwrap_or_else(|e| {
-                                    self.show_error(tr("Save SQL File"), e);
-                                    false
-                                })
+                            let id = *id;
+                            if has_file {
+                                match self.execute.save_tab(index) {
+                                    Ok(()) => self.execute.close_tab(index),
+                                    Err(e) => self.show_error(tr("Save SQL File"), e),
+                                }
                             } else {
-                                self.save_project(false)
-                            };
-                            if saved {
-                                self.execute.close_tab(index);
+                                self.save_project_then(false, move |app| {
+                                    if let Some(index) = app.execute.tab_index(id) {
+                                        app.execute.close_tab(index);
+                                    }
+                                });
                             }
                         }
                         if ui.button(tr("Discard")).clicked() {
@@ -2138,16 +2191,13 @@ impl App {
                     ui.horizontal(|ui| {
                         if ui.button(tr("Save")).clicked() {
                             self.confirm = None;
-                            let files = self.execute.save_modified_files();
-                            let mut ok = files.is_ok();
-                            if let Err(e) = files {
+                            let action = action.clone();
+                            if let Err(e) = self.execute.save_modified_files() {
                                 self.show_error(tr("Save SQL File"), e);
-                            }
-                            if ok && self.execute.needs_saving(self.settings.prompt_sql_tabs_in_new_project) {
-                                ok = self.save_project(false);
-                            }
-                            if ok {
-                                self.request_keeping_tabs(action.clone());
+                            } else if self.execute.needs_saving(self.settings.prompt_sql_tabs_in_new_project) {
+                                self.save_project_then(false, |app| app.request_keeping_tabs(action));
+                            } else {
+                                self.request_keeping_tabs(action);
                             }
                         }
                         if ui.button(tr("Discard")).clicked() {
@@ -2543,6 +2593,14 @@ impl eframe::App for App {
         self.docks.ctx = Some(ctx.clone());
 
         self.poll_running(&ctx);
+        if self.running.is_none() {
+            file_dialog::poll(self);
+        }
+        let file_dialog_open = file_dialog::is_open();
+        if file_dialog_open {
+            // Only `file_dialog_window` reacts to the user meanwhile.
+            ctx.input_mut(|i| i.events.retain(|e| !matches!(e, egui::Event::Key { .. } | egui::Event::Text(_) | egui::Event::Paste(_) | egui::Event::Copy | egui::Event::Cut)));
+        }
         self.zoom_shortcuts(&ctx);
         // The Format toolbar is kept for the next start.
         if self.browse.show_format_toolbar != self.settings.show_format_toolbar {
@@ -2552,6 +2610,7 @@ impl eframe::App for App {
 
         // Closing the window with unsaved changes asks first.
         if ctx.input(|i| i.viewport().close_requested()) {
+            file_dialog::give_up();
             if let Some(r) = &mut self.running {
                 // Stop the SQL first; the close is repeated when it is done.
                 ctx.send_viewport_cmd(ViewportCommand::CancelClose);
@@ -2570,7 +2629,7 @@ impl eframe::App for App {
         }
 
         let busy = self.running.is_some();
-        let modal_open = self.dialog.is_some() || self.confirm.is_some() || self.message.is_some();
+        let modal_open = file_dialog_open || self.dialog.is_some() || self.confirm.is_some() || self.message.is_some();
         if !modal_open && !busy {
             self.handle_shortcuts(&ctx);
             self.handle_dropped_files(&ctx);
@@ -2669,6 +2728,7 @@ impl eframe::App for App {
         dialogs::show(self, &ctx);
         self.confirm_window(&ctx);
         self.message_window(&ctx);
+        self.file_dialog_window(&ctx);
     }
 
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
@@ -3392,7 +3452,8 @@ mod tests {
         app.project_file = Some(project.clone());
         let sync = crate::db::PRAGMAS.iter().find(|p| p.name == "synchronous").unwrap();
         app.db.as_mut().unwrap().write_pragma(sync, "1").unwrap();
-        assert!(app.save_project(false));
+        app.save_project(false);
+        assert!(app.message.is_none() && app.status.starts_with("Project saved"));
         // Close the first window's database before the project is opened again.
         drop(app);
 

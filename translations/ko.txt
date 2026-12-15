@@ -409,6 +409,12 @@ ko: 이것은 뷰입니다. 테이블의 데이터를 보여 주며 여기에서
 en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
 ko: 이것은 뷰입니다. 데이터를 변경하려면 행을 식별하는 열의 이름을 마우스 오른쪽 버튼으로 클릭하고 "{item}"을(를) 선택하십시오.
 
+en: Choose a file or folder in the dialog that was opened.
+ko: 열린 대화 상자에서 파일이나 폴더를 선택하십시오.
+
+en: Hide this notice; click the lock next to the table to show it again
+ko: 이 알림을 숨깁니다. 테이블 옆의 자물쇠를 클릭하면 다시 표시됩니다
+
 en: Open for Editing
 ko: 편집용으로 열기
 

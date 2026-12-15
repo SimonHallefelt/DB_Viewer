@@ -409,6 +409,12 @@ pa: ਇਹ ਇੱਕ ਵਿਊ ਹੈ: ਇਹ ਟੇਬਲਾਂ ਦਾ ਡਾ�
 en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
 pa: ਇਹ ਇੱਕ ਵਿਊ ਹੈ। ਇਸਦਾ ਡਾਟਾ ਬਦਲਣ ਲਈ, ਕਤਾਰਾਂ ਦੀ ਪਛਾਣ ਕਰਨ ਵਾਲੇ ਕਾਲਮ ਦੇ ਨਾਂ 'ਤੇ ਸੱਜਾ-ਕਲਿੱਕ ਕਰੋ ਅਤੇ "{item}" ਚੁਣੋ।
 
+en: Choose a file or folder in the dialog that was opened.
+pa: ਖੁੱਲ੍ਹੇ ਹੋਏ ਡਾਇਲਾਗ ਵਿੱਚ ਫ਼ਾਈਲ ਜਾਂ ਫੋਲਡਰ ਚੁਣੋ।
+
+en: Hide this notice; click the lock next to the table to show it again
+pa: ਇਹ ਸੂਚਨਾ ਲੁਕਾਓ; ਇਸਨੂੰ ਦੁਬਾਰਾ ਦਿਖਾਉਣ ਲਈ ਟੇਬਲ ਦੇ ਨਾਲ ਵਾਲੇ ਤਾਲੇ 'ਤੇ ਕਲਿੱਕ ਕਰੋ
+
 en: Open for Editing
 pa: ਸੋਧਣ ਲਈ ਖੋਲ੍ਹੋ
 

@@ -409,6 +409,12 @@ cs: Toto je pohled: zobrazuje data z tabulek a nelze jej zde měnit. Změňte da
 en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
 cs: Toto je pohled. Chcete-li změnit jeho data, klikněte pravým tlačítkem na název sloupce, který identifikuje řádky, a zvolte „{item}“.
 
+en: Choose a file or folder in the dialog that was opened.
+cs: Vyberte soubor nebo složku v otevřeném dialogu.
+
+en: Hide this notice; click the lock next to the table to show it again
+cs: Skrýt toto upozornění; kliknutím na zámek vedle tabulky se znovu zobrazí
+
 en: Open for Editing
 cs: Otevřít pro úpravy
 

@@ -4,10 +4,19 @@
 //! The dialogs are opened from many places that have no access to the
 //! settings, so the folders live in a small process-wide state that
 //! [`configure`] fills from the settings and [`last_dirs`] reads back.
+//!
+//! A dialog can stay open for minutes. It runs on a thread of its own, so
+//! that the window goes on answering the desktop, which would call the
+//! program unresponsive otherwise. What to do with the chosen file is given
+//! as a function; [`poll`] calls it at the start of a later frame. Nothing
+//! else can be done in the window until then (see `App::file_dialog_window`).
 
 use crate::config::{DefaultLocation, Settings};
 use std::path::{Path, PathBuf};
+use super::App;
+use std::cell::RefCell;
 use std::sync::Mutex;
+use std::sync::mpsc::{Receiver, TryRecvError};
 
 /// The purpose of a file dialog; each remembers its own last folder.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -121,39 +130,140 @@ pub fn database() -> rfd::FileDialog {
         .add_filter(crate::i18n::tr("All files"), &["*"])
 }
 
-/// Show an open dialog and remember the folder of the chosen file.
-pub fn pick_file(kind: Kind, dialog: rfd::FileDialog) -> Option<PathBuf> {
-    let path = dialog.pick_file()?;
-    remember(kind, &path);
-    Some(path)
+/// What to do with the chosen files (`None`: the dialog was cancelled).
+type Then = Box<dyn FnOnce(&mut App, Option<Vec<PathBuf>>)>;
+
+/// The dialog that is open.
+struct Open {
+    kind: Option<Kind>,
+    rx: Receiver<Option<Vec<PathBuf>>>,
+    then: Then,
+}
+
+thread_local! {
+    /// Only used by the thread of the window.
+    static OPEN: RefCell<Option<Open>> = const { RefCell::new(None) };
+}
+
+/// Show a dialog (`run`, on a thread of its own) and call `then` with the
+/// chosen files in a later frame. There is one dialog at a time.
+fn ask(kind: Option<Kind>, run: impl FnOnce() -> Option<Vec<PathBuf>> + Send + 'static, then: impl FnOnce(&mut App, Option<Vec<PathBuf>>) + 'static) {
+    if is_open() {
+        return;
+    }
+    let (tx, rx) = std::sync::mpsc::channel();
+    #[cfg(test)]
+    let run = tests::instead_of(run);
+    std::thread::spawn(move || {
+        // Nobody waits any more if the user gave up on the dialog.
+        let _ = tx.send(run());
+    });
+    OPEN.with(|o| *o.borrow_mut() = Some(Open { kind, rx, then: Box::new(then) }));
+}
+
+/// A file dialog is open, or its answer was not handled yet.
+pub fn is_open() -> bool {
+    OPEN.with(|o| o.borrow().is_some())
+}
+
+/// Stop waiting for the dialog; what is chosen in it is ignored.
+pub fn give_up() {
+    OPEN.with(|o| *o.borrow_mut() = None);
+}
+
+/// Handle the answer of the dialog once it is there.
+pub fn poll(app: &mut App) {
+    let answer = OPEN.with(|o| match o.borrow().as_ref()?.rx.try_recv() {
+        Ok(files) => Some(files),
+        Err(TryRecvError::Empty) => None,
+        Err(TryRecvError::Disconnected) => Some(None),
+    });
+    let Some(files) = answer else { return };
+    // Taken out first: `then` may show another dialog.
+    let Some(open) = OPEN.with(|o| o.borrow_mut().take()) else { return };
+    let files = files.filter(|f| !f.is_empty());
+    if let (Some(kind), Some(first)) = (open.kind, files.as_ref().and_then(|f| f.first())) {
+        remember(kind, first);
+    }
+    (open.then)(app, files);
+}
+
+fn first(files: Option<Vec<PathBuf>>) -> Option<PathBuf> {
+    files.and_then(|f| f.into_iter().next())
+}
+
+/// Show an open dialog; `then` gets the chosen file. The folder is
+/// remembered. Nothing happens when the dialog is cancelled.
+pub fn pick_file(kind: Kind, dialog: rfd::FileDialog, then: impl FnOnce(&mut App, PathBuf) + 'static) {
+    pick_file_or_cancel(kind, dialog, |app, path| {
+        if let Some(path) = path {
+            then(app, path);
+        }
+    });
+}
+
+/// Like [`pick_file`]; `then` is also called when the dialog is cancelled.
+pub fn pick_file_or_cancel(kind: Kind, dialog: rfd::FileDialog, then: impl FnOnce(&mut App, Option<PathBuf>) + 'static) {
+    ask(Some(kind), move || dialog.pick_file().map(|p| vec![p]), |app, files| then(app, first(files)));
 }
 
 /// Show an open dialog for several files.
-pub fn pick_files(kind: Kind, dialog: rfd::FileDialog) -> Option<Vec<PathBuf>> {
-    let paths = dialog.pick_files()?;
-    if let Some(first) = paths.first() {
-        remember(kind, first);
-    }
-    Some(paths)
+pub fn pick_files(kind: Kind, dialog: rfd::FileDialog, then: impl FnOnce(&mut App, Vec<PathBuf>) + 'static) {
+    ask(Some(kind), move || dialog.pick_files(), |app, files| {
+        if let Some(files) = files {
+            then(app, files);
+        }
+    });
 }
 
-/// Show a save dialog and remember the folder of the chosen file.
-pub fn save_file(kind: Kind, dialog: rfd::FileDialog) -> Option<PathBuf> {
-    let path = dialog.save_file()?;
-    remember(kind, &path);
-    Some(path)
+/// Show a save dialog; `then` gets the chosen file.
+pub fn save_file(kind: Kind, dialog: rfd::FileDialog, then: impl FnOnce(&mut App, PathBuf) + 'static) {
+    ask(Some(kind), move || dialog.save_file().map(|p| vec![p]), |app, files| {
+        if let Some(path) = first(files) {
+            then(app, path);
+        }
+    });
 }
 
-/// Show a folder dialog and remember the chosen folder.
-pub fn pick_folder(kind: Kind, dialog: rfd::FileDialog) -> Option<PathBuf> {
-    let path = dialog.pick_folder()?;
-    remember(kind, &path);
-    Some(path)
+/// Show a folder dialog; the folder is remembered for `kind`, if given.
+pub fn pick_folder(kind: Option<Kind>, dialog: rfd::FileDialog, then: impl FnOnce(&mut App, PathBuf) + 'static) {
+    ask(kind, move || dialog.pick_folder().map(|p| vec![p]), |app, files| {
+        if let Some(path) = first(files) {
+            then(app, path);
+        }
+    });
 }
 
 #[cfg(test)]
-mod tests {
+pub mod tests {
     use super::*;
+
+    type Run = Box<dyn FnOnce() -> Option<Vec<PathBuf>> + Send>;
+
+    thread_local! {
+        static ANSWER: RefCell<std::collections::VecDeque<Run>> = const { RefCell::new(std::collections::VecDeque::new()) };
+    }
+
+    /// Tests show no real dialogs: the next one is replaced by `run`.
+    pub fn answer_with(run: impl FnOnce() -> Option<Vec<PathBuf>> + Send + 'static) {
+        ANSWER.with(|a| a.borrow_mut().push_back(Box::new(run)));
+    }
+
+    pub(super) fn instead_of(_: impl FnOnce() -> Option<Vec<PathBuf>> + Send + 'static) -> Run {
+        ANSWER.with(|a| a.borrow_mut().pop_front()).unwrap_or_else(|| Box::new(|| None))
+    }
+
+    /// Wait for the answer of the dialog and handle it.
+    pub fn finish(app: &mut App) {
+        for _ in 0..5_000 {
+            if !is_open() {
+                return;
+            }
+            poll(app);
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+        panic!("the file dialog was not answered");
+    }
 
     #[test]
     fn extensions() {

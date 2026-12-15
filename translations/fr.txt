@@ -409,6 +409,12 @@ fr: Ceci est une vue : elle affiche des données de tables et ne peut pas être 
 en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
 fr: Ceci est une vue. Pour modifier ses données, faites un clic droit sur le nom d'une colonne qui identifie les lignes et choisissez « {item} ».
 
+en: Choose a file or folder in the dialog that was opened.
+fr: Choisissez un fichier ou un dossier dans la boîte de dialogue ouverte.
+
+en: Hide this notice; click the lock next to the table to show it again
+fr: Masquer cet avis ; cliquez sur le cadenas à côté de la table pour l'afficher à nouveau
+
 en: Open for Editing
 fr: Ouvrir en modification
 

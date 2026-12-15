@@ -799,7 +799,10 @@ fn handle_events(app: &mut App, events: Vec<GridEvent>) {
                 }
                 app.browse.reload(app.db.as_ref(), &app.schema, app.settings.prefetch_size);
             }
-            GridEvent::EditRefused => app.browse.edit_refused = Some(std::time::Instant::now()),
+            GridEvent::EditRefused => {
+                app.browse.edit_refused = Some(std::time::Instant::now());
+                app.hide_read_only_notice = false;
+            }
             GridEvent::SelectionChanged => {
                 app.docks.cell.load_from_browse(app.db.as_ref(), &mut app.browse.grid);
                 if let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) {
@@ -1190,6 +1193,12 @@ impl ReadOnlyReason {
     }
 }
 
+/// The data of this table or view cannot be changed (as it is now).
+fn is_locked(app: &App, object: &crate::db::SchemaObject) -> bool {
+    let Some(db) = &app.db else { return false };
+    db.is_schema_read_only(&object.schema) || (object.kind == ObjectKind::View && !app.browse.unlocked.contains_key(&object.qualified_name()))
+}
+
 /// Why the data shown cannot be changed, or `None` if it can.
 pub(super) fn read_only_reason(app: &App) -> Option<ReadOnlyReason> {
     let (db, grid) = (app.db.as_ref()?, app.browse.grid.as_ref()?);
@@ -1220,12 +1229,16 @@ fn read_only_notice(app: &mut App, ui: &mut egui::Ui) {
         app.browse.edit_refused = None;
         return;
     };
+    if app.hide_read_only_notice {
+        return;
+    }
     let flash = app.browse.edit_refused.is_some_and(|t| t.elapsed() < NOTICE_FLASH);
     if flash {
         ui.ctx().request_repaint_after(NOTICE_FLASH);
     }
     let (fill, text) = super::theme::notice_colors(ui.visuals().dark_mode, flash);
     let (mut edit, mut save_as) = (false, false);
+    let mut close = false;
     egui::Frame::new().fill(fill).corner_radius(4.0).inner_margin(egui::Margin::symmetric(8, 5)).show(ui, |ui| {
         ui.set_width(ui.available_width());
         ui.horizontal_wrapped(|ui| {
@@ -1237,9 +1250,13 @@ fn read_only_notice(app: &mut App, ui: &mut egui::Ui) {
             if matches!(reason, ReadOnlyReason::File(_, true)) {
                 save_as = ui.button(tr("Save Database As…")).on_hover_text(tr("Write a copy of the database to a new file and continue with it")).clicked();
             }
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                close = ui.add(egui::Button::new(RichText::new("✖").color(text)).frame(false)).on_hover_text(tr("Hide this notice; click the lock next to the table to show it again")).clicked();
+            });
         });
     });
     ui.add_space(2.0);
+    app.hide_read_only_notice = close;
     if edit {
         reopen(app, false);
     } else if save_as {
@@ -1295,7 +1312,7 @@ fn export_shown(app: &mut App, kind: dialogs::ExportKind) {
 /// The Browse Data toolbar, on the row of the table
 /// selector, with the "Filter on every column" box at its right end.
 fn toolbar(app: &mut App, ui: &mut egui::Ui) -> Option<String> {
-    let names: Vec<(ObjectKind, String)> = app.schema.browsable().map(|o| (o.kind, o.name.clone())).collect();
+    let names: Vec<(ObjectKind, String, bool)> = app.schema.browsable().map(|o| (o.kind, o.name.clone(), is_locked(app, o))).collect();
     let editable = app.browse.grid.as_ref().is_some_and(DataGrid::is_editable);
     let has_grid = app.browse.grid.is_some();
     let has_selection = app.browse.grid.as_ref().is_some_and(|g| g.selection().is_some());
@@ -1315,15 +1332,23 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui) -> Option<String> {
             .height(300.0)
             .selected_text(&current)
             .show_ui(ui, |ui| {
-                for (kind, name) in &names {
+                for (kind, name, locked) in &names {
                     let icon = icons::image(ui.ctx(), super::structure::kind_icon(*kind));
-                    if ui.selectable_label(*name == current, (icon, name.as_str())).clicked() {
+                    if ui.selectable_label(*name == current, (icon, if *locked { format!("{name}  🔒") } else { name.clone() })).clicked() {
                         chosen = Some(name.clone());
                     }
                 }
             })
             .response
             .on_hover_text(tr("Table or view whose data is shown"));
+        if !read_only.is_empty() {
+            // The lock: why the data cannot be changed, also when the notice
+            // was closed.
+            let (fill, text) = super::theme::notice_colors(ui.visuals().dark_mode, false);
+            if ui.add(egui::Button::new(RichText::new("🔒").color(text)).fill(fill)).on_hover_text(&read_only).clicked() {
+                app.hide_read_only_notice = !app.hide_read_only_notice;
+            }
+        }
         ui.separator();
         if ui.add(icons::icon_button(ui.ctx(), Icon::NewBrowser)).on_hover_text(tr("Open a new data browser for another table")).clicked() {
             app.new_data_browser();

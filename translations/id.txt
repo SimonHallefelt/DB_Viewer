@@ -409,6 +409,12 @@ id: Ini adalah view: view menampilkan data dari tabel dan tidak dapat diubah di 
 en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
 id: Ini adalah view. Untuk mengubah datanya, klik kanan nama kolom yang mengidentifikasi baris lalu pilih "{item}".
 
+en: Choose a file or folder in the dialog that was opened.
+id: Pilih berkas atau folder di dialog yang terbuka.
+
+en: Hide this notice; click the lock next to the table to show it again
+id: Sembunyikan pemberitahuan ini; klik gembok di samping tabel untuk menampilkannya lagi
+
 en: Open for Editing
 id: Buka untuk Disunting
 

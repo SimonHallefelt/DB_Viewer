@@ -409,6 +409,12 @@ ru: Это представление: оно показывает данные 
 en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
 ru: Это представление. Чтобы изменить его данные, щёлкните правой кнопкой имя столбца, который определяет строки, и выберите «{item}».
 
+en: Choose a file or folder in the dialog that was opened.
+ru: Выберите файл или папку в открывшемся диалоге.
+
+en: Hide this notice; click the lock next to the table to show it again
+ru: Скрыть это уведомление; щёлкните замок рядом с таблицей, чтобы показать его снова
+
 en: Open for Editing
 ru: Открыть для редактирования
 

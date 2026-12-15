@@ -2447,14 +2447,15 @@ impl Export {
         }
     }
 
-    fn save_dialog(&self, name: &str) -> Option<PathBuf> {
+    /// Ask for the file (or the folder for several tables), then export.
+    fn save_dialog(&self, name: &str) {
         let ext = self.extension();
         let kind = super::file_dialog::Kind::Export;
         let dialog = super::file_dialog::new(kind)
             .add_filter(trf!("{format} files", format = ext.to_ascii_uppercase()), &[ext])
             .add_filter(tr("All files"), &["*"])
             .set_file_name(format!("{}.{ext}", safe_file_name(name)));
-        super::file_dialog::save_file(kind, dialog)
+        super::file_dialog::save_file(kind, dialog, Self::finish);
     }
 
     fn export_one(&self, app: &App, query: &DataQuery, path: &Path) -> Result<usize, String> {
@@ -2467,49 +2468,88 @@ impl Export {
         .map_err(|e| e.to_string())
     }
 
-    /// Run the export. Returns Ok(false) when the user cancelled the file dialog.
-    fn run(&self, app: &mut App) -> Result<bool, String> {
-        let selected: Vec<String> = self.tables.iter().filter(|t| t.1).map(|t| t.0.clone()).collect();
-        if let Some(query) = &self.query {
-            let Some(path) = self.save_dialog(&self.query_name) else { return Ok(false) };
-            let n = self.export_one(app, query, &path)?;
-            app.status = trf!("Exported {n} rows to {path}.", n, path = path.display());
-            return Ok(true);
+    fn selected_tables(&self) -> Vec<String> {
+        self.tables.iter().filter(|t| t.1).map(|t| t.0.clone()).collect()
+    }
+
+    /// The tables chosen for CSV or JSON, with their queries.
+    fn table_queries(&self, app: &App) -> Vec<(String, DataQuery)> {
+        let Some(db) = app.db.as_ref() else { return Vec::new() };
+        self.selected_tables().into_iter().filter_map(|t| db.browse_source(&app.schema, &t).map(|s| (t, DataQuery::new(s)))).collect()
+    }
+
+    /// Ask where to export to; the dialog stays open until that is done.
+    pub(super) fn start(&self, app: &App) {
+        if self.query.is_some() {
+            return self.save_dialog(&self.query_name);
         }
         if self.kind == ExportKind::Sql {
             let name = app.db.as_ref().map(|d| d.file_name()).unwrap_or_default();
-            let Some(path) = self.save_dialog(name.rsplit_once('.').map(|(a, _)| a).unwrap_or(&name)) else { return Ok(false) };
+            return self.save_dialog(name.rsplit_once('.').map(|(a, _)| a).unwrap_or(&name));
+        }
+        match self.table_queries(app).as_slice() {
+            [(name, _)] => self.save_dialog(name),
+            _ => {
+                let kind = super::file_dialog::Kind::Export;
+                super::file_dialog::pick_folder(Some(kind), super::file_dialog::new(kind), Self::finish);
+            }
+        }
+    }
+
+    /// Export to the chosen file or folder and close the dialog, or show the
+    /// error in it.
+    fn finish(app: &mut App, path: PathBuf) {
+        let Some(Dialog::Export(mut export)) = app.dialog.take() else { return };
+        match export.run(app, &path) {
+            Ok(()) => {
+                let t = &mut app.settings.transfer;
+                t.export_csv = export.csv;
+                t.export_json_pretty = export.json_pretty;
+                t.sql_column_names = export.sql.column_names;
+                t.sql_multi_row = export.sql.multi_row_insert;
+                t.sql_keep_original = export.sql.keep_original;
+                t.sql_if_not_exists = export.sql.if_not_exists;
+                app.save_settings();
+            }
+            Err(e) => {
+                export.error = Some(e);
+                app.dialog = Some(Dialog::Export(export));
+            }
+        }
+    }
+
+    /// Run the export to a file, or to a folder for several tables.
+    fn run(&self, app: &mut App, path: &Path) -> Result<(), String> {
+        if let Some(query) = &self.query {
+            let n = self.export_one(app, query, path)?;
+            app.status = trf!("Exported {n} rows to {path}.", n, path = path.display());
+            return Ok(());
+        }
+        if self.kind == ExportKind::Sql {
+            let selected = self.selected_tables();
             let db = app.db.as_ref().ok_or(tr("No database opened."))?;
             let mut opts = self.sql.clone();
             if !opts.keep_original {
                 opts.normalized = normalized_statements(&app.schema, &selected);
             }
-            import_export::export_sql(db, &app.schema, &selected, &path, &opts).map_err(|e| e.to_string())?;
+            import_export::export_sql(db, &app.schema, &selected, path, &opts).map_err(|e| e.to_string())?;
             app.status = trf!("Database exported to {path}.", path = path.display());
-            return Ok(true);
+            return Ok(());
         }
-        let queries: Vec<(String, DataQuery)> = {
-            let db = app.db.as_ref().ok_or(tr("No database opened."))?;
-            selected
-                .iter()
-                .filter_map(|t| db.browse_source(&app.schema, t).map(|s| (t.clone(), DataQuery::new(s))))
-                .collect()
-        };
-        if queries.len() == 1 {
-            let (name, q) = &queries[0];
-            let Some(path) = self.save_dialog(name) else { return Ok(false) };
-            let n = self.export_one(app, q, &path)?;
-            app.status = trf!("Exported {n} rows to {path}.", n, path = path.display());
-        } else {
-            let kind = super::file_dialog::Kind::Export;
-            let Some(dir) = super::file_dialog::pick_folder(kind, super::file_dialog::new(kind)) else { return Ok(false) };
-            for (name, q) in &queries {
-                let path = dir.join(format!("{}.{}", safe_file_name(name), self.extension()));
-                self.export_one(app, q, &path)?;
+        match self.table_queries(app).as_slice() {
+            [(_, q)] => {
+                let n = self.export_one(app, q, path)?;
+                app.status = trf!("Exported {n} rows to {path}.", n, path = path.display());
             }
-            app.status = trf!("Exported {n} tables to {dir}.", n = queries.len(), dir = dir.display());
+            queries => {
+                for (name, q) in queries {
+                    let file = path.join(format!("{}.{}", safe_file_name(name), self.extension()));
+                    self.export_one(app, q, &file)?;
+                }
+                app.status = trf!("Exported {n} tables to {dir}.", n = queries.len(), dir = path.display());
+            }
         }
-        Ok(true)
+        Ok(())
     }
 
     fn show(&mut self, app: &mut App, ui: &mut egui::Ui) -> bool {
@@ -2624,21 +2664,8 @@ impl Export {
         let any = self.query.is_some() || self.tables.iter().any(|t| t.1);
         let (ok, cancel) = ok_cancel(ui, tr("Save"), any);
         if ok {
-            match self.run(app) {
-                Ok(true) => {
-                    let t = &mut app.settings.transfer;
-                    t.export_csv = self.csv.clone();
-                    t.export_json_pretty = self.json_pretty;
-                    t.sql_column_names = self.sql.column_names;
-                    t.sql_multi_row = self.sql.multi_row_insert;
-                    t.sql_keep_original = self.sql.keep_original;
-                    t.sql_if_not_exists = self.sql.if_not_exists;
-                    app.save_settings();
-                    return false;
-                }
-                Ok(false) => {}
-                Err(e) => self.error = Some(e),
-            }
+            self.error = None;
+            self.start(app);
         }
         !cancel
     }
@@ -3079,8 +3106,12 @@ fn preferences(app: &mut App, ui: &mut egui::Ui, d: &mut PreferencesDialog) -> b
                         if ui.add(egui::TextEdit::singleline(&mut text).desired_width(260.0)).changed() {
                             s.default_location_path = PathBuf::from(text);
                         }
-                        if ui.button("…").on_hover_text(tr("Choose a folder")).clicked() && let Some(dir) = rfd::FileDialog::new().pick_folder() {
-                            s.default_location_path = dir;
+                        if ui.button("…").on_hover_text(tr("Choose a folder")).clicked() {
+                            super::file_dialog::pick_folder(None, rfd::FileDialog::new(), |app, dir| {
+                                if let Some(Dialog::Preferences(d)) = &mut app.dialog {
+                                    d.settings.default_location_path = dir;
+                                }
+                            });
                         }
                     });
                 }
@@ -3304,12 +3335,14 @@ fn preferences(app: &mut App, ui: &mut egui::Ui, d: &mut PreferencesDialog) -> b
         if ui.button(tr("Export Settings…")).on_hover_text(tr("Save these settings to a file")).clicked() {
             let kind = super::file_dialog::Kind::Settings;
             let dialog = super::file_dialog::new(kind).add_filter(tr("Settings files"), &["conf"]).set_file_name("db_viewer_settings.conf");
-            if let Some(path) = super::file_dialog::save_file(kind, dialog) {
-                d.message = Some(match d.settings.export_to(&path) {
-                    Ok(()) => trf!("Settings exported to {path}.", path = path.display()),
-                    Err(e) => e.to_string(),
-                });
-            }
+            super::file_dialog::save_file(kind, dialog, |app, path| {
+                if let Some(Dialog::Preferences(d)) = &mut app.dialog {
+                    d.message = Some(match d.settings.export_to(&path) {
+                        Ok(()) => trf!("Settings exported to {path}.", path = path.display()),
+                        Err(e) => e.to_string(),
+                    });
+                }
+            });
         }
         if ui.button(tr("Import Settings…")).on_hover_text(tr("Read settings from a file written by Export Settings or from an INI settings file")).clicked() {
             let kind = super::file_dialog::Kind::Settings;
@@ -3317,7 +3350,8 @@ fn preferences(app: &mut App, ui: &mut egui::Ui, d: &mut PreferencesDialog) -> b
                 .add_filter(tr("Settings files"), &["conf"])
                 .add_filter(tr("Initialization File (*.ini)"), &["ini"])
                 .add_filter(tr("All files"), &["*"]);
-            if let Some(path) = super::file_dialog::pick_file(kind, dialog) {
+            super::file_dialog::pick_file(kind, dialog, |app, path| {
+                let Some(Dialog::Preferences(d)) = &mut app.dialog else { return };
                 match Settings::import_from(&path, &d.settings) {
                     Ok(imported) => {
                         let recent = std::mem::take(&mut d.settings.recent_files);
@@ -3326,7 +3360,7 @@ fn preferences(app: &mut App, ui: &mut egui::Ui, d: &mut PreferencesDialog) -> b
                     }
                     Err(e) => d.message = Some(e),
                 }
-            }
+            });
         }
     });
     if let Some(m) = &d.message {

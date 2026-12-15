@@ -375,3 +375,140 @@ fn read_only_data_says_why() {
     std::fs::set_permissions(&path, writable).unwrap();
     std::fs::remove_dir_all(dir).ok();
 }
+
+/// A file dialog must not stop the window: the desktop calls a program that
+/// does not answer "not responding" while the user looks for a file.
+#[test]
+fn file_dialogs_do_not_block_the_window() {
+    use file_dialog::tests::{answer_with, finish};
+    let dir = crate::test_dir("file_dialogs");
+    let (path, other) = (dir.join("a.db"), dir.join("b.db"));
+    for p in [&path, &other] {
+        Database::create(p).unwrap().connection().execute_batch("CREATE TABLE t(id INTEGER PRIMARY KEY, name TEXT); INSERT INTO t VALUES (1, 'anna');").unwrap();
+    }
+    let ctx = egui::Context::default();
+    let mut app = test_app(&ctx, "");
+    app.db = None;
+    // The dialog stays open until the test chooses a file.
+    let (choose, chosen) = std::sync::mpsc::channel::<Option<Vec<PathBuf>>>();
+    answer_with(move || chosen.recv().unwrap());
+    let start = std::time::Instant::now();
+    app.perform(PendingAction::OpenDialog { read_only: false });
+    assert!(start.elapsed().as_millis() < 1_000 && file_dialog::is_open());
+    for _ in 0..5 {
+        file_dialog::poll(&mut app);
+        let out = ctx.run_ui(egui::RawInput::default(), |ui| app.file_dialog_window(ui.ctx()));
+        let repaint = out.viewport_output.values().map(|v| v.repaint_delay).min().unwrap();
+        assert!(repaint <= std::time::Duration::from_millis(100), "the window looks for the answer again");
+        let mut out = out;
+        out.textures_delta.clear();
+    }
+    assert!(app.db.is_none() && file_dialog::is_open());
+    // Only one dialog at a time.
+    app.perform(PendingAction::NewDatabase);
+    choose.send(Some(vec![path.clone()])).unwrap();
+    finish(&mut app);
+    assert_eq!(app.db.as_ref().unwrap().path(), path);
+
+    // Cancelled, and given up: nothing changes.
+    answer_with(|| None);
+    app.perform(PendingAction::OpenDialog { read_only: false });
+    finish(&mut app);
+    let late = other.clone();
+    answer_with(move || Some(vec![late]));
+    app.perform(PendingAction::OpenDialog { read_only: false });
+    file_dialog::give_up();
+    std::thread::sleep(std::time::Duration::from_millis(20));
+    file_dialog::poll(&mut app);
+    assert_eq!(app.db.as_ref().unwrap().path(), path);
+
+    // Import into a cell goes to the cell the dock shows.
+    app.browse_table("t");
+    grid(&mut app).select_cell(0, 1);
+    app.docks.cell.load_from_browse(app.db.as_ref(), &mut app.browse.grid);
+    let text = dir.join("text.txt");
+    std::fs::write(&text, "from a file").unwrap();
+    answer_with(move || Some(vec![text]));
+    let mut window = Window::new(&mut app, &ctx);
+    window.click(&mut app, "Import…", 1);
+    finish(&mut app);
+    assert_eq!(names(&app), ["from a file"]);
+
+    // Export: the dialog closes when the file was written, and shows the
+    // error otherwise.
+    let (bad, good) = (dir.join("missing").join("t.csv"), dir.join("t.csv"));
+    for (file, closes) in [(bad, false), (good.clone(), true)] {
+        app.dialog = Some(Dialog::Export(dialogs::Export::new(dialogs::ExportKind::Csv, &app.schema, Some("t"))));
+        answer_with(move || Some(vec![file]));
+        let Some(Dialog::Export(export)) = &app.dialog else { unreachable!() };
+        export.start(&app);
+        finish(&mut app);
+        assert_eq!(app.dialog.is_none(), closes);
+    }
+    assert!(std::fs::read_to_string(&good).unwrap().contains("from a file"));
+    app.revert_changes();
+    drop(app);
+    std::fs::remove_dir_all(dir).ok();
+}
+
+/// "Save" before closing: the database or tab is only closed once it really
+/// was saved, not when the file dialog was cancelled or saving failed.
+#[test]
+fn closing_waits_for_the_file_dialog() {
+    use file_dialog::tests::{answer_with, finish};
+    let dir = crate::test_dir("close_and_save");
+    let path = dir.join("saved.db");
+    let ctx = egui::Context::default();
+    let mut app = test_app(&ctx, "CREATE TABLE t(id INTEGER PRIMARY KEY, name TEXT); INSERT INTO t VALUES (1, 'anna');");
+    answer_with(|| None);
+    app.save_database_as(Some(PendingAction::CloseDatabase));
+    assert!(app.db.is_some(), "nothing is closed while the dialog is open");
+    finish(&mut app);
+    assert!(app.db.as_ref().is_some_and(Database::is_in_memory), "cancelled");
+    let missing = dir.join("missing").join("x.db");
+    answer_with(move || Some(vec![missing]));
+    app.save_database_as(Some(PendingAction::CloseDatabase));
+    finish(&mut app);
+    assert!(app.db.as_ref().is_some_and(Database::is_in_memory) && app.message.take().is_some(), "could not be saved");
+    let to = path.clone();
+    answer_with(move || Some(vec![to]));
+    app.save_database_as(Some(PendingAction::CloseDatabase));
+    finish(&mut app);
+    assert!(app.db.is_none(), "saved and closed");
+
+    // An SQL tab that is kept in a project.
+    app.open_path(&path, false);
+    assert_eq!(names(&app), ["anna"]);
+    let project = dir.join("p.sqbpro");
+    let closed = std::rc::Rc::new(std::cell::Cell::new(false));
+    for (answer, saved) in [(None, false), (Some(vec![project.clone()]), true)] {
+        let flag = closed.clone();
+        answer_with(move || answer);
+        app.save_project_then(false, move |_| flag.set(true));
+        assert!(!closed.get());
+        finish(&mut app);
+        assert_eq!((closed.get(), project.is_file()), (saved, saved));
+    }
+    drop(app);
+    std::fs::remove_dir_all(dir).ok();
+}
+
+/// The notice above read-only data can be closed; the lock next to the table
+/// stays and shows it again, as does trying to change the data.
+#[test]
+fn read_only_notice_can_be_closed() {
+    let ctx = egui::Context::default();
+    let mut app = test_app(&ctx, "CREATE TABLE t(id INTEGER PRIMARY KEY, name TEXT); INSERT INTO t VALUES (1, 'anna'); CREATE VIEW v AS SELECT * FROM t;");
+    app.browse_table("t");
+    let mut window = Window::new(&mut app, &ctx);
+    assert!(!window.shows(&mut app, "🔒"), "a table that can be edited has no lock");
+    app.browse_table("v");
+    assert!(window.shows(&mut app, "This is a view"));
+    window.click(&mut app, "✖", 1);
+    assert!(!window.shows(&mut app, "This is a view") && window.shows(&mut app, "🔒"));
+    window.click(&mut app, "🔒", 1);
+    assert!(window.shows(&mut app, "This is a view"));
+    window.click(&mut app, "✖", 1);
+    window.click(&mut app, "anna", 2);
+    assert!(window.shows(&mut app, "This is a view"));
+}

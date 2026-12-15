@@ -294,30 +294,24 @@ impl ExecuteState {
         }
     }
 
-    /// Save a tab to its file (or ask for one). Returns false when the user
-    /// cancelled the file dialog.
-    pub fn save_tab(&mut self, index: usize, save_as: bool) -> Result<bool, String> {
-        let Some(tab) = self.tabs.get_mut(index) else { return Ok(false) };
-        let path = match (&tab.file, save_as) {
-            (Some(p), false) => p.clone(),
-            _ => match super::file_dialog::save_file(
-                super::file_dialog::Kind::Sql,
-                super::file_dialog::new(super::file_dialog::Kind::Sql)
-                    .add_filter(tr("SQL files"), &["sql"])
-                    .add_filter(tr("All files"), &["*"])
-                    .set_file_name(format!("{}.sql", tab.title.trim_end_matches(".sql"))),
-            ) {
-                Some(p) => p,
-                None => return Ok(false),
-            },
-        };
+    /// Save a tab to the file it is linked to.
+    pub fn save_tab(&mut self, index: usize) -> Result<(), String> {
+        match self.tabs.get(index).and_then(|t| t.file.clone()) {
+            Some(path) => self.save_tab_to(index, path),
+            None => Ok(()),
+        }
+    }
+
+    /// Save a tab to this file and link it to it.
+    fn save_tab_to(&mut self, index: usize, path: PathBuf) -> Result<(), String> {
+        let Some(tab) = self.tabs.get_mut(index) else { return Ok(()) };
         crate::config::write_file_safely(&path, tab.text.as_bytes(), None).map_err(|e| trf!("Could not write '{path}':\n{e}", path = path.display(), e))?;
         tab.title = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         tab.file_mtime = file_mtime(&path);
         tab.file = Some(path);
         tab.modified = false;
         tab.follow = None;
-        Ok(true)
+        Ok(())
     }
 
     /// Reload the file of a tab from disk.
@@ -464,15 +458,6 @@ impl ExecuteState {
         }
     }
 
-    /// Ask for one or more SQL files and open each in a tab.
-    pub fn open_files_dialog(&mut self, message: &mut Option<(String, String, bool)>) {
-        let dialog = super::file_dialog::new(super::file_dialog::Kind::Sql).add_filter(tr("SQL files"), &["sql"]).add_filter(tr("All files"), &["*"]);
-        let files = super::file_dialog::pick_files(super::file_dialog::Kind::Sql, dialog);
-        for path in files.unwrap_or_default() {
-            self.open_file(&path, message);
-        }
-    }
-
     /// Load an SQL file into a new tab (or the current one when it is empty).
     pub fn open_file(&mut self, path: &Path, message: &mut Option<(String, String, bool)>) {
         let size = std::fs::metadata(path).map(|m| m.len()).unwrap_or(0);
@@ -499,10 +484,6 @@ impl ExecuteState {
             }
             Err(e) => *message = Some((tr("Open SQL File").into(), trf!("Could not read '{path}':\n{e}", path = path.display(), e), true)),
         }
-    }
-
-    fn save_current(&mut self, save_as: bool) -> Result<(), String> {
-        self.save_tab(self.current, save_as).map(|_| ())
     }
 
     /// Open the find bar (Ctrl+F) or the Find and Replace dialog (Ctrl+H).
@@ -1752,6 +1733,40 @@ fn editor_context_menu(response: &egui::Response, editor_id: egui::Id, tab: &mut
     });
 }
 
+/// Ask for one or more SQL files and open each in a tab.
+pub fn open_files_dialog() {
+    use super::file_dialog::{self, Kind};
+    let dialog = file_dialog::new(Kind::Sql).add_filter(tr("SQL files"), &["sql"]).add_filter(tr("All files"), &["*"]);
+    file_dialog::pick_files(Kind::Sql, dialog, |app, files| {
+        for path in files {
+            app.execute.open_file(&path, &mut app.message);
+        }
+    });
+}
+
+/// Save the current tab to its file, or ask for one.
+fn save_current(app: &mut App, save_as: bool) {
+    use super::file_dialog::{self, Kind};
+    let index = app.execute.current;
+    let Some(tab) = app.execute.tabs.get(index) else { return };
+    if tab.file.is_some() && !save_as {
+        if let Err(e) = app.execute.save_tab(index) {
+            app.show_error(tr("Save SQL File"), e);
+        }
+        return;
+    }
+    let dialog = file_dialog::new(Kind::Sql)
+        .add_filter(tr("SQL files"), &["sql"])
+        .add_filter(tr("All files"), &["*"])
+        .set_file_name(format!("{}.sql", tab.title.trim_end_matches(".sql")));
+    let id = tab.id;
+    file_dialog::save_file(Kind::Sql, dialog, move |app, path| {
+        if let Some(index) = app.execute.tab_index(id) && let Err(e) = app.execute.save_tab_to(index, path) {
+            app.show_error(tr("Save SQL File"), e);
+        }
+    });
+}
+
 /// Close a tab, asking first when it has unsaved changes.
 pub fn request_close_tab(app: &mut App, index: usize) {
     let Some(tab) = app.execute.tabs.get(index) else { return };
@@ -1841,7 +1856,6 @@ fn tab_strip(app: &mut App, ui: &mut egui::Ui) {
 pub fn show(app: &mut App, ui: &mut egui::Ui) {
     let has_db = app.db.is_some();
     let mut run: Option<ExecMode> = None;
-    let mut error: Option<String> = None;
 
     // The SQL tabs first and the toolbar below them, like the data
     // browsers and the toolbar of Browse Data: the toolbar acts on the
@@ -1852,15 +1866,15 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             app.execute.new_tab();
         }
         if ui.add(icons::button(ui.ctx(), crate::config::ToolbarArea::Sql, Icon::OpenSql, tr("Open SQL file(s)"))).on_hover_text(tr("Open one or more SQL files in new tabs (Ctrl+Shift+T)")).clicked() {
-            app.execute.open_files_dialog(&mut app.message);
+            open_files_dialog();
         }
         super::keep_on_one_line(ui, tr("Save SQL file"), 24.0);
         ui.menu_image_text_button(icons::image(ui.ctx(), Icon::WriteChanges), tr("Save SQL file"), |ui| {
             if ui.button(tr("Save SQL file")).clicked() {
-                error = app.execute.save_current(false).err();
+                save_current(app, false);
             }
             if ui.button(tr("Save SQL file as…")).clicked() {
-                error = app.execute.save_current(true).err();
+                save_current(app, true);
             }
         });
         ui.separator();
@@ -2180,9 +2194,6 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
         Some(EditorAction::Comment) => app.execute.toggle_comment_current(),
         Some(EditorAction::Print) => app.print(),
         None => {}
-    }
-    if let Some(e) = error {
-        app.show_error(tr("Save SQL File"), e);
     }
     if let Some(mode) = run {
         app.execute_sql(mode);

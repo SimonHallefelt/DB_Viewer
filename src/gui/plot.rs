@@ -735,7 +735,7 @@ pub fn plot_dock(state: &mut PlotState, ui: &mut egui::Ui, db: Option<&Database>
             }
         });
         if ui.add_enabled(state.plot_rect.is_some() && !state.y.is_empty(), egui::Button::image_and_text(super::icons::image(ui.ctx(), super::icons::Icon::Export), tr("Save current plot…"))).clicked() {
-            save_dialog(state, ui.ctx());
+            save_dialog(ui.ctx());
         }
     });
     state.update_data(db, grid, source);
@@ -896,25 +896,26 @@ pub fn plot_dock(state: &mut PlotState, ui: &mut egui::Ui, db: Option<&Database>
             capture(state, ui.ctx(), PlotCapture::Print);
         }
         if ui.button(tr("Save current plot…")).clicked() {
-            save_dialog(state, ui.ctx());
+            save_dialog(ui.ctx());
         }
     });
 }
 
 /// Ask for a file (PNG, JPG or BMP) and save the plot to it.
-fn save_dialog(state: &mut PlotState, ctx: &egui::Context) {
+fn save_dialog(ctx: &egui::Context) {
     let dialog = super::file_dialog::new(super::file_dialog::Kind::Plot)
         .add_filter(tr("PNG image"), &["png"])
         .add_filter(tr("JPEG image"), &["jpg", "jpeg"])
         .add_filter(tr("BMP image"), &["bmp"])
         .add_filter(tr("PDF document"), &["pdf"])
         .set_file_name("plot.png");
-    if let Some(mut path) = super::file_dialog::save_file(super::file_dialog::Kind::Plot, dialog) {
+    let ctx = ctx.clone();
+    super::file_dialog::save_file(super::file_dialog::Kind::Plot, dialog, move |app, mut path| {
         if path.extension().is_none() {
             path.set_extension("png");
         }
-        capture(state, ctx, PlotCapture::Save(path));
-    }
+        capture(&mut app.docks.plot, &ctx, PlotCapture::Save(path));
+    });
 }
 
 /// Take a screenshot and use the part with the plot.

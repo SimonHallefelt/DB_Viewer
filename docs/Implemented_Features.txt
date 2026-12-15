@@ -428,7 +428,10 @@ Request | About, Check for Updates.
   above the data says why: the database was opened read-only (Open for
   Editing opens it again), the file cannot be written to (Save Database As
   makes a copy), or it is a view (with INSTEAD OF triggers: how to unlock
-  it). Trying to edit, delete or paste highlights the notice; disabled
+  it). ✖ closes the notice for this database; the lock next to the table
+  selector shows the reason and brings the notice back, and the list of
+  tables marks read-only ones with a lock. Trying to edit, delete or paste
+  shows and highlights the notice; disabled
   buttons show the reason as their tooltip, and the Edit Database Cell
   dock says "Read only". Rows are
   identified by their rowid; WITHOUT ROWID tables are edited through their

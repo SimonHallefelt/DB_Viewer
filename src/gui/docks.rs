@@ -461,21 +461,23 @@ fn edit_cell_dock(app: &mut App, ui: &mut egui::Ui) {
     ui.horizontal_wrapped(|ui| {
         if ui.add_enabled(editable, super::icons::button(ui.ctx(), crate::config::ToolbarArea::EditCell, super::icons::Icon::Import, tr("Import…"))).on_hover_text(tr("Import a file into this cell")).clicked() {
             let dialog = super::file_dialog::new(super::file_dialog::Kind::Cell).add_filter(tr("All files"), &["*"]).add_filter(tr("Images"), &["png", "jpg", "jpeg", "gif", "bmp", "ico"]);
-            if let Some(path) = super::file_dialog::pick_file(super::file_dialog::Kind::Cell, dialog) {
-                match file_value(&path) {
-                    Ok(value) => apply = Some(value),
-                    Err(e) => error = Some(e),
+            super::file_dialog::pick_file(super::file_dialog::Kind::Cell, dialog, |app, path| match file_value(&path) {
+                Ok(value) => browse::apply_from_dock(app, value),
+                Err(e) => app.show_error(tr("Edit Database Cell"), e),
+            });
+        }
+        if ui.add(super::icons::button(ui.ctx(), crate::config::ToolbarArea::EditCell, super::icons::Icon::Export, tr("Export…"))).on_hover_text(tr("Export the contents of this cell to a file")).clicked() {
+            let dialog = super::file_dialog::new(super::file_dialog::Kind::Cell).set_file_name(cell.export_name());
+            let bytes = cell.bytes();
+            super::file_dialog::save_file(super::file_dialog::Kind::Cell, dialog, move |app, path| {
+                if let Err(e) = std::fs::write(&path, bytes) {
+                    app.show_error(tr("Edit Database Cell"), e.to_string());
                 }
-            }
+            });
         }
-        if ui.add(super::icons::button(ui.ctx(), crate::config::ToolbarArea::EditCell, super::icons::Icon::Export, tr("Export…"))).on_hover_text(tr("Export the contents of this cell to a file")).clicked()
-            && let Some(path) = super::file_dialog::save_file(super::file_dialog::Kind::Cell, super::file_dialog::new(super::file_dialog::Kind::Cell).set_file_name(cell.export_name()))
-            && let Err(e) = std::fs::write(&path, cell.bytes())
-        {
-            error = Some(e.to_string());
-        }
-        if ui.add_enabled(editable, egui::Button::new(tr("Save file reference…"))).on_hover_text(tr("Store the name of a file in this cell instead of its contents")).clicked() && let Some(path) = super::file_dialog::pick_file(super::file_dialog::Kind::Cell, super::file_dialog::new(super::file_dialog::Kind::Cell)) {
-            apply = Some(Value::Text(path.display().to_string()));
+        if ui.add_enabled(editable, egui::Button::new(tr("Save file reference…"))).on_hover_text(tr("Store the name of a file in this cell instead of its contents")).clicked() {
+            let dialog = super::file_dialog::new(super::file_dialog::Kind::Cell);
+            super::file_dialog::pick_file(super::file_dialog::Kind::Cell, dialog, |app, path| browse::apply_from_dock(app, Value::Text(path.display().to_string())));
         }
         let ext = cell.export_name().rsplit('.').next().unwrap_or("bin").to_owned();
         if ui.add(super::icons::button(ui.ctx(), crate::config::ToolbarArea::EditCell, super::icons::Icon::OpenExternal, tr("Open in default application"))).on_hover_text(tr("Open the contents of this cell in the default application; changes saved there can be applied to the cell")).clicked() {

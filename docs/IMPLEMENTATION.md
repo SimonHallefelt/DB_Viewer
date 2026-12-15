@@ -314,6 +314,17 @@ its changes it cannot be stopped, because SQLite rolls back the whole
 transaction, with all unwritten changes, when a writing statement is
 interrupted.
 
+## File dialogs
+
+A file dialog can stay open for minutes, and a window that does not answer
+the desktop meanwhile is reported as not responding. `gui/file_dialog.rs`
+therefore shows every dialog on a thread of its own. The functions return at
+once; what to do with the chosen file is passed as a closure, which
+`file_dialog::poll` calls with the `App` at the start of a later frame. Until
+then `App::file_dialog_window` dims the window and keeps the user from
+changing anything. Steps that depend on the file (closing after saving)
+belong in the closure. Never call the dialogs of `rfd` directly.
+
 ## Modify Table and table rebuilds
 
 `table_def::parse_create_table` splits a CREATE TABLE statement into
