@@ -17,6 +17,7 @@ mod open_with;
 pub mod plot;
 mod pragmas;
 mod print;
+mod search;
 mod structure;
 mod tabs;
 mod theme;
@@ -126,11 +127,27 @@ pub enum Confirm {
     DroppedFiles(Vec<PathBuf>),
 }
 
-/// SQL that is being executed on a worker thread. The database is moved
-/// to the thread and comes back with the result.
+/// What a worker thread does with the database.
+enum Task {
+    Sql(rusqlite::InterruptHandle),
+    Search(std::sync::Arc<search::SearchProgress>),
+}
+
+/// The result of a worker thread.
+enum TaskResult {
+    Sql(execute::RunResult),
+    Search(search::SearchOutcome),
+}
+
+/// How long the window waits for a search before it shows the progress, so
+/// that it does not flicker when the next match is near.
+const QUICK_SEARCH: std::time::Duration = std::time::Duration::from_millis(200);
+
+/// SQL that is being executed, or a search, on a worker thread. The database
+/// is moved to the thread and comes back with the result.
 pub struct Running {
-    rx: std::sync::mpsc::Receiver<(Database, execute::RunResult)>,
-    interrupt: rusqlite::InterruptHandle,
+    rx: std::sync::mpsc::Receiver<(Database, TaskResult)>,
+    task: Task,
     started: std::time::Instant,
     stopping: bool,
     /// Quit once the execution has finished (the window was closed).
@@ -139,7 +156,7 @@ pub struct Running {
 
 pub struct App {
     pub db: Option<Database>,
-    /// Set while SQL runs in the background; `db` is `None` meanwhile.
+    /// Set while SQL or a search runs in the background; `db` is `None` meanwhile.
     pub running: Option<Running>,
     pub schema: Schema,
     pub settings: Settings,
@@ -1029,19 +1046,59 @@ impl App {
             let result = outcome.unwrap_or_else(|_| execute::RunResult::failed(plan.tab_id(), tr("Execution aborted: internal error.").into()));
             db.disarm_undo();
             // The receiver is gone only if the application is exiting.
-            let _ = tx.send((db, result));
+            let _ = tx.send((db, TaskResult::Sql(result)));
             if let Some(ctx) = ctx {
                 ctx.request_repaint();
             }
         });
-        self.running = Some(Running { rx, interrupt, started: std::time::Instant::now(), stopping: false, quit_after: false });
+        self.running = Some(Running { rx, task: Task::Sql(interrupt), started: std::time::Instant::now(), stopping: false, quit_after: false });
         self.status = tr("Executing SQL…").into();
     }
 
-    /// Stop the running SQL (SQLite stops at its next opportunity).
+    /// Search the table of Browse Data on a worker thread. A search that is
+    /// done at once is finished here, a longer one by `poll_running`.
+    fn start_search(&mut self, job: search::SearchJob) {
+        if self.running.is_some() {
+            return;
+        }
+        if let Some(ctx) = self.docks.ctx.clone() {
+            self.update_title(&ctx);
+        }
+        let Some(mut db) = self.db.take() else { return };
+        let progress = std::sync::Arc::new(search::SearchProgress::new(db.connection().get_interrupt_handle()));
+        let (tx, rx) = std::sync::mpsc::channel();
+        let (ctx, shared) = (self.docks.ctx.clone(), progress.clone());
+        std::thread::spawn(move || {
+            let outcome = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| job.run(&mut db, &shared)));
+            let outcome = outcome.unwrap_or_else(|_| search::SearchOutcome {
+                counted: None,
+                replacing: job.is_replacing(),
+                result: search::SearchResult::Failed(tr("Execution aborted: internal error.").into()),
+            });
+            db.disarm_undo();
+            // The receiver is gone only if the application is exiting.
+            let _ = tx.send((db, TaskResult::Search(outcome)));
+            if let Some(ctx) = ctx {
+                ctx.request_repaint();
+            }
+        });
+        let started = std::time::Instant::now();
+        let quick = rx.recv_timeout(QUICK_SEARCH);
+        self.running = Some(Running { rx, task: Task::Search(progress), started, stopping: false, quit_after: false });
+        if let Ok((db, result)) = quick {
+            self.finish_running(db, result);
+        }
+    }
+
+    /// Stop the running SQL or search (SQLite stops at its next opportunity).
     pub fn stop_sql(&mut self) {
         if let Some(r) = &mut self.running {
-            r.interrupt.interrupt();
+            match &r.task {
+                Task::Sql(interrupt) => interrupt.interrupt(),
+                // Too late when Replace All is writing its changes.
+                Task::Search(progress) if !progress.stop() => return,
+                Task::Search(_) => {}
+            }
             r.stopping = true;
             // A statement waiting for the answer about a collation gets No.
             if let Some((name, true)) = crate::db::collation_question() {
@@ -1055,23 +1112,7 @@ impl App {
     fn poll_running(&mut self, ctx: &egui::Context) {
         let Some(running) = &self.running else { return };
         match running.rx.try_recv() {
-            Ok((db, result)) => {
-                let quit = running.quit_after;
-                let stopped = running.stopping;
-                let secs = running.started.elapsed().as_secs_f32();
-                self.running = None;
-                self.db = Some(db);
-                let modified = result.modified;
-                self.execute.apply_with_encoding(result, self.settings.prefetch_size, self.browse.default_encoding);
-                if modified {
-                    self.reload_schema();
-                    self.browse.reload(self.db.as_ref(), &self.schema, self.settings.prefetch_size);
-                }
-                self.status = if stopped { tr("Execution stopped.").into() } else { trf!("Execution finished in {secs} s.", secs = format!("{secs:.1}")) };
-                if quit {
-                    self.request(PendingAction::Quit);
-                }
-            }
+            Ok((db, result)) => self.finish_running(db, result),
             Err(std::sync::mpsc::TryRecvError::Empty) => ctx.request_repaint_after(std::time::Duration::from_millis(100)),
             Err(std::sync::mpsc::TryRecvError::Disconnected) => {
                 // Cannot happen: the thread always sends the database back.
@@ -1079,6 +1120,28 @@ impl App {
                 self.close_database();
                 self.show_error(tr("Execute SQL"), tr("The SQL execution failed unexpectedly and the database was closed. Unsaved changes were lost."));
             }
+        }
+    }
+
+    /// Take back the database and show the result of the worker thread.
+    fn finish_running(&mut self, db: Database, result: TaskResult) {
+        let Some(running) = self.running.take() else { return };
+        self.db = Some(db);
+        match result {
+            TaskResult::Sql(result) => {
+                let secs = running.started.elapsed().as_secs_f32();
+                let modified = result.modified;
+                self.execute.apply_with_encoding(result, self.settings.prefetch_size, self.browse.default_encoding);
+                if modified {
+                    self.reload_schema();
+                    self.browse.reload(self.db.as_ref(), &self.schema, self.settings.prefetch_size);
+                }
+                self.status = if running.stopping { tr("Execution stopped.").into() } else { trf!("Execution finished in {secs} s.", secs = format!("{secs:.1}")) };
+            }
+            TaskResult::Search(outcome) => browse::finish_search(self, outcome),
+        }
+        if running.quit_after {
+            self.request(PendingAction::Quit);
         }
     }
 
@@ -1130,6 +1193,31 @@ impl App {
             ui.strong(if stopping { tr("Stopping SQL execution…") } else { tr("Executing SQL…") });
             ui.label(format!("{secs:.1} s"));
             stop = ui.add_enabled(!stopping, icons::button(ui.ctx(), crate::config::ToolbarArea::Main, Icon::Stop, tr("Stop SQL execution"))).clicked();
+        });
+        if stop {
+            self.stop_sql();
+        }
+    }
+
+    /// Shown instead of the main tabs during a search that takes longer:
+    /// how many cells were searched, and a button to stop.
+    fn search_view(&mut self, ui: &mut egui::Ui) {
+        use std::sync::atomic::Ordering::Relaxed;
+        let Some(Running { task: Task::Search(progress), started, .. }) = &self.running else { return };
+        let total = progress.total.load(Relaxed);
+        let done = progress.cells.load(Relaxed).min(total);
+        let mut stop = false;
+        ui.vertical_centered(|ui| {
+            ui.add_space(60.0);
+            ui.spinner();
+            ui.heading(tr("Searching…"));
+            if total > 0 {
+                ui.add(egui::ProgressBar::new(done as f32 / total as f32).desired_width(320.0).show_percentage());
+                ui.label(trf!("{done} of {total} cells searched", done, total));
+            }
+            ui.label(format!("{:.1} s", started.elapsed().as_secs_f32()));
+            ui.add_space(8.0);
+            stop = ui.add_enabled(progress.can_stop(), icons::button(ui.ctx(), crate::config::ToolbarArea::Main, Icon::Stop, tr("Stop searching"))).clicked();
         });
         if stop {
             self.stop_sql();
@@ -1384,6 +1472,30 @@ impl App {
     fn handle_dropped_files(&mut self, ctx: &egui::Context) {
         let dropped: Vec<PathBuf> = ctx.input(|i| i.raw.dropped_files.iter().map(|f| f.path().to_path_buf()).collect());
         self.drop_files(dropped);
+    }
+
+    /// Zoom In and Zoom Out: change the size of everything in the window, in
+    /// steps of 10 %, and remember it.
+    fn zoom_by(&mut self, ctx: &egui::Context, step: f32) {
+        let zoom = ((self.settings.zoom + step) * 10.0).round() / 10.0;
+        self.settings.zoom = zoom.clamp(*crate::config::ZOOM_RANGE.start(), *crate::config::ZOOM_RANGE.end());
+        theme::apply(ctx, &self.settings);
+        self.save_settings();
+    }
+
+    /// Ctrl++ and Ctrl+-, also while a message or dialog is open (it may be
+    /// hard to read). The Preferences dialog has its own zoom slider.
+    fn zoom_shortcuts(&mut self, ctx: &egui::Context) {
+        use egui::{Key, KeyboardShortcut, Modifiers};
+        if matches!(self.dialog, Some(Dialog::Preferences(_))) {
+            return;
+        }
+        let pressed = |key| ctx.input_mut(|i| i.consume_shortcut(&KeyboardShortcut::new(Modifiers::COMMAND, key)));
+        if pressed(Key::Plus) || pressed(Key::Equals) {
+            self.zoom_by(ctx, 0.1);
+        } else if pressed(Key::Minus) {
+            self.zoom_by(ctx, -0.1);
+        }
     }
 
     /// Files dropped on the window.
@@ -1670,13 +1782,11 @@ impl App {
                     }
                 }
                 ui.separator();
-                if m.hit(&ui.button(m.text(tr("Zoom In")))) {
-                    self.settings.zoom = (self.settings.zoom + 0.1).min(3.0);
-                    changed = true;
+                if m.hit(&ui.add(egui::Button::new(m.text(tr("Zoom In"))).shortcut_text("Ctrl++"))) {
+                    self.zoom_by(ui.ctx(), 0.1);
                 }
-                if m.hit(&ui.button(m.text(tr("Zoom Out")))) {
-                    self.settings.zoom = (self.settings.zoom - 0.1).max(0.5);
-                    changed = true;
+                if m.hit(&ui.add(egui::Button::new(m.text(tr("Zoom Out"))).shortcut_text("Ctrl+-"))) {
+                    self.zoom_by(ui.ctx(), -0.1);
                 }
                 if m.hit(&ui.button(m.text(tr("Reset Zoom")))) {
                     self.settings.zoom = 1.0;
@@ -1826,8 +1936,9 @@ impl App {
                     ui.label(&self.db_encoding).on_hover_text(tr("The text encoding of the database"));
                     ui.separator();
                 }
-                if self.running.is_some() {
-                    ui.label(RichText::new(tr("Busy")).strong()).on_hover_text(tr("SQL is being executed"));
+                if let Some(running) = &self.running {
+                    let what = if matches!(running.task, Task::Search(_)) { tr("Searching…") } else { tr("SQL is being executed") };
+                    ui.label(RichText::new(tr("Busy")).strong()).on_hover_text(what);
                     ui.separator();
                 }
                 ui.label(format!("SQLite {}", Database::sqlite_version()));
@@ -2431,6 +2542,7 @@ impl eframe::App for App {
         self.docks.ctx = Some(ctx.clone());
 
         self.poll_running(&ctx);
+        self.zoom_shortcuts(&ctx);
         // The Format toolbar is kept for the next start.
         if self.browse.show_format_toolbar != self.settings.show_format_toolbar {
             self.settings.show_format_toolbar = self.browse.show_format_toolbar;
@@ -2469,6 +2581,8 @@ impl eframe::App for App {
                 ctx.request_repaint_after(std::time::Duration::from_secs(1));
             }
         }
+        // A shortcut may have started SQL or a search.
+        let busy = self.running.is_some();
         if !busy {
             self.watch_read_only_file();
         }
@@ -2509,7 +2623,9 @@ impl eframe::App for App {
 
         if busy {
             egui::CentralPanel::default().show(ui, |ui| {
-                if self.tab == MainTab::Execute {
+                if self.running.as_ref().is_some_and(|r| matches!(r.task, Task::Search(_))) {
+                    self.search_view(ui);
+                } else if self.tab == MainTab::Execute {
                     // The editor stays visible (read-only).
                     self.busy_strip(ui);
                     ui.separator();
@@ -2906,6 +3022,9 @@ mod tests {
         app.browse.find.query = "c100000".into();
         let start = std::time::Instant::now();
         browse::find_next(&mut app, true);
+        while app.running.is_some() {
+            app.poll_running(&ctx);
+        }
         let ms = start.elapsed().as_millis();
         println!("find the last of 300,000 cells: {ms} ms");
         assert_eq!(app.browse.grid.as_ref().unwrap().cursor, Some((99_999, 2)));
@@ -2913,6 +3032,9 @@ mod tests {
         app.browse.find.replacement = "B".into();
         let start = std::time::Instant::now();
         browse::replace_all(&mut app);
+        while app.running.is_some() {
+            app.poll_running(&ctx);
+        }
         println!("replace 100,000 matches: {} ms", start.elapsed().as_millis());
         assert!(start.elapsed().as_secs() < 10 && ms < 5_000);
     }

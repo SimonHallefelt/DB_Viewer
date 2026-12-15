@@ -73,11 +73,9 @@ impl RememberedView {
 use eframe::egui::{self, RichText};
 use crate::text_encoding::TextEncoding;
 use rusqlite::types::Value;
+use super::search::{SearchAction, SearchJob, SearchOutcome, SearchResult};
 use std::collections::HashMap;
 
-
-/// Most cells looked at by one Find or Replace All in Browse Data.
-const MAX_FIND_CELLS: usize = 1_000_000;
 
 /// The Find / Replace bar of Browse Data.
 #[derive(Default)]
@@ -96,13 +94,13 @@ pub struct FindCells {
 }
 
 /// A compiled search of the Find bar.
-enum CellMatcher<'a> {
-    Plain { query: &'a str, case_sensitive: bool, whole_cell: bool },
+pub(super) enum CellMatcher {
+    Plain { query: String, case_sensitive: bool, whole_cell: bool },
     Regex(regex::Regex),
 }
 
-impl CellMatcher<'_> {
-    fn matches(&self, text: &str) -> bool {
+impl CellMatcher {
+    pub(super) fn matches(&self, text: &str) -> bool {
         match self {
             CellMatcher::Plain { query, case_sensitive, whole_cell } => cell_matches(text, query, *case_sensitive, *whole_cell),
             CellMatcher::Regex(re) => re.is_match(text),
@@ -111,7 +109,7 @@ impl CellMatcher<'_> {
 
     /// The new text of a matching cell. With a regular expression, `$1`
     /// or `${name}` in the replacement insert the groups of the match.
-    fn replace(&self, text: &str, replacement: &str) -> String {
+    pub(super) fn replace(&self, text: &str, replacement: &str) -> String {
         match self {
             CellMatcher::Plain { query, case_sensitive, whole_cell } => replace_in_cell(text, query, replacement, *case_sensitive, *whole_cell),
             CellMatcher::Regex(re) => re.replace_all(text, replacement).into_owned(),
@@ -122,9 +120,9 @@ impl CellMatcher<'_> {
 impl FindCells {
     /// The search for the current options, or the error of an invalid
     /// regular expression.
-    fn matcher(&self) -> Result<CellMatcher<'_>, String> {
+    fn matcher(&self) -> Result<CellMatcher, String> {
         if !self.regex {
-            return Ok(CellMatcher::Plain { query: &self.query, case_sensitive: self.case_sensitive, whole_cell: self.whole_cell });
+            return Ok(CellMatcher::Plain { query: self.query.clone(), case_sensitive: self.case_sensitive, whole_cell: self.whole_cell });
         }
         let pattern = if self.whole_cell { format!("^(?:{})$", self.query) } else { self.query.clone() };
         regex::RegexBuilder::new(&pattern)
@@ -378,59 +376,88 @@ pub fn open_find(app: &mut App, replace: bool) {
 }
 
 /// Text of a cell for searching; NULL and binary values never match.
-fn searchable_text(value: &Value) -> Option<String> {
+pub(super) fn searchable_text(value: &Value) -> Option<String> {
     match value {
         Value::Null | Value::Blob(_) => None,
         v => Some(crate::sql::value_to_text(v)),
     }
 }
 
-/// Select the next (or previous) matching cell, row by row through the
-/// visible columns, starting after the current cell and wrapping around.
-pub(super) fn find_next(app: &mut App, forward: bool) {
-    let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) else { return };
-    // Searching wraps around at the last row.
-    grid.complete_count(db);
+/// The search of the Find bar as a job for the worker thread; `None` when
+/// there is nothing to search (the reason, if any, is shown in the bar).
+fn search_job(app: &mut App, action: impl FnOnce(&DataGrid, &[usize]) -> SearchAction) -> Option<SearchJob> {
+    let grid = app.browse.grid.as_ref()?;
     let find = &mut app.browse.find;
-    let vis = grid.visible_columns();
-    if vis.is_empty() || grid.total_rows == 0 || find.query.is_empty() {
-        return;
+    let visible = grid.visible_columns();
+    if visible.is_empty() || grid.total_rows == 0 || find.query.is_empty() {
+        return None;
     }
     let matcher = match find.matcher() {
         Ok(m) => m,
         Err(e) => {
             find.message = e;
-            return;
+            return None;
         }
     };
-    let ncols = vis.len();
-    let total = grid.total_rows.saturating_mul(ncols);
-    let start = match grid.cursor {
-        Some((r, c)) => r * ncols + vis.iter().position(|&v| v == c).unwrap_or(0),
-        // Without a selection, the first step lands on the first cell.
-        None if forward => total - 1,
-        None => 0,
-    };
-    let limit = total.min(MAX_FIND_CELLS);
-    let mut found = None;
-    for step in 1..=limit {
-        let idx = if forward { (start + step) % total } else { (start + total - step % total) % total };
-        let (r, c) = (idx / ncols, vis[idx % ncols]);
-        let Some(text) = grid.value_at(db, r, c).as_ref().and_then(searchable_text) else { continue };
-        if matcher.matches(&text) {
-            found = Some((r, c));
-            break;
-        }
+    find.message.clear();
+    let mut query = grid.query.clone();
+    // The conditional formats do not matter here.
+    query.flags.clear();
+    Some(SearchJob {
+        query,
+        columns: grid.columns.clone(),
+        action: action(grid, &visible),
+        visible,
+        total_rows: (grid.row_count == super::grid::RowCount::Complete).then_some(grid.total_rows),
+        rows_limit: grid.rows_limit,
+        matcher,
+    })
+}
+
+/// Select the next (or previous) matching cell, row by row through the
+/// visible columns, starting after the current cell and wrapping around.
+pub(super) fn find_next(app: &mut App, forward: bool) {
+    let job = search_job(app, |grid, visible| SearchAction::Find {
+        forward,
+        from: grid.cursor.map(|(r, c)| (r, visible.iter().position(|&v| v == c).unwrap_or(0))),
+    });
+    if let Some(job) = job {
+        app.start_search(job);
     }
-    drop(matcher);
-    match found {
-        Some((r, c)) => {
+}
+
+/// Show the result of a search (the database is back from its thread).
+pub(super) fn finish_search(app: &mut App, outcome: SearchOutcome) {
+    let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) else { return };
+    if let Some(n) = outcome.counted {
+        grid.set_total(n);
+    }
+    // Rows beyond the rows limit are not shown and not searched.
+    let clipped = (grid.real_total > grid.total_rows).then_some(grid.total_rows);
+    let find = &mut app.browse.find;
+    match outcome.result {
+        SearchResult::Found(r, c) => {
             grid.select_cell(r, c);
             grid.scroll_to_column(c);
-            find.message.clear();
             app.docks.cell.load_from_browse(app.db.as_ref(), &mut app.browse.grid);
         }
-        None => find.message = if limit < total { trf!("Not found in the next {limit} cells", limit) } else { tr("Not found").into() },
+        SearchResult::NotFound => {
+            find.message = match clipped {
+                Some(limit) => trf!("Not found in the first {limit} rows", limit),
+                None => tr("Not found").into(),
+            }
+        }
+        SearchResult::Replaced(n) => {
+            grid.reload(db);
+            find.message = match clipped {
+                Some(limit) => trf!("{n} replaced in the first {limit} rows", n, limit),
+                None => trf!("{n} replaced", n),
+            };
+            app.docks.cell.load_from_browse(app.db.as_ref(), &mut app.browse.grid);
+        }
+        SearchResult::Stopped => find.message = tr("Search stopped").into(),
+        SearchResult::Failed(e) if outcome.replacing => app.show_error(tr("Replace All"), e),
+        SearchResult::Failed(e) => find.message = e,
     }
 }
 
@@ -449,7 +476,6 @@ pub(super) fn replace_current(app: &mut App) {
     if let Some((r, c)) = grid.cursor && let Some(text) = grid.value_at(db, r, c).as_ref().and_then(searchable_text).filter(|t| matcher.matches(t)) {
         change = Some((r, c, matcher.replace(&text, &find.replacement)));
     }
-    drop(matcher);
     if let Some((r, c, new)) = change {
         arm_undo(app, tr("Replace"));
         apply_edit(app, r, c, Value::Text(new));
@@ -459,56 +485,12 @@ pub(super) fn replace_current(app: &mut App) {
 
 /// Replace every match in the visible columns as one change.
 pub(super) fn replace_all(app: &mut App) {
-    let (Some(db), Some(grid)) = (app.db.as_mut(), app.browse.grid.as_mut()) else { return };
-    let crate::db::DataSource::Table { schema, name, key_columns: Some(keys), columns } = grid.query.source.clone() else { return };
-    let find = &mut app.browse.find;
-    if find.query.is_empty() {
+    if !app.browse.grid.as_ref().is_some_and(DataGrid::is_editable) {
         return;
     }
-    let matcher = match find.matcher() {
-        Ok(m) => m,
-        Err(e) => {
-            find.message = e;
-            return;
-        }
-    };
-    let vis = grid.visible_columns();
-    let mut updates = Vec::new();
-    let mut cells = 0;
-    'rows: for r in 0..grid.total_rows {
-        let Some(row) = grid.row(db, r).cloned() else { break };
-        for &c in &vis {
-            cells += 1;
-            if cells > MAX_FIND_CELLS {
-                break 'rows;
-            }
-            let Some(text) = row.values.get(c).and_then(searchable_text) else { continue };
-            if matcher.matches(&text) {
-                let new = matcher.replace(&text, &find.replacement);
-                updates.push((row.key.clone(), columns[c].clone(), Value::Text(new)));
-            }
-        }
-    }
-    drop(matcher);
-    if updates.is_empty() {
-        find.message = tr("Not found").into();
-        return;
-    }
-    let (updates, as_text) = match encode_updates(grid.query.encoding, updates) {
-        Ok(u) => u,
-        Err(e) => {
-            find.message = e;
-            return;
-        }
-    };
-    db.arm_undo(tr("Replace All"));
-    match db.update_cells_as(&schema, &name, &keys, &updates, as_text) {
-        Ok(n) => {
-            grid.reload(db);
-            find.message = if cells > MAX_FIND_CELLS { trf!("{n} replaced (stopped after {max} cells)", n, max = MAX_FIND_CELLS) } else { trf!("{n} replaced", n) };
-            app.docks.cell.load_from_browse(app.db.as_ref(), &mut app.browse.grid);
-        }
-        Err(e) => app.show_error(tr("Replace All"), e.to_string()),
+    let replacement = app.browse.find.replacement.clone();
+    if let Some(job) = search_job(app, |_, _| SearchAction::ReplaceAll { replacement }) {
+        app.start_search(job);
     }
 }
 
@@ -532,6 +514,9 @@ fn find_bar(app: &mut App, ui: &mut egui::Ui) {
         if resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
             next = Some(!ui.input(|i| i.modifiers.shift));
             resp.request_focus();
+            // The bar is hidden during a long search: keep typing in it
+            // afterwards.
+            find.focus_query = true;
         }
         if resp.has_focus() && ui.input(|i| i.key_pressed(egui::Key::Escape)) {
             find.open = false;
@@ -1212,6 +1197,8 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui) -> Option<String> {
         let current = app.browse.table.clone().unwrap_or_default();
         egui::ComboBox::from_id_salt("browse_table")
             .width(220.0)
+            // Tall enough to see many tables at once (the default is 200).
+            .height(300.0)
             .selected_text(&current)
             .show_ui(ui, |ui| {
                 for (kind, name) in &names {
@@ -1371,6 +1358,11 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             }
         });
     });
+    if app.running.is_some() {
+        // A long search took the database; its progress is shown from the
+        // next frame on.
+        return;
+    }
     if let (Some(row), Some(grid)) = (goto, app.browse.grid.as_mut()) {
         if row + 1 >= grid.total_rows && let Some(db) = app.db.as_ref() {
             grid.complete_count(db);
@@ -1552,7 +1544,7 @@ fn encode_value(encoding: Option<TextEncoding>, value: Value) -> Result<(Value, 
 type CellUpdates = Vec<(Vec<Value>, String, Value)>;
 
 /// [`encode_value`] for several cells.
-fn encode_updates(encoding: Option<TextEncoding>, updates: CellUpdates) -> Result<(CellUpdates, bool), String> {
+pub(super) fn encode_updates(encoding: Option<TextEncoding>, updates: CellUpdates) -> Result<(CellUpdates, bool), String> {
     let mut as_text = false;
     let mut out = Vec::with_capacity(updates.len());
     for (key, column, value) in updates {

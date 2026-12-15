@@ -274,8 +274,8 @@ it: Scrivere o annullare le modifiche in sospeso prima di compattare il database
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-it: Non trovato nelle prossime {limit} celle
+en: Not found in the first {limit} rows
+it: Non trovato nelle prime {limit} righe
 
 en: Not found
 it: Non trovato
@@ -286,8 +286,20 @@ it: Sostituisci
 en: Replace All
 it: Sostituisci tutto
 
-en: {n} replaced (stopped after {max} cells)
-it: {n} sostituito/i (interrotto dopo {max} celle)
+en: {n} replaced in the first {limit} rows
+it: {n} sostituiti nelle prime {limit} righe
+
+en: Searching…
+it: Ricerca in corso…
+
+en: {done} of {total} cells searched
+it: {done} celle esaminate su {total}
+
+en: Stop searching
+it: Interrompi la ricerca
+
+en: Search stopped
+it: Ricerca interrotta
 
 en: {n} replaced
 it: {n} sostituito/i

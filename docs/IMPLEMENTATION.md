@@ -51,6 +51,7 @@ src/
   i18n.rs           Translations: tr(), tr_ctx(), trf!, language choice
   gui/
     mod.rs          Main window: menus, toolbar, tabs, status bar, shortcuts, workflow
+    search.rs       Find and Replace All of Browse Data on a worker thread
     grid.rs         Lazy-loading data grid (Browse Data and query results)
     structure.rs    Database Structure tab and the schema tree (also used by the DB Schema dock)
     browse.rs       Browse Data tab
@@ -287,6 +288,15 @@ database. Stop calls SQLite's interrupt handle
 (`Connection::get_interrupt_handle`). Closing the window stops the
 execution first. A panic in the worker is caught and the database is still
 sent back.
+
+Find and Replace all of Browse Data (`gui/search.rs`) use the same
+mechanism: `App::start_search` moves the database to a thread that reads the
+rows with one statement (`Database::scan_rows`). The window waits 200 ms for
+the result, so that a near match shows no progress; after that
+`App::search_view` shows the cells searched so far. Once Replace all writes
+its changes it cannot be stopped, because SQLite rolls back the whole
+transaction, with all unwritten changes, when a writing statement is
+interrupted.
 
 ## Modify Table and table rebuilds
 

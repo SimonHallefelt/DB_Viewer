@@ -274,8 +274,8 @@ zh: 压缩数据库前请先写入或撤销待处理的更改。
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-zh: 在接下来的 {limit} 个单元格中未找到
+en: Not found in the first {limit} rows
+zh: 在前 {limit} 行中未找到
 
 en: Not found
 zh: 未找到
@@ -286,8 +286,20 @@ zh: 替换
 en: Replace All
 zh: 全部替换
 
-en: {n} replaced (stopped after {max} cells)
-zh: 已替换 {n} 处（在 {max} 个单元格后停止）
+en: {n} replaced in the first {limit} rows
+zh: 已在前 {limit} 行中替换 {n} 处
+
+en: Searching…
+zh: 正在搜索…
+
+en: {done} of {total} cells searched
+zh: 已搜索 {done} / {total} 个单元格
+
+en: Stop searching
+zh: 停止搜索
+
+en: Search stopped
+zh: 搜索已停止
 
 en: {n} replaced
 zh: 已替换 {n} 处

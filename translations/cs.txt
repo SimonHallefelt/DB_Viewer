@@ -274,8 +274,8 @@ cs: Před zhuštěním databáze zapište nebo vraťte čekající změny.
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-cs: Nenalezeno v dalších {limit} buňkách
+en: Not found in the first {limit} rows
+cs: Nenalezeno v prvních {limit} řádcích
 
 en: Not found
 cs: Nenalezeno
@@ -286,8 +286,20 @@ cs: Nahradit
 en: Replace All
 cs: Nahradit vše
 
-en: {n} replaced (stopped after {max} cells)
-cs: Nahrazeno: {n} (zastaveno po {max} buňkách)
+en: {n} replaced in the first {limit} rows
+cs: {n} nahrazeno v prvních {limit} řádcích
+
+en: Searching…
+cs: Hledání…
+
+en: {done} of {total} cells searched
+cs: Prohledáno {done} z {total} buněk
+
+en: Stop searching
+cs: Zastavit hledání
+
+en: Search stopped
+cs: Hledání zastaveno
 
 en: {n} replaced
 cs: Nahrazeno: {n}

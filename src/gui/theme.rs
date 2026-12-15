@@ -69,6 +69,9 @@ pub fn apply(ctx: &egui::Context, settings: &Settings) {
         ThemeChoice::Light => ThemePreference::Light,
         ThemeChoice::Dark => ThemePreference::Dark,
     });
+    // The keys for zooming are handled by the application, which remembers
+    // the zoom factor.
+    ctx.options_mut(|o| o.zoom_with_keyboard = false);
     ctx.set_zoom_factor(settings.zoom);
     super::icons::set_toolbar_styles(ctx, settings.toolbar_styles);
 }

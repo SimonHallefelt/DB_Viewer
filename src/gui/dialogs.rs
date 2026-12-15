@@ -3114,7 +3114,7 @@ fn preferences(app: &mut App, ui: &mut egui::Ui, d: &mut PreferencesDialog) -> b
             }
             ui.end_row();
             ui.label(tr("Zoom:"));
-            ui.add(egui::Slider::new(&mut s.zoom, 0.5..=3.0).step_by(0.05).custom_formatter(|v, _| format!("{:.0} %", v * 100.0)));
+            ui.add(egui::Slider::new(&mut s.zoom, crate::config::ZOOM_RANGE).step_by(0.05).custom_formatter(|v, _| format!("{:.0} %", v * 100.0)));
             ui.end_row();
             for area in crate::config::ToolbarArea::ALL {
                 let label = if area == crate::config::ToolbarArea::Main { tr("Toolbar style:") } else { "" };

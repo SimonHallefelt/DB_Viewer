@@ -136,6 +136,24 @@ Requests of 2026-11-19 (after using DB Viewer with test_db/test.db):
       Schema dock) has its ✖ inside the box, like all other filter and
       search boxes, and spans the full width.
 
+16. Searching in Browse Data must not give up after 1,000,000 cells, and
+    should show that it is still searching.
+    Status: done (2026-12-15). Find and Replace all search the whole table
+    on a worker thread and show their progress, with a button to stop.
+
+17. Double-clicking the right border of a column header should fit the
+    column to its widest loaded cell.
+    Status: done (2026-12-15).
+
+18. The list of tables in Browse Data should be about 50 % larger when
+    there are many tables.
+    Status: done (2026-12-15).
+
+19. Zoom further in and out, because the data is hard to read for some.
+    Status: done (2026-12-15). View > Zoom In/Zoom Out and Preferences go
+    from 30 % to 500 %; Ctrl++ and Ctrl+- are remembered. The font size of
+    the data alone is set in Preferences > Data Browser.
+
 Found while working on these (2026-11-19), also done:
 - The Format toolbar squeezed its Display Format… and Conditional
   Formats… buttons into a narrow column, letter by letter, when the row

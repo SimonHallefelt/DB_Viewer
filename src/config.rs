@@ -507,6 +507,9 @@ impl TransferSettings {
     }
 }
 
+/// The zoom factors that can be chosen (1.0 = 100 %).
+pub const ZOOM_RANGE: std::ops::RangeInclusive<f32> = 0.3..=5.0;
+
 #[derive(Debug, Clone)]
 pub struct Settings {
     /// The choices of the import and export dialogs.
@@ -1098,7 +1101,7 @@ impl Settings {
             match key.trim() {
                 "theme" => s.theme = ThemeChoice::parse(value),
                 "language" => s.language = Language::from_code(value),
-                "zoom" => s.zoom = value.parse::<f32>().ok().filter(|z| (0.5..=3.0).contains(z)).unwrap_or(1.0),
+                "zoom" => s.zoom = value.parse::<f32>().ok().filter(|z| ZOOM_RANGE.contains(z)).unwrap_or(1.0),
                 "null_text" => s.null_text = value.to_owned(),
                 "prefetch_size" => s.prefetch_size = value.parse::<usize>().ok().filter(|n| (16..=100_000).contains(n)).unwrap_or(512),
                 "complete_threshold" => s.complete_threshold = value.parse::<usize>().ok().filter(|n| *n <= 10_000_000).unwrap_or(1000),

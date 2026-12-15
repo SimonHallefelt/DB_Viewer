@@ -274,8 +274,8 @@ ja: データベースを最適化する前に保留中の変更を書き込む�
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-ja: 次の {limit} 個のセルには見つかりません
+en: Not found in the first {limit} rows
+ja: 最初の {limit} 行には見つかりませんでした
 
 en: Not found
 ja: 見つかりません
@@ -286,8 +286,20 @@ ja: 置換
 en: Replace All
 ja: すべて置換
 
-en: {n} replaced (stopped after {max} cells)
-ja: {n} 件置換しました（{max} セルで停止）
+en: {n} replaced in the first {limit} rows
+ja: 最初の {limit} 行で {n} 件を置換しました
+
+en: Searching…
+ja: 検索中…
+
+en: {done} of {total} cells searched
+ja: {total} セル中 {done} セルを検索済み
+
+en: Stop searching
+ja: 検索を停止
+
+en: Search stopped
+ja: 検索を停止しました
 
 en: {n} replaced
 ja: {n} 件置換しました

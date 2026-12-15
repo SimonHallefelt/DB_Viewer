@@ -274,8 +274,8 @@ ro: Scrieți sau anulați modificările în așteptare înainte de compactarea b
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-ro: Negăsit în următoarele {limit} celule
+en: Not found in the first {limit} rows
+ro: Nu s-a găsit în primele {limit} rânduri
 
 en: Not found
 ro: Negăsit
@@ -286,8 +286,20 @@ ro: Înlocuiește
 en: Replace All
 ro: Înlocuiește tot
 
-en: {n} replaced (stopped after {max} cells)
-ro: {n} înlocuite (oprit după {max} celule)
+en: {n} replaced in the first {limit} rows
+ro: {n} înlocuite în primele {limit} rânduri
+
+en: Searching…
+ro: Se caută…
+
+en: {done} of {total} cells searched
+ro: {done} din {total} celule verificate
+
+en: Stop searching
+ro: Oprește căutarea
+
+en: Search stopped
+ro: Căutare oprită
 
 en: {n} replaced
 ro: {n} înlocuite

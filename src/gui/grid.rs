@@ -9,7 +9,7 @@ use crate::text_encoding::TextEncoding;
 use super::theme;
 use crate::db::{DataQuery, DataRow, DataSource, Database, DbResult, SortOrder};
 use crate::sql::{quote_ident, value_display, value_to_sql_literal, value_to_text};
-use eframe::egui::{self, Color32, Key, RichText, Sense, TextEdit};
+use eframe::egui::{self, Color32, FontId, Key, RichText, Sense, TextEdit};
 use egui_extras::{Column, TableBuilder};
 use rusqlite::types::Value;
 use std::collections::{HashMap, HashSet};
@@ -138,6 +138,9 @@ low~high: between two values\n\
 const FIT_ROWS: usize = 50;
 const MIN_COLUMN_WIDTH: f32 = 40.0;
 const MAX_COLUMN_WIDTH: f32 = 300.0;
+/// The widest a column gets by double-clicking its right border, and the
+/// widest remembered width that is used.
+const MAX_FITTED_WIDTH: f32 = 2000.0;
 
 /// The last cells copied from a grid: the clipboard text and the values
 /// it was made from.
@@ -280,6 +283,9 @@ pub struct DataGrid {
     pub saved_widths: Vec<f32>,
     /// The width of each column as drawn in the last frame (0: not drawn).
     pub column_widths: Vec<f32>,
+    /// A column whose right border was double-clicked and the width that
+    /// fits its loaded values, to be set in the next frame.
+    fit_column: Option<(usize, f32)>,
     /// First and last row index drawn in the last frame.
     pub visible_rows: (usize, usize),
     /// Columns hidden by the user (display only; filters still apply).
@@ -363,7 +369,7 @@ impl DataGrid {
     }
 
     /// The number of rows is known.
-    fn set_total(&mut self, n: usize) {
+    pub(super) fn set_total(&mut self, n: usize) {
         self.pending_count = None;
         self.real_total = n;
         self.total_rows = n.min(self.rows_limit.max(1));
@@ -486,6 +492,7 @@ impl DataGrid {
             fitted_widths: None,
             saved_widths: Vec::new(),
             column_widths: Vec::new(),
+            fit_column: None,
             visible_rows: (0, 0),
             hidden: Vec::new(),
             show_rowid: false,
@@ -857,6 +864,44 @@ impl DataGrid {
         (numbers, widths.into_iter().map(|w| w.clamp(MIN_COLUMN_WIDTH, MAX_COLUMN_WIDTH)).collect())
     }
 
+    /// The width that shows the title and the widest loaded value of a
+    /// column completely.
+    fn fitted_width(&self, ui: &egui::Ui, col: usize, options: &GridOptions) -> f32 {
+        let body = egui::TextStyle::Body.resolve(ui.style());
+        let pad = ui.spacing().item_spacing.x * 2.0 + 8.0;
+        let measure = |text: String, font: FontId| ui.painter().layout_no_wrap(text, font, Color32::WHITE).size().x;
+        // The title leaves room for a sort arrow.
+        let title = self.columns.get(col).map_or(0.0, |name| measure(name.clone(), body.clone()) + 20.0);
+        // The fonts of the column's style and of its conditional formats.
+        let fonts: Vec<FontId> = match self.formats.get(col) {
+            Some(f) => std::iter::once(&f.style).chain(f.conditions.iter().map(|c| &c.style)).map(|s| cell_font(ui.ctx(), s, &body).0).collect(),
+            None => vec![body],
+        };
+        let flag_base: usize = self.formats.iter().take(col).map(|f| f.conditions.len()).sum();
+        let limit = options.symbol_limit.clamp(1, MAX_CELL_CHARS);
+        // Adding up the widths of the characters is fast enough for all
+        // loaded rows; only the widest line is laid out.
+        let mut widest = (0.0, String::new(), 0);
+        ui.ctx().fonts_mut(|f| {
+            for (chunk, rows) in &self.cache {
+                for (i, row) in rows.iter().enumerate() {
+                    let Some(value) = row.values.get(col) else { continue };
+                    let font = (1..fonts.len()).find(|k| row.flags.get(flag_base + k - 1).copied().unwrap_or(false)).unwrap_or(0);
+                    let multi_line = self.row_heights.contains_key(&(chunk * self.chunk_size + i));
+                    for line in shown_text(value, &options.null_text, limit, multi_line).lines() {
+                        let width: f32 = line.chars().map(|c| f.glyph_width(&fonts[font], c)).sum();
+                        if width > widest.0 {
+                            widest = (width, line.to_owned(), font);
+                        }
+                    }
+                }
+            }
+        });
+        let (width, text, font) = widest;
+        let value = measure(text, fonts[font].clone()).max(width);
+        (title.max(value) + pad).clamp(MIN_COLUMN_WIDTH, MAX_FITTED_WIDTH)
+    }
+
     /// Paste the clipboard at the selection, as chosen in the context menu.
     /// The windowing layer reads the clipboard and sends its text as a
     /// paste event in a later frame (see `take_requested_paste`).
@@ -1137,7 +1182,7 @@ impl DataGrid {
             // Remembered widths win over fitted ones.
             for (w, saved) in widths.iter_mut().zip(&self.saved_widths) {
                 if *saved > 0.0 {
-                    *w = saved.clamp(MIN_COLUMN_WIDTH / 2.0, 2000.0);
+                    *w = saved.clamp(MIN_COLUMN_WIDTH / 2.0, MAX_FITTED_WIDTH);
                 }
             }
             self.fitted_widths = Some((numbers, widths));
@@ -1196,7 +1241,12 @@ impl DataGrid {
             adjust_rows: self.adjust_rows,
             out: Interactions::default(),
         };
-        let layout = TableLayout { number_width, widths: &widths, max_height: available_height - header_height, scroll_to };
+        let fit_column = self.fit_column.take();
+        if fit_column.is_some() {
+            // The new width is drawn one frame later.
+            ui.ctx().request_repaint();
+        }
+        let layout = TableLayout { fit_column, number_width, widths: &widths, max_height: available_height - header_height, scroll_to };
         let (frozen_cols, rest) = vis.split_at(frozen);
         let mut frozen_out = None;
         let main_out = if frozen_cols.is_empty() {
@@ -1250,6 +1300,7 @@ impl DataGrid {
             hide_columns,
             select_column,
             widths,
+            fit_column,
             toggle_adjust_rows,
             show_all_columns,
             filters_changed,
@@ -1310,6 +1361,10 @@ impl DataGrid {
             if let Some(slot) = self.column_widths.get_mut(c) {
                 *slot = w;
             }
+        }
+        if let Some(c) = fit_column {
+            self.fit_column = Some((c, self.fitted_width(ui, c, options)));
+            ui.ctx().request_repaint();
         }
         if toggle_adjust_rows {
             self.adjust_rows = !self.adjust_rows;
@@ -1461,6 +1516,8 @@ struct Interactions {
     select_column: Option<usize>,
     /// (column, drawn width) of the header cells.
     widths: Vec<(usize, f32)>,
+    /// The column whose right border was double-clicked.
+    fit_column: Option<usize>,
     /// Adjust rows to contents: the rows; reset all heights with `None`.
     toggle_adjust_rows: bool,
     show_all_columns: bool,
@@ -1490,6 +1547,8 @@ struct TableLayout<'a> {
     widths: &'a [f32],
     max_height: f32,
     scroll_to: Option<usize>,
+    /// A column that gets this width now.
+    fit_column: Option<(usize, f32)>,
 }
 
 /// Everything needed to draw (a part of) the grid in one frame.
@@ -1545,6 +1604,16 @@ impl DrawCtx<'_> {
         if self.out.visible == (0, 0) && self.out.clicked_cell.is_none() {
             self.out.visible = (usize::MAX, 0);
         }
+        // The borders between the columns are widgets of the table. (Its own
+        // handling of double-clicks looks for them under another id, and
+        // would only fit the rows on screen.)
+        let borders = ui.scope_id().with(egui::IdSalt::new((id, self.salt))).with("resize_column");
+        let first = if numbers { 1 + usize::from(self.show_rowid) } else { 0 };
+        for (k, &i) in cols.iter().enumerate() {
+            if ui.ctx().read_response(borders.with(first + k)).is_some_and(|r| r.double_clicked()) {
+                self.out.fit_column = Some(i);
+            }
+        }
         let mut builder = TableBuilder::new(ui)
             .id_salt((id, self.salt))
             .striped(true)
@@ -1567,7 +1636,11 @@ impl DrawCtx<'_> {
         }
         for &i in cols {
             let width = layout.widths.get(i).copied().unwrap_or(120.0);
-            builder = builder.column(Column::initial(width).at_least(30.0).clip(true).resizable(true));
+            let column = Column::initial(width).clip(true).resizable(true);
+            builder = builder.column(match layout.fit_column {
+                Some((c, w)) if c == i => column.range(w..=w),
+                _ => column.at_least(30.0),
+            });
         }
         if let Some(r) = layout.scroll_to {
             builder = builder.scroll_to_row(r, None);
@@ -2121,12 +2194,9 @@ pub(super) fn clearable(ui: &mut egui::Ui, text: &mut String, clear_tip: &str, c
     (edit, cleared)
 }
 
-/// Draw a cell value with its style. `pref_fg` is the text colour of the
-/// preferences for this kind of value; `limit` the most characters shown.
-/// Values in taller rows (`multi_line`) show all their lines, which `wrap`
-/// breaks at the column width.
-#[allow(clippy::too_many_arguments)]
-fn draw_value(ui: &mut egui::Ui, value: &Value, null_text: &str, style: Option<&CellStyle>, selected: bool, pref_fg: Option<Color32>, sel_fg: Color32, limit: usize, multi_line: bool, wrap: bool) {
+/// The text of a value as the grid shows it: at most `limit` characters,
+/// and only the first line unless the row is taller (`multi_line`).
+fn shown_text(value: &Value, null_text: &str, limit: usize, multi_line: bool) -> String {
     let mut text = visible_controls(&value_display(value, null_text));
     if !multi_line && let Some(pos) = text.find('\n') {
         text.truncate(pos);
@@ -2135,20 +2205,42 @@ fn draw_value(ui: &mut egui::Ui, value: &Value, null_text: &str, style: Option<&
     if text.chars().count() > limit {
         text = text.chars().take(limit).collect::<String>() + "…";
     }
-    let mut rich = RichText::new(text);
-    if let Some(size) = style.and_then(|s| s.font_size) {
-        rich = rich.size(super::format::cell_text_size(size));
+    text
+}
+
+/// The font of a cell with this style, where `body` is the normal one, and
+/// whether bold text has to be drawn without a bold face.
+fn cell_font(ctx: &egui::Context, style: &CellStyle, body: &FontId) -> (FontId, bool) {
+    let mut font = body.clone();
+    if let Some(size) = style.font_size {
+        font.size = super::format::cell_text_size(size);
     }
     // An installed family with a bold face draws bold text with it.
-    let mut bold = style.is_some_and(|s| s.bold);
-    if let Some(name) = style.and_then(|s| s.font_family.as_deref()) {
-        match bold.then(|| super::fonts::bold_family(ui.ctx(), name)).flatten() {
+    let mut bold = style.bold;
+    if let Some(name) = style.font_family.as_deref() {
+        match bold.then(|| super::fonts::bold_family(ctx, name)).flatten() {
             Some(family) => {
-                rich = rich.family(family);
+                font.family = family;
                 bold = false;
             }
-            None => rich = rich.family(super::fonts::family(ui.ctx(), name, false)),
+            None => font.family = super::fonts::family(ctx, name, false),
         }
+    }
+    (font, bold)
+}
+
+/// Draw a cell value with its style. `pref_fg` is the text colour of the
+/// preferences for this kind of value; `limit` the most characters shown.
+/// Values in taller rows (`multi_line`) show all their lines, which `wrap`
+/// breaks at the column width.
+#[allow(clippy::too_many_arguments)]
+fn draw_value(ui: &mut egui::Ui, value: &Value, null_text: &str, style: Option<&CellStyle>, selected: bool, pref_fg: Option<Color32>, sel_fg: Color32, limit: usize, multi_line: bool, wrap: bool) {
+    let mut rich = RichText::new(shown_text(value, null_text, limit, multi_line));
+    let mut bold = false;
+    if let Some(style) = style {
+        let (font, draw_bold) = cell_font(ui.ctx(), style, &egui::TextStyle::Body.resolve(ui.style()));
+        rich = rich.font(font);
+        bold = draw_bold;
     }
     let fg = style.and_then(|s| s.fg).or(pref_fg);
     if matches!(value, Value::Null) || crate::sql::is_binary(value) {

@@ -274,8 +274,8 @@ pt: Grave ou reverta as alterações pendentes antes de compactar o banco de dad
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-pt: Não encontrado nas próximas {limit} células
+en: Not found in the first {limit} rows
+pt: Não encontrado nas primeiras {limit} linhas
 
 en: Not found
 pt: Não encontrado
@@ -286,8 +286,20 @@ pt: Substituir
 en: Replace All
 pt: Substituir tudo
 
-en: {n} replaced (stopped after {max} cells)
-pt: {n} substituído(s) (parou após {max} células)
+en: {n} replaced in the first {limit} rows
+pt: {n} substituídos nas primeiras {limit} linhas
+
+en: Searching…
+pt: Pesquisando…
+
+en: {done} of {total} cells searched
+pt: {done} de {total} células pesquisadas
+
+en: Stop searching
+pt: Parar a pesquisa
+
+en: Search stopped
+pt: Pesquisa interrompida
 
 en: {n} replaced
 pt: {n} substituído(s)

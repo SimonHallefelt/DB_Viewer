@@ -274,8 +274,8 @@ es: Escriba o revierta los cambios pendientes antes de compactar la base de dato
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-es: No encontrado en las siguientes {limit} celdas
+en: Not found in the first {limit} rows
+es: No se encontró en las primeras {limit} filas
 
 en: Not found
 es: No encontrado
@@ -286,8 +286,20 @@ es: Reemplazar
 en: Replace All
 es: Reemplazar todo
 
-en: {n} replaced (stopped after {max} cells)
-es: {n} reemplazado(s) (detenido tras {max} celdas)
+en: {n} replaced in the first {limit} rows
+es: {n} reemplazados en las primeras {limit} filas
+
+en: Searching…
+es: Buscando…
+
+en: {done} of {total} cells searched
+es: {done} de {total} celdas examinadas
+
+en: Stop searching
+es: Detener la búsqueda
+
+en: Search stopped
+es: Búsqueda detenida
 
 en: {n} replaced
 es: {n} reemplazado(s)

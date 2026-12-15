@@ -274,8 +274,8 @@ ru: Запишите или отмените ожидающие изменени
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-ru: Не найдено в следующих {limit} ячейках
+en: Not found in the first {limit} rows
+ru: Не найдено в первых {limit} строках
 
 en: Not found
 ru: Не найдено
@@ -286,8 +286,20 @@ ru: Заменить
 en: Replace All
 ru: Заменить все
 
-en: {n} replaced (stopped after {max} cells)
-ru: Заменено: {n} (остановлено после {max} ячеек)
+en: {n} replaced in the first {limit} rows
+ru: Заменено в первых {limit} строках: {n}
+
+en: Searching…
+ru: Поиск…
+
+en: {done} of {total} cells searched
+ru: Просмотрено ячеек: {done} из {total}
+
+en: Stop searching
+ru: Остановить поиск
+
+en: Search stopped
+ru: Поиск остановлен
 
 en: {n} replaced
 ru: Заменено: {n}

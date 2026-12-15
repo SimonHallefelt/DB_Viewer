@@ -274,8 +274,8 @@ tr: Veritabanını sıkıştırmadan önce bekleyen değişiklikleri yazın veya
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-tr: Sonraki {limit} hücrede bulunamadı
+en: Not found in the first {limit} rows
+tr: İlk {limit} satırda bulunamadı
 
 en: Not found
 tr: Bulunamadı
@@ -286,8 +286,20 @@ tr: Değiştir
 en: Replace All
 tr: Tümünü değiştir
 
-en: {n} replaced (stopped after {max} cells)
-tr: {n} değiştirildi ({max} hücreden sonra durduruldu)
+en: {n} replaced in the first {limit} rows
+tr: İlk {limit} satırda {n} değiştirildi
+
+en: Searching…
+tr: Aranıyor…
+
+en: {done} of {total} cells searched
+tr: {total} hücreden {done} tanesi arandı
+
+en: Stop searching
+tr: Aramayı durdur
+
+en: Search stopped
+tr: Arama durduruldu
 
 en: {n} replaced
 tr: {n} değiştirildi

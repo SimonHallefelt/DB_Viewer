@@ -1453,13 +1453,24 @@ impl Database {
     }
 
     pub fn fetch_rows(&self, query: &DataQuery, columns: &[String], offset: usize, limit: usize) -> DbResult<Vec<DataRow>> {
+        let mut out = Vec::new();
+        self.scan_rows(query, columns, offset, limit, |row| {
+            out.push(row);
+            true
+        })?;
+        Ok(out)
+    }
+
+    /// Read up to `limit` rows from `offset` on with a single statement and
+    /// pass each one to `each`, until that returns `false`.
+    pub fn scan_rows(&self, query: &DataQuery, columns: &[String], offset: usize, limit: usize, mut each: impl FnMut(DataRow) -> bool) -> DbResult<()> {
         if let DataSource::Static { rows, .. } = &query.source {
-            return Ok(rows
-                .iter()
-                .skip(offset)
-                .take(limit)
-                .map(|r| DataRow { key: Vec::new(), values: r.clone(), flags: Vec::new() })
-                .collect());
+            for r in rows.iter().skip(offset).take(limit) {
+                if !each(DataRow { key: Vec::new(), values: r.clone(), flags: Vec::new() }) {
+                    break;
+                }
+            }
+            return Ok(());
         }
         let (select_list, clause, mut params) = query.build(columns);
         let sql = format!("SELECT {select_list}{clause} LIMIT ? OFFSET ?");
@@ -1471,7 +1482,6 @@ impl Database {
         let col_count = stmt.column_count();
         let value_end = col_count.saturating_sub(flag_count);
         let mut rows = stmt.query(params_from_iter(params.iter()))?;
-        let mut out = Vec::new();
         while let Some(row) = rows.next()? {
             let mut key = Vec::with_capacity(key_count);
             let mut values = Vec::with_capacity(value_end.saturating_sub(key_count));
@@ -1495,9 +1505,11 @@ impl Database {
                     flags.push(v == Value::Integer(1))
                 }
             }
-            out.push(DataRow { key, values, flags });
+            if !each(DataRow { key, values, flags }) {
+                break;
+            }
         }
-        Ok(out)
+        Ok(())
     }
 
     /// The position of the row with this key among the rows of `query`

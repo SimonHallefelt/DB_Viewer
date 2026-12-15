@@ -274,8 +274,8 @@ fr: Veuillez écrire ou annuler les modifications en attente avant de compacter 
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-fr: Introuvable dans les {limit} cellules suivantes
+en: Not found in the first {limit} rows
+fr: Introuvable dans les {limit} premières lignes
 
 en: Not found
 fr: Introuvable
@@ -286,8 +286,20 @@ fr: Remplacer
 en: Replace All
 fr: Tout remplacer
 
-en: {n} replaced (stopped after {max} cells)
-fr: {n} remplacé(s) (arrêté après {max} cellules)
+en: {n} replaced in the first {limit} rows
+fr: {n} remplacés dans les {limit} premières lignes
+
+en: Searching…
+fr: Recherche en cours…
+
+en: {done} of {total} cells searched
+fr: {done} cellules sur {total} parcourues
+
+en: Stop searching
+fr: Arrêter la recherche
+
+en: Search stopped
+fr: Recherche arrêtée
 
 en: {n} replaced
 fr: {n} remplacé(s)

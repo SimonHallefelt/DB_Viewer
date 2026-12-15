@@ -274,8 +274,8 @@ sv: Skriv eller återställ väntande ändringar innan databasen komprimeras.
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-sv: Hittades inte i de följande {limit} cellerna
+en: Not found in the first {limit} rows
+sv: Hittades inte i de första {limit} raderna
 
 en: Not found
 sv: Hittades inte
@@ -286,8 +286,20 @@ sv: Ersätt
 en: Replace All
 sv: Ersätt alla
 
-en: {n} replaced (stopped after {max} cells)
-sv: {n} ersatta (avbröts efter {max} celler)
+en: {n} replaced in the first {limit} rows
+sv: {n} ersatta i de första {limit} raderna
+
+en: Searching…
+sv: Söker…
+
+en: {done} of {total} cells searched
+sv: {done} av {total} celler genomsökta
+
+en: Stop searching
+sv: Stoppa sökningen
+
+en: Search stopped
+sv: Sökningen stoppades
 
 en: {n} replaced
 sv: {n} ersatta

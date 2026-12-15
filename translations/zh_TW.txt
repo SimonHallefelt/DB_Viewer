@@ -274,8 +274,8 @@ zh_TW: 壓縮資料庫前請先寫入或還原待處理的變更。
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-zh_TW: 在接下來的 {limit} 個儲存格中找不到
+en: Not found in the first {limit} rows
+zh_TW: 在前 {limit} 列中找不到
 
 en: Not found
 zh_TW: 找不到
@@ -286,8 +286,20 @@ zh_TW: 取代
 en: Replace All
 zh_TW: 全部取代
 
-en: {n} replaced (stopped after {max} cells)
-zh_TW: 已取代 {n} 處（在 {max} 個儲存格後停止）
+en: {n} replaced in the first {limit} rows
+zh_TW: 已在前 {limit} 列中取代 {n} 處
+
+en: Searching…
+zh_TW: 正在搜尋…
+
+en: {done} of {total} cells searched
+zh_TW: 已搜尋 {done} / {total} 個儲存格
+
+en: Stop searching
+zh_TW: 停止搜尋
+
+en: Search stopped
+zh_TW: 搜尋已停止
 
 en: {n} replaced
 zh_TW: 已取代 {n} 處

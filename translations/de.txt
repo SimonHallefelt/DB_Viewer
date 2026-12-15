@@ -274,8 +274,8 @@ de: Bitte vor dem Komprimieren die ausstehenden Änderungen schreiben oder verwe
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-de: In den nächsten {limit} Zellen nicht gefunden
+en: Not found in the first {limit} rows
+de: In den ersten {limit} Zeilen nicht gefunden
 
 en: Not found
 de: Nicht gefunden
@@ -286,8 +286,20 @@ de: Ersetzen
 en: Replace All
 de: Alle ersetzen
 
-en: {n} replaced (stopped after {max} cells)
-de: {n} ersetzt (nach {max} Zellen angehalten)
+en: {n} replaced in the first {limit} rows
+de: {n} in den ersten {limit} Zeilen ersetzt
+
+en: Searching…
+de: Suche läuft…
+
+en: {done} of {total} cells searched
+de: {done} von {total} Zellen durchsucht
+
+en: Stop searching
+de: Suche anhalten
+
+en: Search stopped
+de: Suche angehalten
 
 en: {n} replaced
 de: {n} ersetzt

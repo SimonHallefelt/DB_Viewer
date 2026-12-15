@@ -5,8 +5,18 @@ All notable changes to DB Viewer are listed here. The version numbers follow
 
 ## Unreleased
 
+### Added
+
+- A search in Browse Data that takes longer shows how many cells were
+  searched, and can be stopped.
+- Ctrl++ and Ctrl+- zoom in and out, and the zoom factor is remembered.
+
 ### Fixed
 
+- Find and Replace all in Browse Data search the whole table; they stopped
+  after 1,000,000 cells.
+- Double-clicking the right border of a column fits the column to its
+  widest loaded value.
 - Browse Data shows the first table of a new database: after creating a
   new database and its first table, the table is selected when you switch
   to Browse Data.
@@ -23,6 +33,9 @@ All notable changes to DB Viewer are listed here. The version numbers follow
 
 ### Changed
 
+- Zoom goes from 30 % to 500 % (before: 50 % to 300 %).
+- The list of tables in Browse Data is 50 % taller when there are many
+  tables.
 - The release builds are written to `target/distribution-release-builds`
   (before: `target/dist`).
 

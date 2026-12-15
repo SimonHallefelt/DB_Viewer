@@ -274,8 +274,8 @@ uk: Запишіть або скасуйте очікувані зміни пе�
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-uk: Не знайдено в наступних {limit} комірках
+en: Not found in the first {limit} rows
+uk: Не знайдено в перших {limit} рядках
 
 en: Not found
 uk: Не знайдено
@@ -286,8 +286,20 @@ uk: Замінити
 en: Replace All
 uk: Замінити все
 
-en: {n} replaced (stopped after {max} cells)
-uk: Замінено: {n} (зупинено після {max} комірок)
+en: {n} replaced in the first {limit} rows
+uk: Замінено в перших {limit} рядках: {n}
+
+en: Searching…
+uk: Пошук…
+
+en: {done} of {total} cells searched
+uk: Переглянуто комірок: {done} з {total}
+
+en: Stop searching
+uk: Зупинити пошук
+
+en: Search stopped
+uk: Пошук зупинено
 
 en: {n} replaced
 uk: Замінено: {n}

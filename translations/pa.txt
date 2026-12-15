@@ -274,8 +274,8 @@ pa: ਕਿਰਪਾ ਕਰਕੇ ਡਾਟਾਬੇਸ ਨੂੰ ਸੰਖੇਪ
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the next {limit} cells
-pa: ਅਗਲੇ {limit} ਸੈੱਲਾਂ ਵਿੱਚ ਨਹੀਂ ਲੱਭਿਆ
+en: Not found in the first {limit} rows
+pa: ਪਹਿਲੀਆਂ {limit} ਕਤਾਰਾਂ ਵਿੱਚ ਨਹੀਂ ਲੱਭਿਆ
 
 en: Not found
 pa: ਨਹੀਂ ਲੱਭਿਆ
@@ -286,8 +286,20 @@ pa: ਬਦਲੋ
 en: Replace All
 pa: ਸਭ ਬਦਲੋ
 
-en: {n} replaced (stopped after {max} cells)
-pa: {n} ਬਦਲੇ ਗਏ ({max} ਸੈੱਲਾਂ ਤੋਂ ਬਾਅਦ ਰੁਕਿਆ)
+en: {n} replaced in the first {limit} rows
+pa: ਪਹਿਲੀਆਂ {limit} ਕਤਾਰਾਂ ਵਿੱਚ {n} ਬਦਲੇ ਗਏ
+
+en: Searching…
+pa: ਖੋਜ ਜਾਰੀ ਹੈ…
+
+en: {done} of {total} cells searched
+pa: {total} ਵਿੱਚੋਂ {done} ਸੈੱਲ ਖੋਜੇ ਗਏ
+
+en: Stop searching
+pa: ਖੋਜ ਰੋਕੋ
+
+en: Search stopped
+pa: ਖੋਜ ਰੋਕੀ ਗਈ
 
 en: {n} replaced
 pa: {n} ਬਦਲੇ ਗਏ
