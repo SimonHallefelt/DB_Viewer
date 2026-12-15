@@ -152,7 +152,7 @@ Later on 2026-11-29 and on 2026-11-29:
 - "Collation needed! Proceed?" asks before creating unknown collations
 - Edit Table: Available / Selected lists for constraint columns
 - Toolbar styles per area, text under the icon
-- Row count in the background (">= n"), rows limit ("clipped at n rows")
+- Row count in the background (">= n")
 - Import CSV and Set Encoding: 36 encodings (encoding_rs)
 - Edit Database Cell: Open with, Apply Saved Data, Open in application
 - Display format: SpatiaLite geometry as an SVG picture (without the extension)

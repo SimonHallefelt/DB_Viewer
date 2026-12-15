@@ -274,9 +274,6 @@ uk: Запишіть або скасуйте очікувані зміни пе�
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-uk: Не знайдено в перших {limit} рядках
-
 en: Not found
 uk: Не знайдено
 
@@ -285,9 +282,6 @@ uk: Замінити
 
 en: Replace All
 uk: Замінити все
-
-en: {n} replaced in the first {limit} rows
-uk: Замінено в перших {limit} рядках: {n}
 
 en: Searching…
 uk: Пошук…
@@ -3157,9 +3151,6 @@ uk: підрахунок рядків…
 
 en: {first} – {last} of ≥ {total}
 uk: {first} – {last} з ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-uk: {first} – {last} з {total} (обмежено {limit} рядками)
 
 # --- Edit Database Cell: open with ---
 

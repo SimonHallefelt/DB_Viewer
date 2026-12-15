@@ -274,9 +274,6 @@ pl: Zapisz lub wycofaj oczekujące zmiany przed kompaktowaniem bazy danych.
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-pl: Nie znaleziono w pierwszych {limit} wierszach
-
 en: Not found
 pl: Nie znaleziono
 
@@ -285,9 +282,6 @@ pl: Zamień
 
 en: Replace All
 pl: Zamień wszystko
-
-en: {n} replaced in the first {limit} rows
-pl: Zastąpiono {n} w pierwszych {limit} wierszach
 
 en: Searching…
 pl: Wyszukiwanie…
@@ -3157,9 +3151,6 @@ pl: liczenie wierszy…
 
 en: {first} – {last} of ≥ {total}
 pl: {first} – {last} z ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-pl: {first} – {last} z {total} (ograniczono do {limit} wierszy)
 
 # --- Edit Database Cell: open with ---
 

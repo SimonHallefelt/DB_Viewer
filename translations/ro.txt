@@ -274,9 +274,6 @@ ro: Scrieți sau anulați modificările în așteptare înainte de compactarea b
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-ro: Nu s-a găsit în primele {limit} rânduri
-
 en: Not found
 ro: Negăsit
 
@@ -285,9 +282,6 @@ ro: Înlocuiește
 
 en: Replace All
 ro: Înlocuiește tot
-
-en: {n} replaced in the first {limit} rows
-ro: {n} înlocuite în primele {limit} rânduri
 
 en: Searching…
 ro: Se caută…
@@ -3157,9 +3151,6 @@ ro: se numără rândurile…
 
 en: {first} – {last} of ≥ {total}
 ro: {first} – {last} din ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-ro: {first} – {last} din {total} (limitat la {limit} rânduri)
 
 # --- Edit Database Cell: open with ---
 

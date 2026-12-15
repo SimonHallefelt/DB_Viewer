@@ -274,9 +274,6 @@ pa: ਕਿਰਪਾ ਕਰਕੇ ਡਾਟਾਬੇਸ ਨੂੰ ਸੰਖੇਪ
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-pa: ਪਹਿਲੀਆਂ {limit} ਕਤਾਰਾਂ ਵਿੱਚ ਨਹੀਂ ਲੱਭਿਆ
-
 en: Not found
 pa: ਨਹੀਂ ਲੱਭਿਆ
 
@@ -285,9 +282,6 @@ pa: ਬਦਲੋ
 
 en: Replace All
 pa: ਸਭ ਬਦਲੋ
-
-en: {n} replaced in the first {limit} rows
-pa: ਪਹਿਲੀਆਂ {limit} ਕਤਾਰਾਂ ਵਿੱਚ {n} ਬਦਲੇ ਗਏ
 
 en: Searching…
 pa: ਖੋਜ ਜਾਰੀ ਹੈ…
@@ -3157,9 +3151,6 @@ pa: ਕਤਾਰਾਂ ਦੀ ਗਿਣਤੀ ਨਿਰਧਾਰਤ ਕੀਤੀ
 
 en: {first} – {last} of ≥ {total}
 pa: {first} – {last} / ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-pa: {first} – {last} / {total} ({limit} ਕਤਾਰਾਂ 'ਤੇ ਕੱਟਿਆ ਗਿਆ)
 
 # --- Edit Database Cell: open with ---
 

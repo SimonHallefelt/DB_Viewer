@@ -274,9 +274,6 @@ zh: 压缩数据库前请先写入或撤销待处理的更改。
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-zh: 在前 {limit} 行中未找到
-
 en: Not found
 zh: 未找到
 
@@ -285,9 +282,6 @@ zh: 替换
 
 en: Replace All
 zh: 全部替换
-
-en: {n} replaced in the first {limit} rows
-zh: 已在前 {limit} 行中替换 {n} 处
 
 en: Searching…
 zh: 正在搜索…
@@ -3157,9 +3151,6 @@ zh: 正在统计行数…
 
 en: {first} – {last} of ≥ {total}
 zh: {first} – {last} / ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-zh: {first} – {last} / {total}（限制为 {limit} 行）
 
 # --- Edit Database Cell: open with ---
 

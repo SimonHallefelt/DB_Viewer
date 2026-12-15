@@ -274,9 +274,6 @@ pt: Grave ou reverta as alterações pendentes antes de compactar o banco de dad
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-pt: Não encontrado nas primeiras {limit} linhas
-
 en: Not found
 pt: Não encontrado
 
@@ -285,9 +282,6 @@ pt: Substituir
 
 en: Replace All
 pt: Substituir tudo
-
-en: {n} replaced in the first {limit} rows
-pt: {n} substituídos nas primeiras {limit} linhas
 
 en: Searching…
 pt: Pesquisando…
@@ -3157,9 +3151,6 @@ pt: contando as linhas…
 
 en: {first} – {last} of ≥ {total}
 pt: {first} – {last} de ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-pt: {first} – {last} de {total} (limitado a {limit} linhas)
 
 # --- Edit Database Cell: open with ---
 

@@ -274,9 +274,6 @@ cs: Před zhuštěním databáze zapište nebo vraťte čekající změny.
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-cs: Nenalezeno v prvních {limit} řádcích
-
 en: Not found
 cs: Nenalezeno
 
@@ -285,9 +282,6 @@ cs: Nahradit
 
 en: Replace All
 cs: Nahradit vše
-
-en: {n} replaced in the first {limit} rows
-cs: {n} nahrazeno v prvních {limit} řádcích
 
 en: Searching…
 cs: Hledání…
@@ -3157,9 +3151,6 @@ cs: zjišťování počtu řádků…
 
 en: {first} – {last} of ≥ {total}
 cs: {first} – {last} z ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-cs: {first} – {last} z {total} (omezeno na {limit} řádků)
 
 # --- Edit Database Cell: open with ---
 

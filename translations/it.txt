@@ -274,9 +274,6 @@ it: Scrivere o annullare le modifiche in sospeso prima di compattare il database
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-it: Non trovato nelle prime {limit} righe
-
 en: Not found
 it: Non trovato
 
@@ -285,9 +282,6 @@ it: Sostituisci
 
 en: Replace All
 it: Sostituisci tutto
-
-en: {n} replaced in the first {limit} rows
-it: {n} sostituiti nelle prime {limit} righe
 
 en: Searching…
 it: Ricerca in corso…
@@ -3157,9 +3151,6 @@ it: conteggio delle righe…
 
 en: {first} – {last} of ≥ {total}
 it: {first} – {last} di ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-it: {first} – {last} di {total} (limitato a {limit} righe)
 
 # --- Edit Database Cell: open with ---
 

@@ -12,7 +12,7 @@ use crate::sql::{quote_ident, value_display, value_to_sql_literal, value_to_text
 use eframe::egui::{self, Color32, FontId, Key, RichText, Sense, TextEdit};
 use egui_extras::{Column, TableBuilder};
 use rusqlite::types::Value;
-use std::collections::{BTreeSet, HashMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 /// Characters drawn per cell at most, whatever the symbol limit is (a
 /// cell is one line, so more would only cost time).
@@ -38,13 +38,11 @@ pub struct GridOptions {
     pub filter_delay_ms: u64,
     /// Wrap long values in rows with adjusted heights.
     pub word_wrap: bool,
-    /// Most rows shown.
-    pub rows_limit: usize,
 }
 
 impl Default for GridOptions {
     fn default() -> Self {
-        GridOptions { null_text: "NULL".into(), colors: Default::default(), symbol_limit: 5000, show_images: false, font_size: 0.0, font_family: String::new(), filter_delay_ms: 0, word_wrap: true, rows_limit: DEFAULT_ROWS_LIMIT }
+        GridOptions { null_text: "NULL".into(), colors: Default::default(), symbol_limit: 5000, show_images: false, font_size: 0.0, font_family: String::new(), filter_delay_ms: 0, word_wrap: true }
     }
 }
 
@@ -60,7 +58,6 @@ impl GridOptions {
             font_family: settings.data_font.clone(),
             filter_delay_ms: settings.filter_delay_ms,
             word_wrap: settings.cell_word_wrap,
-            rows_limit: settings.rows_limit,
         }
     }
 
@@ -75,6 +72,20 @@ fn rgb(c: Option<[u8; 3]>) -> Option<Color32> {
 }
 /// Number of cached chunks kept before the cache is cleared.
 const MAX_CACHED_CHUNKS: usize = 64;
+
+/// Most rows laid out at once. Positions on screen are 32-bit floating-point
+/// numbers, which get too coarse further down, so the grid lays out a part of
+/// a larger table and moves it along when the user scrolls to within
+/// `WINDOW_MARGIN` rows of its ends.
+const WINDOW_ROWS: usize = 50_000;
+const WINDOW_MARGIN: usize = 5_000;
+
+/// The distance of the rows of a large table whose rowids are looked up in
+/// the background.
+const INDEX_STEP: usize = 50_000;
+
+/// The width of the scroll bar of a grid with more than `WINDOW_ROWS` rows.
+const SCROLL_BAR_WIDTH: f32 = 12.0;
 
 /// Something the user did in the grid that the owner has to handle.
 #[derive(Debug, Clone)]
@@ -332,10 +343,19 @@ pub struct DataGrid {
     /// How far the number of rows is known ("determining row
     /// count…", ">= n").
     pub row_count: RowCount,
-    /// The number of rows of the query; `total_rows` is at most
-    /// `rows_limit` of them.
-    pub real_total: usize,
-    pub rows_limit: usize,
+    /// Positions and rowids of rows read before, and of every
+    /// `INDEX_STEP`-th row of a large table: rows far down are found from the
+    /// nearest of them (see `fetch_chunk`).
+    known_rows: BTreeMap<usize, i64>,
+    /// The rows that are laid out, when there are more than `WINDOW_ROWS`:
+    /// the first one. `v_offset` counts from there.
+    window: usize,
+    /// The height of the rows on screen in the last frame.
+    view_height: f32,
+    /// The height of a row that is not taller, without the space below it.
+    base_height: f32,
+    /// The number of digits that fit the column of the row numbers.
+    number_digits: usize,
     /// The row count running on another connection.
     pending_count: Option<PendingCount>,
 }
@@ -351,22 +371,28 @@ pub enum RowCount {
 /// A row count on a read-only connection of its own, so that a large table
 /// can be browsed while it is counted.
 struct PendingCount {
-    rx: std::sync::mpsc::Receiver<DbResult<usize>>,
+    rx: std::sync::mpsc::Receiver<Counted>,
+    stop: std::sync::Arc<std::sync::atomic::AtomicBool>,
     interrupt: std::sync::Arc<std::sync::Mutex<Option<rusqlite::InterruptHandle>>>,
+}
+
+/// What the connection that counts the rows finds.
+enum Counted {
+    Rows(DbResult<usize>),
+    /// Positions and rowids of some rows of a large table.
+    Index(Vec<(usize, i64)>),
 }
 
 impl Drop for PendingCount {
     /// A count that is no longer needed is stopped (it would also keep a
     /// read lock that delays writing the changes).
     fn drop(&mut self) {
+        self.stop.store(true, std::sync::atomic::Ordering::Relaxed);
         if let Ok(Some(handle)) = self.interrupt.lock().as_deref() {
             handle.interrupt();
         }
     }
 }
-
-/// The default of `rows_limit`.
-pub const DEFAULT_ROWS_LIMIT: usize = 10_000_000;
 
 impl DataGrid {
     pub fn new(db: &Database, query: DataQuery, chunk_size: usize, show_filters: bool) -> DbResult<Self> {
@@ -378,9 +404,7 @@ impl DataGrid {
 
     /// The number of rows is known.
     pub(super) fn set_total(&mut self, n: usize) {
-        self.pending_count = None;
-        self.real_total = n;
-        self.total_rows = n.min(self.rows_limit.max(1));
+        self.total_rows = n;
         self.row_count = RowCount::Complete;
     }
 
@@ -389,6 +413,7 @@ impl DataGrid {
     /// can be browsed (a file database without unwritten changes), or here.
     fn start_count(&mut self, db: &Database) -> DbResult<()> {
         self.pending_count = None;
+        self.known_rows.clear();
         if let DataSource::Static { rows, .. } = &self.query.source {
             let n = rows.len();
             self.set_total(n);
@@ -409,19 +434,29 @@ impl DataGrid {
         }
         let (tx, rx) = std::sync::mpsc::channel();
         let interrupt = std::sync::Arc::new(std::sync::Mutex::new(None));
+        let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let stopped = stop.clone();
         let (path, query, columns, handle) = (db.path().to_path_buf(), self.query.clone(), self.columns.clone(), interrupt.clone());
         std::thread::spawn(move || {
-            let result = Database::open(&path, true).and_then(|counter| {
-                if let Ok(mut h) = handle.lock() {
-                    *h = Some(counter.connection().get_interrupt_handle());
+            let counter = match Database::open(&path, true) {
+                Ok(counter) => counter,
+                Err(e) => {
+                    let _ = tx.send(Counted::Rows(Err(e)));
+                    return;
                 }
-                counter.count_rows(&query, &columns)
-            });
-            let _ = tx.send(result);
+            };
+            if let Ok(mut h) = handle.lock() {
+                *h = Some(counter.connection().get_interrupt_handle());
+            }
+            let result = counter.count_rows(&query, &columns);
+            let large = result.as_ref().is_ok_and(|n| *n > INDEX_STEP);
+            let _ = tx.send(Counted::Rows(result));
+            if large && query.is_rowid_order() && let Ok(index) = counter.rowid_index(&query, INDEX_STEP, &stopped) {
+                let _ = tx.send(Counted::Index(index));
+            }
         });
-        self.pending_count = Some(PendingCount { rx, interrupt });
+        self.pending_count = Some(PendingCount { rx, stop, interrupt });
         self.total_rows = loaded;
-        self.real_total = loaded;
         self.row_count = RowCount::Partial;
         Ok(())
     }
@@ -436,10 +471,23 @@ impl DataGrid {
             return;
         };
         match pending.rx.try_recv() {
-            Ok(Ok(n)) => self.set_total(n),
-            Ok(Err(_)) | Err(std::sync::mpsc::TryRecvError::Disconnected) => self.complete_count(db),
+            Ok(Counted::Rows(Ok(n))) => {
+                // The index may follow.
+                if self.row_count != RowCount::Complete {
+                    self.set_total(n);
+                }
+                ctx.request_repaint_after(std::time::Duration::from_millis(100));
+            }
+            Ok(Counted::Index(index)) => {
+                self.known_rows.extend(index);
+                self.pending_count = None;
+            }
+            Ok(Counted::Rows(Err(_))) | Err(std::sync::mpsc::TryRecvError::Disconnected) => {
+                self.pending_count = None;
+                self.complete_count(db);
+            }
             Err(std::sync::mpsc::TryRecvError::Empty) => {
-                if self.visible_rows.1 + 1 >= self.total_rows {
+                if self.row_count != RowCount::Complete && self.visible_rows.1 + 1 >= self.total_rows {
                     let chunk = self.total_rows / self.chunk_size;
                     let more = db.fetch_rows(&self.query, &self.columns, chunk * self.chunk_size, self.chunk_size).map(|r| r.len()).unwrap_or(0);
                     if more < self.chunk_size {
@@ -447,7 +495,6 @@ impl DataGrid {
                         return;
                     }
                     self.total_rows = (chunk + 1) * self.chunk_size;
-                    self.real_total = self.total_rows;
                 }
                 ctx.request_repaint_after(std::time::Duration::from_millis(100));
             }
@@ -520,8 +567,11 @@ impl DataGrid {
             filter_due: None,
             images: HashMap::new(),
             row_count: RowCount::Complete,
-            real_total: total_rows,
-            rows_limit: DEFAULT_ROWS_LIMIT,
+            known_rows: BTreeMap::new(),
+            window: 0,
+            view_height: 0.0,
+            base_height: 0.0,
+            number_digits: 0,
             pending_count: None,
         };
         grid.hidden = vec![false; grid.columns.len()];
@@ -560,14 +610,48 @@ impl DataGrid {
         self.query.is_editable()
     }
 
-    fn ensure_chunk(cache: &mut HashMap<usize, Vec<DataRow>>, db: &Database, query: &DataQuery, columns: &[String], chunk_size: usize, chunk: usize) -> Option<String> {
+    /// Read rows from `offset` on. SQLite has to step over all rows before
+    /// them, so in a table shown in its stored order the steps are counted
+    /// from the nearest row whose rowid is known, or from the end (`total`).
+    fn fetch_chunk(known_rows: &mut BTreeMap<usize, i64>, total: Option<usize>, db: &Database, query: &DataQuery, columns: &[String], offset: usize, limit: usize) -> DbResult<Vec<DataRow>> {
+        if !query.is_rowid_order() {
+            return db.fetch_rows(query, columns, offset, limit);
+        }
+        let limit = total.map_or(limit, |t| limit.min(t.saturating_sub(offset)));
+        let before = known_rows.range(..=offset).next_back().map(|(&n, &rowid)| (n, rowid));
+        let end = offset + limit;
+        let after = known_rows.range(end..).next().map(|(&n, &rowid)| (n, Some(rowid))).or(total.map(|t| (t, None)));
+        let skip = offset - before.map_or(0, |(n, _)| n);
+        let rows = match after {
+            Some((n, from)) if n - end < skip => db.fetch_rows_near(query, columns, from, true, n - end, limit)?,
+            _ => db.fetch_rows_near(query, columns, before.map(|(_, rowid)| rowid), false, skip, limit)?,
+        };
+        if let Some(Value::Integer(rowid)) = rows.first().and_then(|r| r.key.first()) {
+            known_rows.insert(offset, *rowid);
+        }
+        Ok(rows)
+    }
+
+    /// The background has finished counting and looking up rows.
+    #[cfg(test)]
+    pub(super) fn is_indexed(&self) -> bool {
+        self.pending_count.is_none() && self.row_count == RowCount::Complete
+    }
+
+    /// The number of rows, if it is known.
+    fn known_total(&self) -> Option<usize> {
+        (self.row_count == RowCount::Complete).then_some(self.total_rows)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn ensure_chunk(cache: &mut HashMap<usize, Vec<DataRow>>, known_rows: &mut BTreeMap<usize, i64>, total: Option<usize>, db: &Database, query: &DataQuery, columns: &[String], chunk_size: usize, chunk: usize) -> Option<String> {
         if cache.contains_key(&chunk) {
             return None;
         }
         if cache.len() >= MAX_CACHED_CHUNKS {
             cache.clear();
         }
-        match db.fetch_rows(query, columns, chunk * chunk_size, chunk_size) {
+        match Self::fetch_chunk(known_rows, total, db, query, columns, chunk * chunk_size, chunk_size) {
             Ok(rows) => {
                 cache.insert(chunk, rows);
                 None
@@ -582,7 +666,8 @@ impl DataGrid {
     /// Get a row, fetching it from the database if needed.
     pub fn row(&mut self, db: &Database, index: usize) -> Option<&DataRow> {
         let chunk = index / self.chunk_size;
-        if let Some(err) = Self::ensure_chunk(&mut self.cache, db, &self.query, &self.columns, self.chunk_size, chunk) {
+        let total = self.known_total();
+        if let Some(err) = Self::ensure_chunk(&mut self.cache, &mut self.known_rows, total, db, &self.query, &self.columns, self.chunk_size, chunk) {
             self.error = Some(err);
         }
         self.cache.get(&chunk)?.get(index % self.chunk_size)
@@ -1144,6 +1229,117 @@ impl DataGrid {
         }
     }
 
+    /// The height of the rows, which may be taller than `row_step`.
+    fn height_of(&self, rows: std::ops::Range<usize>, row_step: f32) -> f64 {
+        let base = f64::from(self.base_height);
+        let taller: f64 = self.row_heights.iter().filter(|(r, _)| rows.contains(r)).map(|(_, &h)| f64::from(h) - base).sum();
+        rows.len() as f64 * f64::from(row_step) + taller
+    }
+
+    /// Lay out the rows around `top` and scroll so that `above` points are
+    /// hidden above its upper edge.
+    fn set_window(&mut self, top: usize, above: f64, row_step: f32) {
+        // An even number, so that the stripes stay on the same rows.
+        let last = (self.total_rows.saturating_sub(WINDOW_ROWS) + 1) & !1;
+        self.window = (top.saturating_sub(WINDOW_ROWS / 2) & !1).min(last);
+        // Not beyond the last row: the scroll area would spring back, and
+        // frozen columns would follow it.
+        let end = (self.window + WINDOW_ROWS).min(self.total_rows);
+        let most = self.height_of(self.window..end, row_step) - f64::from(self.view_height);
+        self.v_offset = (self.height_of(self.window..top, row_step) + above).min(most).max(0.0) as f32;
+        self.sync_main = true;
+    }
+
+    /// The row at the upper edge of the view and how many points of it are
+    /// hidden.
+    fn top_row(&self, row_step: f32) -> (usize, f64) {
+        let step = f64::from(row_step);
+        let (mut row, mut above) = (self.window, f64::from(self.v_offset));
+        let mut taller: Vec<usize> = self.row_heights.keys().copied().filter(|r| *r >= self.window).collect();
+        taller.sort_unstable();
+        for r in taller {
+            let between = (r - row) as f64 * step;
+            if above < between {
+                break;
+            }
+            above -= between;
+            row = r;
+            let height = self.height_of(r..r + 1, row_step);
+            if above < height {
+                return (row, above);
+            }
+            above -= height;
+            row += 1;
+        }
+        let rows = (above / step).floor();
+        ((row + rows as usize).min(self.total_rows.saturating_sub(1)), above - rows * step)
+    }
+
+    /// Large tables: scroll the row `scroll_to` into view, and move the part
+    /// that is laid out when the view comes near its ends.
+    fn move_window(&mut self, scroll_to: Option<usize>, row_step: f32, view_height: f32) {
+        let rows = self.window..(self.window + WINDOW_ROWS).min(self.total_rows);
+        if let Some(r) = scroll_to.map(|r| r.min(self.total_rows - 1)) {
+            if !rows.contains(&r) {
+                // Far away: show it in the middle.
+                self.set_window(r, f64::from(row_step - view_height) / 2.0, row_step);
+                return;
+            }
+            let top = self.height_of(self.window..r, row_step);
+            let bottom = top + self.height_of(r..r + 1, row_step) - f64::from(view_height);
+            let offset = f64::from(self.v_offset).max(bottom).min(top);
+            if (offset - f64::from(self.v_offset)).abs() > 0.01 {
+                self.v_offset = offset as f32;
+                self.sync_main = true;
+            }
+            return;
+        }
+        let (top, above) = self.top_row(row_step);
+        let near_start = rows.start > 0 && top < rows.start + WINDOW_MARGIN;
+        let near_end = rows.end < self.total_rows && top + WINDOW_MARGIN > rows.end;
+        if near_start || near_end || rows.start >= self.total_rows {
+            self.set_window(top.min(self.total_rows - 1), above, row_step);
+        }
+    }
+
+    /// The scroll bar of a large table, for all its rows.
+    fn scroll_bar(&mut self, ui: &mut egui::Ui, track: egui::Rect, row_step: f32) {
+        if track.height() < 1.0 {
+            return;
+        }
+        let page = f64::from(track.height() / row_step);
+        let last_top = (self.total_rows as f64 - page).max(1.0);
+        let (row, above) = self.top_row(row_step);
+        let at_end = row as f64 + above / f64::from(row_step);
+        let handle_height = (track.height() * (page / self.total_rows as f64) as f32).max(24.0).min(track.height());
+        let room = track.height() - handle_height;
+        let place = |part: f64| egui::Rect::from_min_size(egui::pos2(track.left() + 2.0, track.top() + room * part as f32), egui::vec2(track.width() - 4.0, handle_height));
+        let mut handle = place((at_end / last_top).clamp(0.0, 1.0));
+        let id = ui.scope_id().with(("grid_scroll_bar", self.salt));
+        let resp = ui.interact(track, id, Sense::click_and_drag());
+        if let Some(pointer) = resp.interact_pointer_pos().filter(|_| resp.is_pointer_button_down_on()) {
+            // Where the handle was grabbed; a press beside it centres it there.
+            let grabbed = if ui.input(|i| i.pointer.any_pressed()) {
+                let grab = if handle.y_range().contains(pointer.y) { pointer.y - handle.top() } else { handle_height / 2.0 };
+                ui.data_mut(|d| d.insert_temp(id, grab));
+                grab
+            } else {
+                ui.data(|d| d.get_temp(id)).unwrap_or(handle_height / 2.0)
+            };
+            let part = f64::from(((pointer.y - grabbed - track.top()) / room.max(1.0)).clamp(0.0, 1.0));
+            // Holding the handle still keeps the rows where they are.
+            if (place(part).top() - handle.top()).abs() > 0.01 {
+                handle = place(part);
+                let target = part * last_top;
+                self.set_window(target as usize, target.fract() * f64::from(row_step), row_step);
+                ui.ctx().request_repaint();
+            }
+        }
+        let visuals = ui.visuals();
+        ui.painter().rect_filled(track, 0.0, visuals.extreme_bg_color);
+        ui.painter().rect_filled(handle, 4.0, ui.style().interact(&resp).fg_stroke.color.gamma_multiply(0.5));
+    }
+
     /// Draw the grid. `db` is only read; changes are reported as events.
     pub fn show(&mut self, ui: &mut egui::Ui, db: &Database, options: &GridOptions) -> Vec<GridEvent> {
         let mut events = Vec::new();
@@ -1162,12 +1358,6 @@ impl DataGrid {
         }
         if let Some(err) = &self.error {
             ui.colored_label(Color32::from_rgb(0xd0, 0x30, 0x30), trf!("Error: {err}", err));
-        }
-        if options.rows_limit.max(1) != self.rows_limit {
-            self.rows_limit = options.rows_limit.max(1);
-            if self.row_count == RowCount::Complete {
-                self.set_total(self.real_total);
-            }
         }
         self.poll_count(ui.ctx(), db);
         // Moving to the end or selecting everything needs all rows.
@@ -1216,6 +1406,18 @@ impl DataGrid {
             self.fitted_widths = Some((numbers, widths));
         }
         self.column_widths.resize(self.columns.len(), 0.0);
+        // More digits than expected, because the rows were still counted.
+        let digits = total.max(1).to_string();
+        let fit_numbers = digits.len() > self.number_digits;
+        if fit_numbers {
+            self.number_digits = digits.len();
+            let font = egui::TextStyle::Body.resolve(ui.style());
+            let width = ui.painter().layout_no_wrap(digits, font, Color32::WHITE).size().x + ui.spacing().item_spacing.x * 2.0 + 8.0;
+            if let Some((numbers, _)) = &mut self.fitted_widths {
+                *numbers = width.max(32.0);
+            }
+            ui.ctx().request_repaint();
+        }
         let (number_width, widths) = self.fitted_widths.clone().unwrap_or_default();
 
         // Where each column's conditional format flags start in a row.
@@ -1226,15 +1428,35 @@ impl DataGrid {
             n += f.conditions.len();
         }
         let frozen = self.frozen.min(vis.len());
+        let row_step = row_height + ui.spacing().item_spacing.y;
+        self.base_height = row_height;
+        let windowed = total > WINDOW_ROWS;
+        let scroll_to = if windowed {
+            let height = if self.view_height > 0.0 { self.view_height } else { available_height - header_height };
+            self.move_window(scroll_to, row_step, height);
+            None
+        } else {
+            if self.window > 0 {
+                // There are fewer rows than before.
+                self.window = 0;
+                self.v_offset = 0.0;
+                self.sync_main = true;
+            }
+            scroll_to
+        };
+        let window = self.window;
         let main_offset = if self.sync_main && scroll_to.is_none() { Some(self.v_offset) } else { None };
         let frozen_offset = self.v_offset;
         if self.images.len() > MAX_CACHED_IMAGES {
             self.images.clear();
         }
-        let DataGrid { cache, query, columns, chunk_size, editing, error, salt, formats, images, row_heights, .. } = self;
+        let known_total = self.known_total();
+        let DataGrid { cache, known_rows, query, columns, chunk_size, editing, error, salt, formats, images, row_heights, .. } = self;
         let mut d = DrawCtx {
             db,
             cache,
+            known_rows,
+            known_total,
             query,
             columns,
             chunk_size: *chunk_size,
@@ -1263,7 +1485,10 @@ impl DataGrid {
             word_wrap: options.word_wrap,
             images: options.show_images.then_some(images),
             frozen,
-            total,
+            window,
+            window_rows: if windowed { WINDOW_ROWS.min(total - window) } else { total },
+            windowed,
+            view_height: 0.0,
             scroll_to_col,
             is_view,
             row_heights,
@@ -1275,21 +1500,35 @@ impl DataGrid {
             // The new width is drawn one frame later.
             ui.ctx().request_repaint();
         }
-        let layout = TableLayout { fit_column, number_width, widths: &widths, max_height: available_height - header_height, scroll_to };
+        let layout = TableLayout { fit_column, fit_numbers, number_width, widths: &widths, max_height: available_height - header_height, scroll_to };
+        // As tall as the other part, which may have a scroll bar below its
+        // rows: otherwise they cannot both be scrolled to the last row.
+        let frozen_height = if self.view_height > 0.0 { layout.max_height.min(self.view_height) } else { layout.max_height };
+        let frozen_layout = TableLayout { max_height: frozen_height, ..layout };
         let (frozen_cols, rest) = vis.split_at(frozen);
         let mut frozen_out = None;
+        // A part of the rows: room for the scroll bar of all rows.
+        let area = ui.available_rect_before_wrap();
+        let mut table_ui;
+        let table = if windowed {
+            let rect = area.with_max_x(area.right() - SCROLL_BAR_WIDTH);
+            table_ui = ui.new_child(egui::UiBuilder::new().max_rect(rect));
+            &mut table_ui
+        } else {
+            &mut *ui
+        };
         let main_out = if frozen_cols.is_empty() {
             egui::ScrollArea::horizontal()
                 .id_salt(("grid_h", d.salt))
                 .auto_shrink(false)
-                .show(ui, |ui| d.table(ui, "grid", &vis, true, &layout, main_offset, false))
+                .show(table, |ui| d.table(ui, "grid", &vis, true, &layout, main_offset, false))
                 .inner
         } else {
             // Frozen columns: a table of their own on the left that follows
             // the vertical scrolling of the main table.
             // Each part is laid out top to bottom (header above rows).
-            ui.horizontal_top(|ui| {
-                frozen_out = Some(ui.vertical(|ui| d.table(ui, "grid_frozen", frozen_cols, true, &layout, Some(frozen_offset), true)).inner);
+            table.horizontal_top(|ui| {
+                frozen_out = Some(ui.vertical(|ui| d.table(ui, "grid_frozen", frozen_cols, true, &frozen_layout, Some(frozen_offset), true)).inner);
                 ui.vertical(|ui| {
                     egui::ScrollArea::horizontal()
                         .id_salt(("grid_h", d.salt))
@@ -1301,6 +1540,7 @@ impl DataGrid {
             })
             .inner
         };
+        let view_height = d.view_height;
         // Keep both parts at the same vertical position: whichever part the
         // user scrolled leads.
         match frozen_out {
@@ -1364,6 +1604,13 @@ impl DataGrid {
             self.visible_rows = visible;
         } else {
             self.visible_rows = (0, 0);
+        }
+        self.view_height = view_height;
+        if windowed {
+            ui.advance_cursor_after_rect(area);
+            let top = area.top() + header_height;
+            let track = egui::Rect::from_min_max(egui::pos2(area.right() - SCROLL_BAR_WIDTH, top), egui::pos2(area.right(), (top + view_height).min(area.bottom())));
+            self.scroll_bar(ui, track, row_step);
         }
 
         // Apply interactions collected while drawing.
@@ -1585,6 +1832,8 @@ struct TableLayout<'a> {
     widths: &'a [f32],
     max_height: f32,
     scroll_to: Option<usize>,
+    /// The column of the row numbers gets its width now.
+    fit_numbers: bool,
     /// A column that gets this width now.
     fit_column: Option<(usize, f32)>,
 }
@@ -1593,6 +1842,8 @@ struct TableLayout<'a> {
 struct DrawCtx<'a> {
     db: &'a Database,
     cache: &'a mut HashMap<usize, Vec<DataRow>>,
+    known_rows: &'a mut BTreeMap<usize, i64>,
+    known_total: Option<usize>,
     query: &'a mut DataQuery,
     columns: &'a [String],
     chunk_size: usize,
@@ -1621,7 +1872,13 @@ struct DrawCtx<'a> {
     /// null text, null background, selection background, selection text
     colors: (Color32, Color32, Color32, Color32),
     frozen: usize,
-    total: usize,
+    /// The first row that is laid out and the number of them.
+    window: usize,
+    window_rows: usize,
+    /// The rows laid out are only a part: the grid has its own scroll bar.
+    windowed: bool,
+    /// The height of the rows on screen.
+    view_height: f32,
     scroll_to_col: Option<usize>,
     is_view: bool,
     row_heights: &'a HashMap<usize, f32>,
@@ -1665,11 +1922,12 @@ impl DrawCtx<'_> {
             .min_scrolled_height(0.0)
             .max_scroll_height(layout.max_height)
             .cell_layout(egui::Layout::left_to_right(egui::Align::Center));
-        if hide_bar {
+        if hide_bar || self.windowed {
             builder = builder.scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden);
         }
         if numbers {
-            builder = builder.column(Column::initial(layout.number_width).at_least(32.0).clip(true));
+            let column = Column::initial(layout.number_width).clip(true);
+            builder = builder.column(if layout.fit_numbers { column.range(layout.number_width..=layout.number_width) } else { column.at_least(32.0) });
             if self.show_rowid {
                 builder = builder.column(Column::initial(70.0).at_least(30.0).clip(true).resizable(true));
             }
@@ -1687,7 +1945,7 @@ impl DrawCtx<'_> {
         } else if let Some(y) = offset {
             builder = builder.vertical_scroll_offset(y);
         }
-        let total = self.total;
+        let (first, total) = (self.window, self.window_rows);
         let out = builder
             .header(self.header_height, |mut header| {
                 if numbers {
@@ -1712,9 +1970,10 @@ impl DrawCtx<'_> {
                     body.rows(self.row_height, total, |mut row| self.body_row(&mut row, cols, numbers));
                 } else {
                     let (heights, base) = (self.row_heights, self.row_height);
-                    body.heterogeneous_rows((0..total).map(|r| heights.get(&r).copied().unwrap_or(base)), |mut row| self.body_row(&mut row, cols, numbers));
+                    body.heterogeneous_rows((first..first + total).map(|r| heights.get(&r).copied().unwrap_or(base)), |mut row| self.body_row(&mut row, cols, numbers));
                 }
             });
+        self.view_height = out.inner_rect.height();
         out.state.clamped_offset().y
     }
 
@@ -1914,11 +2173,11 @@ impl DrawCtx<'_> {
     }
 
     fn body_row(&mut self, row: &mut egui_extras::TableRow<'_, '_>, cols: &[usize], numbers: bool) {
-        let r = row.index();
+        let r = self.window + row.index();
         self.out.visible.0 = self.out.visible.0.min(r);
         self.out.visible.1 = self.out.visible.1.max(r);
         let chunk = r / self.chunk_size;
-        if let Some(err) = DataGrid::ensure_chunk(self.cache, self.db, self.query, self.columns, self.chunk_size, chunk) {
+        if let Some(err) = DataGrid::ensure_chunk(self.cache, self.known_rows, self.known_total, self.db, self.query, self.columns, self.chunk_size, chunk) {
             *self.error = Some(err);
         }
         let data = self.cache.get(&chunk).and_then(|c| c.get(r % self.chunk_size));
@@ -2389,8 +2648,7 @@ mod tests {
     }
 
     /// Small results are counted from their first rows; larger file
-    /// tables are counted on another connection while ">= n" rows show;
-    /// the rows limit clips the grid.
+    /// tables are counted on another connection while ">= n" rows show.
     #[test]
     fn background_row_count() {
         use super::RowCount;
@@ -2413,11 +2671,6 @@ mod tests {
             std::thread::sleep(std::time::Duration::from_millis(10));
         }
         assert_eq!((big.row_count, big.total_rows), (RowCount::Complete, 1000));
-        // Rows limit.
-        big.rows_limit = 300;
-        big.reload(&db);
-        big.complete_count(&db);
-        assert_eq!((big.total_rows, big.real_total), (300, 1000));
         drop(db);
         std::fs::remove_dir_all(dir).ok();
     }

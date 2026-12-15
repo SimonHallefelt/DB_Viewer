@@ -274,9 +274,6 @@ sv: Skriv eller återställ väntande ändringar innan databasen komprimeras.
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-sv: Hittades inte i de första {limit} raderna
-
 en: Not found
 sv: Hittades inte
 
@@ -285,9 +282,6 @@ sv: Ersätt
 
 en: Replace All
 sv: Ersätt alla
-
-en: {n} replaced in the first {limit} rows
-sv: {n} ersatta i de första {limit} raderna
 
 en: Searching…
 sv: Söker…
@@ -3157,9 +3151,6 @@ sv: räknar rader…
 
 en: {first} – {last} of ≥ {total}
 sv: {first} – {last} av ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-sv: {first} – {last} av {total} (begränsat till {limit} rader)
 
 # --- Edit Database Cell: open with ---
 

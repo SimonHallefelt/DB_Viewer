@@ -171,7 +171,6 @@ fn search_can_be_stopped() {
         columns: vec!["x".into()],
         visible: vec![0],
         total_rows: None,
-        rows_limit: usize::MAX,
         matcher: browse::CellMatcher::Plain { query: "none".into(), case_sensitive: false, whole_cell: false },
         action: search::SearchAction::Find { forward: true, from: None },
     };
@@ -349,4 +348,182 @@ fn hide_all_columns_except_the_selected_ones() {
     click(&mut app, "c", right, none);
     click(&mut app, "Hide All Except Selected", left, none);
     assert_eq!(app.browse.grid.as_ref().unwrap().hidden, [true, false, false, true]);
+}
+
+/// Every row of a large table can be reached: by going to a row, with the
+/// mouse wheel across the parts that are laid out, and with the scroll bar.
+#[test]
+fn large_tables_scroll_to_every_row() {
+    const ROWS: usize = 300_001;
+    for frozen in [0, 1] {
+        let ctx = egui::Context::default();
+        let mut app = test_app(&ctx, "CREATE TABLE t(a, b); WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n WHERE x < 300001) INSERT INTO t SELECT x, 'b' || x FROM n;");
+        app.browse_table("t");
+        app.browse.grid.as_mut().unwrap().frozen = frozen;
+        let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(600.0, 500.0));
+        let mut time = 0.0;
+        // One frame; returns the rows drawn and checks their values.
+        let mut frame = |app: &mut App, events: Vec<egui::Event>| {
+            time += 0.1;
+            let input = egui::RawInput { screen_rect: Some(screen), time: Some(time), events, ..Default::default() };
+            let mut out = ctx.run_ui(input, |ui| {
+                let options = grid::GridOptions::browse(&app.settings);
+                app.browse.grid.as_mut().unwrap().show(ui, app.db.as_ref().unwrap(), &options);
+            });
+            out.textures_delta.clear();
+            let rows = app.browse.grid.as_ref().unwrap().visible_rows;
+            let drawn: Vec<(String, f32)> = out
+                .shapes
+                .iter()
+                .filter_map(|s| match &s.shape {
+                    egui::Shape::Text(t) if t.galley.text().starts_with('b') && t.galley.text().len() > 1 => Some((t.galley.text().to_owned(), t.pos.y)),
+                    _ => None,
+                })
+                .collect();
+            assert!(drawn.iter().any(|(t, _)| *t == format!("b{}", rows.0 + 2)), "{rows:?}: {drawn:?}");
+            for pair in drawn.windows(2) {
+                let gap = pair[1].1 - pair[0].1;
+                assert!((10.0..40.0).contains(&gap), "rows are evenly spaced: {pair:?}");
+            }
+            rows
+        };
+        let mut settle = |app: &mut App, events: Vec<egui::Event>| {
+            frame(app, events);
+            for _ in 0..4 {
+                frame(app, Vec::new());
+            }
+            frame(app, Vec::new())
+        };
+        assert_eq!(settle(&mut app, Vec::new()).0, 0);
+        for row in [ROWS - 1, 150_000, 150_001, 149_000, 100_000, 0, 49_999, 50_000, ROWS - 2] {
+            app.browse.grid.as_mut().unwrap().select_cell(row, 0);
+            let rows = settle(&mut app, Vec::new());
+            assert!((rows.0..=rows.1).contains(&row), "frozen {frozen}: row {row} in {rows:?}");
+        }
+        // The wheel goes on evenly where another part is laid out.
+        app.browse.grid.as_mut().unwrap().select_cell(130_000, 0);
+        let mut at = settle(&mut app, vec![egui::Event::PointerMoved(egui::pos2(300.0, 250.0))]).0;
+        for (delta, steps) in [(-40_000.0, 16), (40_000.0, 25)] {
+            let start = at;
+            let mut first_step = 0;
+            for _ in 0..steps {
+                let wheel = egui::Event::MouseWheel { unit: egui::MouseWheelUnit::Point, source: egui::MouseWheelSource::Wheel, delta: egui::vec2(0.0, delta), phase: egui::TouchPhase::Move, modifiers: egui::Modifiers::NONE };
+                let mut next = settle(&mut app, vec![wheel]).0;
+                for _ in 0..4 {
+                    next = settle(&mut app, Vec::new()).0;
+                }
+                let moved = next as i64 - at as i64;
+                at = next;
+                if first_step == 0 {
+                    first_step = moved;
+                }
+                assert!((moved - first_step).abs() <= 2 || at == 0, "frozen {frozen}: {moved} instead of {first_step} rows at {at}");
+            }
+            assert!(at.abs_diff(start) > 25_000, "{start} -> {at}");
+        }
+        // The scroll bar: to the end, the middle and the beginning.
+        let press = |y: f32, pressed| egui::Event::PointerButton { pos: egui::pos2(594.0, y), button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE };
+        let moved = |y: f32| egui::Event::PointerMoved(egui::pos2(594.0, y));
+        settle(&mut app, vec![moved(250.0)]);
+        let middle = settle(&mut app, vec![press(250.0, true)]);
+        assert!(middle.0.abs_diff(ROWS / 2) < ROWS / 10, "frozen {frozen}: {middle:?}");
+        assert_eq!(settle(&mut app, vec![moved(499.0)]).1, ROWS - 1, "the last row");
+        assert_eq!(settle(&mut app, vec![moved(0.0)]).0, 0);
+        settle(&mut app, vec![press(0.0, false)]);
+        // Some rows are taller.
+        app.browse.grid.as_mut().unwrap().row_heights.extend((200_000..201_000).map(|r| (r, 30.0)));
+        for row in [200_500, 201_500, 199_000, 200_000, 260_000, 200_999] {
+            app.browse.grid.as_mut().unwrap().select_cell(row, 0);
+            let rows = settle(&mut app, Vec::new());
+            assert!((rows.0..=rows.1).contains(&row), "taller rows, frozen {frozen}: row {row} in {rows:?}");
+        }
+        app.browse.grid.as_mut().unwrap().row_heights.clear();
+        // Fewer rows after filtering.
+        let g = app.browse.grid.as_mut().unwrap();
+        g.select_cell(ROWS - 1, 0);
+        settle(&mut app, Vec::new());
+        let g = app.browse.grid.as_mut().unwrap();
+        g.query.filters[1] = "b1234".into();
+        g.reload(app.db.as_ref().unwrap());
+        assert!(g.total_rows < 1000);
+    }
+}
+
+/// Rows read from the nearest known row are the same as those counted from
+/// the first one, also with gaps in the rowids.
+#[test]
+fn rows_are_found_from_known_rows() {
+    use rusqlite::types::Value;
+    let ctx = egui::Context::default();
+    let mut app = test_app(&ctx, "CREATE TABLE t(a, b); CREATE INDEX i ON t(b, a); WITH RECURSIVE n(x) AS (SELECT -2000 UNION ALL SELECT x + 1 FROM n WHERE x < 20000) INSERT INTO t(rowid, a, b) SELECT x * 3, x, -x FROM n; DELETE FROM t WHERE rowid % 7 = 0;");
+    app.browse_table("t");
+    let db = app.db.as_ref().unwrap();
+    let expected: Vec<i64> = db.connection().prepare("SELECT a FROM t ORDER BY rowid").unwrap().query_map([], |r| r.get(0)).unwrap().map(Result::unwrap).collect();
+    let grid = app.browse.grid.as_mut().unwrap();
+    assert!(grid.query.is_rowid_order() && grid.total_rows == expected.len());
+    let last = expected.len() - 1;
+    for row in [0, last, last - 600, 9000, 8000, 10_000, 511, 512, 9500, 3000, last] {
+        assert_eq!(grid.value_at(db, row, 0), Some(Value::Integer(expected[row])), "row {row}");
+    }
+    assert_eq!(grid.value_at(db, last + 1, 0), None);
+    let index = db.rowid_index(&grid.query, 5000, &Default::default()).unwrap();
+    assert_eq!(index.len(), last / 5000);
+    for (row, rowid) in index {
+        assert_eq!(rowid, expected[row] * 3);
+    }
+}
+
+/// A file with more rows than positions on screen can tell apart (run with
+/// `cargo test --release perf_ -- --ignored --nocapture`).
+#[test]
+#[ignore]
+fn perf_browse_a_huge_table() {
+    use rusqlite::types::Value;
+    const ROWS: usize = 25_000_000;
+    let dir = crate::test_dir("huge_table");
+    let path = dir.join("huge.db");
+    {
+        let db = Database::create(&path).unwrap();
+        db.connection().execute_batch(&format!("CREATE TABLE t(a, b); WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n WHERE x < {ROWS}) INSERT INTO t SELECT x, 'b' || x FROM n;")).unwrap();
+    }
+    let ctx = egui::Context::default();
+    let mut app = test_app(&ctx, "");
+    app.db = Some(Database::open(&path, false).unwrap());
+    app.reload_schema();
+    app.browse_table("t");
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 700.0));
+    let frame = |app: &mut App| {
+        let start = std::time::Instant::now();
+        ctx.run_ui(egui::RawInput { screen_rect: Some(screen), ..Default::default() }, |ui| {
+            let options = grid::GridOptions::browse(&app.settings);
+            app.browse.grid.as_mut().unwrap().show(ui, app.db.as_ref().unwrap(), &options);
+        })
+        .textures_delta
+        .clear();
+        start.elapsed().as_millis()
+    };
+    let start = std::time::Instant::now();
+    while !app.browse.grid.as_ref().unwrap().is_indexed() {
+        assert!(start.elapsed().as_secs() < 120);
+        frame(&mut app);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    println!("count and look up rowids: {} ms", start.elapsed().as_millis());
+    for row in [ROWS - 1, ROWS / 2, 1_234_567, 20_000_000, 11_000_000] {
+        app.browse.grid.as_mut().unwrap().select_cell(row, 0);
+        let ms = (0..3).map(|_| frame(&mut app)).max().unwrap();
+        let grid = app.browse.grid.as_mut().unwrap();
+        println!("go to row {row}: {ms} ms in the slowest frame, rows {:?}", grid.visible_rows);
+        assert!((grid.visible_rows.0..=grid.visible_rows.1).contains(&row) && ms < 200);
+        assert_eq!(grid.value_at(app.db.as_ref().unwrap(), row, 0), Some(Value::Integer(row as i64 + 1)));
+    }
+    app.browse.grid.as_mut().unwrap().select_cell(0, 0);
+    app.browse.find.query = format!("b{}", ROWS - 3);
+    let start = std::time::Instant::now();
+    browse::find_next(&mut app, true);
+    finish_search(&mut app, &ctx);
+    println!("search all rows: {} ms", start.elapsed().as_millis());
+    assert_eq!(app.browse.grid.as_ref().unwrap().cursor, Some((ROWS - 4, 1)));
+    drop(app);
+    std::fs::remove_dir_all(dir).ok();
 }

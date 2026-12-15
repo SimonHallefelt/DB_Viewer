@@ -409,7 +409,6 @@ fn search_job(app: &mut App, action: impl FnOnce(&DataGrid, &[usize]) -> SearchA
         action: action(grid, &visible),
         visible,
         total_rows: (grid.row_count == super::grid::RowCount::Complete).then_some(grid.total_rows),
-        rows_limit: grid.rows_limit,
         matcher,
     })
 }
@@ -432,8 +431,6 @@ pub(super) fn finish_search(app: &mut App, outcome: SearchOutcome) {
     if let Some(n) = outcome.counted {
         grid.set_total(n);
     }
-    // Rows beyond the rows limit are not shown and not searched.
-    let clipped = (grid.real_total > grid.total_rows).then_some(grid.total_rows);
     let find = &mut app.browse.find;
     match outcome.result {
         SearchResult::Found(r, c) => {
@@ -442,17 +439,11 @@ pub(super) fn finish_search(app: &mut App, outcome: SearchOutcome) {
             app.docks.cell.load_from_browse(app.db.as_ref(), &mut app.browse.grid);
         }
         SearchResult::NotFound => {
-            find.message = match clipped {
-                Some(limit) => trf!("Not found in the first {limit} rows", limit),
-                None => tr("Not found").into(),
-            }
+            find.message = tr("Not found").into();
         }
         SearchResult::Replaced(n) => {
             grid.reload(db);
-            find.message = match clipped {
-                Some(limit) => trf!("{n} replaced in the first {limit} rows", n, limit),
-                None => trf!("{n} replaced", n),
-            };
+            find.message = trf!("{n} replaced", n);
             app.docks.cell.load_from_browse(app.db.as_ref(), &mut app.browse.grid);
         }
         SearchResult::Stopped => find.message = tr("Search stopped").into(),
@@ -1336,8 +1327,6 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 } else if grid.row_count == super::grid::RowCount::Partial {
                     // The count is still running.
                     ui.label(trf!("{first} – {last} of ≥ {total}", first, last, total)).on_hover_text(tr("determining row count…"));
-                } else if grid.real_total > total {
-                    ui.label(trf!("{first} – {last} of {total} (clipped at {limit} rows)", first, last, total = grid.real_total, limit = total));
                 } else {
                     ui.label(trf!("{first} – {last} of {total}", first, last, total));
                 }

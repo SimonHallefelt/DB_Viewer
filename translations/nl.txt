@@ -274,9 +274,6 @@ nl: Schrijf of herstel de openstaande wijzigingen voordat u de database comprime
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-nl: Niet gevonden in de eerste {limit} rijen
-
 en: Not found
 nl: Niet gevonden
 
@@ -285,9 +282,6 @@ nl: Vervangen
 
 en: Replace All
 nl: Alles vervangen
-
-en: {n} replaced in the first {limit} rows
-nl: {n} vervangen in de eerste {limit} rijen
 
 en: Searching…
 nl: Zoeken…
@@ -3157,9 +3151,6 @@ nl: rijen tellen…
 
 en: {first} – {last} of ≥ {total}
 nl: {first} – {last} van ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-nl: {first} – {last} van {total} (beperkt tot {limit} rijen)
 
 # --- Edit Database Cell: open with ---
 

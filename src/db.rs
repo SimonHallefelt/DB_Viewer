@@ -340,7 +340,20 @@ impl DataQuery {
             let cond = column_names.get(*col).and_then(|name| sql::filter_condition_literal(&self.filter_column(name, true), condition));
             list.push_str(&format!(", CASE WHEN {} THEN 1 ELSE 0 END", cond.as_deref().unwrap_or("1")));
         }
+        // Without an ORDER BY, SQLite may read the rows in the order of an
+        // index. The same order in every query is needed here too.
+        let order = if self.is_rowid_order() { " ORDER BY _rowid_ ASC".to_owned() } else { order };
         (list, clause, order, params)
+    }
+
+    /// All rows of a table are shown in the order of their rowid, which is
+    /// the only key: they can be found quickly from any known rowid.
+    pub fn is_rowid_order(&self) -> bool {
+        matches!(&self.source, DataSource::Table { key_columns: Some(k), columns, .. }
+            if k.as_slice() == ["_rowid_"] && !columns.iter().any(|c| c.eq_ignore_ascii_case("_rowid_")))
+            && self.sort.is_empty()
+            && self.filters.iter().all(String::is_empty)
+            && self.global_filter.is_empty()
     }
 
     /// A SELECT statement for the current view of the data (filters and
@@ -1472,8 +1485,54 @@ impl Database {
             }
             return Ok(());
         }
-        let (select_list, clause, mut params) = query.build(columns);
-        let sql = format!("SELECT {select_list}{clause} LIMIT ? OFFSET ?");
+        let (select_list, clause, params) = query.build(columns);
+        self.read_rows(query, format!("SELECT {select_list}{clause}"), params, offset, limit, each)
+    }
+
+    /// Like [`Database::fetch_rows`], but counting from a known row instead
+    /// of the first one, which is much faster far down in a large table.
+    /// Only for queries with [`DataQuery::is_rowid_order`]. Forwards, `skip`
+    /// rows are left out from the row with the rowid `from` on; `backwards`,
+    /// before that row (`None`: from the end of the table).
+    pub fn fetch_rows_near(&self, query: &DataQuery, columns: &[String], from: Option<i64>, backwards: bool, skip: usize, limit: usize) -> DbResult<Vec<DataRow>> {
+        let (select_list, clause, _, mut params) = query.build_parts(columns);
+        let (compare, order) = if backwards { ("<", "DESC") } else { (">=", "ASC") };
+        let mut sql = format!("SELECT {select_list}{clause}");
+        if let Some(from) = from {
+            sql.push_str(&format!(" WHERE _rowid_ {compare} ?"));
+            params.push(Value::Integer(from));
+        }
+        sql.push_str(&format!(" ORDER BY _rowid_ {order}"));
+        let mut out = Vec::new();
+        self.read_rows(query, sql, params, skip, limit, |row| {
+            out.push(row);
+            true
+        })?;
+        if backwards {
+            out.reverse();
+        }
+        Ok(out)
+    }
+
+    /// The rowid of every `step`-th row (with its position) of a query with
+    /// [`DataQuery::is_rowid_order`], until `stop` is set. Every step is a
+    /// query of its own, so that no lock is held for long.
+    pub fn rowid_index(&self, query: &DataQuery, step: usize, stop: &std::sync::atomic::AtomicBool) -> DbResult<Vec<(usize, i64)>> {
+        let DataSource::Table { schema, name, .. } = &query.source else { return Ok(Vec::new()) };
+        let mut stmt = self.conn.prepare(&format!("SELECT _rowid_ FROM {} WHERE _rowid_ >= ? ORDER BY _rowid_ LIMIT 1 OFFSET ?", qualified(schema, name)))?;
+        let (mut index, mut from, mut position) = (Vec::new(), i64::MIN, 0);
+        while !stop.load(std::sync::atomic::Ordering::Relaxed) {
+            let Some(rowid) = stmt.query_row((from, step as i64), |r| r.get::<_, i64>(0)).optional()? else { break };
+            position += step;
+            index.push((position, rowid));
+            from = rowid;
+        }
+        Ok(index)
+    }
+
+    /// Run a query with LIMIT and OFFSET added and pass on its rows.
+    fn read_rows(&self, query: &DataQuery, select: String, mut params: Vec<Value>, offset: usize, limit: usize, mut each: impl FnMut(DataRow) -> bool) -> DbResult<()> {
+        let sql = format!("{select} LIMIT ? OFFSET ?");
         params.push(Value::Integer(limit as i64));
         params.push(Value::Integer(offset as i64));
         let key_count = query.key_column_count();

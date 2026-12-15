@@ -416,9 +416,10 @@ Request | About, Check for Updates.
   changes is counted on a read-only connection of its own while its first
   rows can already be browsed ("of ≥ n"; more rows become reachable when
   scrolling to the end); small results are counted from their first rows.
-  Going to the end and Ctrl+A wait for the count. The grid shows
-  at most databrowser/rows_limit rows (10,000,000; set with -o) and then
-  says "(clipped at n rows)"
+  Going to the end and Ctrl+A wait for the count. All rows
+  are shown, however many there are: only the rows around the visible ones
+  are kept in memory, and tables with more than 50,000 rows have a scroll
+  bar of their own for the whole table
 - NULL values are shown in italics on a coloured background, BLOBs in
   italics; numbers are right-aligned; long and multi-line values are
   shortened in the grid

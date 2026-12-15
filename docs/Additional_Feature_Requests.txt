@@ -159,6 +159,9 @@ Requests of 2026-11-19 (after using DB Viewer with test_db/test.db):
     Status: done (2026-12-15). Shift+click on the names selects the
     columns.
 
+21. No limit of 10,000,000 rows in the grid.
+    Status: done (2026-12-15).
+
 Found while working on these (2026-11-19), also done:
 - The Format toolbar squeezed its Display Format… and Conditional
   Formats… buttons into a narrow column, letter by letter, when the row

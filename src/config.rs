@@ -607,9 +607,6 @@ pub struct Settings {
     /// (empty: the built-in fonts).
     pub data_font: String,
     pub editor_font: String,
-    /// Most rows shown in a grid (INI: databrowser/rows_limit, no field
-    /// in the preferences).
-    pub rows_limit: usize,
     /// Wrap long values at the column width in rows made taller with
     /// Adjust rows to contents.
     pub cell_word_wrap: bool,
@@ -692,7 +689,6 @@ impl Default for Settings {
             show_images_in_cell: false,
             data_font: String::new(),
             editor_font: String::new(),
-            rows_limit: 10_000_000,
             cell_word_wrap: true,
             editor_word_wrap: true,
             filter_delay_ms: 200,
@@ -791,7 +787,6 @@ pub fn ini_setting(group: &str, name: &str, value: &str) -> Option<(&'static str
         // The generic default families mean the built-in fonts here.
         ("databrowser", "font") => ("data_font", Some(if ["Sans Serif", "Monospace"].contains(&value) { String::new() } else { value.to_owned() })),
         ("editor", "font") => ("editor_font", Some(if ["Sans Serif", "Monospace"].contains(&value) { String::new() } else { value.to_owned() })),
-        ("databrowser", "rows_limit") => ("rows_limit", same()),
         ("databrowser", "cell_word_wrap") => ("cell_word_wrap", same()),
         ("databrowser", "editor_word_wrap") => ("editor_word_wrap", same()),
         ("databrowser", "null_text") => ("null_text", same()),
@@ -1169,7 +1164,6 @@ impl Settings {
                 "show_images_in_cell" => s.show_images_in_cell = value == "true",
                 "data_font" => s.data_font = value.chars().take(200).collect(),
                 "editor_font" => s.editor_font = value.chars().take(200).collect(),
-                "rows_limit" => s.rows_limit = value.parse::<usize>().ok().filter(|n| *n >= 1).unwrap_or(10_000_000),
                 "cell_word_wrap" => s.cell_word_wrap = value == "true",
                 "editor_word_wrap" => s.editor_word_wrap = value == "true",
                 "filter_delay_ms" => s.filter_delay_ms = value.parse::<u64>().ok().filter(|n| *n <= 10_000).unwrap_or(200),
@@ -1248,7 +1242,6 @@ impl Settings {
         put("show_images_in_cell", &self.show_images_in_cell);
         put("data_font", &self.data_font.replace('\n', " "));
         put("editor_font", &self.editor_font.replace('\n', " "));
-        put("rows_limit", &self.rows_limit);
         put("cell_word_wrap", &self.cell_word_wrap);
         put("editor_word_wrap", &self.editor_word_wrap);
         put("filter_delay_ms", &self.filter_delay_ms);

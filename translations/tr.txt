@@ -274,9 +274,6 @@ tr: Veritabanını sıkıştırmadan önce bekleyen değişiklikleri yazın veya
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-tr: İlk {limit} satırda bulunamadı
-
 en: Not found
 tr: Bulunamadı
 
@@ -285,9 +282,6 @@ tr: Değiştir
 
 en: Replace All
 tr: Tümünü değiştir
-
-en: {n} replaced in the first {limit} rows
-tr: İlk {limit} satırda {n} değiştirildi
 
 en: Searching…
 tr: Aranıyor…
@@ -3157,9 +3151,6 @@ tr: satır sayısı belirleniyor…
 
 en: {first} – {last} of ≥ {total}
 tr: {first} – {last} / ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-tr: {first} – {last} / {total} ({limit} satırla sınırlı)
 
 # --- Edit Database Cell: open with ---
 

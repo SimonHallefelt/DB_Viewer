@@ -77,8 +77,6 @@ pub struct SearchJob {
     pub visible: Vec<usize>,
     /// The number of rows, if it is known already.
     pub total_rows: Option<usize>,
-    /// The grid shows at most this many rows.
-    pub rows_limit: usize,
     pub matcher: CellMatcher,
     pub action: SearchAction,
 }
@@ -123,7 +121,7 @@ impl SearchJob {
             None => {
                 let n = db.count_rows(&self.query, &self.columns).map_err(|e| e.to_string())?;
                 *counted = Some(n);
-                n.min(self.rows_limit)
+                n
             }
         };
         progress.total.store(rows.saturating_mul(self.visible.len()), Ordering::Relaxed);

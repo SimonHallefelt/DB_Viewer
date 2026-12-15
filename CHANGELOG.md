@@ -16,6 +16,11 @@ All notable changes to DB Viewer are listed here. The version numbers follow
 
 ### Fixed
 
+- Tables and results with more than 10,000,000 rows are shown and searched
+  completely; the limit (the setting `rows_limit`) is gone. Going far down
+  in a large table that is not sorted or filtered is also much faster.
+- Frozen columns scroll to the last row like the other columns.
+- The column of the row numbers is wide enough for large tables.
 - Find and Replace all in Browse Data search the whole table; they stopped
   after 1,000,000 cells.
 - Double-clicking the right border of a column fits the column to its

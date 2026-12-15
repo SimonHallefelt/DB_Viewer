@@ -269,6 +269,22 @@ savepoints.
 Views that cache information (the row counts of Show Row Counts) compare it
 to decide when to refresh.
 
+## Large tables in the grid
+
+Positions on screen are 32-bit floating-point numbers, which cannot tell the
+rows apart far down in a table. `DataGrid` therefore lays out at most
+`WINDOW_ROWS` rows at once, starting at `window`; `move_window` moves this
+part along when the user scrolls near its ends, and `scroll_bar` draws a
+scroll bar for all rows. Smaller tables use the scroll bar of the table
+widget.
+
+The rows are fetched in blocks, of which `MAX_CACHED_CHUNKS` are kept in
+memory. With OFFSET, SQLite steps over all rows before the block. A table
+in its stored order (`DataQuery::is_rowid_order`) is read from the nearest
+row whose rowid is known instead (`fetch_chunk`): rows read before, the end
+of the table, and every `INDEX_STEP`-th row, which the thread that counts
+the rows looks up afterwards.
+
 ## Background execution (Execute SQL)
 
 Execution is split into three parts:

@@ -274,9 +274,6 @@ id: Tulis atau batalkan perubahan tertunda sebelum memadatkan basis data.
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-id: Tidak ditemukan dalam {limit} baris pertama
-
 en: Not found
 id: Tidak ditemukan
 
@@ -285,9 +282,6 @@ id: Ganti
 
 en: Replace All
 id: Ganti semua
-
-en: {n} replaced in the first {limit} rows
-id: {n} diganti dalam {limit} baris pertama
 
 en: Searching…
 id: Mencari…
@@ -3157,9 +3151,6 @@ id: menghitung baris…
 
 en: {first} – {last} of ≥ {total}
 id: {first} – {last} dari ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-id: {first} – {last} dari {total} (dibatasi {limit} baris)
 
 # --- Edit Database Cell: open with ---
 

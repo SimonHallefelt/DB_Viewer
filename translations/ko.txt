@@ -274,9 +274,6 @@ ko: 데이터베이스를 압축하기 전에 보류 중인 변경을 기록하�
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-ko: 처음 {limit}개 행에서 찾을 수 없음
-
 en: Not found
 ko: 찾을 수 없음
 
@@ -285,9 +282,6 @@ ko: 바꾸기
 
 en: Replace All
 ko: 모두 바꾸기
-
-en: {n} replaced in the first {limit} rows
-ko: 처음 {limit}개 행에서 {n}개 바꿈
 
 en: Searching…
 ko: 검색 중…
@@ -3157,9 +3151,6 @@ ko: 행 수를 세는 중…
 
 en: {first} – {last} of ≥ {total}
 ko: {first} – {last} / {total} 이상
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-ko: {first} – {last} / {total}({limit}개 행으로 제한)
 
 # --- Edit Database Cell: open with ---
 

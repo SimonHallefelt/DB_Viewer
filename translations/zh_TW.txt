@@ -274,9 +274,6 @@ zh_TW: 壓縮資料庫前請先寫入或還原待處理的變更。
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-zh_TW: 在前 {limit} 列中找不到
-
 en: Not found
 zh_TW: 找不到
 
@@ -285,9 +282,6 @@ zh_TW: 取代
 
 en: Replace All
 zh_TW: 全部取代
-
-en: {n} replaced in the first {limit} rows
-zh_TW: 已在前 {limit} 列中取代 {n} 處
 
 en: Searching…
 zh_TW: 正在搜尋…
@@ -3157,9 +3151,6 @@ zh_TW: 正在計算列數…
 
 en: {first} – {last} of ≥ {total}
 zh_TW: {first} – {last} / ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-zh_TW: {first} – {last} / {total}（限制為 {limit} 列）
 
 # --- Edit Database Cell: open with ---
 

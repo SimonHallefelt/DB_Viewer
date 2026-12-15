@@ -274,9 +274,6 @@ ru: Запишите или отмените ожидающие изменени
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-ru: Не найдено в первых {limit} строках
-
 en: Not found
 ru: Не найдено
 
@@ -285,9 +282,6 @@ ru: Заменить
 
 en: Replace All
 ru: Заменить все
-
-en: {n} replaced in the first {limit} rows
-ru: Заменено в первых {limit} строках: {n}
 
 en: Searching…
 ru: Поиск…
@@ -3157,9 +3151,6 @@ ru: подсчёт строк…
 
 en: {first} – {last} of ≥ {total}
 ru: {first} – {last} из ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-ru: {first} – {last} из {total} (ограничено {limit} строками)
 
 # --- Edit Database Cell: open with ---
 

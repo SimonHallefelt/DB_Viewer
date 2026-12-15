@@ -274,9 +274,6 @@ de: Bitte vor dem Komprimieren die ausstehenden Änderungen schreiben oder verwe
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-de: In den ersten {limit} Zeilen nicht gefunden
-
 en: Not found
 de: Nicht gefunden
 
@@ -285,9 +282,6 @@ de: Ersetzen
 
 en: Replace All
 de: Alle ersetzen
-
-en: {n} replaced in the first {limit} rows
-de: {n} in den ersten {limit} Zeilen ersetzt
 
 en: Searching…
 de: Suche läuft…
@@ -3157,9 +3151,6 @@ de: Zeilenanzahl wird ermittelt…
 
 en: {first} – {last} of ≥ {total}
 de: {first} – {last} von ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-de: {first} – {last} von {total} (auf {limit} Zeilen begrenzt)
 
 # --- Edit Database Cell: open with ---
 

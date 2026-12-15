@@ -274,9 +274,6 @@ fr: Veuillez écrire ou annuler les modifications en attente avant de compacter 
 
 # --- Browse Data (gui/browse.rs) ---
 
-en: Not found in the first {limit} rows
-fr: Introuvable dans les {limit} premières lignes
-
 en: Not found
 fr: Introuvable
 
@@ -285,9 +282,6 @@ fr: Remplacer
 
 en: Replace All
 fr: Tout remplacer
-
-en: {n} replaced in the first {limit} rows
-fr: {n} remplacés dans les {limit} premières lignes
 
 en: Searching…
 fr: Recherche en cours…
@@ -3157,9 +3151,6 @@ fr: comptage des lignes…
 
 en: {first} – {last} of ≥ {total}
 fr: {first} – {last} sur ≥ {total}
-
-en: {first} – {last} of {total} (clipped at {limit} rows)
-fr: {first} – {last} sur {total} (limité à {limit} lignes)
 
 # --- Edit Database Cell: open with ---
 
