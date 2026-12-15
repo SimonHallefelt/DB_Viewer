@@ -455,7 +455,17 @@ fn edit_cell_dock(app: &mut App, ui: &mut egui::Ui) {
         }
         if let Some(reason) = read_only {
             let (fill, text) = super::theme::notice_colors(ui.visuals().dark_mode, false);
-            ui.label(RichText::new(format!(" 🔒 {} ", tr("Read only"))).color(text).background_color(fill)).on_hover_text(reason.text());
+            egui::Frame::new()
+                .fill(fill)
+                .corner_radius(3.0)
+                .inner_margin(egui::Margin::symmetric(5, 1))
+                .show(ui, |ui| {
+                    ui.spacing_mut().item_spacing.x = 4.0;
+                    ui.add(super::icons::image_sized(ui.ctx(), super::icons::Icon::Lock, 14.0));
+                    ui.label(RichText::new(tr("Read only")).color(text));
+                })
+                .response
+                .on_hover_text(reason.text());
         }
     });
     ui.horizontal_wrapped(|ui| {

@@ -1242,7 +1242,8 @@ fn read_only_notice(app: &mut App, ui: &mut egui::Ui) {
     egui::Frame::new().fill(fill).corner_radius(4.0).inner_margin(egui::Margin::symmetric(8, 5)).show(ui, |ui| {
         ui.set_width(ui.available_width());
         ui.horizontal_wrapped(|ui| {
-            ui.label(RichText::new(format!("🔒 {}", tr("Read only"))).strong().color(text));
+            ui.add(icons::image(ui.ctx(), Icon::Lock));
+            ui.label(RichText::new(tr("Read only")).strong().color(text));
             ui.label(RichText::new(reason.text()).color(text));
             if reason == ReadOnlyReason::Opened {
                 edit = ui.button(tr("Open for Editing")).on_hover_text(tr("Open the database again so that its data can be changed")).clicked();
@@ -1334,7 +1335,13 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui) -> Option<String> {
             .show_ui(ui, |ui| {
                 for (kind, name, locked) in &names {
                     let icon = icons::image(ui.ctx(), super::structure::kind_icon(*kind));
-                    if ui.selectable_label(*name == current, (icon, if *locked { format!("{name}  🔒") } else { name.clone() })).clicked() {
+                    let mut entry = egui::Atoms::new((icon, name.as_str()));
+                    if *locked {
+                        // At the right end, so that the locks are in line.
+                        entry.push_right(egui::Atom::grow());
+                        entry.push_right(icons::image_sized(ui.ctx(), Icon::Lock, 14.0));
+                    }
+                    if ui.selectable_label(*name == current, entry).clicked() {
                         chosen = Some(name.clone());
                     }
                 }
@@ -1344,8 +1351,7 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui) -> Option<String> {
         if !read_only.is_empty() {
             // The lock: why the data cannot be changed, also when the notice
             // was closed.
-            let (fill, text) = super::theme::notice_colors(ui.visuals().dark_mode, false);
-            if ui.add(egui::Button::new(RichText::new("🔒").color(text)).fill(fill)).on_hover_text(&read_only).clicked() {
+            if ui.add(icons::icon_button(ui.ctx(), Icon::Lock)).on_hover_text(&read_only).clicked() {
                 app.hide_read_only_notice = !app.hide_read_only_notice;
             }
         }

@@ -1,9 +1,9 @@
 //! Toolbar and tree icons.
 //!
 //! The icons were drawn for DB Viewer (sources in `images/src/*.svg`) and
-//! rendered to 32×32 PNG files in `images/`. No artwork is taken from DB
-//! Browser for SQLite. The PNG files are embedded in the binary and decoded
-//! once, on first use, into textures that are kept in egui's memory.
+//! rendered to 32×32 PNG files in `images/`. The PNG files are embedded in
+//! the binary and decoded once, on first use, into textures that are kept
+//! in egui's memory.
 
 use eframe::egui::{self, load::SizedTexture, Context, Id, TextureHandle, TextureOptions, Vec2, WidgetText};
 use crate::config::{ToolbarArea, ToolbarStyle};
@@ -86,6 +86,7 @@ icons! {
     Apply => "apply",
     OpenExternal => "open_external",
     Preferences => "preferences",
+    Lock => "lock",
 }
 
 /// Decode an embedded PNG file.

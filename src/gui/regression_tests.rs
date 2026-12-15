@@ -187,6 +187,9 @@ fn first_table_of_a_new_database_is_browsed() {
     assert_eq!(value(&mut app, 0, 0), Some(Value::Integer(1)));
 }
 
+/// Stands for the lock icon among the texts that [`Window`] finds.
+const LOCK: &str = "[lock]";
+
 /// Draws Browse Data with the docks in a window and clicks in it like a
 /// user.
 struct Window {
@@ -212,9 +215,14 @@ impl Window {
             egui::CentralPanel::default().show(ui, |ui| browse::show(app, ui));
         });
         out.textures_delta.clear();
+        let lock = match super::icons::image(&self.ctx, super::icons::Icon::Lock).source(&self.ctx) {
+            egui::ImageSource::Texture(texture) => texture.id,
+            _ => unreachable!("icons are textures"),
+        };
         out.shapes
             .iter()
             .filter_map(|s| match &s.shape {
+                egui::Shape::Rect(r) if r.brush.as_ref().is_some_and(|b| b.fill_texture_id == lock) => Some((LOCK.to_owned(), r.rect.center())),
                 egui::Shape::Text(t) => Some((t.galley.text().to_owned(), t.pos + egui::vec2(3.0, 5.0))),
                 _ => None,
             })
@@ -236,6 +244,17 @@ impl Window {
     fn click(&mut self, app: &mut App, text: &str, times: usize) {
         let texts = self.texts(app);
         let pos = texts.iter().find(|(t, _)| t == text).unwrap_or_else(|| panic!("no \"{text}\" in {texts:?}")).1;
+        self.click_at(app, pos, times);
+    }
+
+    /// Where the lock beside the table selector is, if there is one.
+    fn table_lock(&mut self, app: &mut App) -> Option<egui::Pos2> {
+        let texts = self.texts(app);
+        let row = texts.iter().find(|(t, _)| t == "Table:").expect("the table selector").1.y;
+        texts.iter().find(|(t, pos)| t == LOCK && (pos.y - row).abs() < 12.0).map(|(_, pos)| *pos)
+    }
+
+    fn click_at(&mut self, app: &mut App, pos: egui::Pos2, times: usize) {
         self.frame(app, vec![egui::Event::PointerMoved(pos)]);
         for _ in 0..times {
             // Fast enough for a double-click.
@@ -501,12 +520,13 @@ fn read_only_notice_can_be_closed() {
     let mut app = test_app(&ctx, "CREATE TABLE t(id INTEGER PRIMARY KEY, name TEXT); INSERT INTO t VALUES (1, 'anna'); CREATE VIEW v AS SELECT * FROM t;");
     app.browse_table("t");
     let mut window = Window::new(&mut app, &ctx);
-    assert!(!window.shows(&mut app, "🔒"), "a table that can be edited has no lock");
+    assert!(!window.shows(&mut app, LOCK), "a table that can be edited has no lock");
     app.browse_table("v");
     assert!(window.shows(&mut app, "This is a view"));
     window.click(&mut app, "✖", 1);
-    assert!(!window.shows(&mut app, "This is a view") && window.shows(&mut app, "🔒"));
-    window.click(&mut app, "🔒", 1);
+    assert!(!window.shows(&mut app, "This is a view") );
+    let lock = window.table_lock(&mut app).expect("the lock stays");
+    window.click_at(&mut app, lock, 1);
     assert!(window.shows(&mut app, "This is a view"));
     window.click(&mut app, "✖", 1);
     window.click(&mut app, "anna", 2);
