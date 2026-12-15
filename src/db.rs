@@ -802,6 +802,10 @@ pub struct Database {
     conn: Connection,
     path: PathBuf,
     read_only: bool,
+    /// The database was opened for writing, but its file cannot be written
+    /// to (for example because of its permissions); SQLite opens it read-only
+    /// then, and so `read_only` is set too.
+    write_protected: bool,
     pub log: Vec<LogEntry>,
     /// Value of `PRAGMA case_sensitive_like`, which SQLite cannot report.
     case_sensitive_like: bool,
@@ -888,15 +892,17 @@ impl Database {
     /// Open an in-memory database (used by tests).
     pub fn open_in_memory() -> DbResult<Self> {
         let conn = Connection::open_in_memory()?;
-        let db = Database { conn, path: PathBuf::from(":memory:"), read_only: false, log: Vec::new(), case_sensitive_like: false, like_case: Default::default(), last_error_offset: None, undo_steps: Vec::new(), armed_undo: None, generation: 0, user_transaction: false, file_id: None };
+        let db = Database { conn, path: PathBuf::from(":memory:"), read_only: false, write_protected: false, log: Vec::new(), case_sensitive_like: false, like_case: Default::default(), last_error_offset: None, undo_steps: Vec::new(), armed_undo: None, generation: 0, user_transaction: false, file_id: None };
         db.harden()?;
         Ok(db)
     }
 
     fn open_with(path: &Path, flags: OpenFlags, read_only: bool) -> DbResult<Self> {
         let conn = Connection::open_with_flags(path, flags)?;
-        let db = Database { conn, path: path.to_path_buf(), read_only, log: Vec::new(), case_sensitive_like: false, like_case: Default::default(), last_error_offset: None, undo_steps: Vec::new(), armed_undo: None, generation: 0, user_transaction: false, file_id: file_id(path) };
+        let mut db = Database { conn, path: path.to_path_buf(), read_only, write_protected: false, log: Vec::new(), case_sensitive_like: false, like_case: Default::default(), last_error_offset: None, undo_steps: Vec::new(), armed_undo: None, generation: 0, user_transaction: false, file_id: file_id(path) };
         db.harden()?;
+        db.write_protected = !read_only && db.conn.is_readonly("main")?;
+        db.read_only |= db.write_protected;
         // Reading the schema validates that the file really is a database.
         db.conn
             .query_row("SELECT count(*) FROM main.sqlite_master", [], |r| r.get::<_, i64>(0))
@@ -945,6 +951,18 @@ impl Database {
 
     pub fn is_read_only(&self) -> bool {
         self.read_only
+    }
+
+    /// The user opened the database read-only (and it is not just its file
+    /// that cannot be written to).
+    pub fn was_opened_read_only(&self) -> bool {
+        self.read_only && !self.write_protected
+    }
+
+    /// The data of this database (`main` or an attached one) cannot be
+    /// changed.
+    pub fn is_schema_read_only(&self, schema: &str) -> bool {
+        self.read_only || self.conn.is_readonly(schema).unwrap_or(false)
     }
 
     /// True while there are changes that have not been written to disk.
@@ -1426,7 +1444,7 @@ impl Database {
         let obj = schema.find(name)?;
         let columns: Vec<String> = obj.visible_columns().map(|c| c.name.clone()).collect();
         let key_columns = match obj.kind {
-            ObjectKind::Table if self.read_only => None,
+            ObjectKind::Table if self.is_schema_read_only(&obj.schema) => None,
             ObjectKind::Table if obj.without_rowid => {
                 let mut pk: Vec<&ColumnInfo> = obj.columns.iter().filter(|c| c.pk > 0).collect();
                 pk.sort_by_key(|c| c.pk);

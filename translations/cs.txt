@@ -397,8 +397,23 @@ cs: Formát
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 cs: Zobrazit panel formátování: písmo, barvy a zarovnání vybraných sloupců, formáty zobrazení a podmíněné formáty
 
-en: (read only)
-cs: (pouze pro čtení)
+en: The database was opened read-only, so its data cannot be changed.
+cs: Databáze byla otevřena jen pro čtení, takže její data nelze měnit.
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+cs: Do souboru {path} nelze zapisovat, takže jeho data nelze měnit. Zkontrolujte jeho oprávnění a otevřete jej znovu.
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+cs: Toto je pohled: zobrazuje data z tabulek a nelze jej zde měnit. Změňte data v jeho tabulkách.
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+cs: Toto je pohled. Chcete-li změnit jeho data, klikněte pravým tlačítkem na název sloupce, který identifikuje řádky, a zvolte „{item}“.
+
+en: Open for Editing
+cs: Otevřít pro úpravy
+
+en: Open the database again so that its data can be changed
+cs: Otevřít databázi znovu, aby bylo možné měnit její data
 
 en: Scroll to the beginning
 cs: Posunout na začátek

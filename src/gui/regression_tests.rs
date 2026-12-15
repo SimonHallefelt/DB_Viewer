@@ -186,3 +186,192 @@ fn first_table_of_a_new_database_is_browsed() {
     assert_eq!(app.browse.table.as_deref(), Some("first"));
     assert_eq!(value(&mut app, 0, 0), Some(Value::Integer(1)));
 }
+
+/// Draws Browse Data with the docks in a window and clicks in it like a
+/// user.
+struct Window {
+    ctx: egui::Context,
+    time: f64,
+}
+
+impl Window {
+    fn new(app: &mut App, ctx: &egui::Context) -> Self {
+        app.settings.toolbar_styles = [crate::config::ToolbarStyle::TextOnly; 5];
+        theme::apply(ctx, &app.settings);
+        app.tab = MainTab::Browse;
+        Window { ctx: ctx.clone(), time: 0.0 }
+    }
+
+    /// One frame; returns the texts drawn and their positions.
+    fn frame(&mut self, app: &mut App, events: Vec<egui::Event>) -> Vec<(String, egui::Pos2)> {
+        self.time += 0.5;
+        let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400.0, 800.0));
+        let input = egui::RawInput { screen_rect: Some(screen), time: Some(self.time), events, ..Default::default() };
+        let mut out = self.ctx.run_ui(input, |ui| {
+            app.dock_panel(ui);
+            egui::CentralPanel::default().show(ui, |ui| browse::show(app, ui));
+        });
+        out.textures_delta.clear();
+        out.shapes
+            .iter()
+            .filter_map(|s| match &s.shape {
+                egui::Shape::Text(t) => Some((t.galley.text().to_owned(), t.pos + egui::vec2(3.0, 5.0))),
+                _ => None,
+            })
+            .collect()
+    }
+
+    fn texts(&mut self, app: &mut App) -> Vec<(String, egui::Pos2)> {
+        for _ in 0..3 {
+            self.frame(app, Vec::new());
+        }
+        self.frame(app, Vec::new())
+    }
+
+    fn shows(&mut self, app: &mut App, text: &str) -> bool {
+        self.texts(app).iter().any(|(t, _)| t.contains(text))
+    }
+
+    /// Click the text (the first one that is exactly this).
+    fn click(&mut self, app: &mut App, text: &str, times: usize) {
+        let texts = self.texts(app);
+        let pos = texts.iter().find(|(t, _)| t == text).unwrap_or_else(|| panic!("no \"{text}\" in {texts:?}")).1;
+        self.frame(app, vec![egui::Event::PointerMoved(pos)]);
+        for _ in 0..times {
+            // Fast enough for a double-click.
+            self.time -= 0.45;
+            for pressed in [true, false] {
+                self.time -= 0.45;
+                self.frame(app, vec![egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: egui::Modifiers::NONE }]);
+            }
+        }
+        self.texts(app);
+    }
+}
+
+fn names(app: &App) -> Vec<String> {
+    app.db.as_ref().unwrap().connection().prepare("SELECT name FROM t ORDER BY id").unwrap().query_map([], |r| r.get(0)).unwrap().map(Result::unwrap).collect()
+}
+
+/// After sorting or filtering, Apply in the Edit Database Cell dock wrote to
+/// the record that had taken the place of the one shown there. The whole way
+/// a user goes: select a cell, sort with the column title, edit, Apply.
+#[test]
+fn apply_after_sorting_changes_the_record_shown() {
+    let ctx = egui::Context::default();
+    let mut app = test_app(&ctx, "CREATE TABLE t(id INTEGER PRIMARY KEY, name TEXT); INSERT INTO t VALUES (1, 'anna'), (2, 'bo'), (3, 'cilla');");
+    app.browse_table("t");
+    let mut window = Window::new(&mut app, &ctx);
+    window.click(&mut app, "bo", 1);
+    assert_eq!(app.docks.cell.key, [Value::Integer(2)]);
+    // Descending by name: "cilla" comes first.
+    window.click(&mut app, "name", 1);
+    window.click(&mut app, "name ⏶", 1);
+    assert_eq!(value(&mut app, 0, 1), Some(Value::Text("cilla".into())));
+    assert_eq!(grid(&mut app).cursor, Some((0, 1)));
+    assert_eq!(app.docks.cell.key, [Value::Integer(3)], "the dock shows the selected record");
+    app.docks.cell.test_edit("changed");
+    window.click(&mut app, "Apply", 1);
+    assert_eq!(names(&app), ["anna", "bo", "changed"]);
+
+    // The same with a filter.
+    window.click(&mut app, "changed", 1);
+    grid(&mut app).query.filters[1] = "b".into();
+    browse::reload_changed_query(&mut app);
+    assert_eq!(app.docks.cell.key, [Value::Integer(2)]);
+    app.docks.cell.test_edit("bosse");
+    window.click(&mut app, "Apply", 1);
+    assert_eq!(names(&app), ["anna", "bosse", "changed"]);
+}
+
+/// Apply finds the record by its key, also when the rows moved without the
+/// dock being told (for example by a kind of reload added later).
+#[test]
+fn apply_finds_the_record_by_its_key() {
+    let ctx = egui::Context::default();
+    let mut app = test_app(&ctx, "CREATE TABLE t(id INTEGER PRIMARY KEY, name TEXT); INSERT INTO t VALUES (1, 'anna'), (2, 'bo'), (3, 'cilla');");
+    app.browse_table("t");
+    grid(&mut app).select_cell(0, 1);
+    app.docks.cell.load_from_browse(app.db.as_ref(), &mut app.browse.grid);
+    grid(&mut app).query.sort = vec![(0, crate::db::SortOrder::Descending)];
+    reload(&mut app);
+    browse::apply_from_dock(&mut app, Value::Text("eva".into()));
+    assert_eq!(names(&app), ["eva", "bo", "cilla"]);
+    // The record is not shown any more, or another table is.
+    grid(&mut app).select_cell(2, 1);
+    app.docks.cell.load_from_browse(app.db.as_ref(), &mut app.browse.grid);
+    grid(&mut app).query.filters = vec![String::new(), "cilla".into()];
+    reload(&mut app);
+    browse::apply_from_dock(&mut app, Value::Text("eva 2".into()));
+    assert_eq!(names(&app), ["eva 2", "bo", "cilla"]);
+    app.db.as_ref().unwrap().connection().execute_batch("CREATE TABLE u(id INTEGER PRIMARY KEY, name TEXT); INSERT INTO u VALUES (1, 'other'), (2, 'other');").unwrap();
+    grid(&mut app).select_cell(0, 1);
+    app.docks.cell.load_from_browse(app.db.as_ref(), &mut app.browse.grid);
+    app.reload_schema();
+    app.browse_table("u");
+    browse::apply_from_dock(&mut app, Value::Text("wrong".into()));
+    let n: i64 = app.db.as_ref().unwrap().connection().query_row("SELECT count(*) FROM u WHERE name = 'other'", [], |r| r.get(0)).unwrap();
+    assert_eq!((n, names(&app).contains(&"wrong".to_owned())), (2, false));
+}
+
+/// Read-only data is marked with the reason, trying to change it draws
+/// attention to that, and a database opened read-only can be opened for
+/// editing from there.
+#[test]
+fn read_only_data_says_why() {
+    use browse::ReadOnlyReason;
+    let dir = crate::test_dir("read_only_notice");
+    let path = dir.join("ro.db");
+    Database::create(&path).unwrap().connection().execute_batch("CREATE TABLE t(id INTEGER PRIMARY KEY, name TEXT); INSERT INTO t VALUES (1, 'anna'); CREATE VIEW v AS SELECT * FROM t; CREATE VIEW w AS SELECT * FROM t; CREATE TRIGGER wt INSTEAD OF UPDATE ON w BEGIN SELECT 1; END;").unwrap();
+    let ctx = egui::Context::default();
+    let mut app = test_app(&ctx, "");
+    app.open_path(&path, true);
+    app.browse_table("t");
+    let mut window = Window::new(&mut app, &ctx);
+    assert_eq!(browse::read_only_reason(&app), Some(ReadOnlyReason::Opened));
+    assert!(window.shows(&mut app, "Read only") && window.shows(&mut app, "was opened read-only"));
+    assert!(app.browse.edit_refused.is_none());
+    window.click(&mut app, "anna", 2);
+    assert!(app.browse.edit_refused.is_some(), "a double-click to edit highlights the notice");
+
+    window.click(&mut app, "Open for Editing", 1);
+    assert_eq!((browse::read_only_reason(&app), app.browse.table.as_deref()), (None, Some("t")));
+    assert!(!window.shows(&mut app, "Read only"));
+    window.click(&mut app, "anna", 2);
+    assert!(app.browse.edit_refused.is_none());
+
+    app.browse_table("v");
+    assert_eq!(browse::read_only_reason(&app), Some(ReadOnlyReason::View(false)));
+    assert!(window.shows(&mut app, "This is a view"));
+    app.browse_table("w");
+    assert_eq!(browse::read_only_reason(&app), Some(ReadOnlyReason::View(true)));
+    assert!(window.shows(&mut app, "Unlock view editing"));
+    app.browse.unlocked.insert("w".into(), "id".into());
+    app.browse_table("w");
+    assert_eq!(browse::read_only_reason(&app), None);
+
+    // A file that cannot be written to, opened normally and attached.
+    let mut permissions = std::fs::metadata(&path).unwrap().permissions();
+    let writable = permissions.clone();
+    permissions.set_readonly(true);
+    std::fs::set_permissions(&path, permissions).unwrap();
+    // (The administrator can write to it anyway.)
+    if std::fs::OpenOptions::new().append(true).open(&path).is_err() {
+        app.open_path(&path, false);
+        app.browse_table("t");
+        let shown = path.display().to_string();
+        assert_eq!(browse::read_only_reason(&app), Some(ReadOnlyReason::File(shown.clone(), true)));
+        assert!(!app.is_writable() && window.shows(&mut app, "cannot be written to") && window.shows(&mut app, "Save Database As…"));
+        let other = dir.join("other.db");
+        drop(Database::create(&other).unwrap());
+        app.open_path(&other, false);
+        app.db.as_mut().unwrap().attach(&path, "att").unwrap();
+        app.reload_schema();
+        app.browse_table("att.t");
+        assert!(matches!(browse::read_only_reason(&app), Some(ReadOnlyReason::File(_, false))));
+        assert!(app.is_writable());
+    }
+    app.close_database();
+    std::fs::set_permissions(&path, writable).unwrap();
+    std::fs::remove_dir_all(dir).ok();
+}

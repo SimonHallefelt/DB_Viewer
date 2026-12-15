@@ -397,8 +397,23 @@ de: Format
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 de: Formatleiste anzeigen: Schrift, Farben und Ausrichtung der ausgewählten Spalten, Anzeige- und bedingte Formate
 
-en: (read only)
-de: (schreibgeschützt)
+en: The database was opened read-only, so its data cannot be changed.
+de: Die Datenbank wurde schreibgeschützt geöffnet, daher können ihre Daten nicht geändert werden.
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+de: In die Datei {path} kann nicht geschrieben werden, daher können ihre Daten nicht geändert werden. Prüfen Sie die Zugriffsrechte und öffnen Sie sie erneut.
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+de: Dies ist eine Ansicht: Sie zeigt Daten aus Tabellen und kann hier nicht geändert werden. Ändern Sie die Daten in den Tabellen.
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+de: Dies ist eine Ansicht. Um ihre Daten zu ändern, klicken Sie mit der rechten Maustaste auf den Namen einer Spalte, die die Zeilen eindeutig bestimmt, und wählen Sie „{item}“.
+
+en: Open for Editing
+de: Zum Bearbeiten öffnen
+
+en: Open the database again so that its data can be changed
+de: Die Datenbank erneut öffnen, damit ihre Daten geändert werden können
 
 en: Scroll to the beginning
 de: Zum Anfang blättern

@@ -397,8 +397,23 @@ tr: Biçim
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 tr: Biçim araç çubuğunu göster: seçili sütunların yazı tipi, renkleri ve hizalaması, görüntüleme ve koşullu biçimler
 
-en: (read only)
-tr: (salt okunur)
+en: The database was opened read-only, so its data cannot be changed.
+tr: Veritabanı salt okunur açıldı, bu yüzden verileri değiştirilemez.
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+tr: {path} dosyasına yazılamıyor, bu yüzden verileri değiştirilemez. İzinlerini denetleyip dosyayı yeniden açın.
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+tr: Bu bir görünümdür: tabloların verilerini gösterir ve burada değiştirilemez. Verileri tablolarında değiştirin.
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+tr: Bu bir görünümdür. Verilerini değiştirmek için satırları tanımlayan bir sütunun adına sağ tıklayın ve "{item}" öğesini seçin.
+
+en: Open for Editing
+tr: Düzenlemek için aç
+
+en: Open the database again so that its data can be changed
+tr: Verileri değiştirilebilsin diye veritabanını yeniden aç
 
 en: Scroll to the beginning
 tr: Başa kaydır

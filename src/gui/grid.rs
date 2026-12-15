@@ -109,6 +109,8 @@ pub enum GridEvent {
     DeleteRows,
     /// Insert a copy of the row under the cursor.
     DuplicateRow,
+    /// The user tried to change data that cannot be changed.
+    EditRefused,
     /// Selection moved (the cell editor dock follows it).
     SelectionChanged,
     /// Paste clipboard text (Ctrl+V or the context menu) at the selection.
@@ -360,6 +362,8 @@ pub struct DataGrid {
     base_height: f32,
     /// The number of digits that fit the column of the row numbers.
     number_digits: usize,
+    /// The user tried to change data that cannot be changed.
+    edit_refused: bool,
     /// The order of the rows read last.
     row_order: RowOrder,
     /// The row count running on another connection.
@@ -573,6 +577,7 @@ impl DataGrid {
             filter_due: None,
             images: HashMap::new(),
             row_count: RowCount::Complete,
+            edit_refused: false,
             row_order: Default::default(),
             known_rows: BTreeMap::new(),
             window: 0,
@@ -947,7 +952,11 @@ impl DataGrid {
     /// Start editing a cell. `initial` replaces the current value (the user
     /// started typing into the selected cell).
     fn start_edit(&mut self, db: &Database, row: usize, col: usize, initial: Option<String>) {
-        if !self.is_editable() || self.has_display_format(col) {
+        if !self.is_editable() {
+            self.edit_refused = true;
+            return;
+        }
+        if self.has_display_format(col) {
             return;
         }
         let value = self.value_at(db, row, col).unwrap_or(Value::Null);
@@ -1175,6 +1184,8 @@ impl DataGrid {
                 (Some(false), _) | (None, true) => events.push(GridEvent::SetEmpty),
                 _ => {}
             }
+        } else if del.is_some() || backspace {
+            self.edit_refused = true;
         }
         let (copy_headers, copy_sql, cut, upper, duplicate) = ui.input_mut(|i| {
             let ctrl_shift = egui::Modifiers::COMMAND | egui::Modifiers::SHIFT;
@@ -1201,6 +1212,9 @@ impl DataGrid {
             let text = self.copy_selection(db, false);
             ui.ctx().copy_text(text);
             events.push(GridEvent::Cut);
+        }
+        if (cut || duplicate) && !self.is_editable() {
+            self.edit_refused = true;
         }
         if duplicate && self.is_editable() {
             events.push(GridEvent::DuplicateRow);
@@ -1235,8 +1249,12 @@ impl DataGrid {
                 }),
             )
         });
-        if let Some(text) = paste.filter(|_| self.is_editable() && !pasted_from_menu) {
-            events.push(GridEvent::Paste(text));
+        if let Some(text) = paste.filter(|_| !pasted_from_menu) {
+            if self.is_editable() {
+                events.push(GridEvent::Paste(text));
+            } else {
+                self.edit_refused = true;
+            }
         }
         // Typing into a selected cell starts editing it, like a spreadsheet.
         let typed: String = if ctrl {
@@ -1775,6 +1793,10 @@ impl DataGrid {
         }
         if let Some(action) = context_action {
             events.push(action);
+        }
+
+        if std::mem::take(&mut self.edit_refused) {
+            events.push(GridEvent::EditRefused);
         }
 
         // Track keyboard focus: a click on a cell focuses the grid, a click

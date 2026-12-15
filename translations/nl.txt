@@ -397,8 +397,23 @@ nl: Opmaak
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 nl: De opmaakwerkbalk tonen: lettertype, kleuren en uitlijning van de geselecteerde kolommen, weergave- en voorwaardelijke opmaak
 
-en: (read only)
-nl: (alleen-lezen)
+en: The database was opened read-only, so its data cannot be changed.
+nl: De database is alleen-lezen geopend, dus de gegevens kunnen niet worden gewijzigd.
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+nl: Er kan niet naar het bestand {path} worden geschreven, dus de gegevens kunnen niet worden gewijzigd. Controleer de rechten en open het opnieuw.
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+nl: Dit is een view: deze toont gegevens uit tabellen en kan hier niet worden gewijzigd. Wijzig de gegevens in de tabellen.
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+nl: Dit is een view. Om de gegevens te wijzigen, klikt u met rechts op de naam van een kolom die de rijen identificeert en kiest u "{item}".
+
+en: Open for Editing
+nl: Openen om te bewerken
+
+en: Open the database again so that its data can be changed
+nl: De database opnieuw openen zodat de gegevens kunnen worden gewijzigd
 
 en: Scroll to the beginning
 nl: Naar het begin scrollen

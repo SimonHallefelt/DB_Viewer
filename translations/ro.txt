@@ -397,8 +397,23 @@ ro: Format
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 ro: Afișează bara de formatare: fontul, culorile și alinierea coloanelor selectate, formate de afișare și condiționale
 
-en: (read only)
-ro: (doar citire)
+en: The database was opened read-only, so its data cannot be changed.
+ro: Baza de date a fost deschisă doar pentru citire, deci datele ei nu pot fi modificate.
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+ro: Nu se poate scrie în fișierul {path}, deci datele lui nu pot fi modificate. Verificați permisiunile și deschideți-l din nou.
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+ro: Aceasta este o vedere: afișează date din tabele și nu poate fi modificată aici. Modificați datele în tabelele ei.
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+ro: Aceasta este o vedere. Pentru a-i modifica datele, faceți clic dreapta pe numele unei coloane care identifică rândurile și alegeți „{item}”.
+
+en: Open for Editing
+ro: Deschide pentru editare
+
+en: Open the database again so that its data can be changed
+ro: Deschide din nou baza de date pentru ca datele ei să poată fi modificate
 
 en: Scroll to the beginning
 ro: Derulează la început

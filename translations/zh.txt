@@ -397,8 +397,23 @@ zh: 格式
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 zh: 显示格式工具栏：所选列的字体、颜色和对齐方式，以及显示格式和条件格式
 
-en: (read only)
-zh: （只读）
+en: The database was opened read-only, so its data cannot be changed.
+zh: 数据库以只读方式打开，因此无法更改其数据。
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+zh: 无法写入文件 {path}，因此无法更改其数据。请检查其权限并重新打开。
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+zh: 这是一个视图：它显示表中的数据，无法在此处更改。请在其表中更改数据。
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+zh: 这是一个视图。要更改其数据，请右键单击能标识行的列的名称，然后选择“{item}”。
+
+en: Open for Editing
+zh: 打开以编辑
+
+en: Open the database again so that its data can be changed
+zh: 重新打开数据库，以便更改其数据
 
 en: Scroll to the beginning
 zh: 滚动到开头

@@ -51,7 +51,7 @@ lists what is planned and known problems.
   Find and Replace in cells; jumping to the record a foreign key refers to;
   Save as View; record navigation and *Go to*. Filters, sorting and hidden columns are remembered
   per table while the file is open. Views and read-only databases are shown
-  read-only.
+  read-only, with a notice that says why.
 * **Edit Pragmas**: 20 pragmas, including auto vacuum, case sensitive like,
   foreign keys, journal mode, page size, synchronous and user version, with
   Save and Cancel.

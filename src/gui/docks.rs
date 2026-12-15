@@ -142,8 +142,8 @@ pub struct UnsavedCell {
 pub struct CellEditor {
     pub options: CellOptions,
     /// Grid position of the cell being shown.
-    position: Option<(usize, usize)>,
-    column: String,
+    pub(super) position: Option<(usize, usize)>,
+    pub(super) column: String,
     /// The value in the database.
     original: Option<Value>,
     /// The value shown: the original or one changed in another mode.
@@ -161,9 +161,9 @@ pub struct CellEditor {
     /// The text checked last and what is wrong with it (JSON, XML and hex).
     checked: Option<(String, Option<String>)>,
     /// The table of the grid the cell belongs to (for unsaved edits).
-    table: Option<String>,
+    pub(super) table: Option<String>,
     /// The key of the cell's row (for unsaved edits).
-    key: Vec<Value>,
+    pub(super) key: Vec<Value>,
     /// Unapplied edits of the cell that was left. The user is asked whether
     /// to apply them.
     pub(super) unsaved: Option<UnsavedCell>,
@@ -403,12 +403,14 @@ impl CellEditor {
 }
 
 fn edit_cell_dock(app: &mut App, ui: &mut egui::Ui) {
+    let read_only = browse::read_only_reason(app);
     let cell = &mut app.docks.cell;
     if cell.position.is_none() {
         ui.label(RichText::new(tr("Select a cell in Browse Data or in the results of Execute SQL.")).weak());
         return;
     }
     let editable = cell.editable && app.tab == MainTab::Browse;
+    let read_only = if app.tab == MainTab::Browse { read_only } else { None };
     let mut apply: Option<Value> = None;
     let mut error: Option<String> = None;
     let mut wrap_changed = None;
@@ -450,6 +452,10 @@ fn edit_cell_dock(app: &mut App, ui: &mut egui::Ui) {
         }
         if let Some((r, _)) = cell.position {
             ui.label(RichText::new(trf!("Editing row={row}, column={column}", row = r + 1, column = cell.column)).weak());
+        }
+        if let Some(reason) = read_only {
+            let (fill, text) = super::theme::notice_colors(ui.visuals().dark_mode, false);
+            ui.label(RichText::new(format!(" 🔒 {} ", tr("Read only"))).color(text).background_color(fill)).on_hover_text(reason.text());
         }
     });
     ui.horizontal_wrapped(|ui| {
@@ -761,9 +767,8 @@ fn edit_cell_dock(app: &mut App, ui: &mut egui::Ui) {
     if let Some(e) = error {
         app.show_error(tr("Edit Database Cell"), e);
     }
-    if let (Some(value), Some((r, c))) = (apply, app.docks.cell.position) {
-        browse::arm_undo(app, tr("Edit Cell"));
-        browse::apply_edit(app, r, c, value);
+    if let Some(value) = apply {
+        browse::apply_from_dock(app, value);
     }
 }
 

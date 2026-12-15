@@ -177,6 +177,8 @@ pub struct BrowseState {
     /// column that identifies a row. Editing needs INSTEAD OF triggers.
     pub unlocked: HashMap<String, String>,
     goto_text: String,
+    /// When the user last tried to change read-only data.
+    pub(super) edit_refused: Option<std::time::Instant>,
 }
 
 impl BrowseState {
@@ -677,6 +679,24 @@ pub(super) fn reload_changed_query(app: &mut App) {
     }
 }
 
+/// Apply in the Edit Database Cell dock: write to the record the dock shows,
+/// also if another one took its place in the grid in the meantime.
+pub(super) fn apply_from_dock(app: &mut App, value: Value) {
+    let cell = &app.docks.cell;
+    let Some((row, col)) = cell.position else { return };
+    let (key, table, column) = (cell.key.clone(), cell.table.clone(), cell.column.clone());
+    let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) else { return };
+    let in_place = grid.query.table_name() == table.as_deref() && grid.row(db, row).is_some_and(|r| r.key == key) && grid.columns.get(col) == Some(&column);
+    if in_place {
+        arm_undo(app, tr("Edit Cell"));
+        apply_edit(app, row, col, value);
+    } else if grid.query.table_name() == table.as_deref() && !key.is_empty() {
+        arm_undo(app, tr("Edit Cell"));
+        apply_unsaved(app, super::docks::UnsavedCell { table, row, col, key, column, value });
+        app.docks.cell.load_from_browse(app.db.as_ref(), &mut app.browse.grid);
+    }
+}
+
 /// Apply edits that were left in the Edit Database Cell dock to the record
 /// they belong to, found by its key.
 pub(super) fn apply_unsaved(app: &mut App, unsaved: super::docks::UnsavedCell) {
@@ -779,6 +799,7 @@ fn handle_events(app: &mut App, events: Vec<GridEvent>) {
                 }
                 app.browse.reload(app.db.as_ref(), &app.schema, app.settings.prefetch_size);
             }
+            GridEvent::EditRefused => app.browse.edit_refused = Some(std::time::Instant::now()),
             GridEvent::SelectionChanged => {
                 app.docks.cell.load_from_browse(app.db.as_ref(), &mut app.browse.grid);
                 if let (Some(db), Some(grid)) = (app.db.as_ref(), app.browse.grid.as_mut()) {
@@ -1128,6 +1149,104 @@ pub(super) fn new_record(app: &mut App) {
     }
 }
 
+/// Open the file of the database again, with its attached databases and the
+/// table shown.
+fn reopen(app: &mut App, read_only: bool) {
+    let Some(path) = app.db.as_ref().map(|db| db.path().to_path_buf()) else { return };
+    let attached: Vec<(String, String)> = app.schema.attached.iter().filter(|a| a.name != "temp" && !a.file.is_empty()).map(|a| (a.name.clone(), a.file.clone())).collect();
+    let (table, project) = (app.browse.table.clone(), app.project_file.clone());
+    app.open_path(&path, read_only);
+    let Some(db) = app.db.as_mut() else { return };
+    for (name, file) in &attached {
+        let _ = db.attach(std::path::Path::new(file), name);
+    }
+    app.project_file = project;
+    app.reload_schema();
+    if let Some(t) = table.filter(|t| app.schema.find(t).is_some()) {
+        app.browse.set_table(app.db.as_ref(), &app.schema, &t, app.settings.prefetch_size);
+    }
+}
+
+/// Why the data shown in Browse Data cannot be changed.
+#[derive(Debug, Clone, PartialEq)]
+pub(super) enum ReadOnlyReason {
+    /// The user opened the database read-only.
+    Opened,
+    /// The file cannot be written to: its path, and whether it is the main
+    /// database.
+    File(String, bool),
+    /// A view; `true` if it has INSTEAD OF triggers and can be unlocked.
+    View(bool),
+}
+
+impl ReadOnlyReason {
+    pub(super) fn text(&self) -> String {
+        match self {
+            ReadOnlyReason::Opened => tr("The database was opened read-only, so its data cannot be changed.").into(),
+            ReadOnlyReason::File(path, _) => trf!("The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.", path),
+            ReadOnlyReason::View(false) => tr("This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.").into(),
+            ReadOnlyReason::View(true) => trf!("This is a view. To change its data, right-click the name of a column that identifies the rows and choose \"{item}\".", item = tr("Unlock view editing")),
+        }
+    }
+}
+
+/// Why the data shown cannot be changed, or `None` if it can.
+pub(super) fn read_only_reason(app: &App) -> Option<ReadOnlyReason> {
+    let (db, grid) = (app.db.as_ref()?, app.browse.grid.as_ref()?);
+    if grid.is_editable() {
+        return None;
+    }
+    if db.was_opened_read_only() {
+        return Some(ReadOnlyReason::Opened);
+    }
+    let object = app.schema.find(app.browse.table.as_deref()?)?;
+    if db.is_schema_read_only(&object.schema) {
+        let attached = app.schema.attached.iter().find(|a| a.name == object.schema);
+        return Some(ReadOnlyReason::File(attached.map_or_else(|| db.path().display().to_string(), |a| a.file.clone()), attached.is_none()));
+    }
+    let can_unlock = app.schema.all_objects().any(|o| {
+        o.kind == ObjectKind::Trigger && o.schema == object.schema && o.table.eq_ignore_ascii_case(&object.name) && o.sql.as_deref().is_some_and(|s| s.to_ascii_uppercase().contains("INSTEAD"))
+    });
+    Some(ReadOnlyReason::View(can_unlock))
+}
+
+/// How long the notice is highlighted after an attempt to change the data.
+const NOTICE_FLASH: std::time::Duration = std::time::Duration::from_millis(1500);
+
+/// The notice above read-only data: that it cannot be changed, why, and what
+/// to do about it.
+fn read_only_notice(app: &mut App, ui: &mut egui::Ui) {
+    let Some(reason) = read_only_reason(app) else {
+        app.browse.edit_refused = None;
+        return;
+    };
+    let flash = app.browse.edit_refused.is_some_and(|t| t.elapsed() < NOTICE_FLASH);
+    if flash {
+        ui.ctx().request_repaint_after(NOTICE_FLASH);
+    }
+    let (fill, text) = super::theme::notice_colors(ui.visuals().dark_mode, flash);
+    let (mut edit, mut save_as) = (false, false);
+    egui::Frame::new().fill(fill).corner_radius(4.0).inner_margin(egui::Margin::symmetric(8, 5)).show(ui, |ui| {
+        ui.set_width(ui.available_width());
+        ui.horizontal_wrapped(|ui| {
+            ui.label(RichText::new(format!("🔒 {}", tr("Read only"))).strong().color(text));
+            ui.label(RichText::new(reason.text()).color(text));
+            if reason == ReadOnlyReason::Opened {
+                edit = ui.button(tr("Open for Editing")).on_hover_text(tr("Open the database again so that its data can be changed")).clicked();
+            }
+            if matches!(reason, ReadOnlyReason::File(_, true)) {
+                save_as = ui.button(tr("Save Database As…")).on_hover_text(tr("Write a copy of the database to a new file and continue with it")).clicked();
+            }
+        });
+    });
+    ui.add_space(2.0);
+    if edit {
+        reopen(app, false);
+    } else if save_as {
+        app.request(super::PendingAction::SaveDatabaseAs);
+    }
+}
+
 /// Refresh: read the schema and the data of the shown table again (F5,
 /// Ctrl+R, Ctrl+Enter), so that tables and columns that another
 /// program added, changed or dropped are shown.
@@ -1135,21 +1254,9 @@ pub fn refresh(app: &mut App) {
     // Another program replaced the file: open the new one,
     // unless there are changes that would be lost.
     if let Some(db) = app.db.as_ref().filter(|d| d.file_was_replaced() && !d.is_dirty()) {
-        let (path, read_only) = (db.path().to_path_buf(), db.is_read_only());
-        let attached: Vec<(String, String)> = app.schema.attached.iter().filter(|a| a.name != "temp" && !a.file.is_empty()).map(|a| (a.name.clone(), a.file.clone())).collect();
-        let (table, project) = (app.browse.table.clone(), app.project_file.clone());
-        app.open_path(&path, read_only);
-        if let Some(db) = app.db.as_mut() {
-            for (name, file) in &attached {
-                let _ = db.attach(std::path::Path::new(file), name);
-            }
-            app.project_file = project;
-            app.reload_schema();
-            if let Some(t) = table.filter(|t| app.schema.find(t).is_some()) {
-                app.browse.set_table(app.db.as_ref(), &app.schema, &t, app.settings.prefetch_size);
-            }
-            app.status = tr("The database file was replaced by another program; it was opened again.").into();
-        }
+        let read_only = db.was_opened_read_only();
+        reopen(app, read_only);
+        app.status = tr("The database file was replaced by another program; it was opened again.").into();
         return;
     }
     if app.db.is_some() {
@@ -1193,6 +1300,8 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui) -> Option<String> {
     let has_grid = app.browse.grid.is_some();
     let has_selection = app.browse.grid.as_ref().is_some_and(|g| g.selection().is_some());
     let (has_filters, has_sort) = app.browse.grid.as_ref().map(|g| (g.has_filters(), !g.query.sort.is_empty())).unwrap_or((false, false));
+    // Why the disabled buttons cannot be used.
+    let read_only = read_only_reason(app).map(|r| r.text()).unwrap_or_default();
     let mut chosen: Option<String> = None;
     // The table band: which table and how its rows are filtered and sorted.
     // Each band wraps inside its own frame when the window is narrow, so
@@ -1262,7 +1371,7 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui) -> Option<String> {
             }
         });
         ui.separator();
-        if ui.add_enabled(editable, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::NewRecord, tr("New Record"))).on_hover_text(tr("Add a row to the table shown")).clicked() {
+        if ui.add_enabled(editable, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::NewRecord, tr("New Record"))).on_hover_text(tr("Add a row to the table shown")).on_disabled_hover_text(&read_only).clicked() {
             new_record(app);
         }
         ui.add_enabled_ui(editable, |ui| {
@@ -1275,7 +1384,7 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui) -> Option<String> {
                 }
             });
         });
-        if ui.add_enabled(editable && has_selection, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::DeleteRecord, tr("Delete Record"))).on_hover_text(tr("Delete the selected record(s)")).clicked() {
+        if ui.add_enabled(editable && has_selection, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::DeleteRecord, tr("Delete Record"))).on_hover_text(tr("Delete the selected record(s)")).on_disabled_hover_text(if editable { tr("Delete the selected record(s)") } else { &read_only }).clicked() {
             delete_selected(app);
         }
         ui.separator();
@@ -1284,14 +1393,11 @@ fn toolbar(app: &mut App, ui: &mut egui::Ui) -> Option<String> {
         if ui.add_enabled(has_grid, icons::icon_button(ui.ctx(), Icon::Find)).on_hover_text(tr("Find in cells (Ctrl+F)")).clicked() {
             open_find(app, false);
         }
-        if ui.add_enabled(editable, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::Replace, tr("Replace"))).on_hover_text(tr("Replace text in cells (Ctrl+H)")).clicked() {
+        if ui.add_enabled(editable, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::Replace, tr("Replace"))).on_hover_text(tr("Replace text in cells (Ctrl+H)")).on_disabled_hover_text(&read_only).clicked() {
             open_find(app, true);
         }
         if ui.add_enabled(has_grid, icons::button(ui.ctx(), crate::config::ToolbarArea::Browse, Icon::FindColumn, tr("Find Column"))).on_hover_text(tr("Find a column by its name (Ctrl+Shift+F)")).clicked() {
             open_find_column(app);
-        }
-        if !editable && has_grid {
-            ui.label(RichText::new(tr("(read only)")).weak());
         }
     });
     chosen
@@ -1308,6 +1414,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     if app.browse.show_format_toolbar {
         format_toolbar(app, ui);
     }
+    read_only_notice(app, ui);
     if let Some(name) = chosen {
         app.browse.set_table(app.db.as_ref(), &app.schema, &name, app.settings.prefetch_size);
         app.docks.cell.clear();

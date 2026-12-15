@@ -60,6 +60,17 @@ fn dark_visuals() -> Visuals {
     v
 }
 
+/// Background and text colour of a notice the user should not miss, and the
+/// stronger ones that draw attention to it for a moment.
+pub fn notice_colors(dark: bool, strong: bool) -> (Color32, Color32) {
+    match (dark, strong) {
+        (true, false) => (Color32::from_rgb(0x57, 0x41, 0x0c), Color32::from_rgb(0xff, 0xec, 0xbf)),
+        (true, true) => (Color32::from_rgb(0xe0, 0x9a, 0x10), Color32::BLACK),
+        (false, false) => (Color32::from_rgb(0xff, 0xec, 0xb3), Color32::from_rgb(0x4a, 0x33, 0x00)),
+        (false, true) => (Color32::from_rgb(0xff, 0xb3, 0x1a), Color32::BLACK),
+    }
+}
+
 /// Apply the theme and zoom factor from the settings.
 pub fn apply(ctx: &egui::Context, settings: &Settings) {
     ctx.set_visuals_of(Theme::Light, light_visuals());

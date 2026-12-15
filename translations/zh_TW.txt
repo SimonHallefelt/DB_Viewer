@@ -397,8 +397,23 @@ zh_TW: 格式
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 zh_TW: 顯示格式工具列：選取欄的字型、色彩與對齊方式，以及顯示格式與條件式格式
 
-en: (read only)
-zh_TW: （唯讀）
+en: The database was opened read-only, so its data cannot be changed.
+zh_TW: 資料庫以唯讀方式開啟，因此無法變更其資料。
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+zh_TW: 無法寫入檔案 {path}，因此無法變更其資料。請檢查其權限並重新開啟。
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+zh_TW: 這是檢視表：它顯示資料表中的資料，無法在此處變更。請在其資料表中變更資料。
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+zh_TW: 這是檢視表。若要變更其資料，請在能識別列的欄名稱上按右鍵，然後選擇「{item}」。
+
+en: Open for Editing
+zh_TW: 開啟以編輯
+
+en: Open the database again so that its data can be changed
+zh_TW: 重新開啟資料庫，以便變更其資料
 
 en: Scroll to the beginning
 zh_TW: 捲動到開頭

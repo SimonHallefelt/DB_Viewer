@@ -397,8 +397,23 @@ pt: Formato
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 pt: Mostrar a barra de formatação: fonte, cores e alinhamento das colunas selecionadas, formatos de exibição e condicionais
 
-en: (read only)
-pt: (somente leitura)
+en: The database was opened read-only, so its data cannot be changed.
+pt: O banco de dados foi aberto somente para leitura, portanto seus dados não podem ser alterados.
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+pt: Não é possível gravar no arquivo {path}, portanto seus dados não podem ser alterados. Verifique as permissões e abra-o novamente.
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+pt: Esta é uma visão: ela mostra dados de tabelas e não pode ser alterada aqui. Altere os dados nas tabelas dela.
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+pt: Esta é uma visão. Para alterar seus dados, clique com o botão direito no nome de uma coluna que identifique as linhas e escolha "{item}".
+
+en: Open for Editing
+pt: Abrir para edição
+
+en: Open the database again so that its data can be changed
+pt: Abrir o banco de dados novamente para que seus dados possam ser alterados
 
 en: Scroll to the beginning
 pt: Rolar até o início

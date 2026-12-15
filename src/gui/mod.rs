@@ -477,6 +477,7 @@ impl App {
         self.close_database();
         match Database::open(path, read_only) {
             Ok(db) => {
+                let read_only = db.is_read_only();
                 self.set_database(db);
                 self.status = if read_only { trf!("Opened {path} (read only)", path = path.display()) } else { trf!("Opened {path}", path = path.display()) };
             }
@@ -635,7 +636,7 @@ impl App {
         let (sql_tabs, current_sql_tab) = self.execute.project_tabs();
         Some(crate::project::Project {
             db_path: std::fs::canonicalize(db.path()).unwrap_or_else(|_| db.path().to_path_buf()),
-            read_only: db.is_read_only(),
+            read_only: db.was_opened_read_only(),
             pragmas: crate::project::PROJECT_PRAGMAS
                 .iter()
                 .filter_map(|name| match db.read_pragma(name) {

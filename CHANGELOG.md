@@ -7,6 +7,10 @@ All notable changes to DB Viewer are listed here. The version numbers follow
 
 ### Added
 
+- A notice above data that cannot be changed says why: the database was
+  opened read-only (with a button to open it for editing), its file cannot be
+  written to, or it is a view. Trying to change the data highlights the
+  notice, and the Edit Database Cell dock is marked too.
 - A search in Browse Data that takes longer shows how many cells were
   searched, and can be stopped.
 - Shift+click on column names selects several columns, also ones that are
@@ -19,7 +23,11 @@ All notable changes to DB Viewer are listed here. The version numbers follow
 - After sorting or filtering, the Edit Database Cell dock still showed the
   record that was selected before, and Apply wrote to the record that had
   taken its place. The dock now shows the selected record; edits that were
-  not applied are asked about and go to the record they belong to.
+  not applied are asked about and go to the record they belong to, and
+  Apply finds the record by its key.
+- A database file that cannot be written to (for example because of its
+  permissions) is shown as read-only. Before, it looked as if it could be
+  edited, and every change failed.
 - Tables and results with more than 10,000,000 rows are shown and searched
   completely; the limit (the setting `rows_limit`) is gone. Going far down
   in a large table that is not sorted or filtered is also much faster.

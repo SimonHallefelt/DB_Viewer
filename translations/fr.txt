@@ -397,8 +397,23 @@ fr: Format
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 fr: Afficher la barre de mise en forme : police, couleurs et alignement des colonnes sélectionnées, formats d'affichage et formats conditionnels
 
-en: (read only)
-fr: (lecture seule)
+en: The database was opened read-only, so its data cannot be changed.
+fr: La base de données a été ouverte en lecture seule, ses données ne peuvent donc pas être modifiées.
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+fr: Impossible d'écrire dans le fichier {path}, ses données ne peuvent donc pas être modifiées. Vérifiez ses permissions et ouvrez-le à nouveau.
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+fr: Ceci est une vue : elle affiche des données de tables et ne peut pas être modifiée ici. Modifiez les données dans ses tables.
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+fr: Ceci est une vue. Pour modifier ses données, faites un clic droit sur le nom d'une colonne qui identifie les lignes et choisissez « {item} ».
+
+en: Open for Editing
+fr: Ouvrir en modification
+
+en: Open the database again so that its data can be changed
+fr: Ouvrir à nouveau la base de données pour pouvoir modifier ses données
 
 en: Scroll to the beginning
 fr: Défiler jusqu'au début

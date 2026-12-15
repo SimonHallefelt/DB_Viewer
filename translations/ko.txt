@@ -397,8 +397,23 @@ ko: 서식
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 ko: 서식 도구 모음 표시: 선택한 열의 글꼴, 색, 정렬, 표시 형식과 조건부 서식
 
-en: (read only)
-ko: (읽기 전용)
+en: The database was opened read-only, so its data cannot be changed.
+ko: 데이터베이스가 읽기 전용으로 열려 있어 데이터를 변경할 수 없습니다.
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+ko: 파일 {path}에 쓸 수 없어 데이터를 변경할 수 없습니다. 권한을 확인한 후 다시 여십시오.
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+ko: 이것은 뷰입니다. 테이블의 데이터를 보여 주며 여기에서 변경할 수 없습니다. 해당 테이블에서 데이터를 변경하십시오.
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+ko: 이것은 뷰입니다. 데이터를 변경하려면 행을 식별하는 열의 이름을 마우스 오른쪽 버튼으로 클릭하고 "{item}"을(를) 선택하십시오.
+
+en: Open for Editing
+ko: 편집용으로 열기
+
+en: Open the database again so that its data can be changed
+ko: 데이터를 변경할 수 있도록 데이터베이스를 다시 엽니다
 
 en: Scroll to the beginning
 ko: 처음으로 스크롤

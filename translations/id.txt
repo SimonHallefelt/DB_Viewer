@@ -397,8 +397,23 @@ id: Format
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 id: Tampilkan bilah format: fon, warna, dan perataan kolom terpilih, format tampilan dan format bersyarat
 
-en: (read only)
-id: (hanya-baca)
+en: The database was opened read-only, so its data cannot be changed.
+id: Basis data dibuka hanya-baca, sehingga datanya tidak dapat diubah.
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+id: Berkas {path} tidak dapat ditulis, sehingga datanya tidak dapat diubah. Periksa izinnya lalu buka kembali.
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+id: Ini adalah view: view menampilkan data dari tabel dan tidak dapat diubah di sini. Ubah datanya di tabelnya.
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+id: Ini adalah view. Untuk mengubah datanya, klik kanan nama kolom yang mengidentifikasi baris lalu pilih "{item}".
+
+en: Open for Editing
+id: Buka untuk Disunting
+
+en: Open the database again so that its data can be changed
+id: Buka kembali basis data agar datanya dapat diubah
 
 en: Scroll to the beginning
 id: Gulir ke awal

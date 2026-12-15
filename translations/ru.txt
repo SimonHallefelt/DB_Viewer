@@ -397,8 +397,23 @@ ru: Формат
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 ru: Показать панель форматирования: шрифт, цвета и выравнивание выбранных столбцов, форматы отображения и условные форматы
 
-en: (read only)
-ru: (только чтение)
+en: The database was opened read-only, so its data cannot be changed.
+ru: База данных открыта только для чтения, поэтому её данные нельзя изменить.
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+ru: Запись в файл {path} невозможна, поэтому его данные нельзя изменить. Проверьте права доступа и откройте его снова.
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+ru: Это представление: оно показывает данные таблиц, и изменить его здесь нельзя. Измените данные в его таблицах.
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+ru: Это представление. Чтобы изменить его данные, щёлкните правой кнопкой имя столбца, который определяет строки, и выберите «{item}».
+
+en: Open for Editing
+ru: Открыть для редактирования
+
+en: Open the database again so that its data can be changed
+ru: Открыть базу данных снова, чтобы её данные можно было изменять
 
 en: Scroll to the beginning
 ru: Прокрутить в начало

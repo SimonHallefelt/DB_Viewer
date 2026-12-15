@@ -397,8 +397,23 @@ ja: 書式
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 ja: 書式ツールバーを表示: 選択した列のフォント、色、配置、表示形式、条件付き書式
 
-en: (read only)
-ja: （読み取り専用）
+en: The database was opened read-only, so its data cannot be changed.
+ja: データベースは読み取り専用で開かれているため、データを変更できません。
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+ja: ファイル {path} に書き込めないため、データを変更できません。アクセス権を確認して、もう一度開いてください。
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+ja: これはビューです。テーブルのデータを表示するもので、ここでは変更できません。元のテーブルのデータを変更してください。
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+ja: これはビューです。データを変更するには、行を識別する列の名前を右クリックして「{item}」を選択してください。
+
+en: Open for Editing
+ja: 編集用に開く
+
+en: Open the database again so that its data can be changed
+ja: データを変更できるようにデータベースを開き直す
 
 en: Scroll to the beginning
 ja: 先頭へスクロール

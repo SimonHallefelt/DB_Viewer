@@ -397,8 +397,23 @@ pa: ਫਾਰਮੈਟ
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 pa: ਫਾਰਮੈਟ ਟੂਲਬਾਰ ਦਿਖਾਓ: ਚੁਣੇ ਕਾਲਮਾਂ ਦਾ ਫੌਂਟ, ਰੰਗ ਅਤੇ ਇਕਸਾਰਤਾ, ਡਿਸਪਲੇ ਅਤੇ ਸ਼ਰਤੀਆ ਫਾਰਮੈਟ
 
-en: (read only)
-pa: (ਸਿਰਫ਼ ਪੜ੍ਹਨ ਲਈ)
+en: The database was opened read-only, so its data cannot be changed.
+pa: ਡਾਟਾਬੇਸ ਸਿਰਫ਼-ਪੜ੍ਹਨ ਲਈ ਖੋਲ੍ਹਿਆ ਗਿਆ ਸੀ, ਇਸ ਲਈ ਇਸਦਾ ਡਾਟਾ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+pa: ਫ਼ਾਈਲ {path} ਵਿੱਚ ਲਿਖਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ, ਇਸ ਲਈ ਇਸਦਾ ਡਾਟਾ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ। ਇਸਦੀਆਂ ਇਜਾਜ਼ਤਾਂ ਜਾਂਚੋ ਅਤੇ ਇਸਨੂੰ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+pa: ਇਹ ਇੱਕ ਵਿਊ ਹੈ: ਇਹ ਟੇਬਲਾਂ ਦਾ ਡਾਟਾ ਦਿਖਾਉਂਦਾ ਹੈ ਅਤੇ ਇੱਥੇ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ। ਇਸਦੇ ਟੇਬਲਾਂ ਵਿੱਚ ਡਾਟਾ ਬਦਲੋ।
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+pa: ਇਹ ਇੱਕ ਵਿਊ ਹੈ। ਇਸਦਾ ਡਾਟਾ ਬਦਲਣ ਲਈ, ਕਤਾਰਾਂ ਦੀ ਪਛਾਣ ਕਰਨ ਵਾਲੇ ਕਾਲਮ ਦੇ ਨਾਂ 'ਤੇ ਸੱਜਾ-ਕਲਿੱਕ ਕਰੋ ਅਤੇ "{item}" ਚੁਣੋ।
+
+en: Open for Editing
+pa: ਸੋਧਣ ਲਈ ਖੋਲ੍ਹੋ
+
+en: Open the database again so that its data can be changed
+pa: ਡਾਟਾਬੇਸ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ ਤਾਂ ਜੋ ਇਸਦਾ ਡਾਟਾ ਬਦਲਿਆ ਜਾ ਸਕੇ
 
 en: Scroll to the beginning
 pa: ਸ਼ੁਰੂ ਤੱਕ ਸਕ੍ਰੋਲ ਕਰੋ

@@ -397,8 +397,23 @@ sv: Format
 en: Show the Format toolbar: font, colours and alignment of the selected columns, display and conditional formats
 sv: Visa formatverktygsfältet: typsnitt, färger och justering för de markerade kolumnerna, visningsformat och villkorsstyrd formatering
 
-en: (read only)
-sv: (skrivskyddad)
+en: The database was opened read-only, so its data cannot be changed.
+sv: Databasen öppnades skrivskyddad, så dess data kan inte ändras.
+
+en: The file {path} cannot be written to, so its data cannot be changed. Check its permissions and open it again.
+sv: Det går inte att skriva till filen {path}, så dess data kan inte ändras. Kontrollera filens behörigheter och öppna den igen.
+
+en: This is a view: it shows data of tables and cannot be changed here. Change the data in its tables.
+sv: Det här är en vy: den visar data från tabeller och kan inte ändras här. Ändra datan i dess tabeller.
+
+en: This is a view. To change its data, right-click the name of a column that identifies the rows and choose "{item}".
+sv: Det här är en vy. För att ändra dess data, högerklicka på namnet på en kolumn som identifierar raderna och välj ”{item}”.
+
+en: Open for Editing
+sv: Öppna för redigering
+
+en: Open the database again so that its data can be changed
+sv: Öppna databasen igen så att dess data kan ändras
 
 en: Scroll to the beginning
 sv: Rulla till början
