@@ -1340,6 +1340,15 @@ zh: 显示格式：{format}（单元格无法在网格中编辑）
 en: Hide Column
 zh: 隐藏列
 
+en: Shift+click to select several columns, right-click to hide or show columns
+zh: Shift+单击选择多列，右键单击隐藏或显示列
+
+en: Hide All Except Selected
+zh: 隐藏除所选列外的所有列
+
+en: Hide All Except This Column
+zh: 隐藏除此列外的所有列
+
 en: Show All Columns
 zh: 显示所有列
 

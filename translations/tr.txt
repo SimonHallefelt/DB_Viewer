@@ -1340,6 +1340,15 @@ tr: Görüntüleme biçimi: {format} (hücreler ızgarada düzenlenemez)
 en: Hide Column
 tr: Sütunu gizle
 
+en: Shift+click to select several columns, right-click to hide or show columns
+tr: Birden çok sütun seçmek için Shift+tıklayın, sütunları gizlemek veya göstermek için sağ tıklayın
+
+en: Hide All Except Selected
+tr: Seçilenler dışındakileri gizle
+
+en: Hide All Except This Column
+tr: Bu sütun dışındakileri gizle
+
 en: Show All Columns
 tr: Tüm sütunları göster
 

@@ -1340,6 +1340,15 @@ ro: Format de afișare: {format} (celulele nu pot fi editate în grilă)
 en: Hide Column
 ro: Ascunde coloana
 
+en: Shift+click to select several columns, right-click to hide or show columns
+ro: Shift+clic pentru a selecta mai multe coloane, clic dreapta pentru a ascunde sau afișa coloane
+
+en: Hide All Except Selected
+ro: Ascunde toate în afară de cele selectate
+
+en: Hide All Except This Column
+ro: Ascunde toate în afară de această coloană
+
 en: Show All Columns
 ro: Afișează toate coloanele
 

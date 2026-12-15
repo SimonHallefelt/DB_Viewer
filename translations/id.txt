@@ -1340,6 +1340,15 @@ id: Format tampilan: {format} (sel tidak dapat disunting di kisi)
 en: Hide Column
 id: Sembunyikan kolom
 
+en: Shift+click to select several columns, right-click to hide or show columns
+id: Shift+klik untuk memilih beberapa kolom, klik kanan untuk menyembunyikan atau menampilkan kolom
+
+en: Hide All Except Selected
+id: Sembunyikan semua kecuali yang dipilih
+
+en: Hide All Except This Column
+id: Sembunyikan semua kecuali kolom ini
+
 en: Show All Columns
 id: Tampilkan semua kolom
 

@@ -212,6 +212,7 @@ db_viewer query  my_database.db --write "UPDATE t SET x = 1"    # commits the ch
 | Ctrl+PageUp, Ctrl+PageDown | Browse Data: previous / next table |
 | Double-click, F2, Enter, typing | Browse Data: edit the cell |
 | Double-click on the right border of a header | Fit the column to its widest loaded value |
+| Shift+click on a header | Select several columns, to hide them or all others |
 | Ctrl+click on a header | Browse Data: add the column to the sort order |
 | Escape | Cancel editing a cell; close a dialog |
 | Arrow keys, Page Up/Down, Home/End, Ctrl+Home/End | Move in the grid (with Shift: extend the selection) |

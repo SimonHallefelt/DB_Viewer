@@ -1340,6 +1340,15 @@ zh_TW: 顯示格式：{format}（儲存格無法在網格中編輯）
 en: Hide Column
 zh_TW: 隱藏欄
 
+en: Shift+click to select several columns, right-click to hide or show columns
+zh_TW: Shift+按一下選取多欄，按右鍵隱藏或顯示欄
+
+en: Hide All Except Selected
+zh_TW: 隱藏所選欄以外的所有欄
+
+en: Hide All Except This Column
+zh_TW: 隱藏此欄以外的所有欄
+
 en: Show All Columns
 zh_TW: 顯示所有欄
 

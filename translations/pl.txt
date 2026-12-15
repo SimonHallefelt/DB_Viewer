@@ -1340,6 +1340,15 @@ pl: Format wyświetlania: {format} (komórek nie można edytować w siatce)
 en: Hide Column
 pl: Ukryj kolumnę
 
+en: Shift+click to select several columns, right-click to hide or show columns
+pl: Shift+klik, aby zaznaczyć kilka kolumn, kliknij prawym przyciskiem, aby ukryć lub pokazać kolumny
+
+en: Hide All Except Selected
+pl: Ukryj wszystkie oprócz zaznaczonych
+
+en: Hide All Except This Column
+pl: Ukryj wszystkie oprócz tej kolumny
+
 en: Show All Columns
 pl: Pokaż wszystkie kolumny
 

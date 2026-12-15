@@ -286,3 +286,67 @@ fn zoom_with_the_keyboard() {
     assert_eq!(app.settings.zoom, *crate::config::ZOOM_RANGE.start());
     assert_eq!(Settings::parse(&app.settings.to_text()).zoom, 0.3);
 }
+
+/// Shift+click on column names picks several columns; the menu of the
+/// column names hides all others and offers to show hidden columns only
+/// when there are some.
+#[test]
+fn hide_all_columns_except_the_selected_ones() {
+    let ctx = egui::Context::default();
+    let mut app = test_app(&ctx, "CREATE TABLE t(a, b, c, d); INSERT INTO t VALUES (1, 2, 3, 4), (5, 6, 7, 8);");
+    app.browse_table("t");
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900.0, 500.0));
+    let mut time = 0.0;
+    // One frame; returns the texts drawn and where they are.
+    let mut frame = |app: &mut App, events: Vec<egui::Event>| {
+        time += 0.5;
+        let input = egui::RawInput { screen_rect: Some(screen), time: Some(time), events, ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui| {
+            let options = grid::GridOptions::browse(&app.settings);
+            app.browse.grid.as_mut().unwrap().show(ui, app.db.as_ref().unwrap(), &options);
+        });
+        out.textures_delta.clear();
+        out.shapes
+            .iter()
+            .filter_map(|s| match &s.shape {
+                egui::Shape::Text(t) => Some((t.galley.text().to_owned(), t.pos + egui::vec2(3.0, 5.0))),
+                _ => None,
+            })
+            .collect::<Vec<_>>()
+    };
+    let mut click = |app: &mut App, text: &str, button, modifiers| {
+        frame(app, Vec::new());
+        let texts = frame(app, Vec::new());
+        let pos = texts.iter().find(|(t, _)| t == text).unwrap_or_else(|| panic!("{text} in {texts:?}")).1;
+        frame(app, vec![egui::Event::ModifiersChanged(modifiers), egui::Event::PointerMoved(pos)]);
+        for pressed in [true, false] {
+            frame(app, vec![egui::Event::PointerButton { pos, button, pressed, modifiers }]);
+        }
+        frame(app, vec![egui::Event::ModifiersChanged(egui::Modifiers::NONE)]);
+        frame(app, Vec::new()).into_iter().map(|(t, _)| t).collect::<Vec<_>>()
+    };
+    let (left, right) = (egui::PointerButton::Primary, egui::PointerButton::Secondary);
+    let (none, shift) = (egui::Modifiers::NONE, egui::Modifiers::SHIFT);
+    let has = |texts: &[String], text: &str| texts.iter().any(|t| t == text);
+
+    for name in ["a", "b", "d", "b"] {
+        click(&mut app, name, left, shift);
+    }
+    assert!(app.browse.grid.as_ref().unwrap().query.sort.is_empty(), "Shift+click does not sort");
+    let menu = click(&mut app, "d", right, none);
+    assert!(has(&menu, "Hide All Except Selected") && !has(&menu, "Show All Columns"), "{menu:?}");
+    click(&mut app, "Hide All Except Selected", left, none);
+    assert_eq!(app.browse.grid.as_ref().unwrap().hidden, [false, true, true, false]);
+
+    let menu = click(&mut app, "a", right, none);
+    assert!(has(&menu, "Show All Columns") && has(&menu, "Hide All Except This Column"), "{menu:?}");
+    click(&mut app, "Show All Columns", left, none);
+    assert_eq!(app.browse.grid.as_ref().unwrap().hidden, [false; 4]);
+
+    // Columns selected as a whole are kept when another one is added.
+    app.browse.grid.as_mut().unwrap().select_column(1);
+    click(&mut app, "c", left, shift);
+    click(&mut app, "c", right, none);
+    click(&mut app, "Hide All Except Selected", left, none);
+    assert_eq!(app.browse.grid.as_ref().unwrap().hidden, [true, false, false, true]);
+}

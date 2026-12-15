@@ -12,7 +12,7 @@ use crate::sql::{quote_ident, value_display, value_to_sql_literal, value_to_text
 use eframe::egui::{self, Color32, FontId, Key, RichText, Sense, TextEdit};
 use egui_extras::{Column, TableBuilder};
 use rusqlite::types::Value;
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 /// Characters drawn per cell at most, whatever the symbol limit is (a
 /// cell is one line, so more would only cost time).
@@ -250,6 +250,9 @@ struct CellEdit {
 /// Most values of a referenced column offered while editing a foreign key.
 const MAX_FK_CHOICES: usize = 1000;
 
+/// The selected rows and columns.
+type CellSelection = Option<(std::ops::RangeInclusive<usize>, std::ops::RangeInclusive<usize>)>;
+
 pub struct DataGrid {
     salt: u64,
     pub query: DataQuery,
@@ -286,6 +289,11 @@ pub struct DataGrid {
     /// A column whose right border was double-clicked and the width that
     /// fits its loaded values, to be set in the next frame.
     fit_column: Option<(usize, f32)>,
+    /// Columns picked by Shift+click on their names, to hide them or all
+    /// others, and the cell selection at that time: they are forgotten
+    /// when it changes.
+    picked: BTreeSet<usize>,
+    picked_with: CellSelection,
     /// First and last row index drawn in the last frame.
     pub visible_rows: (usize, usize),
     /// Columns hidden by the user (display only; filters still apply).
@@ -493,6 +501,8 @@ impl DataGrid {
             saved_widths: Vec::new(),
             column_widths: Vec::new(),
             fit_column: None,
+            picked: BTreeSet::new(),
+            picked_with: None,
             visible_rows: (0, 0),
             hidden: Vec::new(),
             show_rowid: false,
@@ -689,6 +699,20 @@ impl DataGrid {
         self.whole_rows = false;
         self.anchor = Some((0, col));
         self.cursor = Some((self.total_rows.saturating_sub(1), col));
+    }
+
+    /// Shift+click on a column name: pick the column, or no longer. The
+    /// first one is added to columns that are selected as a whole.
+    pub(super) fn toggle_picked(&mut self, col: usize) {
+        let selection = self.selection();
+        if self.picked.is_empty() && !self.whole_rows && self.total_rows > 1 && let Some((rows, cols)) = &selection && rows.end() - rows.start() + 1 == self.total_rows {
+            let hidden = &self.hidden;
+            self.picked = cols.clone().filter(|&c| !hidden.get(c).copied().unwrap_or(false)).collect();
+        }
+        if !self.picked.remove(&col) {
+            self.picked.insert(col);
+        }
+        self.picked_with = selection;
     }
 
     pub fn select_cell(&mut self, row: usize, col: usize) {
@@ -1163,6 +1187,10 @@ impl DataGrid {
         let header_height = if self.show_filters { row_height * 2.0 + 6.0 } else { row_height + 2.0 };
         let editable = self.is_editable();
         let selection = self.selection();
+        if selection != self.picked_with {
+            self.picked.clear();
+        }
+        let picked = self.picked.clone();
         let vis = self.visible_columns();
         let any_hidden = vis.len() < self.columns.len();
         let available_height = ui.available_height();
@@ -1217,6 +1245,7 @@ impl DataGrid {
             flag_base,
             null_text,
             selection: selection.clone(),
+            picked: &picked,
             sort: &sort,
             vis: &vis,
             any_hidden,
@@ -1297,6 +1326,7 @@ impl DataGrid {
             double_clicked,
             row_header_clicked,
             sort_clicked,
+            pick_column,
             hide_columns,
             select_column,
             widths,
@@ -1345,6 +1375,12 @@ impl DataGrid {
         if let Some((i, add)) = sort_clicked {
             toggle_sort(&mut self.query.sort, i, add);
             events.push(GridEvent::QueryChanged);
+        }
+        if let Some(c) = pick_column {
+            self.toggle_picked(c);
+        }
+        if !hide_columns.is_empty() {
+            self.picked.clear();
         }
         for &i in &hide_columns {
             if let Some(h) = self.hidden.get_mut(i) {
@@ -1512,6 +1548,8 @@ struct Interactions {
     row_header_clicked: Option<(usize, bool)>,
     /// (column, add to the existing sort order)
     sort_clicked: Option<(usize, bool)>,
+    /// Shift+click on a column name.
+    pick_column: Option<usize>,
     hide_columns: Vec<usize>,
     select_column: Option<usize>,
     /// (column, drawn width) of the header cells.
@@ -1565,6 +1603,8 @@ struct DrawCtx<'a> {
     flag_base: Vec<usize>,
     null_text: &'a str,
     selection: Option<(std::ops::RangeInclusive<usize>, std::ops::RangeInclusive<usize>)>,
+    /// Columns picked by Shift+click on their names.
+    picked: &'a BTreeSet<usize>,
     sort: &'a [(usize, SortOrder)],
     vis: &'a [usize],
     any_hidden: bool,
@@ -1687,7 +1727,14 @@ impl DrawCtx<'_> {
         // Only grids with a filter row (Browse Data) get a filter box; the
         // header of other grids (query results) has room for the title only.
         let filter = if self.has_filters { self.query.filters.get_mut(i) } else { None };
+        let picked = self.picked.contains(&i);
+        let (title_height, (_, _, sel_bg, sel_fg)) = (self.row_height + 2.0, self.colors);
         let (rect, resp) = header.col(|ui| {
+            if picked {
+                let mut title = ui.max_rect();
+                title.max.y = title.max.y.min(title.top() + title_height);
+                ui.painter().rect_filled(title, 0.0, sel_bg);
+            }
             ui.vertical(|ui| {
                 let arrow = match sort.iter().position(|(c, _)| *c == i) {
                     Some(p) => {
@@ -1699,6 +1746,9 @@ impl DrawCtx<'_> {
                 let mut title = RichText::new(format!("{name}{arrow}")).strong();
                 if formatted {
                     title = title.italics();
+                }
+                if picked {
+                    title = title.color(sel_fg);
                 }
                 ui.add(egui::Label::new(title).truncate().selectable(false));
                 if let Some(filter) = filter {
@@ -1761,9 +1811,14 @@ impl DrawCtx<'_> {
         // The whole title area (above the filter box) sorts.
         let in_title = resp.interact_pointer_pos().is_some_and(|p| p.y < rect.top() + self.row_height + 2.0);
         if resp.clicked() && in_title {
-            self.out.sort_clicked = Some((i, ui_ctrl(&resp)));
+            if ui_shift(&resp) {
+                self.out.pick_column = Some(i);
+            } else {
+                self.out.sort_clicked = Some((i, ui_ctrl(&resp)));
+            }
         }
         let mut tip = format!("{name}\n{}", tr("Click to sort by this column, Ctrl+click to add it to the sort order"));
+        tip.push_str(&format!("\n{}", tr("Shift+click to select several columns, right-click to hide or show columns")));
         if let Some(d) = self.formats.get(i).and_then(|f| f.display.as_ref()) {
             tip.push_str(&format!("\n{}", trf!("Display format: {format} (cells cannot be edited in the grid)", format = d.label())));
         }
@@ -1782,14 +1837,24 @@ impl DrawCtx<'_> {
             ui.separator();
             // With several selected columns, all of them are hidden.
             let selected: Vec<usize> = match &self.selection {
+                _ if self.picked.contains(&i) => self.picked.iter().copied().collect(),
+                _ if !self.picked.is_empty() => vec![i],
                 Some((_, cols)) if cols.contains(&i) && cols.start() != cols.end() => self.vis.iter().copied().filter(|c| cols.contains(c)).collect(),
                 _ => vec![i],
             };
             let label = if selected.len() > 1 { tr("Hide Columns") } else { tr("Hide Column") };
             if ui.add_enabled(self.vis.len() > selected.len(), egui::Button::new(label)).clicked() {
-                self.out.hide_columns = selected;
+                self.out.hide_columns = selected.clone();
             }
-            if ui.add_enabled(self.any_hidden, egui::Button::new(tr("Show All Columns"))).clicked() {
+            // The columns to keep: the picked or selected ones, else this one.
+            let keep = if self.picked.is_empty() { selected } else { self.picked.iter().copied().collect() };
+            if self.vis.len() > keep.len() {
+                let label = if keep == [i] { tr("Hide All Except This Column") } else { tr("Hide All Except Selected") };
+                if ui.button(label).clicked() {
+                    self.out.hide_columns = self.vis.iter().copied().filter(|c| !keep.contains(c)).collect();
+                }
+            }
+            if self.any_hidden && ui.button(tr("Show All Columns")).clicked() {
                 self.out.show_all_columns = true;
             }
             if self.can_show_rowid {

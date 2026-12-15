@@ -1340,6 +1340,15 @@ es: Formato de visualización: {format} (las celdas no se pueden editar en la cu
 en: Hide Column
 es: Ocultar columna
 
+en: Shift+click to select several columns, right-click to hide or show columns
+es: Mayús+clic para seleccionar varias columnas, clic derecho para ocultar o mostrar columnas
+
+en: Hide All Except Selected
+es: Ocultar todas excepto las seleccionadas
+
+en: Hide All Except This Column
+es: Ocultar todas excepto esta columna
+
 en: Show All Columns
 es: Mostrar todas las columnas
 

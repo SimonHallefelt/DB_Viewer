@@ -1340,6 +1340,15 @@ ru: Формат отображения: {format} (ячейки нельзя р�
 en: Hide Column
 ru: Скрыть столбец
 
+en: Shift+click to select several columns, right-click to hide or show columns
+ru: Shift+щелчок — выбрать несколько столбцов, щелчок правой кнопкой — скрыть или показать столбцы
+
+en: Hide All Except Selected
+ru: Скрыть все, кроме выбранных
+
+en: Hide All Except This Column
+ru: Скрыть все, кроме этого столбца
+
 en: Show All Columns
 ru: Показать все столбцы
 

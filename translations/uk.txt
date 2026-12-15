@@ -1340,6 +1340,15 @@ uk: Формат відображення: {format} (комірки не мож�
 en: Hide Column
 uk: Сховати стовпець
 
+en: Shift+click to select several columns, right-click to hide or show columns
+uk: Shift+клацання — вибрати кілька стовпців, клацання правою кнопкою — сховати або показати стовпці
+
+en: Hide All Except Selected
+uk: Сховати всі, крім вибраних
+
+en: Hide All Except This Column
+uk: Сховати всі, крім цього стовпця
+
 en: Show All Columns
 uk: Показати всі стовпці
 

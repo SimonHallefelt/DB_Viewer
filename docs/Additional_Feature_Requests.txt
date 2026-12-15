@@ -154,6 +154,11 @@ Requests of 2026-11-19 (after using DB Viewer with test_db/test.db):
     from 30 % to 500 %; Ctrl++ and Ctrl+- are remembered. The font size of
     the data alone is set in Preferences > Data Browser.
 
+20. Select several columns and hide all others from the menu of the column
+    names; offer to show all columns only when some are hidden.
+    Status: done (2026-12-15). Shift+click on the names selects the
+    columns.
+
 Found while working on these (2026-11-19), also done:
 - The Format toolbar squeezed its Display Format… and Conditional
   Formats… buttons into a narrow column, letter by letter, when the row

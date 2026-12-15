@@ -1340,6 +1340,15 @@ sv: Visningsformat: {format} (cellerna kan inte redigeras i rutnätet)
 en: Hide Column
 sv: Dölj kolumn
 
+en: Shift+click to select several columns, right-click to hide or show columns
+sv: Skift+klicka för att markera flera kolumner, högerklicka för att dölja eller visa kolumner
+
+en: Hide All Except Selected
+sv: Dölj alla utom markerade
+
+en: Hide All Except This Column
+sv: Dölj alla utom denna kolumn
+
 en: Show All Columns
 sv: Visa alla kolumner
 

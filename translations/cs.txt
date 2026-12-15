@@ -1340,6 +1340,15 @@ cs: Formát zobrazení: {format} (buňky nelze upravovat v mřížce)
 en: Hide Column
 cs: Skrýt sloupec
 
+en: Shift+click to select several columns, right-click to hide or show columns
+cs: Shift+kliknutím vyberete více sloupců, kliknutím pravým tlačítkem sloupce skryjete nebo zobrazíte
+
+en: Hide All Except Selected
+cs: Skrýt vše kromě vybraných
+
+en: Hide All Except This Column
+cs: Skrýt vše kromě tohoto sloupce
+
 en: Show All Columns
 cs: Zobrazit všechny sloupce
 

@@ -1340,6 +1340,15 @@ pt: Formato de exibição: {format} (as células não podem ser editadas na grad
 en: Hide Column
 pt: Ocultar coluna
 
+en: Shift+click to select several columns, right-click to hide or show columns
+pt: Shift+clique para selecionar várias colunas, clique com o botão direito para ocultar ou mostrar colunas
+
+en: Hide All Except Selected
+pt: Ocultar todas exceto as selecionadas
+
+en: Hide All Except This Column
+pt: Ocultar todas exceto esta coluna
+
 en: Show All Columns
 pt: Mostrar todas as colunas
 

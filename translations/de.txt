@@ -1340,6 +1340,15 @@ de: Anzeigeformat: {format} (Zellen können in der Tabelle nicht bearbeitet werd
 en: Hide Column
 de: Spalte ausblenden
 
+en: Shift+click to select several columns, right-click to hide or show columns
+de: Umschalt+Klick, um mehrere Spalten auszuwählen, Rechtsklick, um Spalten aus- oder einzublenden
+
+en: Hide All Except Selected
+de: Alle außer den ausgewählten ausblenden
+
+en: Hide All Except This Column
+de: Alle außer dieser Spalte ausblenden
+
 en: Show All Columns
 de: Alle Spalten anzeigen
 

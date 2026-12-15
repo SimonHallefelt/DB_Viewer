@@ -1340,6 +1340,15 @@ ko: 표시 형식: {format}(그리드에서 셀을 편집할 수 없음)
 en: Hide Column
 ko: 열 숨기기
 
+en: Shift+click to select several columns, right-click to hide or show columns
+ko: Shift+클릭하면 여러 열 선택, 마우스 오른쪽 버튼을 클릭하면 열 숨기기 또는 표시
+
+en: Hide All Except Selected
+ko: 선택한 열을 제외하고 모두 숨기기
+
+en: Hide All Except This Column
+ko: 이 열을 제외하고 모두 숨기기
+
 en: Show All Columns
 ko: 모든 열 표시
 

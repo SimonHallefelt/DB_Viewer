@@ -9,6 +9,9 @@ All notable changes to DB Viewer are listed here. The version numbers follow
 
 - A search in Browse Data that takes longer shows how many cells were
   searched, and can be stopped.
+- Shift+click on column names selects several columns, also ones that are
+  not next to each other; the menu of the column names can hide all other
+  columns.
 - Ctrl++ and Ctrl+- zoom in and out, and the zoom factor is remembered.
 
 ### Fixed
@@ -36,6 +39,7 @@ All notable changes to DB Viewer are listed here. The version numbers follow
 - Zoom goes from 30 % to 500 % (before: 50 % to 300 %).
 - The list of tables in Browse Data is 50 % taller when there are many
   tables.
+- Show All Columns is only in the menu when columns are hidden.
 - The release builds are written to `target/distribution-release-builds`
   (before: `target/dist`).
 

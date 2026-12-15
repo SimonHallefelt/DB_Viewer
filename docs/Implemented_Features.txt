@@ -742,7 +742,10 @@ Tabs; OK applies the changes, Cancel discards them.
 
 ## Browse Data grid (additions)
 - Header menu: Select column, Copy column name, Hide Columns (all
-  selected columns at once)
+  selected columns at once), Hide All Except Selected (or This Column),
+  Show All Columns (only when columns are hidden). Shift+click on column
+  names selects several columns for hiding, also ones that are not next to
+  each other; their names are highlighted until cells are selected
 - Filter box menu: Set Filter Expression (Equal to, Not equal to, Greater
   than, Less than, Greater or equal, Less or equal, In range, Regular
   expression, Containing, Not containing, Is NULL, Is not NULL, Is empty,

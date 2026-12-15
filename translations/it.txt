@@ -1340,6 +1340,15 @@ it: Formato di visualizzazione: {format} (le celle non possono essere modificate
 en: Hide Column
 it: Nascondi colonna
 
+en: Shift+click to select several columns, right-click to hide or show columns
+it: Maiusc+clic per selezionare più colonne, clic destro per nascondere o mostrare le colonne
+
+en: Hide All Except Selected
+it: Nascondi tutte tranne le selezionate
+
+en: Hide All Except This Column
+it: Nascondi tutte tranne questa colonna
+
 en: Show All Columns
 it: Mostra tutte le colonne
 

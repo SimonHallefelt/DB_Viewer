@@ -1340,6 +1340,15 @@ fr: Format d'affichage : {format} (les cellules ne peuvent pas être éditées d
 en: Hide Column
 fr: Masquer la colonne
 
+en: Shift+click to select several columns, right-click to hide or show columns
+fr: Maj+clic pour sélectionner plusieurs colonnes, clic droit pour masquer ou afficher des colonnes
+
+en: Hide All Except Selected
+fr: Masquer toutes sauf la sélection
+
+en: Hide All Except This Column
+fr: Masquer toutes sauf cette colonne
+
 en: Show All Columns
 fr: Afficher toutes les colonnes
 

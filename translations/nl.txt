@@ -1340,6 +1340,15 @@ nl: Weergaveopmaak: {format} (cellen kunnen niet in het raster worden bewerkt)
 en: Hide Column
 nl: Kolom verbergen
 
+en: Shift+click to select several columns, right-click to hide or show columns
+nl: Shift+klik om meerdere kolommen te selecteren, rechtsklik om kolommen te verbergen of te tonen
+
+en: Hide All Except Selected
+nl: Alles verbergen behalve selectie
+
+en: Hide All Except This Column
+nl: Alles verbergen behalve deze kolom
+
 en: Show All Columns
 nl: Alle kolommen tonen
 

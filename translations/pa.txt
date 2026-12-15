@@ -1340,6 +1340,15 @@ pa: ਡਿਸਪਲੇ ਫਾਰਮੈਟ: {format} (ਸੈੱਲ ਗਰਿੱ�
 en: Hide Column
 pa: ਕਾਲਮ ਲੁਕਾਓ
 
+en: Shift+click to select several columns, right-click to hide or show columns
+pa: ਕਈ ਕਾਲਮ ਚੁਣਨ ਲਈ Shift+ਕਲਿੱਕ ਕਰੋ, ਕਾਲਮ ਲੁਕਾਉਣ ਜਾਂ ਦਿਖਾਉਣ ਲਈ ਸੱਜਾ-ਕਲਿੱਕ ਕਰੋ
+
+en: Hide All Except Selected
+pa: ਚੁਣਿਆਂ ਤੋਂ ਇਲਾਵਾ ਸਾਰੇ ਲੁਕਾਓ
+
+en: Hide All Except This Column
+pa: ਇਸ ਕਾਲਮ ਤੋਂ ਇਲਾਵਾ ਸਾਰੇ ਲੁਕਾਓ
+
 en: Show All Columns
 pa: ਸਾਰੇ ਕਾਲਮ ਦਿਖਾਓ
 
