@@ -9,10 +9,10 @@ Roadmap.txt, Intentional_Exclusions.txt, Additional_Feature_Requests.txt,
 Building_Releases.md,
 IMPLEMENTATION.md.
 
-## Current status (2026-11-30)
+## Current status (2026-12-15)
 
-Version 1.1.0 is the current release; it adds the Windows version to the
-first stable release, 1.0.0 (see CHANGELOG.md).
+Version 1.2.0 is the current release (see CHANGELOG.md): tables without a
+limit on rows or searching, notices for read-only data, and fixes.
 
 All features of Feature_Specification.txt are implemented, apart from
 those left out on purpose (Intentional_Exclusions.txt). The bug review of
@@ -235,10 +235,11 @@ After 1.0.0 (2026-11-29):
   statements collapsed into let chains)
 - Version 1.1.0 (2026-11-30): the Windows version was tested on a real
   Windows computer and works
+- Version 1.2.0 (2026-12-15): additional feature requests 16 to 24
 - Not done yet: macOS
 
 Additional feature requests (see Additional_Feature_Requests.txt): all
-fifteen are done (requests 6 to 15 on 2026-11-29: protected SQLite
+twenty-four are done (requests 16 to 24 on 2026-12-15, 6 to 15 on 2026-11-29: protected SQLite
 tables, NOT NULL columns always get a valid value, whole-column search,
 one search bar at a time, data browser tabs with their close button,
 grid lines end at the last row, clearable filter and search boxes,

@@ -3,7 +3,10 @@
 All notable changes to DB Viewer are listed here. The version numbers follow
 [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.2.0 – 2026-12-15
+
+Large tables without limits, clear notices for read-only data, and an
+important fix for editing cells after sorting or filtering.
 
 ### Added
 
@@ -64,6 +67,8 @@ All notable changes to DB Viewer are listed here. The version numbers follow
 - Show All Columns is only in the menu when columns are hidden.
 - The release builds are written to `target/distribution-release-builds`
   (before: `target/dist`).
+- Libraries updated to current versions and checked for known security
+  problems.
 
 ## 1.1.0 – 2026-11-30
 

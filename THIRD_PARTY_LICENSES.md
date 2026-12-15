@@ -19,11 +19,11 @@ crates ship; regenerate it when the dependencies change.
 | accesskit | 0.25.2 | MIT OR Apache-2.0 |
 | adler2 | 2.0.1 | 0BSD OR MIT OR Apache-2.0 |
 | ahash | 0.8.15 | MIT OR Apache-2.0 |
-| anstream | 1.0.0 | MIT OR Apache-2.0 |
-| anstyle-parse | 1.0.0 | MIT OR Apache-2.0 |
-| anstyle-query | 1.1.5 | MIT OR Apache-2.0 |
-| anstyle | 1.0.14 | MIT OR Apache-2.0 |
-| anstyle-wincon | 3.0.11 | MIT OR Apache-2.0 |
+| anstream | 1.0.1 | MIT OR Apache-2.0 |
+| anstyle-parse | 1.0.1 | MIT OR Apache-2.0 |
+| anstyle-query | 1.1.6 | MIT OR Apache-2.0 |
+| anstyle | 1.0.15 | MIT OR Apache-2.0 |
+| anstyle-wincon | 3.0.12 | MIT OR Apache-2.0 |
 | arboard | 3.7.0 | MIT OR Apache-2.0 |
 | arrayvec | 0.7.9 | MIT OR Apache-2.0 |
 | as-raw-xcb-connection | 1.0.1 | MIT OR Apache-2.0 |
@@ -34,14 +34,14 @@ crates ship; regenerate it when the dependencies change.
 | calloop | 0.13.0 | MIT |
 | calloop | 0.14.5 | MIT |
 | calloop-wayland-source | 0.3.0 | MIT |
-| calloop-wayland-source | 0.4.1 | MIT |
+| calloop-wayland-source | 0.4.2 | MIT |
 | cfg-if | 1.0.5 | MIT OR Apache-2.0 |
 | clap_builder | 4.6.10 | MIT OR Apache-2.0 |
 | clap_derive | 4.6.9 | MIT OR Apache-2.0 |
 | clap_lex | 1.1.2 | MIT OR Apache-2.0 |
 | clap | 4.6.10 | MIT OR Apache-2.0 |
-| clipboard-win | 5.4.3 | BSL-1.0 |
-| colorchoice | 1.0.5 | MIT OR Apache-2.0 |
+| clipboard-win | 5.5.0 | BSL-1.0 |
+| colorchoice | 1.0.6 | MIT OR Apache-2.0 |
 | color_quant | 1.1.0 | MIT |
 | color | 0.3.3 | Apache-2.0 OR MIT |
 | core_detect | 1.0.0 | MIT/Apache-2.0 |
@@ -80,7 +80,7 @@ crates ship; regenerate it when the dependencies change.
 | foldhash | 0.2.0 | Zlib |
 | font-types | 0.12.7 | MIT OR Apache-2.0 |
 | gethostname | 1.1.0 | Apache-2.0 |
-| getrandom | 0.4.3 | MIT OR Apache-2.0 |
+| getrandom | 0.4.4 | MIT OR Apache-2.0 |
 | gif | 0.14.2 | MIT OR Apache-2.0 |
 | glow | 0.17.0 | MIT OR Apache-2.0 OR Zlib |
 | glutin_egl_sys | 0.7.1 | Apache-2.0 |
@@ -109,7 +109,7 @@ crates ship; regenerate it when the dependencies change.
 | litrs | 1.1.0 | MIT OR Apache-2.0 |
 | lock_api | 0.4.14 | MIT OR Apache-2.0 |
 | log | 0.4.35 | MIT OR Apache-2.0 |
-| memchr | 2.8.3 | Unlicense OR MIT |
+| memchr | 2.8.4 | Unlicense OR MIT |
 | memmap2 | 0.9.12 | MIT OR Apache-2.0 |
 | miniz_oxide | 0.8.9 | MIT OR Zlib OR Apache-2.0 |
 | miniz_oxide | 0.9.1 | MIT OR Zlib OR Apache-2.0 |
@@ -120,15 +120,15 @@ crates ship; regenerate it when the dependencies change.
 | num-traits | 0.2.19 | MIT OR Apache-2.0 |
 | once_cell_polyfill | 1.70.2 | MIT OR Apache-2.0 |
 | once_cell | 1.21.4 | MIT OR Apache-2.0 |
-| os_pipe | 1.2.3 | MIT |
+| os_pipe | 1.2.4 | MIT |
 | parking_lot_core | 0.9.12 | MIT OR Apache-2.0 |
 | parking_lot | 0.12.5 | MIT OR Apache-2.0 |
 | peniko | 0.6.1 | Apache-2.0 OR MIT |
 | percent-encoding | 2.3.2 | MIT OR Apache-2.0 |
 | petgraph | 0.8.3 | MIT OR Apache-2.0 |
-| pin-project-lite | 0.2.18 | Apache-2.0 OR MIT |
+| pin-project-lite | 0.2.19 | Apache-2.0 OR MIT |
 | png | 0.18.1 | MIT OR Apache-2.0 |
-| polling | 3.11.0 | Apache-2.0 OR MIT |
+| polling | 3.12.0 | Apache-2.0 OR MIT |
 | pollster | 1.0.3 | MIT OR Apache-2.0 |
 | polycool | 0.4.0 | MIT OR Apache-2.0 |
 | proc-macro2 | 1.0.107 | MIT OR Apache-2.0 |
@@ -149,7 +149,7 @@ crates ship; regenerate it when the dependencies change.
 | scoped-tls | 1.0.1 | MIT/Apache-2.0 |
 | scopeguard | 1.2.0 | MIT OR Apache-2.0 |
 | self_cell | 1.3.0 | Apache-2.0 OR GPL-2.0-only |
-| serde_core | 1.0.229 | MIT OR Apache-2.0 |
+| serde_core | 1.0.230 | MIT OR Apache-2.0 |
 | simd-adler32 | 0.3.10 | MIT |
 | simdutf8 | 0.1.5 | MIT OR Apache-2.0 |
 | skrifa | 0.44.0 | MIT OR Apache-2.0 |
@@ -173,7 +173,7 @@ crates ship; regenerate it when the dependencies change.
 | unicode-general-category | 1.1.0 | Apache-2.0 |
 | unicode-ident | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 |
 | unicode-properties | 0.1.5 | (MIT OR Apache-2.0) AND Unicode-3.0 |
-| unicode-segmentation | 1.13.3 | MIT OR Apache-2.0 |
+| unicode-segmentation | 1.14.0 | MIT OR Apache-2.0 |
 | utf8parse | 0.2.2 | Apache-2.0 OR MIT |
 | uuid | 1.29.3 | Apache-2.0 OR MIT |
 | vello_common | 0.2.0 | Apache-2.0 OR MIT |
@@ -193,6 +193,7 @@ crates ship; regenerate it when the dependencies change.
 | weezl | 0.1.12 | MIT OR Apache-2.0 |
 | windows-link | 0.2.1 | MIT OR Apache-2.0 |
 | windows-sys | 0.52.0 | MIT OR Apache-2.0 |
+| windows-sys | 0.59.0 | MIT OR Apache-2.0 |
 | windows-sys | 0.61.2 | MIT OR Apache-2.0 |
 | windows-targets | 0.52.6 | MIT OR Apache-2.0 |
 | windows_x86_64_gnu | 0.52.6 | MIT OR Apache-2.0 |
@@ -201,7 +202,7 @@ crates ship; regenerate it when the dependencies change.
 | x11-dl | 2.21.0 | MIT |
 | x11rb-protocol | 0.13.2 | MIT OR Apache-2.0 |
 | x11rb | 0.13.2 | MIT OR Apache-2.0 |
-| xcursor | 0.3.11 | MIT |
+| xcursor | 0.3.12 | MIT |
 | xkbcommon-dl | 0.4.2 | MIT |
 | xkeysym | 0.2.1 | MIT OR Apache-2.0 OR Zlib |
 | zerocopy | 0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT |
@@ -211,11 +212,11 @@ crates ship; regenerate it when the dependencies change.
 Crates without a separate licence file (their licence is the one
 stated in the table, under the standard text below where it appears):
 
-- clipboard-win 5.4.3: BSL-1.0
+- clipboard-win 5.5.0: BSL-1.0
 
 ## Licence texts
 
-### Used by: ahash 0.8.15 (LICENSE-APACHE), arrayvec 0.7.9 (LICENSE-APACHE), bitflags 2.13.2 (LICENSE-APACHE), cfg-if 1.0.5 (LICENSE-APACHE), core_detect 1.0.0 (LICENSE-APACHE), either 1.19.0 (LICENSE-APACHE), equivalent 1.0.3 (LICENSE-APACHE), euclid 0.22.14 (LICENSE-APACHE), fixedbitset 0.5.9 (LICENSE-APACHE), flate2 1.1.11 (LICENSE-APACHE), gethostname 1.1.0 (LICENSE), gif 0.14.2 (LICENSE-APACHE), glow 0.17.0 (LICENSE-APACHE), hashbrown 0.15.5 (LICENSE-APACHE), hashbrown 0.17.2 (LICENSE-APACHE), heck 0.5.0 (LICENSE-APACHE), indexmap 2.14.2 (LICENSE-APACHE), itertools 0.15.0 (LICENSE-APACHE), linux-raw-sys 0.12.1 (LICENSE-APACHE), linux-raw-sys 0.4.15 (LICENSE-APACHE), lock_api 0.4.14 (LICENSE-APACHE), log 0.4.35 (LICENSE-APACHE), num-traits 0.2.19 (LICENSE-APACHE), once_cell 1.21.4 (LICENSE-APACHE), parking_lot_core 0.9.12 (LICENSE-APACHE), parking_lot 0.12.5 (LICENSE-APACHE), percent-encoding 2.3.2 (LICENSE-APACHE), petgraph 0.8.3 (LICENSE-APACHE), png 0.18.1 (LICENSE-APACHE), polling 3.11.0 (LICENSE-APACHE), pollster 1.0.3 (LICENSE-APACHE), regex-automata 0.4.19 (LICENSE-APACHE), regex-syntax 0.8.12 (LICENSE-APACHE), regex 1.13.2 (LICENSE-APACHE), rustix 0.38.44 (LICENSE-APACHE), rustix 1.1.6 (LICENSE-APACHE), scoped-tls 1.0.1 (LICENSE-APACHE), scopeguard 1.2.0 (LICENSE-APACHE), smallvec 1.16.6 (LICENSE-APACHE), smol_str 0.2.2 (LICENSE-APACHE), unicode-properties 0.1.5 (LICENSE-APACHE), unicode-segmentation 1.13.3 (LICENSE-APACHE), uuid 1.29.3 (LICENSE-APACHE), weezl 0.1.12 (LICENSE-APACHE), wl-clipboard-rs 0.9.5 (LICENSE-APACHE)
+### Used by: ahash 0.8.15 (LICENSE-APACHE), arrayvec 0.7.9 (LICENSE-APACHE), bitflags 2.13.2 (LICENSE-APACHE), cfg-if 1.0.5 (LICENSE-APACHE), core_detect 1.0.0 (LICENSE-APACHE), either 1.19.0 (LICENSE-APACHE), equivalent 1.0.3 (LICENSE-APACHE), euclid 0.22.14 (LICENSE-APACHE), fixedbitset 0.5.9 (LICENSE-APACHE), flate2 1.1.11 (LICENSE-APACHE), gethostname 1.1.0 (LICENSE), gif 0.14.2 (LICENSE-APACHE), glow 0.17.0 (LICENSE-APACHE), hashbrown 0.15.5 (LICENSE-APACHE), hashbrown 0.17.2 (LICENSE-APACHE), heck 0.5.0 (LICENSE-APACHE), indexmap 2.14.2 (LICENSE-APACHE), itertools 0.15.0 (LICENSE-APACHE), linux-raw-sys 0.12.1 (LICENSE-APACHE), linux-raw-sys 0.4.15 (LICENSE-APACHE), lock_api 0.4.14 (LICENSE-APACHE), log 0.4.35 (LICENSE-APACHE), num-traits 0.2.19 (LICENSE-APACHE), once_cell 1.21.4 (LICENSE-APACHE), parking_lot_core 0.9.12 (LICENSE-APACHE), parking_lot 0.12.5 (LICENSE-APACHE), percent-encoding 2.3.2 (LICENSE-APACHE), petgraph 0.8.3 (LICENSE-APACHE), png 0.18.1 (LICENSE-APACHE), polling 3.12.0 (LICENSE-APACHE), pollster 1.0.3 (LICENSE-APACHE), regex-automata 0.4.19 (LICENSE-APACHE), regex-syntax 0.8.12 (LICENSE-APACHE), regex 1.13.2 (LICENSE-APACHE), rustix 0.38.44 (LICENSE-APACHE), rustix 1.1.6 (LICENSE-APACHE), scoped-tls 1.0.1 (LICENSE-APACHE), scopeguard 1.2.0 (LICENSE-APACHE), smallvec 1.16.6 (LICENSE-APACHE), smol_str 0.2.2 (LICENSE-APACHE), unicode-properties 0.1.5 (LICENSE-APACHE), unicode-segmentation 1.14.0 (LICENSE-APACHE), uuid 1.29.3 (LICENSE-APACHE), weezl 0.1.12 (LICENSE-APACHE), wl-clipboard-rs 0.9.5 (LICENSE-APACHE)
 
 ```
 Apache License
@@ -421,7 +422,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### Used by: accesskit 0.25.2 (accesskit.MIT), adler2 2.0.1 (LICENSE-MIT), egui_plot 0.38.0 (egui_plot.MIT), glow 0.17.0 (LICENSE-MIT), itoa 1.0.19 (LICENSE-MIT), linux-raw-sys 0.12.1 (LICENSE-MIT), linux-raw-sys 0.4.15 (LICENSE-MIT), once_cell 1.21.4 (LICENSE-MIT), pin-project-lite 0.2.18 (LICENSE-MIT), polling 3.11.0 (LICENSE-MIT), proc-macro2 1.0.107 (LICENSE-MIT), quote 1.0.47 (LICENSE-MIT), rustix 0.38.44 (LICENSE-MIT), rustix 1.1.6 (LICENSE-MIT), serde_core 1.0.229 (LICENSE-MIT), smol_str 0.2.2 (LICENSE-MIT), syn 2.0.119 (LICENSE-MIT), syn 3.0.10 (LICENSE-MIT), thiserror-impl 1.0.69 (LICENSE-MIT), thiserror-impl 2.0.21 (LICENSE-MIT), thiserror 1.0.69 (LICENSE-MIT), thiserror 2.0.21 (LICENSE-MIT), unicode-ident 1.0.27 (LICENSE-MIT), x11-dl 2.21.0 (LICENSE-MIT)
+### Used by: accesskit 0.25.2 (accesskit.MIT), adler2 2.0.1 (LICENSE-MIT), egui_plot 0.38.0 (egui_plot.MIT), glow 0.17.0 (LICENSE-MIT), itoa 1.0.19 (LICENSE-MIT), linux-raw-sys 0.12.1 (LICENSE-MIT), linux-raw-sys 0.4.15 (LICENSE-MIT), once_cell 1.21.4 (LICENSE-MIT), pin-project-lite 0.2.19 (LICENSE-MIT), polling 3.12.0 (LICENSE-MIT), proc-macro2 1.0.107 (LICENSE-MIT), quote 1.0.47 (LICENSE-MIT), rustix 0.38.44 (LICENSE-MIT), rustix 1.1.6 (LICENSE-MIT), serde_core 1.0.230 (LICENSE-MIT), smol_str 0.2.2 (LICENSE-MIT), syn 2.0.119 (LICENSE-MIT), syn 3.0.10 (LICENSE-MIT), thiserror-impl 1.0.69 (LICENSE-MIT), thiserror-impl 2.0.21 (LICENSE-MIT), thiserror 1.0.69 (LICENSE-MIT), thiserror 2.0.21 (LICENSE-MIT), unicode-ident 1.0.27 (LICENSE-MIT), x11-dl 2.21.0 (LICENSE-MIT)
 
 ```
 Permission is hereby granted, free of charge, to any
@@ -449,7 +450,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Used by: itoa 1.0.19 (LICENSE-APACHE), libc 0.2.191 (LICENSE-APACHE), litrs 1.1.0 (LICENSE-APACHE), proc-macro2 1.0.107 (LICENSE-APACHE), quote 1.0.47 (LICENSE-APACHE), ryu 1.0.23 (LICENSE-APACHE), serde_core 1.0.229 (LICENSE-APACHE), syn 2.0.119 (LICENSE-APACHE), syn 3.0.10 (LICENSE-APACHE), thiserror-impl 1.0.69 (LICENSE-APACHE), thiserror-impl 2.0.21 (LICENSE-APACHE), thiserror 1.0.69 (LICENSE-APACHE), thiserror 2.0.21 (LICENSE-APACHE), unicode-ident 1.0.27 (LICENSE-APACHE), utf8parse 0.2.2 (LICENSE-APACHE)
+### Used by: itoa 1.0.19 (LICENSE-APACHE), libc 0.2.191 (LICENSE-APACHE), litrs 1.1.0 (LICENSE-APACHE), proc-macro2 1.0.107 (LICENSE-APACHE), quote 1.0.47 (LICENSE-APACHE), ryu 1.0.23 (LICENSE-APACHE), serde_core 1.0.230 (LICENSE-APACHE), syn 2.0.119 (LICENSE-APACHE), syn 3.0.10 (LICENSE-APACHE), thiserror-impl 1.0.69 (LICENSE-APACHE), thiserror-impl 2.0.21 (LICENSE-APACHE), thiserror 1.0.69 (LICENSE-APACHE), thiserror 2.0.21 (LICENSE-APACHE), unicode-ident 1.0.27 (LICENSE-APACHE), utf8parse 0.2.2 (LICENSE-APACHE)
 
 ```
 Apache License
@@ -630,7 +631,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 ```
 
-### Used by: anstream 1.0.0 (LICENSE-APACHE), anstyle-parse 1.0.0 (LICENSE-APACHE), anstyle-query 1.1.5 (LICENSE-APACHE), anstyle 1.0.14 (LICENSE-APACHE), anstyle-wincon 3.0.11 (LICENSE-APACHE), colorchoice 1.0.5 (LICENSE-APACHE), crc32fast 1.5.6 (LICENSE-APACHE), dpi 0.1.2 (LICENSE), fallible-iterator 0.3.0 (LICENSE-APACHE), fallible-streaming-iterator 0.1.9 (LICENSE-APACHE), is_terminal_polyfill 1.70.2 (LICENSE-APACHE), once_cell_polyfill 1.70.2 (LICENSE-APACHE), unicode-general-category 1.1.0 (LICENSE), winit 0.30.13 (LICENSE)
+### Used by: anstyle-parse 1.0.1 (LICENSE-APACHE), anstyle-query 1.1.6 (LICENSE-APACHE), anstyle 1.0.15 (LICENSE-APACHE), anstyle-wincon 3.0.12 (LICENSE-APACHE), colorchoice 1.0.6 (LICENSE-APACHE), crc32fast 1.5.6 (LICENSE-APACHE), dpi 0.1.2 (LICENSE), fallible-iterator 0.3.0 (LICENSE-APACHE), fallible-streaming-iterator 0.1.9 (LICENSE-APACHE), is_terminal_polyfill 1.70.2 (LICENSE-APACHE), once_cell_polyfill 1.70.2 (LICENSE-APACHE), unicode-general-category 1.1.0 (LICENSE), winit 0.30.13 (LICENSE)
 
 ```
 Apache License
@@ -836,7 +837,7 @@ Apache License
    limitations under the License.
 ```
 
-### Used by: arboard 3.7.0 (LICENSE-APACHE.txt), color 0.3.3 (LICENSE-APACHE), fdeflate 0.3.7 (LICENSE-APACHE), fearless_simd 0.4.1 (LICENSE-APACHE), image 0.25.10 (LICENSE-APACHE), linebender_resource_handle 0.1.1 (LICENSE-APACHE), miniz_oxide 0.8.9 (LICENSE-APACHE.md), miniz_oxide 0.9.1 (LICENSE-APACHE.md), pin-project-lite 0.2.18 (LICENSE-APACHE), raw-window-handle 0.6.2 (LICENSE-APACHE.md), simdutf8 0.1.5 (LICENSE-Apache), vello_common 0.2.0 (LICENSE-APACHE), vello_cpu 0.2.0 (LICENSE-APACHE)
+### Used by: arboard 3.7.0 (LICENSE-APACHE.txt), color 0.3.3 (LICENSE-APACHE), fdeflate 0.3.7 (LICENSE-APACHE), fearless_simd 0.4.1 (LICENSE-APACHE), image 0.25.10 (LICENSE-APACHE), linebender_resource_handle 0.1.1 (LICENSE-APACHE), miniz_oxide 0.8.9 (LICENSE-APACHE.md), miniz_oxide 0.9.1 (LICENSE-APACHE.md), pin-project-lite 0.2.19 (LICENSE-APACHE), raw-window-handle 0.6.2 (LICENSE-APACHE.md), simdutf8 0.1.5 (LICENSE-Apache), vello_common 0.2.0 (LICENSE-APACHE), vello_cpu 0.2.0 (LICENSE-APACHE)
 
 ```
 Apache License
@@ -1223,7 +1224,7 @@ Apache License
    limitations under the License.
 ```
 
-### Used by: anstream 1.0.0 (LICENSE-MIT), anstyle-parse 1.0.0 (LICENSE-MIT), anstyle-query 1.1.5 (LICENSE-MIT), anstyle 1.0.14 (LICENSE-MIT), anstyle-wincon 3.0.11 (LICENSE-MIT), clap_builder 4.6.10 (LICENSE-MIT), clap_derive 4.6.9 (LICENSE-MIT), clap_lex 1.1.2 (LICENSE-MIT), clap 4.6.10 (LICENSE-MIT), colorchoice 1.0.5 (LICENSE-MIT), is_terminal_polyfill 1.70.2 (LICENSE-MIT), once_cell_polyfill 1.70.2 (LICENSE-MIT)
+### Used by: anstream 1.0.1 (LICENSE-MIT), anstyle-parse 1.0.1 (LICENSE-MIT), anstyle-query 1.1.6 (LICENSE-MIT), anstyle 1.0.15 (LICENSE-MIT), anstyle-wincon 3.0.12 (LICENSE-MIT), clap_builder 4.6.10 (LICENSE-MIT), clap_derive 4.6.9 (LICENSE-MIT), clap_lex 1.1.2 (LICENSE-MIT), clap 4.6.10 (LICENSE-MIT), colorchoice 1.0.6 (LICENSE-MIT), is_terminal_polyfill 1.70.2 (LICENSE-MIT), once_cell_polyfill 1.70.2 (LICENSE-MIT)
 
 ```
 Copyright (c) Individual contributors
@@ -1331,7 +1332,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Used by: windows-link 0.2.1 (license-apache-2.0), windows-sys 0.52.0 (license-apache-2.0), windows-sys 0.61.2 (license-apache-2.0), windows-targets 0.52.6 (license-apache-2.0), windows_x86_64_gnu 0.52.6 (license-apache-2.0)
+### Used by: windows-link 0.2.1 (license-apache-2.0), windows-sys 0.52.0 (license-apache-2.0), windows-sys 0.59.0 (license-apache-2.0), windows-sys 0.61.2 (license-apache-2.0), windows-targets 0.52.6 (license-apache-2.0), windows_x86_64_gnu 0.52.6 (license-apache-2.0)
 
 ```
 Apache License
@@ -1537,7 +1538,7 @@ Apache License
    limitations under the License.
 ```
 
-### Used by: windows-link 0.2.1 (license-mit), windows-sys 0.52.0 (license-mit), windows-sys 0.61.2 (license-mit), windows-targets 0.52.6 (license-mit), windows_x86_64_gnu 0.52.6 (license-mit)
+### Used by: windows-link 0.2.1 (license-mit), windows-sys 0.52.0 (license-mit), windows-sys 0.59.0 (license-mit), windows-sys 0.61.2 (license-mit), windows-targets 0.52.6 (license-mit), windows_x86_64_gnu 0.52.6 (license-mit)
 
 ```
 MIT License
@@ -1563,7 +1564,7 @@ MIT License
     SOFTWARE
 ```
 
-### Used by: byteorder-lite 0.1.0 (LICENSE-MIT), csv-core 0.1.13 (LICENSE-MIT), csv 1.4.0 (LICENSE-MIT), memchr 2.8.3 (LICENSE-MIT)
+### Used by: byteorder-lite 0.1.0 (LICENSE-MIT), csv-core 0.1.13 (LICENSE-MIT), csv 1.4.0 (LICENSE-MIT), memchr 2.8.4 (LICENSE-MIT)
 
 ```
 The MIT License (MIT)
@@ -1589,7 +1590,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### Used by: byteorder-lite 0.1.0 (UNLICENSE), csv-core 0.1.13 (UNLICENSE), csv 1.4.0 (UNLICENSE), memchr 2.8.3 (UNLICENSE)
+### Used by: byteorder-lite 0.1.0 (UNLICENSE), csv-core 0.1.13 (UNLICENSE), csv 1.4.0 (UNLICENSE), memchr 2.8.4 (UNLICENSE)
 
 ```
 This is free and unencumbered software released into the public domain.
@@ -1642,7 +1643,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-### Used by: clap_builder 4.6.10 (LICENSE-APACHE), clap_derive 4.6.9 (LICENSE-APACHE), clap_lex 1.1.2 (LICENSE-APACHE), clap 4.6.10 (LICENSE-APACHE)
+### Used by: anstream 1.0.1 (LICENSE-APACHE), clap_builder 4.6.10 (LICENSE-APACHE), clap_derive 4.6.9 (LICENSE-APACHE), clap_lex 1.1.2 (LICENSE-APACHE), clap 4.6.10 (LICENSE-APACHE)
 
 ```
 Apache License
@@ -2331,7 +2332,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-### Used by: csv-core 0.1.13 (COPYING), csv 1.4.0 (COPYING), memchr 2.8.3 (COPYING)
+### Used by: csv-core 0.1.13 (COPYING), csv 1.4.0 (COPYING), memchr 2.8.4 (COPYING)
 
 ```
 This project is dual-licensed under the Unlicense and MIT licenses.
@@ -2549,7 +2550,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Used by: heck 0.5.0 (LICENSE-MIT), unicode-properties 0.1.5 (LICENSE-MIT), unicode-segmentation 1.13.3 (LICENSE-MIT)
+### Used by: heck 0.5.0 (LICENSE-MIT), unicode-properties 0.1.5 (LICENSE-MIT), unicode-segmentation 1.14.0 (LICENSE-MIT)
 
 ```
 Copyright (c) 2015 The Rust Project Developers
@@ -2705,7 +2706,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-### Used by: calloop-wayland-source 0.3.0 (LICENSE.txt), calloop-wayland-source 0.4.1 (LICENSE.txt)
+### Used by: calloop-wayland-source 0.3.0 (LICENSE.txt), calloop-wayland-source 0.4.2 (LICENSE.txt)
 
 ```
 Copyright (c) 2023 Kirill Chibisov
@@ -3708,7 +3709,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Used by: unicode-properties 0.1.5 (COPYRIGHT), unicode-segmentation 1.13.3 (COPYRIGHT)
+### Used by: unicode-properties 0.1.5 (COPYRIGHT), unicode-segmentation 1.14.0 (COPYRIGHT)
 
 ```
 Licensed under the Apache License, Version 2.0
@@ -5114,7 +5115,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Used by: getrandom 0.4.3 (LICENSE-APACHE)
+### Used by: getrandom 0.4.4 (LICENSE-APACHE)
 
 ```
 Apache License
@@ -5320,7 +5321,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### Used by: getrandom 0.4.3 (LICENSE-MIT)
+### Used by: getrandom 0.4.4 (LICENSE-MIT)
 
 ```
 Copyright (c) 2018-2026 The rust-random Project Developers
@@ -5947,7 +5948,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-### Used by: os_pipe 1.2.3 (LICENSE)
+### Used by: os_pipe 1.2.4 (LICENSE)
 
 ```
 The MIT License (MIT)
@@ -7184,7 +7185,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-### Used by: xcursor 0.3.11 (LICENSE)
+### Used by: xcursor 0.3.12 (LICENSE)
 
 ```
 MIT License

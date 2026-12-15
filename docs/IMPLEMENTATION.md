@@ -554,13 +554,15 @@ changes the placeholders of a message. Tests always run in English.
 `cargo audit` can be used if installed. Without it, all locked crates can be
 checked against the OSV database (which includes RustSec) by sending the
 names and versions from `Cargo.lock` to `https://api.osv.dev/v1/querybatch`.
-At the last check (2026-11-29, 336 locked crates, before the 1.0.0
-release) no advisories affected the locked versions.
+At the last check (2026-12-15, 338 locked crates, before the 1.2.0
+release) no advisories affected the locked versions, and none of them was
+yanked from crates.io. Versions published less than a week before were left
+for the next release.
 Check again whenever `Cargo.lock` changes.
 
 ## Testing
 
-`cargo test` runs 236 tests (215 in the library, 21 in
+`cargo test` runs 251 tests (230 in the library, 21 in
 `tests/regressions.rs`; the list below names the main areas);
 `cargo test --release -- --ignored` also runs the performance tests and
 the checks against the fonts and applications installed on the computer:
